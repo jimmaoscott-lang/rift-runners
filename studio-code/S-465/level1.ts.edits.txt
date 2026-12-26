@@ -1,0 +1,87 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit 9656c90 plus the prompts before S-465. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1221; inside: export const PATTERN_RULES: Record<string, PatternRule> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    word: 'hoping',
+    ruleAudioId: 'rule.drop_e.v1',
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+  },
+  // S-447 (Claude, Dec 25): Rift Edge. Latin prefixes. im_not and n_to_m are cards only, no lock.
+  con_com: {
+----- REPLACE it with this exact text -----
+    word: 'hoping',
+    ruleAudioId: 'rule.drop_e.v1',
+    ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+  },
+  // S-465 (Claude, Dec 26): Null Field. Greek word parts. ology, ph_f, strong_beat and ch_k are cards only, no lock.
+  tele_auto: {
+    label: 'tele- and auto-',
+    shortLabel: 'tele-, auto-',
+    show: 'tele | scope',
+    word: 'telescope',
+    ruleAudioId: 'rule.tele_auto.v1',
+    ruleLine: 'tele- means far: telephone, telescope. auto- means self: automatic, autograph.',
+  },
+  photo_micro: {
+    label: 'photo- and micro-',
+    shortLabel: 'photo-, micro-',
+    show: 'photo | graph',
+    word: 'photograph',
+    ruleAudioId: 'rule.photo_micro.v1',
+    ruleLine: 'photo- means light: photograph, photon. micro- means tiny: microscope, microchip.',
+  },
+  bio_geo: {
+    label: 'bio- and geo-',
+    shortLabel: 'bio-, geo-',
+    show: 'bio | mass',
+    word: 'biomass',
+    ruleAudioId: 'rule.bio_geo.v1',
+    ruleLine: 'bio- means life: biology, biography. geo- means earth: geology, geography.',
+  },
+  graph_meter: {
+    label: 'graph and -meter',
+    shortLabel: 'graph, -meter',
+    show: 'cen | ti | meter',
+    word: 'centimeter',
+    ruleAudioId: 'rule.graph_meter.v1',
+    ruleLine: 'graph means write or draw: telegraph, photograph. -meter means measure: thermometer, speedometer.',
+  },
+  ology: {
+    label: '-ology',
+    shortLabel: '-ology',
+    show: 'ec | ology',
+    word: 'ecology',
+    ruleAudioId: 'rule.ology.v1',
+    ruleLine: '-ology means the study of: biology, ecology.',
+  },
+  ph_f: {
+    label: 'ph says f',
+    shortLabel: 'ph says f',
+    show: 'photo',
+    word: 'photo',
+    ruleAudioId: 'rule.ph_f.v1',
+    ruleLine: 'ph says f: photo, graph, phone.',
+  },
+  strong_beat: {
+    label: 'the strong beat moves',
+    shortLabel: 'strong beat',
+    show: 'photo | gra | phy',
+    word: 'photography',
+    ruleAudioId: 'rule.strong_beat.v1',
+    ruleLine: 'The strong beat can move in a long word: photograph, photography.',
+  },
+  ch_k: {
+    label: 'ch can say k',
+    shortLabel: 'ch says k',
+    show: 'tech | no | lo | gy',
+    word: 'technology',
+    ruleAudioId: 'rule.ch_k.v1',
+    ruleLine: 'ch can say k in Greek words: technology, chemist.',
+  },
+  // S-447 (Claude, Dec 25): Rift Edge. Latin prefixes. im_not and n_to_m are cards only, no lock.
+  con_com: {
+----- END EDIT -----

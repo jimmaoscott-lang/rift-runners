@@ -1,0 +1,195 @@
+{
+ "_note": "S-468: whole phrases, one clip each. The key is the phrase itself, with its spaces. ipa is word by word; say it as one smooth group.",
+ "a telescope on the wall": {
+  "ipa": "ə ˈtɛləskoʊp ɑn ðə wɔl",
+  "kind": "phrase"
+ },
+ "a telephone on the wall": {
+  "ipa": "ə ˈtɛləfoʊn ɑn ðə wɔl",
+  "kind": "phrase"
+ },
+ "a telescope on the hill": {
+  "ipa": "ə ˈtɛləskoʊp ɑn ðə hɪl",
+  "kind": "phrase"
+ },
+ "a telegram for the camp": {
+  "ipa": "ə ˈtɛləgɹæm fɔɹ ðə kæmp",
+  "kind": "phrase"
+ },
+ "a telegraph for the camp": {
+  "ipa": "ə ˈtɛləgɹæf fɔɹ ðə kæmp",
+  "kind": "phrase"
+ },
+ "a telegram for the crew": {
+  "ipa": "ə ˈtɛləgɹæm fɔɹ ðə kɹuː",
+  "kind": "phrase"
+ },
+ "an automatic gate lock": {
+  "ipa": "æn ɔtəˈmætɪk geɪt lɑk",
+  "kind": "phrase"
+ },
+ "an electric gate lock": {
+  "ipa": "æn ɪˈlɛktɹɪk geɪt lɑk",
+  "kind": "phrase"
+ },
+ "an automatic gate latch": {
+  "ipa": "æn ɔtəˈmætɪk geɪt lætʃ",
+  "kind": "phrase"
+ },
+ "autograph the last scout report": {
+  "ipa": "ˈɔtəgɹæf ðə læst skaʊt ɹɪˈpɔɹt",
+  "kind": "phrase"
+ },
+ "photograph the last scout report": {
+  "ipa": "ˈfoʊtəgɹæf ðə læst skaʊt ɹɪˈpɔɹt",
+  "kind": "phrase"
+ },
+ "autograph the last scout record": {
+  "ipa": "ˈɔtəgɹæf ðə læst skaʊt ˈɹɛkɚd",
+  "kind": "phrase"
+ },
+ "a photon hits each beast": {
+  "ipa": "ə ˈfoʊtɑn hɪts iːtʃ bist",
+  "kind": "phrase"
+ },
+ "a spark hits each beast": {
+  "ipa": "ə spɑɹk hɪts iːtʃ bist",
+  "kind": "phrase"
+ },
+ "a photon hits each knight": {
+  "ipa": "ə ˈfoʊtɑn hɪts iːtʃ naɪt",
+  "kind": "phrase"
+ },
+ "photograph the knight up close": {
+  "ipa": "ˈfoʊtəgɹæf ðə naɪt ʌp kloʊs",
+  "kind": "phrase"
+ },
+ "telegraph the knight up close": {
+  "ipa": "ˈtɛləgɹæf ðə naɪt ʌp kloʊs",
+  "kind": "phrase"
+ },
+ "photograph the knight up high": {
+  "ipa": "ˈfoʊtəgɹæf ðə naɪt ʌp haɪ",
+  "kind": "phrase"
+ },
+ "a microscope in the tent": {
+  "ipa": "ə ˈmaɪkɹəskoʊp ɪn ðə tɛnt",
+  "kind": "phrase"
+ },
+ "a microphone in the tent": {
+  "ipa": "ə ˈmaɪkɹəfoʊn ɪn ðə tɛnt",
+  "kind": "phrase"
+ },
+ "a microscope in the tank": {
+  "ipa": "ə ˈmaɪkɹəskoʊp ɪn ðə tæŋk",
+  "kind": "phrase"
+ },
+ "speak into the microphone": {
+  "ipa": "spiːk ˈɪntu ðə ˈmaɪkɹəfoʊn",
+  "kind": "phrase"
+ },
+ "shout into the microphone": {
+  "ipa": "ʃaʊt ˈɪntu ðə ˈmaɪkɹəfoʊn",
+  "kind": "phrase"
+ },
+ "speak into the telephone": {
+  "ipa": "spiːk ˈɪntu ðə ˈtɛləfoʊn",
+  "kind": "phrase"
+ },
+ "the biology of a swarm": {
+  "ipa": "ðə baɪˈɑlədʒi ʌv ə swɔɹm",
+  "kind": "phrase"
+ },
+ "the geology of a swarm": {
+  "ipa": "ðə dʒiˈɑlədʒi ʌv ə swɔɹm",
+  "kind": "phrase"
+ },
+ "the biology of a storm": {
+  "ipa": "ðə baɪˈɑlədʒi ʌv ə stɔɹm",
+  "kind": "phrase"
+ },
+ "geography of the null zone": {
+  "ipa": "dʒiˈɑgɹəfi ʌv ðə nʌl zoʊn",
+  "kind": "phrase"
+ },
+ "geometry of the null zone": {
+  "ipa": "dʒiˈɑmətɹi ʌv ðə nʌl zoʊn",
+  "kind": "phrase"
+ },
+ "geography of the next zone": {
+  "ipa": "dʒiˈɑgɹəfi ʌv ðə nɛkst zoʊn",
+  "kind": "phrase"
+ },
+ "a bionic arm of steel": {
+  "ipa": "ə baɪˈɑnɪk ɑɹm ʌv stiːl",
+  "kind": "phrase"
+ },
+ "a biometric arm of steel": {
+  "ipa": "ə baɪoʊˈmɛtɹɪk ɑɹm ʌv stiːl",
+  "kind": "phrase"
+ },
+ "a bionic arm of stone": {
+  "ipa": "ə baɪˈɑnɪk ɑɹm ʌv stoʊn",
+  "kind": "phrase"
+ },
+ "the ecology of the rift": {
+  "ipa": "ðə ɪˈkɑlədʒi ʌv ðə ɹɪft",
+  "kind": "phrase"
+ },
+ "the geology of the rift": {
+  "ipa": "ðə dʒiˈɑlədʒi ʌv ðə ɹɪft",
+  "kind": "phrase"
+ },
+ "the ecology of the reef": {
+  "ipa": "ðə ɪˈkɑlədʒi ʌv ðə ɹif",
+  "kind": "phrase"
+ },
+ "graph the wave speed": {
+  "ipa": "gɹæf ðə weɪv spid",
+  "kind": "phrase"
+ },
+ "check the wave speed": {
+  "ipa": "tʃɛk ðə weɪv spid",
+  "kind": "phrase"
+ },
+ "graph the wave size": {
+  "ipa": "gɹæf ðə weɪv saɪz",
+  "kind": "phrase"
+ },
+ "a thermometer in the wind": {
+  "ipa": "ə θɚˈmɑmətɚ ɪn ðə wɪnd",
+  "kind": "phrase"
+ },
+ "a speedometer in the wind": {
+  "ipa": "ə spəˈdɑmətɚ ɪn ðə wɪnd",
+  "kind": "phrase"
+ },
+ "a thermometer in the wave": {
+  "ipa": "ə θɚˈmɑmətɚ ɪn ðə weɪv",
+  "kind": "phrase"
+ },
+ "one kilometer from the camp": {
+  "ipa": "wʌn kəˈlɑmətɚ fɹʌm ðə kæmp",
+  "kind": "phrase"
+ },
+ "one centimeter from the camp": {
+  "ipa": "wʌn ˈsɛntəmitɚ fɹʌm ðə kæmp",
+  "kind": "phrase"
+ },
+ "one kilometer from the cliff": {
+  "ipa": "wʌn kəˈlɑmətɚ fɹʌm ðə klɪf",
+  "kind": "phrase"
+ },
+ "diameter of the blast ring": {
+  "ipa": "daɪˈæmətɚ ʌv ðə blæst ɹɪŋ",
+  "kind": "phrase"
+ },
+ "perimeter of the blast ring": {
+  "ipa": "pəˈɹɪmətɚ ʌv ðə blæst ɹɪŋ",
+  "kind": "phrase"
+ },
+ "diameter of the blast zone": {
+  "ipa": "daɪˈæmətɚ ʌv ðə blæst zoʊn",
+  "kind": "phrase"
+ }
+}

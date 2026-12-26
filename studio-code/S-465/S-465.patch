@@ -1,0 +1,410 @@
+diff -ru /home/user/work/scratch/src/components/BattleHUD.tsx /home/user/work/s465/src/components/BattleHUD.tsx
+--- a/src/components/BattleHUD.tsx	2026-12-26 20:36:51.877977004 +0000
++++ b/src/components/BattleHUD.tsx	2026-12-26 20:51:26.547844768 +0000
+@@ -200,6 +200,10 @@
+   in_im: LOCK_STYLE_PALETTE[4], // S-447
+   ex_sub: LOCK_STYLE_PALETTE[2], // S-447
+   inter_trans: LOCK_STYLE_PALETTE[0], // S-447
++  tele_auto: LOCK_STYLE_PALETTE[1], // S-465
++  photo_micro: LOCK_STYLE_PALETTE[4], // S-465
++  bio_geo: LOCK_STYLE_PALETTE[2], // S-465
++  graph_meter: LOCK_STYLE_PALETTE[0], // S-465
+ };
+ 
+ function getLockStyle(pattern: PatternKey, index: number) {
+diff -ru /home/user/work/scratch/src/components/RuneForgePanel.tsx /home/user/work/s465/src/components/RuneForgePanel.tsx
+--- a/src/components/RuneForgePanel.tsx	2026-12-26 20:36:51.878169515 +0000
++++ b/src/components/RuneForgePanel.tsx	2026-12-26 20:51:26.548382808 +0000
+@@ -28,6 +28,7 @@
+ import { isPrefixPattern, PREFIX_CARD } from '../data/prefixWords'; // S-395
+ import { isPartPattern, partOf, rootCardOf } from '../data/partWords'; // S-415, S-430
+ import { isLatinPattern, latinCardOf } from '../data/latinWords'; // S-447
++import { isGreekPattern, greekCardOf } from '../data/greekWords'; // S-465
+ import { PHRASE_BANKS, type PhraseEntry } from '../data/phrases'; // S-449
+ import { PHRASE_WORDS, PhraseDeck } from '../lib/phraseCard'; // S-449
+ import { PhraseCard, type PhraseResult } from './PhraseCard'; // S-449
+@@ -116,6 +117,7 @@
+ function hintSoundPhrase(entry: WordEntry, pat: string): string {
+   if (isEndingPattern(pat)) return 'base word and its ending'; // S-368
+   if (isPrefixPattern(pat) || isLatinPattern(pat)) return 'prefix and its base'; // S-395, S-447
++  if (isGreekPattern(pat)) return 'parts of the word'; // S-465
+   if (isPartPattern(pat)) return pat === 'roots' ? 'root of the word' : 'ending of the word'; // S-415
+   if (isSyllablePattern(pat)) return 'split between the parts'; // S-287
+   if (pat === 'soft_c') return 'soft c';
+@@ -722,7 +724,7 @@
+     const lockPat = getWordPattern(cur, level.vowels[0]);
+     // S-368: the ending's own card first. Once that has been seen, a word that doubles a letter or drops an e shows that card.
+     // S-415: a root word shows the card for its own root once the roots card has been seen.
+-    const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule : lockPat === 'roots' ? rootCardOf(cur.w) : isLatinPattern(lockPat) ? latinCardOf(cur.w) : undefined; // S-447: im- that means not, n to m
++    const spelling = isEndingPattern(lockPat) ? endingOf(cur.w)?.rule : lockPat === 'roots' ? rootCardOf(cur.w) : isLatinPattern(lockPat) ? latinCardOf(cur.w) : isGreekPattern(lockPat) ? greekCardOf(cur.w) : undefined; // S-447: im- that means not, n to m
+     // S-395: a prefix word shows the card that says what a prefix is once, before its own card.
+     const firstPrefix = isPrefixPattern(lockPat) && !ruleSeenRef.current[PREFIX_CARD];
+     const p: PatternKey = firstPrefix ? PREFIX_CARD : spelling && ruleSeenRef.current[lockPat] ? spelling : lockPat;
+diff -ru /home/user/work/scratch/src/data/ellSpanish.ts /home/user/work/s465/src/data/ellSpanish.ts
+--- a/src/data/ellSpanish.ts	2026-12-26 20:36:51.878496909 +0000
++++ b/src/data/ellSpanish.ts	2026-12-26 20:51:26.558546246 +0000
+@@ -430,6 +430,47 @@
+     tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+     bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+   },
++  // S-465 (Claude, Dec 26): Null Field. New lines for the Spanish teacher review.
++  tele_auto: {
++    labelEs: 'Partes tele- y auto-',
++    tipEs: 'La parte tele- quiere decir "lejos": "telephone" (teléfono), "telescope" (telescopio). La parte auto- quiere decir "por sí mismo": "automatic" (automático), "autograph" (autógrafo).',
++    bridgeEs: 'Son iguales en español: teléfono, telescopio, automático, autógrafo.',
++  },
++  photo_micro: {
++    labelEs: 'Partes photo- y micro-',
++    tipEs: 'La parte photo- quiere decir "luz": "photograph" (fotografía), "photon" (fotón). La parte micro- quiere decir "muy pequeño": "microscope" (microscopio), "microchip".',
++    bridgeEs: 'En español foto- se escribe con f: fotografía, fotón. Micro- es igual: microscopio.',
++  },
++  bio_geo: {
++    labelEs: 'Partes bio- y geo-',
++    tipEs: 'La parte bio- quiere decir "vida": "biology" (biología), "biography" (biografía). La parte geo- quiere decir "tierra": "geology" (geología), "geography" (geografía).',
++    bridgeEs: 'Son iguales en español: biología, biografía, geología, geografía.',
++  },
++  graph_meter: {
++    labelEs: 'Partes graph y -meter',
++    tipEs: 'La parte graph quiere decir "escribir" o "dibujar": "telegraph", "photograph". La parte -meter quiere decir "medir": "thermometer", "speedometer".',
++    bridgeEs: 'En español son -grafo, -grafía y -metro: telégrafo, fotografía, termómetro, kilómetro.',
++  },
++  ology: {
++    labelEs: 'El final -ology',
++    tipEs: 'El final -ology quiere decir "el estudio de": "biology", "ecology".',
++    bridgeEs: 'En español es -logía: biología, ecología.',
++  },
++  ph_f: {
++    labelEs: 'ph suena como f',
++    tipEs: 'En inglés, las letras ph suenan como la f de "foto" y "teléfono": "photo", "graph", "phone".',
++    bridgeEs: 'En español ese sonido se escribe con f: foto, gráfico, teléfono.',
++  },
++  strong_beat: {
++    labelEs: 'La parte fuerte cambia de lugar',
++    tipEs: 'En una palabra larga, la parte que suena más fuerte puede cambiar de lugar: "photograph", "photography". Prueba la palabra de una forma y luego de la otra.',
++    bridgeEs: 'Pasa igual en español: fotógrafo, fotografía.',
++  },
++  ch_k: {
++    labelEs: 'ch puede sonar como k',
++    tipEs: 'En palabras que vienen del griego, las letras ch pueden sonar como la c de "casa": "technology", "chemist".',
++    bridgeEs: 'En español se escribe con c o qu: tecnología, químico.',
++  },
+   // S-447 (Claude, Dec 25): Rift Edge. New lines for the Spanish teacher review.
+   con_com: {
+     labelEs: 'Prefijos con- y com-',
+Only in /home/user/work/s465/src/data: greekWords.ts
+diff -ru /home/user/work/scratch/src/data/level1.ts /home/user/work/s465/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-26 20:36:51.878617927 +0000
++++ b/src/data/level1.ts	2026-12-26 20:51:26.557801240 +0000
+@@ -1222,6 +1222,71 @@
+     ruleAudioId: 'rule.drop_e.v1',
+     ruleLine: 'If the base ends in a silent e, drop the e, then add -ed or -ing. Hope, hoped, hoping. One p: the o stays long.',
+   },
++  // S-465 (Claude, Dec 26): Null Field. Greek word parts. ology, ph_f, strong_beat and ch_k are cards only, no lock.
++  tele_auto: {
++    label: 'tele- and auto-',
++    shortLabel: 'tele-, auto-',
++    show: 'tele | scope',
++    word: 'telescope',
++    ruleAudioId: 'rule.tele_auto.v1',
++    ruleLine: 'tele- means far: telephone, telescope. auto- means self: automatic, autograph.',
++  },
++  photo_micro: {
++    label: 'photo- and micro-',
++    shortLabel: 'photo-, micro-',
++    show: 'photo | graph',
++    word: 'photograph',
++    ruleAudioId: 'rule.photo_micro.v1',
++    ruleLine: 'photo- means light: photograph, photon. micro- means tiny: microscope, microchip.',
++  },
++  bio_geo: {
++    label: 'bio- and geo-',
++    shortLabel: 'bio-, geo-',
++    show: 'bio | mass',
++    word: 'biomass',
++    ruleAudioId: 'rule.bio_geo.v1',
++    ruleLine: 'bio- means life: biology, biography. geo- means earth: geology, geography.',
++  },
++  graph_meter: {
++    label: 'graph and -meter',
++    shortLabel: 'graph, -meter',
++    show: 'cen | ti | meter',
++    word: 'centimeter',
++    ruleAudioId: 'rule.graph_meter.v1',
++    ruleLine: 'graph means write or draw: telegraph, photograph. -meter means measure: thermometer, speedometer.',
++  },
++  ology: {
++    label: '-ology',
++    shortLabel: '-ology',
++    show: 'ec | ology',
++    word: 'ecology',
++    ruleAudioId: 'rule.ology.v1',
++    ruleLine: '-ology means the study of: biology, ecology.',
++  },
++  ph_f: {
++    label: 'ph says f',
++    shortLabel: 'ph says f',
++    show: 'photo',
++    word: 'photo',
++    ruleAudioId: 'rule.ph_f.v1',
++    ruleLine: 'ph says f: photo, graph, phone.',
++  },
++  strong_beat: {
++    label: 'the strong beat moves',
++    shortLabel: 'strong beat',
++    show: 'photo | gra | phy',
++    word: 'photography',
++    ruleAudioId: 'rule.strong_beat.v1',
++    ruleLine: 'The strong beat can move in a long word: photograph, photography.',
++  },
++  ch_k: {
++    label: 'ch can say k',
++    shortLabel: 'ch says k',
++    show: 'tech | no | lo | gy',
++    word: 'technology',
++    ruleAudioId: 'rule.ch_k.v1',
++    ruleLine: 'ch can say k in Greek words: technology, chemist.',
++  },
+   // S-447 (Claude, Dec 25): Rift Edge. Latin prefixes. im_not and n_to_m are cards only, no lock.
+   con_com: {
+     label: 'con- and com-',
+diff -ru /home/user/work/scratch/src/lib/audio.ts /home/user/work/s465/src/lib/audio.ts
+--- a/src/lib/audio.ts	2026-12-26 20:36:51.879192815 +0000
++++ b/src/lib/audio.ts	2026-12-26 20:51:26.547687788 +0000
+@@ -3,6 +3,7 @@
+ import { isPrefixPattern, prefixOf, prefixTileKey } from '../data/prefixWords'; // S-395
+ import { isPartPattern, partOf, PART_PATTERNS, ROOT_CARDS } from '../data/partWords'; // S-415
+ import { isLatinPattern, latinOf, LATIN_PATTERNS, LATIN_CARDS } from '../data/latinWords'; // S-447
++import { isGreekPattern, greekOf, GREEK_PATTERNS, GREEK_CARDS } from '../data/greekWords'; // S-465
+ 
+ // S-337: a clip from a later words pack carries its own sound file as a third item.
+ type ManifestEntry = string | [number, number] | [number, number, string];
+@@ -172,7 +173,7 @@
+ // and i before a vowel says ee (the di in radio).
+ // S-368 (Claude, Dec 22): Vault Gate adds endings. The tiles are the base and the ending (jump | s, stopp | ed, hop | ing).
+ // The base tile plays the base word (base:hope for hoping, the word's own clip); the ending tile plays its sound in that word.
+-export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v', 's_es', 'ed', 'ing', 'dbl', 'drop_e', 'er_est', 'ly', 'ful_less', 'ness_ment', 'dbl_er', 'drop_e_er', 'y_to_i', 'un', 're', 'pre', 'dis_mis', 'prefix', ...PART_PATTERNS, ...ROOT_CARDS, ...LATIN_PATTERNS, ...LATIN_CARDS]; // S-381: Rune Hall (dark | ness). S-395: Gilded Crypt (un | lock)
++export const SYLLABLE_PATTERNS = ['compound', 'vccv', 'open', 'flex', 'y_e', 'cle', 'vcccv', 'multi3', 'v_v', 's_es', 'ed', 'ing', 'dbl', 'drop_e', 'er_est', 'ly', 'ful_less', 'ness_ment', 'dbl_er', 'drop_e_er', 'y_to_i', 'un', 're', 'pre', 'dis_mis', 'prefix', ...PART_PATTERNS, ...ROOT_CARDS, ...LATIN_PATTERNS, ...LATIN_CARDS, ...GREEK_PATTERNS, ...GREEK_CARDS]; // S-381: Rune Hall (dark | ness). S-395: Gilded Crypt (un | lock)
+ /** S-326: patterns with a split mark before every part after the first. */
+ export const MULTI_PART_PATTERNS = ['multi3', 'v_v'];
+ export function isMultiPartPattern(pattern?: string): boolean {
+@@ -232,6 +233,9 @@
+     // S-447: a Latin prefix and its base (trans | port, sub | ma | rine): every tile has its own sound key.
+     const latin = isLatinPattern(pat) ? latinOf(tiles.join('')) : null;
+     if (latin && latin.sounds.length === tiles.length) return latin.sounds[idx];
++    // S-465: Greek parts (tele | scope, bio | lo | gy): every tile has its own sound key, the clear form of the part.
++    const greek = isGreekPattern(pat) ? greekOf(tiles.join('')) : null;
++    if (greek && greek.sounds.length === tiles.length) return greek.sounds[idx];
+     // S-326: a part said the way it sounds in the word (an | i | mal plays syl:i_soft).
+     const said = isMultiPartPattern(pat) ? PART_SOUNDS[tiles.join('').toLowerCase()]?.[idx] : undefined;
+     if (said) return `syl:${said}`;
+diff -ru /home/user/work/scratch/src/lib/speech.ts /home/user/work/s465/src/lib/speech.ts
+--- a/src/lib/speech.ts	2026-12-26 20:36:51.879325922 +0000
++++ b/src/lib/speech.ts	2026-12-26 20:51:26.554580948 +0000
+@@ -1,5 +1,6 @@
+ import { isPartPattern, partOf, PART_LOUD_VOWEL, PART_R_VOWEL, PART_TILE_SOUNDS, type PartEnd, type PartWord } from '../data/partWords'; // S-415, S-430, S-425
+-import { decidePartCheck, decideLatinCheck } from './tapCheck'; // S-415, S-447
++import { decidePartCheck, decideLatinCheck, decideGreekCheck } from './tapCheck'; // S-415, S-447, S-465
++import { isGreekPattern, greekOf, GREEK_LOUD_VOWEL, GREEK_R_VOWEL, type GreekWord } from '../data/greekWords'; // S-465
+ import { isLatinPattern, latinOf, LATIN_LOUD_VOWEL, LATIN_R_VOWEL, type LatinPrefix, type LatinWord } from '../data/latinWords'; // S-447
+ import { SPEECH_SCORE_CONFIG, WordEntry } from '../data/level1';
+ import { isStaticHosting } from './assetUrl';
+@@ -653,7 +654,7 @@
+   const explicit = normalizePatternKey(explicitPattern);
+   if (explicit) keys.add(explicit);
+   // S-287: a two-syllable word (compound, VC/CV) is checked as a whole word; no single-sound key applies.
+-  if (TWO_SYLLABLE_KEYS.includes(explicit) || MULTI_PART_KEYS.includes(explicit) || isEndingPattern(explicit) || isPrefixPattern(explicit) || isPartPattern(explicit) || isLatinPattern(explicit)) return Array.from(keys); // S-368, S-395, S-415, S-447
++  if (TWO_SYLLABLE_KEYS.includes(explicit) || MULTI_PART_KEYS.includes(explicit) || isEndingPattern(explicit) || isPrefixPattern(explicit) || isPartPattern(explicit) || isLatinPattern(explicit) || isGreekPattern(explicit)) return Array.from(keys); // S-368, S-395, S-415, S-447, S-465
+   const t = String(target || '').toLowerCase();
+   if (t.includes('sh')) keys.add('sh');
+   if (t.includes('ch')) keys.add('ch');
+@@ -1391,7 +1392,7 @@
+ const LOUD_VOWEL_MISS = 50;
+ export function loudVowelSlip(word: string, ph: HeardSound[], spanishL1: boolean): { want: string; heard: string; lost: boolean; at: number } | null {
+   const key = String(word || '').toLowerCase();
+-  const spot = PART_LOUD_VOWEL[key] || LATIN_LOUD_VOWEL[key]; // S-447
++  const spot = PART_LOUD_VOWEL[key] || LATIN_LOUD_VOWEL[key] || GREEK_LOUD_VOWEL[key]; // S-447, S-465
+   if (!spot || ph.length !== spot[1]) return null; // not listed, or the checker split the word another way
+   const q = ph[spot[0]];
+   const top = topSound(q);
+@@ -1414,7 +1415,7 @@
+ const R_VOWEL_MISS = 30;
+ export function rVowelSlip(word: string, ph: HeardSound[]): { want: string; heard: string; lost: boolean; at: number } | null {
+   let found: { want: string; heard: string; lost: boolean; at: number } | null = null;
+-  for (const [at, len] of PART_R_VOWEL[String(word || '').toLowerCase()] || LATIN_R_VOWEL[String(word || '').toLowerCase()] || []) {
++  for (const [at, len] of PART_R_VOWEL[String(word || '').toLowerCase()] || LATIN_R_VOWEL[String(word || '').toLowerCase()] || GREEK_R_VOWEL[String(word || '').toLowerCase()] || []) {
+     const q = ph[at];
+     if (ph.length !== len || !q || !R_VOWEL_FAMILY[q.p]) continue; // the checker split the word another way
+     const top = topSound(q);
+@@ -1577,6 +1578,101 @@
+   };
+ }
+ 
++// S-465 (Claude, Dec 26): Null Field. A word built from Greek parts (telescope, biology, thermometer) is checked beat by beat, as a
++// long word is, then sound by sound. The word as people say it is right (by-OL-uh-jee). Three answers are a Sound check and never a
++// miss by themselves: every part read in its clear form with the strong beat not moved yet (by-oh-LOH-jee), the first part not
++// heard (scope for telescope), and one odd sound. Another part in its place (geology for biology) is a miss.
++const GREEK_FULL_O = ['oʊ', 'o', 'ɔ'];
++function scoreGreekWord(
++  target: string,
++  w: { accuracy?: number },
++  raw: HeardSound[],
++  info: GreekWord,
++  endMin: number,
++  wordMin: number,
++  graceActive: boolean,
++  usedProfile: boolean,
++  spanishL1: boolean
++): ReturnType<typeof scoreMultiPartWord> {
++  const acc = Math.round(w.accuracy || 0);
++  const t = String(target || '').toLowerCase();
++  const spot = GREEK_LOUD_VOWEL[t];
++  const strong = info.shift && spot && raw.length === spot[1] ? raw[spot[0]] : undefined;
++  // The strong beat not moved yet: the o of bio, geo, photo or lo said long where the word says a short o.
++  const clearForm = Boolean(strong && strong.p === 'ɑ' && GREEK_FULL_O.includes(topSound(strong)) && topScore(strong) >= 85 && (strong.score || 0) < 60);
++  const clipped = Boolean(raw[0] && VOWELS.includes(raw[0].p) && topSound(raw[0]) && !VOWELS.includes(topSound(raw[0])) && (raw[0].score || 0) < 60);
++  const itself = (q: HeardSound): HeardSound => ({ ...q, score: Math.max(q.score || 0, 60), best: [{ p: q.p, score: 100 }] });
++  // Sounds that a right reading often blurs: they pass, and the Forge asks one Sound check.
++  let blurred: { want: string; heard: string } | null = null;
++  const blur = (q: HeardSound): HeardSound => {
++    if ((q.score || 0) < 60) blurred = blurred || { want: q.p, heard: topSound(q) };
++    return itself(q);
++  };
++  const vowelAt = (i: number) => VOWELS.includes(raw[i]?.p || '');
++  const ph = raw.map((q, i) => {
++    const top = topSound(q);
++    const next = raw[i + 1]?.p;
++    if (q === strong && clearForm) return itself(q);
++    // Fair to every voice: an a before n or m leans toward e, a last l is dark, and in a weak beat any vowel is a right one.
++    if (q.p === 'æ' && ['n', 'm'].includes(next) && ['ɛ', 'eɪ'].includes(top)) return itself(q);
++    if (q.p === 'l' && i === raw.length - 1 && top === 'm') return itself(q);
++    // tele- with an open or a long e names the same part. A word that starts with a vowel (auto) can lose its start to the mic.
++    if (i === 1 && info.part === 'tele' && ['æ', 'eɪ'].includes(top)) return itself(q);
++    if (i === 0 && clipped) return ['θ', 'b', 'v', 'h'].includes(top) ? itself(q) : blur(q); // f: photo-, t: tele-
++    // The checker expects "mahs" at the end of biomass; people say "mass", which also pulls its m down.
++    if (t === 'biomass' && i > 2 && raw.some((x) => x.p === 'ɑ' && ['æ', 'ɛ'].includes(topSound(x)) && topScore(x) >= 90)) return itself(q);
++    if (i === 0 && q.p === 'dʒ' && ['d', 'ð', 'tʃ'].includes(top)) return itself(q); // the start of geo-
++    if (q.p === 'm' && top === 'n' && info.part === 'meter') return itself(q); // no other word part is near -meter
++    if (i > 0 && ((q.p === 'm' && ['n', 'ŋ'].includes(top)) || (q.p === 'n' && ['m', 'ŋ'].includes(top)))) return blur(q);
++    if (q.p === 't' && vowelAt(i - 1) && vowelAt(i + 1) && ['d', 'ð', 'v', 'l'].includes(top)) return t === 'auto' ? blur(q) : itself(q); // audio is a word too // the quick t of photo and meter
++    // An o that is not the strong beat relaxes (by-uh-mass, foe-tuh-copy).
++    if (q.p === 'oʊ' && i < raw.length - 1 && !(spot && raw.length === spot[1] && spot[0] === i) && LONG_WEAK_VOWELS.includes(top)) return itself(q);
++    if (['ə', 'ɚ'].includes(q.p) && VOWELS.includes(top)) return itself(q);
++    return q;
++  });
++  // One sound that is only half off, in a long word that is clear everywhere else, is a Sound check and not a miss.
++  const half = clearSoundSwap(ph, graceActive || usedProfile, spanishL1);
++  if (half && half.score >= 40 && acc >= 80 && raw.length >= 6) {
++    const at = ph.findIndex((q) => q.p === half.want && topSound(q) === half.heard && Math.round(q.score || 0) === half.score);
++    if (at >= 0) ph[at] = blur(ph[at]);
++  }
++  const base = scoreMultiPartWord({ accuracy: clearForm ? Math.max(acc, wordMin) : acc }, ph, wordMin, endMin, graceActive, usedProfile, false, spanishL1, true);
++  const note = `greek ${info.part} [${base.note}]${clearForm ? ' (clear parts)' : ''}`;
++  const miss = (kind: SpeechDiagnostic['kind'], more: Partial<SpeechDiagnostic> = {}, tag = '') => ({ outcome: 'miss' as const, note: note + tag, diagnostic: { ...base.diagnostic, kind, score: acc, ...more } });
++
++  // The first Greek part not heard at all, and the rest clear (scope for telescope).
++  const n = info.first && raw.length > info.first + 1 ? info.first : 0;
++  if (n && info.base) {
++    const avg = (xs: HeardSound[]) => xs.reduce((a, q) => a + (q.score || 0), 0) / Math.max(1, xs.length);
++    const head = raw.slice(0, n);
++    const rest = ph.slice(n);
++    // Where the first part should be, the checker hears sounds of the rest of the word, or one odd noise. Two odd sounds are another part.
++    const strange = head.filter((q) => topSound(q) && topSound(q) !== q.p && topScore(q) >= 90 && (q.score || 0) < 20 && !rest.some((x) => x.p === topSound(q)));
++    if (avg(head) < 40 && avg(rest.slice(1)) >= 45 && new Set(strange.map((q) => topSound(q))).size < 2) return miss('ending', { expected: target, heard: info.base }, ' (first part not heard)');
++  }
++  if (base.outcome !== 'match') return { ...base, note };
++  // A whole beat that is not there (graph for graphite): its full vowel scored nothing and a consonant sits in its place.
++  const gone = ph.find((q) => VOWELS.includes(q.p) && !LONG_WEAK_VOWELS.includes(q.p) && q.p !== 'i' && (q.score || 0) < 10 && topSound(q) && !VOWELS.includes(topSound(q)) && topScore(q) >= 95);
++  if (gone) return miss('unclear', {}, `, beat ${gone.p} not heard`);
++  const lost = lostPartSound(ph);
++  if (lost?.lost) return miss('consonant', { expected: plainSwapSound(lost.want), heard: plainSwapSound(lost.heard) }, `, lost ${lost.want}`);
++  const loud = loudVowelSlip(t, ph, spanishL1) || rVowelSlip(t, ph);
++  if (loud?.lost) return miss('vowel_swap', { expected: plainSwapSound(loud.want), heard: plainSwapSound(loud.heard) }, `, loud vowel ${loud.want} heard as ${loud.heard}`);
++  if (acc < wordMin && !clearForm) return miss('unclear');
++  if (clearForm) return miss('ending', { expected: target, heard: '' }, ' (strong beat not moved)');
++  // auto for photo: a clear vowel where the word starts with a consonant.
++  if (!VOWELS.includes(raw[0].p) && VOWELS.includes(topSound(raw[0])) && topScore(raw[0]) >= 95 && (raw[0].score || 0) < 70) blurred = blurred || { want: raw[0].p, heard: topSound(raw[0]) };
++  // The end of the word hardly heard (graphic for graph, automat for automatic).
++  const end = raw[raw.length - 1];
++  if (raw.length > 3 && (end.score || 0) < 45 && !['t', 'd'].includes(end.p)) blurred = blurred || { want: end.p, heard: topSound(end) };
++  const doubt = lost || loud || clearSoundDoubt(ph, spanishL1) || (blurred as { want: string; heard: string } | null); // S-406's doubt: the word passes, and the Forge asks one Sound check
++  return {
++    ...base,
++    note: note + doubtNote(doubt ? { ...doubt, score: acc } : null),
++    diagnostic: { ...base.diagnostic, score: acc, ...(doubt ? { doubt: { expected: plainSwapSound(doubt.want), heard: plainSwapSound(doubt.heard) } } : {}) },
++  };
++}
++
+ function scoreEndingWord(
+   res: any,
+   target: string,
+@@ -1834,6 +1930,14 @@
+     const scored = info ? scorePartWord(target, w, ph, info, consAvgMin, wordMin, graceActive, Boolean(activeProfile), spanish) : null; // S-430: target
+     return scored || scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), false, spanish, true);
+   }
++  // S-465: a word built from Greek parts (telescope, biology, thermometer).
++  if (isGreekPattern(explicitKey)) {
++    const info = greekOf(target);
++    const spanish = opts?.spanishL1 ?? getSpanishL1Mode();
++    return info
++      ? scoreGreekWord(target, w, ph, info, consAvgMin, wordMin, graceActive, Boolean(activeProfile), spanish)
++      : scoreMultiPartWord(w, ph, wordMin, consAvgMin, graceActive, Boolean(activeProfile), false, spanish, true);
++  }
+   // S-447: a word with a Latin prefix (import, submarine, interrupt).
+   if (isLatinPattern(explicitKey)) {
+     const info = latinOf(target);
+@@ -3725,6 +3829,11 @@
+           const latinMissed = Boolean(latin) && scored.outcome === 'miss' && scored.diagnostic.kind === 'ending';
+           const latinConfirmed = latinMissed && chromeMatched && word.kind !== 'rune';
+           const latinCheck = latin && latinMissed && !latinConfirmed && Array.isArray(options?.taughtPatterns) ? decideLatinCheck(word.w, latin, chromeHeard) : null;
++          // S-465: telescope read as "scope", or biology with the strong beat not moved yet: a Sound check.
++          const greek = isGreekPattern(word.pattern) ? greekOf(word.w) : null;
++          const greekMissed = Boolean(greek) && scored.outcome === 'miss' && scored.diagnostic.kind === 'ending';
++          const greekConfirmed = greekMissed && chromeMatched && word.kind !== 'rune';
++          const greekCheck = greek && greekMissed && !greekConfirmed && Array.isArray(options?.taughtPatterns) ? decideGreekCheck(word.w, greek, scored.diagnostic.heard || '', chromeHeard) : null;
+           const partCheck = part && partMissed && !partConfirmed && Array.isArray(options?.taughtPatterns) ? decidePartCheck(word.w, part, chromeHeard) : null;
+           // S-368: a clear base with no ending heard is a Sound check for everyone, not only with the Spanish voice fit.
+           const ending = isEndingPattern(word.pattern) ? endingOf(word.w) : null;
+@@ -3765,7 +3874,8 @@
+               : null) ||
+             doubtCheck || // S-406
+             partCheck || // S-415
+-            latinCheck; // S-447
++            latinCheck || // S-447
++            greekCheck; // S-465
+           if (scored.outcome === 'match' && tapCheck) {
+             this.azureFailures = 0;
+             finish({
+@@ -3827,7 +3937,7 @@
+           } else if (
+             chromeMatched &&
+             word.kind !== 'rune' &&
+-            (scored.alignmentDrop || scored.nasalSchwa || endingConfirmed || partConfirmed || latinConfirmed)
++            (scored.alignmentDrop || scored.nasalSchwa || endingConfirmed || partConfirmed || latinConfirmed || greekConfirmed)
+           ) {
+             this.azureFailures = 0;
+             finish({
+diff -ru /home/user/work/scratch/src/lib/tapCheck.ts /home/user/work/s465/src/lib/tapCheck.ts
+--- a/src/lib/tapCheck.ts	2026-12-26 20:36:51.879414028 +0000
++++ b/src/lib/tapCheck.ts	2026-12-26 20:51:26.554728027 +0000
+@@ -215,6 +215,21 @@
+   return { target, partner: info.base || '', reason: 'ending', expected: t, heard: info.base || '' };
+ }
+ 
++// S-465 (Claude, Dec 26): Null Field. The first Greek part was not heard (scope for telescope), or the strong beat was not moved yet
++// (by-oh-LOH-jee for biology; heardAs is then empty). When the browser clearly wrote another word built on the same rest
++// (microscope for telescope, geology for biology), that is a reading miss, so there is no Sound check.
++const GREEK_LIST = ['tele', 'auto', 'photo', 'micro', 'bio', 'geo', 'peri', 'dia', 'centi', 'milli', 'kilo', 'thermo', 'speedo', 'phono', 'poly'];
++export function decideGreekCheck(target: string, info: { part: string; base?: string }, heardAs: string, heard: string[]): TapCheck | null {
++  const t = String(target || '').toLowerCase();
++  if (!t) return null;
++  const first = GREEK_LIST.find((p) => t.startsWith(p)) || '';
++  const rest = t.slice(first.length);
++  const others = first ? GREEK_LIST.map((p) => p + rest).filter((x) => x !== t && x !== info.base) : [];
++  const words = heard.join(' ').toLowerCase().split(/[^a-z]+/).filter(Boolean);
++  if (words.some((x) => others.includes(x))) return null;
++  return { target, partner: heardAs ? info.base || '' : '', reason: 'ending', expected: t, heard: heardAs };
++}
++
+ // S-381: from Rune Hall a word can also be read with one of these endings (darker for darkness).
+ const MORE_ENDINGS = ['er', 'est', 'ly', 'ful', 'less', 'ness', 'ment'];
+ 

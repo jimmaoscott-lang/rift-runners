@@ -1,0 +1,430 @@
+{
+ "_note": "S-467: Null Field words, made-up words and word parts. ipa = how it sounds; say = the text to give the voice.",
+ "telephone": {
+  "ipa": "ˈtɛləfoʊn",
+  "kind": "real word"
+ },
+ "telegraph": {
+  "ipa": "ˈtɛləgɹæf",
+  "kind": "real word"
+ },
+ "telegram": {
+  "ipa": "ˈtɛləgɹæm",
+  "kind": "real word"
+ },
+ "telephoto": {
+  "ipa": "tɛləˈfoʊtoʊ",
+  "kind": "real word"
+ },
+ "teleport": {
+  "ipa": "ˈtɛləpɔɹt",
+  "kind": "real word"
+ },
+ "telecast": {
+  "ipa": "ˈtɛləkæst",
+  "kind": "real word"
+ },
+ "telepathic": {
+  "ipa": "tɛləˈpæθɪk",
+  "kind": "real word"
+ },
+ "auto": {
+  "ipa": "ˈɔtoʊ",
+  "kind": "real word"
+ },
+ "automatic": {
+  "ipa": "ɔtəˈmætɪk",
+  "kind": "real word"
+ },
+ "autograph": {
+  "ipa": "ˈɔtəgɹæf",
+  "kind": "real word"
+ },
+ "autopilot": {
+  "ipa": "ˈɔtoʊpaɪlət",
+  "kind": "real word"
+ },
+ "automate": {
+  "ipa": "ˈɔtəmeɪt",
+  "kind": "real word"
+ },
+ "automation": {
+  "ipa": "ɔtəˈmeɪʃən",
+  "kind": "real word"
+ },
+ "automotive": {
+  "ipa": "ɔtəˈmoʊtɪv",
+  "kind": "real word"
+ },
+ "autobiography": {
+  "ipa": "ɔtəbaɪˈɑgɹəfi",
+  "kind": "real word"
+ },
+ "photo": {
+  "ipa": "ˈfoʊtoʊ",
+  "kind": "real word"
+ },
+ "photon": {
+  "ipa": "ˈfoʊtɑn",
+  "kind": "real word"
+ },
+ "photograph": {
+  "ipa": "ˈfoʊtəgɹæf",
+  "kind": "real word"
+ },
+ "photocopy": {
+  "ipa": "ˈfoʊtoʊkɑpi",
+  "kind": "real word"
+ },
+ "photographic": {
+  "ipa": "foʊtəˈgɹæfɪk",
+  "kind": "real word"
+ },
+ "photogenic": {
+  "ipa": "foʊtəˈdʒɛnɪk",
+  "kind": "real word"
+ },
+ "photography": {
+  "ipa": "fəˈtɑgɹəfi",
+  "kind": "real word"
+ },
+ "photoelectric": {
+  "ipa": "foʊtoʊɪˈlɛktɹɪk",
+  "kind": "real word"
+ },
+ "microscope": {
+  "ipa": "ˈmaɪkɹəskoʊp",
+  "kind": "real word"
+ },
+ "microphone": {
+  "ipa": "ˈmaɪkɹəfoʊn",
+  "kind": "real word"
+ },
+ "microwave": {
+  "ipa": "ˈmaɪkɹəweɪv",
+  "kind": "real word"
+ },
+ "microchip": {
+  "ipa": "ˈmaɪkɹoʊtʃɪp",
+  "kind": "real word"
+ },
+ "microbe": {
+  "ipa": "ˈmaɪkɹoʊb",
+  "kind": "real word"
+ },
+ "microfilm": {
+  "ipa": "ˈmaɪkɹəfɪlm",
+  "kind": "real word"
+ },
+ "microscopic": {
+  "ipa": "maɪkɹəˈskɑpɪk",
+  "kind": "real word"
+ },
+ "microbiology": {
+  "ipa": "maɪkɹoʊbaɪˈɑlədʒi",
+  "kind": "real word"
+ },
+ "biology": {
+  "ipa": "baɪˈɑlədʒi",
+  "kind": "real word"
+ },
+ "biography": {
+  "ipa": "baɪˈɑgɹəfi",
+  "kind": "real word"
+ },
+ "biologist": {
+  "ipa": "baɪˈɑlədʒɪst",
+  "kind": "real word"
+ },
+ "biomass": {
+  "ipa": "ˈbaɪoʊmæs",
+  "kind": "real word"
+ },
+ "bionic": {
+  "ipa": "baɪˈɑnɪk",
+  "kind": "real word"
+ },
+ "biometric": {
+  "ipa": "baɪoʊˈmɛtɹɪk",
+  "kind": "real word"
+ },
+ "biodiversity": {
+  "ipa": "baɪoʊdaɪˈvɝsəti",
+  "kind": "real word"
+ },
+ "biochemist": {
+  "ipa": "baɪoʊˈkɛmɪst",
+  "kind": "real word"
+ },
+ "geology": {
+  "ipa": "dʒiˈɑlədʒi",
+  "kind": "real word"
+ },
+ "geography": {
+  "ipa": "dʒiˈɑgɹəfi",
+  "kind": "real word"
+ },
+ "geometry": {
+  "ipa": "dʒiˈɑmətɹi",
+  "kind": "real word"
+ },
+ "geologist": {
+  "ipa": "dʒiˈɑlədʒɪst",
+  "kind": "real word"
+ },
+ "geothermal": {
+  "ipa": "dʒioʊˈθɝməl",
+  "kind": "real word"
+ },
+ "geometric": {
+  "ipa": "dʒiəˈmɛtɹɪk",
+  "kind": "real word"
+ },
+ "ecology": {
+  "ipa": "ɪˈkɑlədʒi",
+  "kind": "real word"
+ },
+ "technology": {
+  "ipa": "tɛkˈnɑlədʒi",
+  "kind": "real word"
+ },
+ "graph": {
+  "ipa": "gɹæf",
+  "kind": "real word"
+ },
+ "graphic": {
+  "ipa": "ˈgɹæfɪk",
+  "kind": "real word"
+ },
+ "graphics": {
+  "ipa": "ˈgɹæfɪks",
+  "kind": "real word"
+ },
+ "graphite": {
+  "ipa": "ˈgɹæfaɪt",
+  "kind": "real word"
+ },
+ "graphing": {
+  "ipa": "ˈgɹæfɪŋ",
+  "kind": "real word"
+ },
+ "phonograph": {
+  "ipa": "ˈfoʊnəgɹæf",
+  "kind": "real word"
+ },
+ "polygraph": {
+  "ipa": "ˈpɑligɹæf",
+  "kind": "real word"
+ },
+ "infographic": {
+  "ipa": "ɪnfoʊˈgɹæfɪk",
+  "kind": "real word"
+ },
+ "meter": {
+  "ipa": "ˈmitɚ",
+  "kind": "real word"
+ },
+ "thermometer": {
+  "ipa": "θɚˈmɑmətɚ",
+  "kind": "real word"
+ },
+ "speedometer": {
+  "ipa": "spəˈdɑmətɚ",
+  "kind": "real word"
+ },
+ "kilometer": {
+  "ipa": "kəˈlɑmətɚ",
+  "kind": "real word"
+ },
+ "centimeter": {
+  "ipa": "ˈsɛntəmitɚ",
+  "kind": "real word"
+ },
+ "millimeter": {
+  "ipa": "ˈmɪləmitɚ",
+  "kind": "real word"
+ },
+ "diameter": {
+  "ipa": "daɪˈæmətɚ",
+  "kind": "real word"
+ },
+ "perimeter": {
+  "ipa": "pəˈɹɪmətɚ",
+  "kind": "real word"
+ },
+ "teleflimp": {
+  "ipa": "tɛləˈflɪmp",
+  "say": "tell-uh-FLIMP",
+  "kind": "made up"
+ },
+ "autoblap": {
+  "ipa": "ɔtoʊˈblæp",
+  "say": "aw-toe-BLAP",
+  "kind": "made up"
+ },
+ "televump": {
+  "ipa": "tɛləˈvʌmp",
+  "say": "tell-uh-VUMP",
+  "kind": "made up"
+ },
+ "photoshog": {
+  "ipa": "foʊtoʊˈʃɑg",
+  "say": "foe-toe-SHOG",
+  "kind": "made up"
+ },
+ "microplish": {
+  "ipa": "maɪkɹoʊˈplɪʃ",
+  "say": "my-crow-PLISH",
+  "kind": "made up"
+ },
+ "photozump": {
+  "ipa": "foʊtoʊˈzʌmp",
+  "say": "foe-toe-ZUMP",
+  "kind": "made up"
+ },
+ "bioclug": {
+  "ipa": "baɪoʊˈklʌg",
+  "say": "by-oh-CLUG",
+  "kind": "made up"
+ },
+ "geoflimp": {
+  "ipa": "dʒioʊˈflɪmp",
+  "say": "jee-oh-FLIMP",
+  "kind": "made up"
+ },
+ "biovump": {
+  "ipa": "baɪoʊˈvʌmp",
+  "say": "by-oh-VUMP",
+  "kind": "made up"
+ },
+ "blapgraph": {
+  "ipa": "ˈblæpgɹæf",
+  "say": "BLAP-graff",
+  "kind": "made up"
+ },
+ "clugmeter": {
+  "ipa": "ˈklʌgmitɚ",
+  "say": "CLUG-mee-ter",
+  "kind": "made up"
+ },
+ "zumpgraph": {
+  "ipa": "ˈzʌmpgɹæf",
+  "say": "ZUMP-graff",
+  "kind": "made up"
+ },
+ "syl:tele": {
+  "ipa": "ˈtɛlə",
+  "say": "tella, as at the start of telephone",
+  "kind": "word part"
+ },
+ "syl:bio": {
+  "ipa": "ˈbaɪoʊ",
+  "say": "by-oh, as at the start of biomass",
+  "kind": "word part"
+ },
+ "syl:geo": {
+  "ipa": "ˈdʒioʊ",
+  "say": "jee-oh, as at the start of geothermal",
+  "kind": "word part"
+ },
+ "syl:micro": {
+  "ipa": "ˈmaɪkɹoʊ",
+  "say": "my-crow, as at the start of microchip",
+  "kind": "word part"
+ },
+ "syl:ology": {
+  "ipa": "ˈɑlədʒi",
+  "say": "ology, as at the end of ecology",
+  "kind": "word part"
+ },
+ "syl:gist": {
+  "ipa": "dʒɪst",
+  "say": "jist, as at the end of biologist",
+  "kind": "word part"
+ },
+ "syl:gra": {
+  "ipa": "gɹə",
+  "say": "gruh, as in the middle of photography",
+  "kind": "word part"
+ },
+ "syl:ics": {
+  "ipa": "ɪks",
+  "say": "iks, as at the end of graphics",
+  "kind": "word part"
+ },
+ "syl:ite": {
+  "ipa": "aɪt",
+  "say": "ite, rhymes with kite, as at the end of graphite",
+  "kind": "word part"
+ },
+ "syl:ki": {
+  "ipa": "kɪ",
+  "say": "kih, a short k and i, as at the start of kilometer",
+  "kind": "word part"
+ },
+ "syl:mate": {
+  "ipa": "meɪt",
+  "say": "mate, rhymes with late, as at the end of automate",
+  "kind": "word part"
+ },
+ "syl:mil": {
+  "ipa": "mɪl",
+  "say": "mill, as at the start of millimeter",
+  "kind": "word part"
+ },
+ "syl:nic": {
+  "ipa": "nɪk",
+  "say": "nick, as at the end of bionic",
+  "kind": "word part"
+ },
+ "syl:ec": {
+  "ipa": "ɛk",
+  "say": "eck, as at the start of ecology",
+  "kind": "word part"
+ },
+ "syl:ric": {
+  "ipa": "ɹɪk",
+  "say": "rick, as at the end of geometric",
+  "kind": "word part"
+ },
+ "syl:scop": {
+  "ipa": "skɑp",
+  "say": "skop, rhymes with stop, as in the middle of microscopic",
+  "kind": "word part"
+ },
+ "syl:ther": {
+  "ipa": "θɝ",
+  "say": "thur, as at the start of thermal, with the th of thin",
+  "kind": "word part"
+ },
+ "syl:tech": {
+  "ipa": "tɛk",
+  "say": "teck, as at the start of technology",
+  "kind": "word part"
+ },
+ "syl:chem": {
+  "ipa": "kɛm",
+  "say": "kem, as at the start of chemist",
+  "kind": "word part"
+ },
+ "syl:pol": {
+  "ipa": "pɑl",
+  "say": "pahl, as at the start of polygraph",
+  "kind": "word part"
+ },
+ "syl:ti_soft": {
+  "ipa": "tə",
+  "say": "tuh, as in the middle of centimeter",
+  "kind": "word part"
+ },
+ "syl:li_soft": {
+  "ipa": "lə",
+  "say": "luh, as in the middle of millimeter",
+  "kind": "word part"
+ },
+ "syl:si_soft": {
+  "ipa": "sə",
+  "say": "suh, as in the middle of diversity",
+  "kind": "word part"
+ }
+}

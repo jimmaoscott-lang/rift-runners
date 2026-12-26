@@ -1,0 +1,31 @@
+{
+ "_note": "S-468: Null Field tap choices and tiles. ipa = how it sounds; say = the text to give the voice.",
+ "copy": {
+  "ipa": "ˈkɑpi",
+  "kind": "tap choice"
+ },
+ "film": {
+  "ipa": "fɪlm",
+  "kind": "tap choice"
+ },
+ "phone": {
+  "ipa": "foʊn",
+  "kind": "tap choice"
+ },
+ "chemist": {
+  "ipa": "ˈkɛmɪst",
+  "kind": "tap choice"
+ },
+ "thermal": {
+  "ipa": "ˈθɝməl",
+  "kind": "tap choice"
+ },
+ "technical": {
+  "ipa": "ˈtɛknɪkəl",
+  "kind": "tap choice"
+ },
+ "diversity": {
+  "ipa": "daɪˈvɝsəti",
+  "kind": "tap choice"
+ }
+}

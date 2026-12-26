@@ -1,0 +1,63 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit 9656c90 plus the prompts before S-465. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 429; inside: export const SPANISH_RULE_TIPS: Record<string, SpanishRuleTip> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    labelEs: 'Quitar la e muda',
+    tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+  },
+  // S-447 (Claude, Dec 25): Rift Edge. New lines for the Spanish teacher review.
+  con_com: {
+----- REPLACE it with this exact text -----
+    labelEs: 'Quitar la e muda',
+    tipEs: 'Si la palabra termina en e muda, quita la e y añade -ed o -ing: "hope", "hoped", "hoping".',
+    bridgeEs: 'Con una sola p, la vocal es larga: "hoping" viene de "hope". Con dos, es corta: "hopping" viene de "hop".',
+  },
+  // S-465 (Claude, Dec 26): Null Field. New lines for the Spanish teacher review.
+  tele_auto: {
+    labelEs: 'Partes tele- y auto-',
+    tipEs: 'La parte tele- quiere decir "lejos": "telephone" (teléfono), "telescope" (telescopio). La parte auto- quiere decir "por sí mismo": "automatic" (automático), "autograph" (autógrafo).',
+    bridgeEs: 'Son iguales en español: teléfono, telescopio, automático, autógrafo.',
+  },
+  photo_micro: {
+    labelEs: 'Partes photo- y micro-',
+    tipEs: 'La parte photo- quiere decir "luz": "photograph" (fotografía), "photon" (fotón). La parte micro- quiere decir "muy pequeño": "microscope" (microscopio), "microchip".',
+    bridgeEs: 'En español foto- se escribe con f: fotografía, fotón. Micro- es igual: microscopio.',
+  },
+  bio_geo: {
+    labelEs: 'Partes bio- y geo-',
+    tipEs: 'La parte bio- quiere decir "vida": "biology" (biología), "biography" (biografía). La parte geo- quiere decir "tierra": "geology" (geología), "geography" (geografía).',
+    bridgeEs: 'Son iguales en español: biología, biografía, geología, geografía.',
+  },
+  graph_meter: {
+    labelEs: 'Partes graph y -meter',
+    tipEs: 'La parte graph quiere decir "escribir" o "dibujar": "telegraph", "photograph". La parte -meter quiere decir "medir": "thermometer", "speedometer".',
+    bridgeEs: 'En español son -grafo, -grafía y -metro: telégrafo, fotografía, termómetro, kilómetro.',
+  },
+  ology: {
+    labelEs: 'El final -ology',
+    tipEs: 'El final -ology quiere decir "el estudio de": "biology", "ecology".',
+    bridgeEs: 'En español es -logía: biología, ecología.',
+  },
+  ph_f: {
+    labelEs: 'ph suena como f',
+    tipEs: 'En inglés, las letras ph suenan como la f de "foto" y "teléfono": "photo", "graph", "phone".',
+    bridgeEs: 'En español ese sonido se escribe con f: foto, gráfico, teléfono.',
+  },
+  strong_beat: {
+    labelEs: 'La parte fuerte cambia de lugar',
+    tipEs: 'En una palabra larga, la parte que suena más fuerte puede cambiar de lugar: "photograph", "photography". Prueba la palabra de una forma y luego de la otra.',
+    bridgeEs: 'Pasa igual en español: fotógrafo, fotografía.',
+  },
+  ch_k: {
+    labelEs: 'ch puede sonar como k',
+    tipEs: 'En palabras que vienen del griego, las letras ch pueden sonar como la c de "casa": "technology", "chemist".',
+    bridgeEs: 'En español se escribe con c o qu: tecnología, químico.',
+  },
+  // S-447 (Claude, Dec 25): Rift Edge. New lines for the Spanish teacher review.
+  con_com: {
+----- END EDIT -----
