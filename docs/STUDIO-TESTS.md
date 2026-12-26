@@ -4,6 +4,53 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 201: the Rift Edge Words batch, S-447 to S-451 (Studio 833e47f, December 25); W8-L1 stages 3 and 4
+
+The code passes with nothing to fix. The sounds need one small prompt, **S-456**: one new clip is badly wrong and four are missing. Limits: no audio by ear, no real mic, no Chromebook.
+
+**Ranked**
+
+1. **(Rank 2, sure) The clip for "dispute" is six seconds of the voice talking.** It says it cannot fulfill the request, and then the word. AI Studio's own check passed it. "Dispute" is a tap choice on the "compute" card, so a student would hear it. No other clip in either word file is longer than 2.2 seconds. Fixed by S-456.
+2. **(Rank 3, sure) Four clips are missing** because all five tries failed: insult (a choice for consult), transblap (a made-up word), the middle tile of submarine ("ma"), and tents (a scout report word, not in the game until S-454). The game falls back to the computer's own voice for these, so nothing is silent, but the voice changes. Three of the four failed on a check Claude set too strictly: both ways to say insult are fine, "tents" and "tense" sound the same in normal speech, and a z in transblap is fine. S-456 has the easier check.
+3. **(Rank 3, half sure) "a complete wall" may say "a concrete wall."** A small offline listener heard "concrete" both times it was asked. Those two are choices on the same phrase card, so it matters. Mr. Scott's ear decides.
+4. **(Rank 4, not sure) "commit" was heard as "command" once.** Same listener, which is weak on single words. Listen to it.
+5. **(Rank 4, sure of the measurement) 27 clips, one tile part and one rule line start about a quarter second late.** Same as Test 192, where none bothered him. Re-record only the ones he marks.
+6. **(Rank 4, sure) "an incredible beast" is slow** (3.1 seconds; its partners take 2.2). The slower voice could stand out among the three choices.
+
+**The code**
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| Code against studio-code S-447, S-448 and S-449 | the same, all 17 files; no other code file changed |
+| BUILD.md lines and session log entries | in |
+| `s447_449.test.mts` with clips | 12 of 13; the one miss is the missing clips |
+| Saved mic answers, 12,483 lines, 3 modes | 0 different |
+| `w8l1_words_play.py`, tap and mic parts | 19 of 19 at 1366 x 768 and at 1093 x 614 |
+| The cards part (rule cards, tiles, battle order) | 26 of 27 at both sizes; the one miss is the missing clips |
+| Phrase card by tap on the short screens (largest text) | 11 of 11 at 1366 x 650 and 1093 x 500 |
+
+**The sounds**
+
+| Check | Result |
+|---|---|
+| Clips in | 167 of 171, and all 7 rule lines |
+| Older clips | none moved, none changed; words/ is closed |
+| check:audio | 199 older problem lines as before, plus the four missing |
+| Offline listener, 48 phrases against the other choices on their card | 44 right, 1 wrong ("a complete wall"), 3 it could not judge ("wraith" is not in its list) |
+
+**Pages rebuilt (stage 4)**, each checked in a browser at 1366 x 768 and 1093 x 614:
+
+- [Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): Rift Edge sections for phrases, word parts, card words and the level words. Changed only shows exactly the 167 new clips; all play, and Copy my list works.
+- [Mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html): Rift Edge is on top. Seven saved readings gave the right answer, 7 of 7 (right readings accepted, "port" for import opens a Sound check, wrong ones not accepted). It has single words only; phrases are tried in the game.
+- [Learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html): the six new cards and the phrase line are on it.
+
+**Not run:** the map edges at the short sizes and the balance runs. The level still stands on the Shifting Sands map until S-453.
+
+**New tools:** `clip_scan.py` (run it after every Words batch; it finds clips that are too long), `w8l1/cardwords.mts`, `tools/mic-test/check_cases_w8l1.mts`.
+
+---
+
 ## Test 200: Keeper Throne closed (Studio 41341d5, December 25); W7-L5 stage 9
 
 Mr. Scott played Keeper Throne on Normal and Expert and read 10 words on the mic: no problems. The Studio has not changed since Test 199, so nothing was run again. No problem ranked 1 or 2 is open. World 7 is complete.

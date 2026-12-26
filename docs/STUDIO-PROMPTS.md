@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting: Rift Edge (World 8 Level 1), S-447 to S-455, ready to run in order.** Everything through S-446 is built and tested; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
+**Waiting: Rift Edge (World 8 Level 1), S-456 and S-452 to S-455.** S-447 to S-451 are built and tested (Test 201). Everything older is tested too; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
 ---
 
@@ -28,12 +28,10 @@ CLAUDE TESTS AFTER:
 
 The first World 8 level. Run one prompt at a time, in this order. The code was tested on Studio 02faa1d. The three pictures are already in the Studio.
 
-**Words batch**
-1. **S-447** (Latin prefix tiles, rule cards, mic). No sync.
-2. **S-448** (World 8, the level, its words, locks and battle orders). No sync.
-3. **S-449** (phrase cards). No sync.
-4. **S-450** (77 word clips and 7 rule lines). **Sync now.**
-5. **S-451** (94 clips: tap choices, card words, phrases). **Sync now.**
+**Words batch:** S-447 to S-451 are done.
+
+**Clip fix**
+1. **S-456** (dispute again, and the four clips left out). **Sync now.**
 
 **World batch** (can start as soon as S-449 is built; it does not wait for the clips)
 1. **S-452** (Photon Cannon, Rift Wraith, Void Hulk). No sync.
@@ -45,224 +43,47 @@ Then tell Claude for the test. Build C (fixes) is written after that.
 
 ---
 
-## S-447: Latin prefix words: tiles, rule cards and the mic
-
-Status: ready
-Prewritten code: yes, [studio-code/S-447](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-447)
-Goes with: W8-L1 stage 3 (Build A, Words). First in the batch. No sync.
-
-Why: Rift Edge teaches Latin prefixes. The tiles, the rule cards and the mic need to know a prefix from the rest of the word.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-447: Latin prefix words: tiles, rule cards and the mic. Do only this task.
-
-This is prewritten code: copy studio-code/S-447 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/latinWords.ts: a new file. Copy it whole.
-- src/lib/audio.ts, src/components/BattleHUD.tsx, src/data/ellSpanish.ts, src/data/level1.ts, src/components/RuneForgePanel.tsx, src/lib/speech.ts, src/lib/tapCheck.ts: use the .edits.txt file with the same name.
-Do not copy S-447.patch.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- World 8 words that start with a Latin prefix split into the prefix and the rest (con | nect, sub | ma | rine). inter- is one tile. (Claude, Dec 25, S-447)
-- When the mic hears a Latin prefix word without its prefix (port for import), the game shows the Sound check and does not count a miss. The wrong prefix (export for import) is a miss. (Claude, Dec 25, S-447)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-447: Latin prefix words: tiles, rule cards and the mic (studio-code/S-447)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Nothing new shows yet. Open any World 7 level and read one word: tiles, choices and the mic work as before.
-3. Do not sync yet. Run S-448.
-
-Claude tests after: Studio equals studio-code/S-447; s447_449.test.mts after S-449; the mic replay gives the same answer on all 12,483 saved lines.
-
----
-
-## S-448: World 8 and the Rift Edge words, locks and battle orders
-
-Status: ready
-Prewritten code: yes, [studio-code/S-448](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-448)
-Goes with: W8-L1 stage 3 (Build A, Words). Run after S-447. No sync.
-
-Why: The first World 8 level: its words, four locks, scene captions and 48 battle orders.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-448: World 8 and the Rift Edge words, locks and battle orders. Do only this task. S-447 must already be built.
-
-This is prewritten code: copy studio-code/S-448 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/battleOrders.ts, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/game/sprites.ts, src/components/TitleScreen.tsx: use the .edits.txt file with the same name.
-Do not copy S-448.patch.
-Leave alone: every other file. Do not change any picture. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- World 8 is The Rift Core. Its first level is Rift Edge, with 64 real words and 12 made-up words from Claude's list only. Made-up words are tap only. Four Rift Locks: con- and com-, in- and im-, ex- and sub-, inter- and trans-. (Claude, Dec 25, S-448)
-- Rift Edge cards call the Photon Cannon "the light cannon", because ph is taught on the next level, and the Void Hulk "the hulk". (Mr. Scott and Claude, Dec 25, S-448)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-448: World 8 and the Rift Edge words, locks and battle orders (studio-code/S-448)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. World 8: The Rift Core shows on the title screen with one level, Rift Edge.
-3. Open Rift Edge. It borrows the Shifting Sands map for now. The words start with con, com, in, im, ex, sub, inter and trans.
-4. Do not sync yet. Run S-449.
-
-Claude tests after: Studio equals studio-code/S-448; s447_449.test.mts after S-449.
-
----
-
-## S-449: phrase cards
-
-Status: ready
-Prewritten code: yes, [studio-code/S-449](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-449)
-Goes with: W8-L1 stage 3 (Build A, Words). Run after S-448. No sync.
-
-Why: From World 8 on, about 1 Forge card in 4 is a short phrase, so students practice reading words in a group.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-449: phrase cards. Do only this task. S-448 must already be built.
-
-This is prewritten code: copy studio-code/S-449 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/PhraseCard.tsx: a new file. Copy it whole.
-- src/lib/phraseCard.ts: a new file. Copy it whole.
-- src/data/phrases.ts: a new file. Copy it whole.
-- src/App.tsx, src/game/CanvasBattleEngine.ts, src/components/RuneForgePanel.tsx: use the .edits.txt file with the same name.
-Do not copy S-449.patch or s447_449.test.mts.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Phrase cards start in World 8. About 1 Forge card in 4 is a phrase of 3 to 5 words. It counts as two reads and pays for two words. No timer and no speed number. Every word can be tapped to hear it. (Mr. Scott and Claude, Dec 25, S-449)
-- A phrase card always has a tap path: read it, hear three phrases, pick the match. With the mic a missed word turns amber and the student tries again. (Claude, Dec 25, S-449)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-449: phrase cards (studio-code/S-449)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Rift Edge, tap mode: within about 4 words a card shows a phrase such as "connect the two roads". Tap 1, 2 and 3 to hear the choices, pick the match, and it forges.
-3. Speak mode: read a phrase aloud. It forges. Read one word wrong on purpose: that word turns amber.
-4. Open any older level: no phrase cards.
-5. Do not sync yet. Run S-450.
-
-Claude tests after: Studio equals studio-code/S-449; s447_449.test.mts 12 of 12; `w8l1_words_play.py` cards, tap and mic at both sizes.
-
----
-
-## S-450: Rift Edge clips: words, made-up words, word parts and seven rule lines
+## S-456: Five Rift Edge clips: dispute again, and the four left out
 
 Status: ready
 Prewritten code: no (audio only)
-Goes with: W8-L1 stage 3 (Build A, Words). Run after S-449. **Sync now.** Uses voice credits.
+Goes with: Test 201, problems 1 and 2. Run it any time, before or after the World batch. **Sync now.** Uses voice credits.
 
-Why: The new words, tiles and rule cards need the recorded voice.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-450: record 77 new clips into words2 and 7 rule lines into ui. Audio only: change no code. Do only this task. S-449 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
-
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and older rule clips.
-
-Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has.
-Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
-1. The list is docs/drafts/w8l1-word-ipa.json in the rift-runners repo (77 keys). Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound; "say" is a hint for how to say it.
-   Watch these:
-   - The prefix must be heard clearly at the start of every word. combine, compare and compete start with kum. command and commit start with kuh.
-   - concrete is KAHN-creet, loud at the start. transfer is loud at the end, trans-FER. import and transport are loud at the end. impulse, subway, subset, subtitle, interstate and transit are loud at the start.
-   - condense and convince end in a clear s. confuse and impose end in a z sound.
-   - exhale is eks-HALE. expel, exclude and exclaim start with ik. None of them has a gz sound.
-   - submarine is sub-muh-REEN. indirect is in-duh-REKT. transaction is tran-ZAK-shun.
-   - The 18 keys that start with syl: are word parts alone, short and clear. The "say" line shows the sound. No word before or after them. syl:pete is "peet". syl:tive is "tiv", never "tive" as in "hive". syl:ma is "muh". syl:rine is "reen".
-   For the made-up words in this table skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column). Give the voice ONLY the "Say this" text, never the key spelling. Capital letters mark the loud part.
-   | Key name | Say this | Must sound like | Must NOT sound like |
-   | conflimp | con-FLIMP | CON as in "contest" (kahn), then FLIMP: IMP as in "limp" /kɑnˈflɪmp/ | reflimp, flimp alone, comflimp |
-   | comblap | com-BLAP | COM as in "common" (kahm), then BLAP: rhymes with "clap" /kɑmˈblæp/ | conblap, blap alone |
-   | convump | con-VUMP | CON as in "contest" (kahn), then VUMP: UMP as in "jump" /kɑnˈvʌmp/ | comvump, vump alone, convamp |
-   | inshog | in-SHOG | IN, then SHOG: rhymes with "dog" /ɪnˈʃɑɡ/ | imshog, shog alone, unshog |
-   | implish | im-PLISH | IM as in "import", then PLISH: rhymes with "wish" /ɪmˈplɪʃ/ | inplish, plish alone |
-   | inchib | in-CHIB | IN, then CHIB: rhymes with "rib" /ɪnˈtʃɪb/ | imchib, chib alone |
-   | exclug | eks-CLUG | EKS as in "exit" with a clear ks, then CLUG: rhymes with "plug" /ɛksˈklʌɡ/ | subclug, clug alone, egzclug |
-   | subflotch | sub-FLOTCH | SUB, then FLOTCH: rhymes with "blotch" /sʌbˈflɑtʃ/ | exflotch, flotch alone |
-   | exvump | eks-VUMP | EKS as in "exit", then VUMP: UMP as in "jump" /ɛksˈvʌmp/ | subvump, vump alone |
-   | interzump | inter-ZUMP | IN-ter as in "internet", then ZUMP: UMP as in "jump" /ɪntɚˈzʌmp/ | transzump, zump alone, enterzump |
-   | transblap | trans-BLAP | TRANSS with a clear s, then BLAP: rhymes with "clap" /tɹænsˈblæp/ | interblap, blap alone, tranzblap |
-   | interflimp | inter-FLIMP | IN-ter as in "internet", then FLIMP: IMP as in "limp" /ɪntɚˈflɪmp/ | transflimp, flimp alone |
-2. The blind check must match the "ipa" part by part: the same vowels, the same prefix, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
-3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
-4. Rule clips, 7, recorded and packed into public/assets/audio/ui/sprite.mp3 and its manifest like the other rule clips. The text to say is below. Say each prefix as it sounds in a word, never the letter names.
-   rule.con_com.v1: "Con and com mean together: connect, combine. In some words the meaning is hard to see." (con is kahn, com is kahm)
-   rule.in_im.v1: "In and im can mean in: inhale, import."
-   rule.im_not.v1: "In and im can mean not: inactive, impossible."
-   rule.n_to_m.v1: "Before P, B or M, the N turns to M: import, combine." (here only, say the letter names)
-   rule.ex_sub.v1: "Ex means out: exhale, export. Sub means under: submarine, subway." (ex is eks)
-   rule.inter_trans.v1: "Inter means between: intersect, interrupt. Trans means across: transport, transfer."
-   rule.phrase.v1: "Read the words in one group, the way you would say them."
-5. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 77 more "en" clips than before you started (1167). None of the 77 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-451 records.
-6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-450: Rift Edge clips: words, made-up words, word parts and seven rule lines (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says words2 has 77 more clips and words/ is closed. If it left any clip out, tell Claude which ones.
-2. In Rift Edge, tap a word: you hear the recorded voice. Miss a word on purpose: its rule card plays a recorded line.
-3. **Sync now.** Then run S-451.
-
-Claude tests after: words2 gains exactly the 77 keys at its end, nothing else moved; ui gains the 7 rule ids; words/ unchanged; check:audio.
-
----
-
-## S-451: Rift Edge clips: tap choices, card words and phrases
-
-Status: ready
-Prewritten code: no (audio only)
-Goes with: W8-L1 stage 3 (Build A, Words). Run after S-450 is synced. **Sync now.** Uses voice credits.
-
-Why: Students hear each tap choice, each word on a card, and the three phrases on a phrase card.
+Why: The clip for "dispute" is six seconds of the voice talking about its instructions. Four clips failed the check in S-450 and S-451, partly because Claude's check was too strict. It is easier here.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-451: record 94 new clips into words2. Audio only: change no code. Do only this task. S-450 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+Task S-456: five Rift Edge clips in words2. Audio only: change no code. Do only this task.
 
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, BUILD.md (one line), docs/SESSION-LOG.md.
 Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
 
-Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has.
-Voice Leda for every clip, American English, normal speed. Record with the process in docs/VOICE-RECORDING.md.
-1. There are three lists in the rift-runners repo: docs/drafts/w8l1-choice-ipa.json (22 keys), docs/drafts/w8l1-card-ipa.json (24 keys) and docs/drafts/w8l1-phrase-ipa.json (48 keys). Record every key in the three files except _note, using the key exactly as the clip name. "ipa" is how it must sound; "say" is a hint for how to say it.
-   Watch these:
-   - insult and refuse are loud at the end, the "do it" words: in-SULT, ree-FYOOZ with a z sound at the end. concept is KAHN-sept. polite is puh-LITE. compel is kum-PEL.
-   - dense ends in a clear s. expose ends in a z sound.
-   - outrun is out-RUN. island is EYE-lund. void is one beat.
-2. The 48 phrases. The key is the whole phrase with its spaces, all lower case, for example "connect the two roads". One clip for each phrase.
-   - Say each one as one smooth group, the way a person would say it. Normal speed, no pause between words, every word clear.
-   - Do not make any word louder than the others. Two of the three phrases on a card differ by one word, and the voice must not give the answer away.
-   - ion is EYE-un. iron is EYE-urn. last has the a of "cat"; lost has the o of "long".
-   - a is said "uh" and the is said "thuh".
-   - The blind check must hear every word of the phrase, in order, with none missing or changed.
-3. The blind check for the single words must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
-4. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
-5. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 94 more "en" clips than before you started (1261 when S-450 left none out). None of the new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest", except a key S-450 left out.
-6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-451: Rift Edge clips: tap choices, card words and phrases (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+Voice Leda, American English, one word, normal speed, no pause in the middle. Skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction). Give the voice ONLY the "Say this" text.
+| Key name | Now | Say this | Must sound like | Also fine | Must NOT sound like |
+| dispute | in words2, bad | dispute | dih-SPYOOT, loud at the end /dɪˈspjut/ | | any other words |
+| insult | missing | insult | in-SULT /ɪnˈsʌlt/ | IN-sult, loud at the start | consult |
+| tents | missing | tents | TENT with an s at the end /tɛnts/ | heard as "tense" | tent, tints |
+| transblap | missing | trans-BLAP | TRANSS, then BLAP: rhymes with "clap" /tɹænsˈblæp/ | a z sound: tranz-BLAP | blap alone, interblap |
+| syl:ma | missing | muh | the start of "mother", stopped before the th: "muh", short /mə/ | /mʌ/ | "mah" as in "mama", "may" |
+
+1. The current dispute clip is 6.37 seconds long. In it the voice says it cannot fulfill the request. Record the word again and point the dispute entry at the new take. The old take stays in the file, unused.
+2. Up to 5 tries per key. If a key still fails, leave it out, finish the rest and name it in your reply.
+3. Length check, before packing: a one-word clip must be shorter than 2.2 seconds after cleaning. Throw away a longer take, or a take with any extra words, even when the blind check hears the right word in it.
+4. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3. Do not move any other clip.
+5. Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Before packing, check the length of each new clip. A one-word clip of 2.2 seconds or more, or a phrase clip of 4 seconds or more, has extra talking in it: record it again. (Claude, Dec 25, S-456)
+6. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 1261 "en" clips (1257 before). None of the five keys may appear on a FAIL line.
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-456: dispute recorded again; insult, tents, transblap and syl:ma recorded (words2)" with the check:audio summary and the length in seconds and number of tries for each key.
 
 Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
 ```
 
 Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says words2 has 94 more clips. If it left any clip out, tell Claude which ones.
-2. In Rift Edge, tap the choices on a word: each plays a recorded voice.
-3. On a phrase card, tap 1, 2 and 3: each plays a whole phrase in one smooth voice.
-4. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
+1. Lint and build pass; AI Studio says words2 has 1261 clips and gives a length under 2.2 seconds for each of the five.
+2. **Sync now.** Then find "dispute" on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): you hear one word.
 
-Claude tests after: words2 gains exactly the 94 keys, nothing else moved; s447_449.test.mts with CLIPS=1; rebuild the listening page, the mic test page and the learning card page (stage 4).
+Claude tests after: `clip_scan.py --hear` against 833e47f; exactly these five entries changed; `s447_449.test.mts` with CLIPS=1 passes 13 of 13.
 
 ---
 

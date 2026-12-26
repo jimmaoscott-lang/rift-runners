@@ -38,9 +38,19 @@ const RW: any = existsSync(`${studio}/src/data/partWords.ts`) ? await import(pat
 if (RW) for (const lv of Object.values(out.levels) as any[]) for (const w of lv.words.filter((w: any) => w.pattern === 'roots')) {
   const r = RW.rootCardOf(w.w); if (r) lv.words.push({ ...w, pattern: r, vowelSound: null, rule: r });
 }
+// Dec 25 (S-447, S-449): a Latin prefix word also shows its second card (im- for not, n turns to m); the phrase card's rule line is no lock card.
+const LW: any = existsSync(`${studio}/src/data/latinWords.ts`) ? await import(pathToFileURL(`${studio}/src/data/latinWords.ts`).href) : null;
+if (LW) for (const lv of Object.values(out.levels) as any[]) for (const w of lv.words.filter((w: any) => LW.LATIN_PATTERNS.includes(w.pattern))) {
+  const r = LW.latinCardOf(w.w); if (r) lv.words.push({ ...w, pattern: r, vowelSound: null, rule: r });
+}
+const PH: any = existsSync(`${studio}/src/data/phrases.ts`) ? await import(pathToFileURL(`${studio}/src/data/phrases.ts`).href) : null;
+if (PH) {
+  out.rules = { ...out.rules, phrase: { label: 'Phrase cards', shortLabel: 'phrase', show: 'connect', word: 'connect', ruleAudioId: 'rule.phrase.v1', ruleLine: PH.PHRASE_LINE } };
+  for (const id of Object.keys(PH.PHRASE_BANKS)) out.levels[id]?.words.push({ w: 'phrase', kind: 'real', pattern: 'phrase', vowelSound: null, rule: 'phrase' });
+}
 // Dec 24: cards for word parts (World 6 and 7) play the rule line and then the student's own word part by part: no "as in".
 const AU: any = await import(pathToFileURL(`${studio}/src/lib/audio.ts`).href);
-out.syllable = Object.keys(out.rules).filter((k) => AU.isSyllablePattern(k));
+out.syllable = Object.keys(out.rules).filter((k) => k === 'phrase' || AU.isSyllablePattern(k));
 out.packs = AU.WORD_PACKS || ['words'];
 writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
 console.log(Object.keys(out.rules).length, 'rules,', Object.keys(out.levels).length, 'levels');

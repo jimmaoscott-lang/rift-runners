@@ -172,9 +172,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 25, Studio e877b5f) Mr. Scott: paint and sync the W8-L1 map ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-A)
   - [x] (Done Dec 25, [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)) Claude (Opus): W8-L1 stage 1b on the painted map: traced with no redo, health 0.12 / 0.30 / 0.36 / 0.38, Rule 3 and the ground-hold check pass
   - [x] (Done Dec 25) Claude (Opus): W8-L1 stage 2: words, phrase cards, Photon Cannon, two creatures, the first World 8 level in the game code, prompts S-447 to S-455 ([docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
-  - [ ] Mr. Scott: W8-L1 Words batch, S-447 to S-451 (sync after S-450 and after S-451)
+  - [x] (Done Dec 25, Studio 833e47f, [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: W8-L1 Words batch, S-447 to S-451
+  - [ ] Mr. Scott: S-456, five clips (dispute again; insult, tents, transblap, syl:ma), then sync
+  - [ ] Mr. Scott: listen to the 167 new Rift Edge clips and the seven rule lines
   - [ ] Mr. Scott: W8-L1 World batch, S-452 to S-455 (sync after S-454 and after S-455)
-  - [ ] Claude: W8-L1 stage 4 pages (listening, mic test, learning cards) after S-451, stage 6 test after S-455
+  - [x] (Done Dec 25, [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L1 stage 4 pages (listening, mic test, learning cards)
+  - [ ] Claude (Opus): W8-L1 stage 6 test after S-455, then Build C with his listening list
   - [ ] Mr. Scott: read 10 Rift Edge words and 5 phrases aloud on the mic (the Latin prefix mic rule and the phrase cards have only heard robot voices)
   - [x] (Done Dec 25, Studio 02faa1d) Mr. Scott: the three W8-L1 sprites ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-B to D), any time before the World batch
   - [x] Mr. Scott: the three W7-L5 sprites (art list W7-L5-B to D) (Dec 25, Studio a627dd6)

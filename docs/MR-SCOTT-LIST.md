@@ -1,18 +1,20 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 02faa1d).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 25, 2026 (Studio 833e47f).
 
-**Where the game is:** 36 of 41 levels are built. World 7 is finished. 5 levels are left, all in World 8. The first one, Rift Edge, is designed and approved, and your map is traced. Its map and pictures are in, and its nine prompts are ready for you.
+**Where the game is:** 36 of 41 levels are built. World 7 is finished. 5 levels are left, all in World 8. The first one, Rift Edge, is designed and approved, and your map is traced. Its words and phrase cards are in the game and pass. Five clips need one small prompt, and the World batch is ready for you.
 
 ## Now: World 8 Level 1, Rift Edge
 
 - [x] R1. (Done Dec 25: yes to all four) Claude's questions about Rift Edge ([brief, section 13](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)).
 - [x] R2. (Done Dec 25; traced, no redo needed, [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-map-traced.jpg)) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L1-A), sync, and tell Claude.
 - [x] R3. (Done Dec 25, all three match the art list) The three pictures ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-B to D): Photon Cannon, Rift Wraith, Void Hulk.
-- [ ] R4. The Words batch, in order: S-447, S-448, S-449, S-450 (**sync**), S-451 (**sync**). Prompts: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). S-450 and S-451 use voice credits.
-- [ ] R5. The World batch, in order: S-452, S-453, S-454 (**sync**), S-455 (**sync**). It can start as soon as S-449 is built.
-- [ ] R6. After S-451, tell Claude. Claude rebuilds the listening page and you listen to the new clips.
-- [ ] R7. With a headset in Rift Edge: read 10 words and 5 phrases aloud on the mic. So far only robot voices have tried them. Tell Claude what is wrong.
+- [x] R4. (Done Dec 25, the code passes, [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The Words batch, S-447 to S-451.
+- [ ] R4a. Run S-456 (**sync**): one clip is the voice talking in place of the word "dispute", and four clips are missing. Prompt: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). It uses a few voice credits.
+- [ ] R5. The World batch, in order: S-452, S-453, S-454 (**sync**), S-455 (**sync**). Prompts: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Then tell Claude for the test.
+- [ ] R6. Listen to the 167 new clips on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): tick Changed only, press Play changed, mark Wrong, press Copy my list, paste it to Claude. Listen closely to "a complete wall" (it may say concrete) and "commit". Skip "dispute" until S-456 is synced.
+- [ ] R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
+- [ ] R7. With a headset in Rift Edge: read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong.
 
 ## Done: World 7 Level 5, Keeper Throne (the boss)
 

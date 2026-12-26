@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (thirty-fifth part, Opus): Rift Edge Words batch passes; three sound pages rebuilt (W8-L1 stages 3 and 4)
+
+Studio 833e47f, read only. [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Pass:** S-447, S-448, S-449, the same as the prewritten code. S-450 and S-451 are in with 167 of 171 clips and all 7 rule lines. Moved to the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+- **Found:** the "dispute" clip is six seconds of the voice saying it cannot fulfill the request. S-456 records it again, with the four clips left out.
+- **Decided (Claude):** insult may be loud on either part, tents may sound like "tense", transblap may have a z, and the tile "ma" is "muh". New clips get a length check (BUILD.md line in S-456).
+- **Pages rebuilt:** listening, mic test, learning cards. `dump_rules.mts` now places the im- for not, n to m and phrase lines.
+- **Tools:** `tools/studio-tests/clip_scan.py`, `tools/studio-tests/w8l1/cardwords.mts`, `tools/mic-test/check_cases_w8l1.mts`.
+- Not tested: audio by ear, a real mic, a Chromebook. The offline listener is weak on single words.
+
+**Start here next (Opus):** after S-456 and S-452 to S-455, the stage 6 test, then Build C with his listening list.
+
+---
+
 ## Dec 25, 2026 (thirty-fourth part, Opus): Rift Edge stage 2, the code and nine prompts
 
 Studio 02faa1d, read only (the three Rift Edge sprites are in; all three match the art list and have no white gaps).

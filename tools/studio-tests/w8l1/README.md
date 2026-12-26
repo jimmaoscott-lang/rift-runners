@@ -7,3 +7,4 @@
 - `built_vs_draft.mts LAB_COPY BUILT_COPY`: the built level against the Lab draft (64 battles, 0 different). LAB_COPY is S-449 plus the traced ground.
 - `w8l1_words_play.py W H PORT` (PART=cards, tap or mic) and `w8l1_world_play.py W H PORT PARTS` (a map, b tower and creatures, c cards, v labels): headless Chrome, with `PYTHONPATH=tools/studio-tests/pyshim`. Run the parts side by side.
 - Lab results on the built level: `tools/power-plan/step9w8l1/results/built/` (every tool there takes `BUILT=1`).
+- `cardwords.mts tools/word-sound-check/extras docs/W8-L1-ORDERS.md` (run from the Studio root; stage 4, Test 201): makes the listening page extras `x0000000000.json` (card words), `x0000000000a.json` (word parts) and `x0000000000b.json` (phrases), which go last to `build.py` in that order. Rebuild after listening with CHANGED_SINCE set to the merged 833e47f manifests.

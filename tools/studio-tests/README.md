@@ -154,3 +154,4 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `golden_ae3b413_w7l4.json` and `.log` (Dec 24, W7-L4 close, Test 191): Shifting Sands golden plans at the final health. Use with the other sets for `check`.
 - `golden_41341d5_w7l5.json` and `.log` (Dec 25, Test 199): Keeper Throne golden plans, plus the smart plans A and C on Hard and Expert (the robot wins only 3 of 20 on Expert). Use with the other sets for `check`.
 - `../mic-test/check_page.py` and `check_cases.mts` (Dec 25, Test 199): play saved checker answers through the rebuilt mic test page and compare with the expected verdicts.
+- `clip_scan.py STUDIO OLD_STUDIO [--hear]` (Dec 25, Test 201): run after every Words batch. Finds new clips that are too long (the voice talking), late, cut or quiet, and any older clip that changed. `../mic-test/check_cases_w8l1.mts OUT.json` picks Rift Edge cases for `check_page.py`.
