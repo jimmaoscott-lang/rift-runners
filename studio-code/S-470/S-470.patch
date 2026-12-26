@@ -1,0 +1,373 @@
+diff -ru /home/user/work/s469/src/data/buildGround.ts /home/user/work/s470/src/data/buildGround.ts
+--- a/src/data/buildGround.ts	2026-12-26 20:51:26.000000000 +0000
++++ b/src/data/buildGround.ts	2026-12-26 20:58:50.426417061 +0000
+@@ -3549,8 +3549,99 @@
+     [55, 147],
+   ];
+ 
+-// S-466: Null Field (W8-L2) stands in on Rift Edge's map until the World batch, so it shares that ground.
+-BUILD_GROUND['w8-l2'] = BUILD_GROUND['w8-l1'];
++// S-470: Null Field (W8-L2) tower ground, made from the traced map: the rock minus the null glass, the open rift and the edge (20 px grid).
++BUILD_GROUND['w8-l2'] = [
++    [],
++    [],
++    [],
++    [],
++    [],
++    [],
++    [],
++    [],
++    [],
++    [13, 41, 55, 63, 86, 124, 126, 144],
++    [13, 42, 55, 64, 86, 124, 125, 145],
++    [13, 43, 54, 65, 85, 145],
++    [13, 43, 54, 65, 84, 145],
++    [13, 46, 51, 66, 84, 145],
++    [13, 67, 83, 145],
++    [13, 68, 83, 145],
++    [13, 68, 82, 145],
++    [13, 68, 81, 145],
++    [0, 68, 81, 145],
++    [0, 69, 81, 145],
++    [0, 70, 80, 145],
++    [0, 71, 80, 145],
++    [0, 72, 79, 159],
++    [0, 72, 78, 160],
++    [0, 73, 77, 160],
++    [0, 74, 76, 160],
++    [0, 75, 76, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 160],
++    [0, 129, 133, 160],
++    [0, 129, 134, 160],
++    [0, 129, 134, 160],
++    [0, 129, 134, 160],
++    [0, 129, 137, 160],
++    [0, 129, 138, 160],
++    [0, 129, 140, 160],
++    [0, 129, 140, 160],
++    [0, 128, 140, 160],
++    [0, 127, 140, 160],
++    [0, 127, 140, 160],
++    [0, 127, 139, 160],
++    [9, 127, 136, 160],
++    [9, 127, 135, 160],
++    [9, 128, 134, 160],
++    [9, 160],
++    [9, 160],
++    [9, 160],
++    [9, 160],
++    [9, 160],
++    [9, 160],
++    [9, 160],
++    [4, 160],
++    [3, 8, 9, 13, 17, 160],
++    [4, 10, 19, 160],
++    [21, 160],
++    [22, 160],
++    [24, 160],
++    [27, 28, 32, 160],
++    [33, 160],
++    [35, 160],
++    [37, 160],
++    [37, 160],
++    [37, 160],
++    [38, 160],
++    [39, 160],
++    [43, 160],
++    [44, 160],
++    [44, 160],
++    [45, 160],
++    [46, 160],
++    [50, 160],
++    [51, 160],
++    [52, 159],
++    [52, 148],
++    [51, 148],
++    [51, 148],
++    [51, 148],
++    [52, 148],
++    [53, 148],
++    [54, 148],
++    [54, 148],
++    [54, 148],
++    [53, 148],
++    [53, 148],
++    [53, 148],
++    [53, 147],
++  ];
+ 
+ // Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+ export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+diff -ru /home/user/work/s469/src/data/level1.ts /home/user/work/s470/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-26 20:58:04.503752689 +0000
++++ b/src/data/level1.ts	2026-12-26 20:58:50.421668224 +0000
+@@ -16586,6 +16586,158 @@
+   },
+ };
+ 
++// S-470 (Claude, Dec 26): Null Field waves, one road. The first Null Swarm comes alone at the end of Wave 1, and the first Mirror Knight
++// alone at the end of Wave 2. Easy has its own list (half the counts, and one Rift Wraith, in Wave 7 only). Source:
++// tools/power-plan/step9w8l2/waves_traced.json in the director's repo. Do not change without Claude.
++export const W8_L2_WAVES: WaveDef[] = [
++  {
++    hp: 1,
++    groups: [
++      { type: 'tombswarm', count: 8, gap: 0.4 },
++      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 2.2 },
++      { type: 'nullswarm', count: 1, gap: 0.5, delay: 10.4 },
++    ],
++  },
++  {
++    hp: 1.18,
++    groups: [
++      { type: 'jettrooper', count: 4, gap: 0.6 },
++      { type: 'crystalspider', count: 3, gap: 0.9, delay: 2.2 },
++      { type: 'shadowtwin', count: 2, gap: 1, delay: 4.4 },
++      { type: 'mirrorknight', count: 1, gap: 1.8, delay: 12.6 },
++    ],
++  },
++  {
++    hp: 1.4,
++    groups: [
++      { type: 'nullswarm', count: 8, gap: 0.5 },
++      { type: 'mirrorknight', count: 1, gap: 1.8, delay: 2.2 },
++      { type: 'shadowtwin', count: 1, gap: 1, delay: 4.4 },
++      { type: 'gundrone', count: 4, gap: 0.7, delay: 6.6 },
++      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
++      { type: 'tombswarm', count: 4, gap: 0.4, delay: 11 },
++    ],
++  },
++  {
++    hp: 1.65,
++    groups: [
++      { type: 'mirrorknight', count: 2, gap: 1.8 },
++      { type: 'nullswarm', count: 10, gap: 0.5, delay: 2.2 },
++      { type: 'crystalspider', count: 3, gap: 0.9, delay: 4.4 },
++      { type: 'voidhulk', count: 1, gap: 3, delay: 6.6 },
++      { type: 'tombswarm', count: 6, gap: 0.4, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 1.95,
++    groups: [
++      { type: 'nullswarm', count: 12, gap: 0.5 },
++      { type: 'mirrorknight', count: 3, gap: 1.8, delay: 2.2 },
++      { type: 'shadowtwin', count: 2, gap: 1, delay: 4.4 },
++      { type: 'tombswarm', count: 12, gap: 0.4, delay: 6.6 },
++      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 2.25,
++    groups: [
++      { type: 'voidhulk', count: 1, gap: 3 },
++      { type: 'mirrorknight', count: 3, gap: 1.8, delay: 2.2 },
++      { type: 'nullswarm', count: 14, gap: 0.5, delay: 4.4 },
++      { type: 'riftwraith', count: 1, gap: 1, delay: 6.6 },
++      { type: 'crystalspider', count: 4, gap: 0.9, delay: 8.8 },
++      { type: 'gundrone', count: 5, gap: 0.7, delay: 11 },
++    ],
++  },
++  {
++    hp: 2.6,
++    groups: [
++      { type: 'mirrorknight', count: 4, gap: 1.8 },
++      { type: 'nullswarm', count: 18, gap: 0.5, delay: 2.2 },
++      { type: 'runegolem', count: 2, gap: 2, delay: 4.4 },
++      { type: 'riftwraith', count: 2, gap: 1, delay: 6.6 },
++      { type: 'voidhulk', count: 1, gap: 3, delay: 8.8 },
++      { type: 'shadowtwin', count: 3, gap: 1, delay: 11 },
++      { type: 'crystalspider', count: 3, gap: 0.9, delay: 13.2 },
++      { type: 'jettrooper', count: 5, gap: 0.6, delay: 15.4 },
++    ],
++  },
++];
++
++export const W8_L2_WAVES_EASY: WaveDef[] = [
++  {
++    hp: 1,
++    groups: [
++      { type: 'tombswarm', count: 4, gap: 0.4 },
++      { type: 'vaultguardian', count: 1, gap: 1.8, delay: 2.2 },
++      { type: 'nullswarm', count: 1, gap: 0.5, delay: 10.4 },
++    ],
++  },
++  {
++    hp: 1.18,
++    groups: [
++      { type: 'jettrooper', count: 2, gap: 0.6 },
++      { type: 'crystalspider', count: 2, gap: 0.9, delay: 2.2 },
++      { type: 'shadowtwin', count: 1, gap: 1, delay: 4.4 },
++      { type: 'mirrorknight', count: 1, gap: 1.8, delay: 12.6 },
++    ],
++  },
++  {
++    hp: 1.4,
++    groups: [
++      { type: 'nullswarm', count: 4, gap: 0.5 },
++      { type: 'mirrorknight', count: 1, gap: 1.8, delay: 2.2 },
++      { type: 'shadowtwin', count: 1, gap: 1, delay: 4.4 },
++      { type: 'gundrone', count: 2, gap: 0.7, delay: 6.6 },
++      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
++      { type: 'tombswarm', count: 2, gap: 0.4, delay: 11 },
++    ],
++  },
++  {
++    hp: 1.65,
++    groups: [
++      { type: 'mirrorknight', count: 1, gap: 1.8 },
++      { type: 'nullswarm', count: 5, gap: 0.5, delay: 2.2 },
++      { type: 'crystalspider', count: 2, gap: 0.9, delay: 4.4 },
++      { type: 'voidhulk', count: 1, gap: 3, delay: 6.6 },
++      { type: 'tombswarm', count: 3, gap: 0.4, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 1.95,
++    groups: [
++      { type: 'nullswarm', count: 6, gap: 0.5 },
++      { type: 'mirrorknight', count: 2, gap: 1.8, delay: 2.2 },
++      { type: 'shadowtwin', count: 1, gap: 1, delay: 4.4 },
++      { type: 'tombswarm', count: 6, gap: 0.4, delay: 6.6 },
++      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 2.25,
++    groups: [
++      { type: 'voidhulk', count: 1, gap: 3 },
++      { type: 'mirrorknight', count: 2, gap: 1.8, delay: 2.2 },
++      { type: 'nullswarm', count: 7, gap: 0.5, delay: 4.4 },
++      { type: 'crystalspider', count: 2, gap: 0.9, delay: 6.6 },
++      { type: 'gundrone', count: 2, gap: 0.7, delay: 8.8 },
++    ],
++  },
++  {
++    hp: 2.6,
++    groups: [
++      { type: 'mirrorknight', count: 2, gap: 1.8 },
++      { type: 'nullswarm', count: 9, gap: 0.5, delay: 2.2 },
++      { type: 'runegolem', count: 1, gap: 2, delay: 4.4 },
++      { type: 'riftwraith', count: 1, gap: 1, delay: 6.6 },
++      { type: 'voidhulk', count: 1, gap: 3, delay: 6.6 },
++      { type: 'shadowtwin', count: 2, gap: 1, delay: 8.8 },
++      { type: 'crystalspider', count: 2, gap: 0.9, delay: 11 },
++      { type: 'jettrooper', count: 2, gap: 0.6, delay: 13.2 },
++    ],
++  },
++];
++
+ export const W8_LEVEL2: LevelConfig = {
+   ...W8_LEVEL1,
+   id: 'w8-l2',
+@@ -16602,6 +16754,64 @@
+   realWords: W8_L2_REAL_WORDS,
+   runes: W8_L2_RUNES,
+   cutscenes: W8_L2_CUTSCENES,
++  // S-470: the Null Field map, traced from the painting (Dec 26). One rift and one road that crosses over itself, so every creature
++  // walks through the crossing twice. The null glass, the open rift and the north edge are no-build. Do not change a point without
++  // Claude.
++  backdropImage: '/src/assets/images/map_w8_l2_null_field_1798314298586.jpg',
++  pathUv: [
++    [0.3007, 0.0895], [0.3007, 0.2275], [0.3175, 0.2759], [0.3677, 0.3208], [0.4714, 0.4137], [0.5752, 0.5065],
++    [0.6254, 0.5515], [0.6421, 0.5998], [0.6421, 0.6495], [0.6234, 0.6829], [0.5671, 0.6829], [0.4704, 0.6829],
++    [0.3736, 0.6829], [0.3173, 0.6829], [0.2986, 0.6495], [0.2986, 0.5973], [0.3153, 0.5489], [0.3655, 0.5038],
++    [0.4671, 0.4124], [0.5688, 0.321], [0.619, 0.2759], [0.6545, 0.2609], [0.742, 0.2609], [0.7686, 0.2911],
++    [0.82, 0.4885],
++  ],
++  extraPathsUv: [],
++  riftUv: [0.3007, 0.0895],
++  extraRiftsUv: [],
++  campUv: [0.82, 0.4885],
++  wardenUv: [0.88, 0.56],
++  riverUv: [],
++  noBuildZones: [],
++  noBuildPolys: [
++    {
++      label: "No tower can stand over the rift",
++      points: [
++        [0, 0], [1, 0], [1, 0.0997], [0.7871, 0.0997], [0.78, 0.1253], [0.7714, 0.0997],
++        [0, 0.0997],
++      ],
++    },
++    {
++      label: "No tower can stand over the rift",
++      points: [
++        [0, 0.6202], [0.0143, 0.6368], [0.0536, 0.6458], [0.0857, 0.6266], [0.0929, 0.6202], [0.1179, 0.6355],
++        [0.1357, 0.656], [0.15, 0.6752], [0.1714, 0.6841], [0.2, 0.6739], [0.205, 0.6969], [0.2271, 0.7097],
++        [0.2357, 0.7481], [0.2464, 0.7673], [0.27, 0.7673], [0.2743, 0.7928], [0.2929, 0.821], [0.3071, 0.8223],
++        [0.325, 0.8504], [0.3186, 0.8824], [0.325, 0.9079], [0.34, 0.9335], [0.33, 0.9655], [0.33, 1],
++        [0, 1],
++      ],
++    },
++    {
++      label: "No tower can stand on the null glass",
++      points: [
++        [0.395, 0.0844], [0.5443, 0.0844], [0.5229, 0.156], [0.5086, 0.188], [0.5014, 0.2379], [0.4857, 0.266],
++        [0.47, 0.2992], [0.4543, 0.2685], [0.4414, 0.2302], [0.4271, 0.2123], [0.4221, 0.1637], [0.4079, 0.1381],
++      ],
++    },
++  ],
++  bridgePolys: [],
++  waterPolys: [],
++  startCrystals: 820,
++  defenders: [...W8_LEVEL1.defenders, 'photonspire'],
++  lockedSpecs: {},
++  // The Chrono Tower does two fifths of its harm here, as on Rift Edge (its slow is unchanged). The Gamma Ray's glow does half.
++  trapPower: { chrono: 0.4, gammaray: 0.5 },
++  waves: W8_L2_WAVES,
++  wavesByDifficulty: { easy: W8_L2_WAVES_EASY },
++  // S-470: health from the smart plans on the traced map (Dec 26; Expert judged with a 95% reader), and 10% more creatures on
++  // Expert. Do not change without Claude.
++  balance: { easy: 0.16, normal: 0.4, hard: 0.52, expert: 0.56 },
++  countScale: { expert: 1.1 },
++  enemiesSummary: 'Fast Null Swarms that a zap can not hurt, and slow Mirror Knights that a beam can not hurt',
+ };
+ 
+ // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+diff -ru /home/user/work/s469/src/game/CanvasBattleEngine.ts /home/user/work/s470/src/game/CanvasBattleEngine.ts
+--- a/src/game/CanvasBattleEngine.ts	2026-12-26 20:58:04.527712880 +0000
++++ b/src/game/CanvasBattleEngine.ts	2026-12-26 20:58:50.434968797 +0000
+@@ -17629,7 +17629,8 @@
+     // S-438: on Keeper Throne it sits on the wall to the right of the door, clear of the steps, the road and the boss's name bar.
+     const riftOnWall = this.level.id === 'w7-l5';
+     // S-457: on Rift Edge it sits on the bare rock to the left of the first rift, above the second road, so it covers no creature.
+-    const riftOnRock = this.level.id === 'w8-l1';
++    // S-470: Null Field the same.
++    const riftOnRock = this.level.id === 'w8-l1' || this.level.id === 'w8-l2';
+     this.drawWorldPill(
+       ctx,
+       riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : riftOnRock ? this.riftPos.x - 189 : this.riftPos.x + 28,
+@@ -17653,11 +17654,13 @@
+     const anchorRightOfLamp = this.level.id === 'w7-l5';
+     // S-453: Rift Edge's roads come in from the right and the Warden stands on the left, so the badge sits up and to the left of both.
+     const anchorLeftOfWarden = this.level.id === 'w8-l1';
++    // S-470: on Null Field the road comes in from above and the Warden stands on the right, so the badge sits over the crates.
++    const anchorOverCrates = this.level.id === 'w8-l2';
+     const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+     this.drawWorldPill(
+       ctx,
+-      anchorBesideLamp ? this.campPos.x - 140 : anchorRightOfLamp ? this.campPos.x + 200 : anchorLeftOfWarden ? this.campPos.x - 226 : this.campPos.x,
+-      anchorRightOfLamp ? this.campPos.y - 54 : anchorLeftOfWarden ? this.campPos.y - 76 : anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
++      anchorBesideLamp ? this.campPos.x - 140 : anchorRightOfLamp ? this.campPos.x + 200 : anchorLeftOfWarden ? this.campPos.x - 226 : anchorOverCrates ? this.campPos.x + 134 : this.campPos.x,
++      anchorRightOfLamp ? this.campPos.y - 54 : anchorLeftOfWarden ? this.campPos.y - 76 : anchorOverCrates ? this.campPos.y - 86 : anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
+       anchorLabel,
+       this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+       '#ecfeff'
+diff -ru /home/user/work/s469/src/game/sprites.ts /home/user/work/s470/src/game/sprites.ts
+--- a/src/game/sprites.ts	2026-12-26 20:58:04.528648833 +0000
++++ b/src/game/sprites.ts	2026-12-26 20:58:50.426679629 +0000
+@@ -162,7 +162,7 @@
+   'w7-l4': '/src/assets/images/map_w7_l4_shifting_sands_1798099627608.jpg', // S-421
+   'w7-l5': '/src/assets/images/map_w7_l5_keeper_throne_1798154550000.jpg', // S-438
+   'w8-l1': '/src/assets/images/map_w8_l1_rift_edge_1798226082343.jpg', // S-453
+-  'w8-l2': '/src/assets/images/map_w8_l1_rift_edge_1798226082343.jpg', // S-466: stand-in until the World batch
++  'w8-l2': '/src/assets/images/map_w8_l2_null_field_1798314298586.jpg', // S-470
+ };
+ 
+ export const SPRITE_URLS: Record<SpriteKey, string> = {

@@ -1,0 +1,37 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit 9656c90 plus the prompts before S-469. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2600; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+  // S-452 (Claude). New lines for the Spanish teacher review.
+  photon: {
+    nameEs: 'Cañón de Fotones',
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-469 (Claude). New lines for the Spanish teacher review.
+  photonspire: {
+    nameEs: 'Torre de Fotones',
+    descEs: 'Lanza un fotón que salta de bestia en bestia en una cadena. Las placas no lo paran, y el espejo no lo hace rebotar. Ponla donde las bestias se juntan.',
+    spec: {
+      a: {
+        nameEs: 'Red de Fotones',
+        descEs: 'Una cadena más larga que alcanza a más bestias.',
+      },
+      b: {
+        nameEs: 'Arco de Fotones',
+        descEs: 'Una cadena corta con golpes mucho más fuertes.',
+      },
+    },
+  },
+  // S-452 (Claude). New lines for the Spanish teacher review.
+  photon: {
+    nameEs: 'Cañón de Fotones',
+----- END EDIT -----

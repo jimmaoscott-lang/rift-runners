@@ -1,0 +1,46 @@
+EDITS FOR src/balance/sim.ts  (2 edits)
+Written and tested by Claude on Studio commit 9656c90 plus the prompts before S-469. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 2339; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      // S-400: the Gamma Ray's glow goes on hurting a creature wherever it walks. No armor stops it.
+      if ((cr.glowT || 0) > 0) {
+        cr.glowT = Math.max(0, (cr.glowT || 0) - dt);
+        this.damageCreature(cr, (cr.glowDps || 0) * dt, { damageType: 'true', isDot: true, source: cr.glowOwner });
+        if (!cr.alive) continue;
+      }
+      const crCfg = cr.cfg;
+----- REPLACE it with this exact text -----
+      // S-400: the Gamma Ray's glow goes on hurting a creature wherever it walks. No armor stops it.
+      if ((cr.glowT || 0) > 0) {
+        cr.glowT = Math.max(0, (cr.glowT || 0) - dt);
+        // S-469: a level may weaken the glow (trapPower.gammaray), as in the game.
+        this.damageCreature(cr, (cr.glowDps || 0) * trapPowerFor(this.level, 'gammaray') * dt, { damageType: 'true', isDot: true, source: cr.glowOwner });
+        if (!cr.alive) continue;
+      }
+      const crCfg = cr.cfg;
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 2896; inside: nearestAny(x: number, y: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          } else {
+            // S-198: the chain never aims or jumps at a creature zap cannot hurt (the Jelly Drifter), as in the game.
+            // S-255: a chain of light (the Prism) skips what lasers cannot hurt instead.
+            const cannot = this.getDefenderDef(def.type)?.damageType === 'laser' ? laserCannotHurt : zapCannotHurt;
+            const inRange = this.sortTargetsByPriority(
+              this.creatures.filter(
+                (cr) =>
+----- REPLACE it with this exact text -----
+          } else {
+            // S-198: the chain never aims or jumps at a creature zap cannot hurt (the Jelly Drifter), as in the game.
+            // S-255: a chain of light (the Prism) skips what lasers cannot hurt instead.
+            // S-469: a chain of true damage (the Photon Spire) can hurt every creature, so it skips none.
+            const chainType = this.getDefenderDef(def.type)?.damageType;
+            const cannot = chainType === 'true' ? () => false : chainType === 'laser' ? laserCannotHurt : zapCannotHurt;
+            const inRange = this.sortTargetsByPriority(
+              this.creatures.filter(
+                (cr) =>
+----- END EDIT -----

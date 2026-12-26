@@ -1,0 +1,410 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (15 edits)
+Written and tested by Claude on Studio commit 9656c90 plus the prompts before S-469. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 15 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 15 (near line 578; inside: interface LightningArcFX {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  width: number;
+  age: number;
+  life: number;
+  style?: 'harpoon_shot' | 'harpoon_pin' | 'laser' | 'gravity_tug' | 'hornet_jam' | 'arclance' | 'gammaray' | 'phasesniper';
+  // S-242 / S-244 look-only fields for Harpoon, Rail, Tesla, and Laser upgrade visuals
+  harpoonLook?: 'l2' | 'l3' | 'chain' | 'anchor';
+  railBright?: boolean;
+----- REPLACE it with this exact text -----
+  width: number;
+  age: number;
+  life: number;
+  style?: 'harpoon_shot' | 'harpoon_pin' | 'laser' | 'gravity_tug' | 'hornet_jam' | 'arclance' | 'gammaray' | 'phasesniper' | 'photonspire';
+  // S-242 / S-244 look-only fields for Harpoon, Rail, Tesla, and Laser upgrade visuals
+  harpoonLook?: 'l2' | 'l3' | 'chain' | 'anchor';
+  railBright?: boolean;
+----- END EDIT -----
+
+===== EDIT 2 of 15 (near line 2857; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          ? '#e4c38c'
+          : cr.type === 'vaultkeeper'
+          ? '#fcd34d'
+          : cr.type === 'riftwraith' || cr.type === 'voidhulk'
+          ? '#a78bfa'
+          : '#a3e635';
+      if (cr.type !== 'crystalspider' && cr.type !== 'shadowtwin' && cr.type !== 'vaultkeeper' && cr.type !== 'riftwraith' && cr.type !== 'voidhulk') {
+----- REPLACE it with this exact text -----
+          ? '#e4c38c'
+          : cr.type === 'vaultkeeper'
+          ? '#fcd34d'
+          : cr.type === 'riftwraith' || cr.type === 'voidhulk' || cr.type === 'nullswarm' || cr.type === 'mirrorknight'
+          ? '#a78bfa'
+          : '#a3e635';
+      if (cr.type !== 'crystalspider' && cr.type !== 'shadowtwin' && cr.type !== 'vaultkeeper' && cr.type !== 'riftwraith' && cr.type !== 'voidhulk') {
+----- END EDIT -----
+
+===== EDIT 3 of 15 (near line 3095; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  }
+
+  /** S-320 look-only: small fading spark on Storm Mech's metal coat (~0.3s) and "No effect" text at most once every 2s. */
+  private triggerStormMechZapNoEffect(cr: CreatureRuntime, isDot = false) {
+    if (cr.type !== 'stormmech') return;
+    if (!isDot || (cr.zapSparkCd || 0) <= 0) {
+      cr.zapSparkTimer = 0.3;
+----- REPLACE it with this exact text -----
+  }
+
+  /** S-320 look-only: small fading spark on Storm Mech's metal coat (~0.3s) and "No effect" text at most once every 2s. */
+  // S-469: when "No effect" was last shown over a Null Swarm. They come in packs, so one mark stands for the pack.
+  private swarmNoEffectAt = -9;
+
+  private triggerStormMechZapNoEffect(cr: CreatureRuntime, isDot = false) {
+    if (cr.type === 'nullswarm') {
+      if (this.clock - this.swarmNoEffectAt >= 1.6) {
+        this.swarmNoEffectAt = this.clock;
+        this.spawnFloatingText(cr.x, cr.y - 60, 'No effect', '#cbd5e1', 0.68);
+      }
+      return;
+    }
+    if (cr.type !== 'stormmech') return;
+    if (!isDot || (cr.zapSparkCd || 0) <= 0) {
+      cr.zapSparkTimer = 0.3;
+----- END EDIT -----
+
+===== EDIT 4 of 15 (near line 3639; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      // S-400: the Gamma Ray's glow goes on hurting a creature wherever it walks. No armor stops it. The Lab does the same.
+      if ((cr.glowT || 0) > 0) {
+        cr.glowT = Math.max(0, (cr.glowT || 0) - dt);
+        this.damageCreature(cr, (cr.glowDps || 0) * dt, { damageType: 'true', isDot: true, source: 'gammaray', sourceDef: cr.glowSource || undefined });
+        if (!cr.alive) continue;
+      }
+      // S-236: a cooled Magma Slug cannot heal.
+----- REPLACE it with this exact text -----
+      // S-400: the Gamma Ray's glow goes on hurting a creature wherever it walks. No armor stops it. The Lab does the same.
+      if ((cr.glowT || 0) > 0) {
+        cr.glowT = Math.max(0, (cr.glowT || 0) - dt);
+        // S-469: a level may weaken the glow (trapPower.gammaray). The ray's own hit stays.
+        this.damageCreature(cr, (cr.glowDps || 0) * trapPowerFor(this.level, 'gammaray') * dt, { damageType: 'true', isDot: true, source: 'gammaray', sourceDef: cr.glowSource || undefined });
+        if (!cr.alive) continue;
+      }
+      // S-236: a cooled Magma Slug cannot heal.
+----- END EDIT -----
+
+===== EDIT 5 of 15 (near line 4751; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              trailPts: [{ x: def.pad.x, y: def.pad.y - 58 }],
+            });
+            sound.sfx('cannonFire', 60);
+          }
+        }
+      } else if (def.type === 'photon') {
+----- REPLACE it with this exact text -----
+              trailPts: [{ x: def.pad.x, y: def.pad.y - 58 }],
+            });
+            sound.sfx('cannonFire', 60);
+          }
+        }
+      } else if (def.type === 'photonspire') {
+        // S-469 Photon Spire: ground and air. One photon hits the first creature, then jumps to the closest one within chainRange, up
+        // to chain creatures, each jump 86% of the one before (never under 55%). True damage, so no creature is skipped and no coat,
+        // shell, glass or sand cuts it. Same targets, timing and jumps as the Balance Lab (behavior 'tesla', true damage). Change no
+        // number here without Claude.
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 10) * this.RANGE_UNIT_PX;
+          const first =
+            this.sortTargetsByPriority(
+              this.creatures.filter(
+                (cr) => cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+              ),
+              def.targetMode
+            )[0] || null;
+          if (first) {
+            def.cd = 1 / (st.rate || 1.2);
+            def.recoil = 0.2;
+            def.facingLeft = first.x < def.pad.x;
+            const reach = (st.chainRange || 4.5) * this.RANGE_UNIT_PX;
+            const struck: CreatureRuntime[] = [first];
+            while (struck.length < Math.max(1, st.chain || 4)) {
+              const prev = struck[struck.length - 1];
+              let next: CreatureRuntime | null = null;
+              let best = reach;
+              for (const cand of this.creatures) {
+                if (!cand.alive || struck.includes(cand) || !this.canTarget(cand)) continue;
+                const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
+                if (d <= best) {
+                  best = d;
+                  next = cand;
+                }
+              }
+              if (!next) break;
+              struck.push(next);
+            }
+            // S-469 look: AI Studio may restyle. One thin pale gold line from the star at the top of the spire to each creature in
+            // turn, gone in a quarter of a second. No flash, no shake.
+            let px = def.pad.x;
+            let py = def.pad.y - 86;
+            struck.forEach((cr, hop) => {
+              const ty = cr.y - (this.isFlying(cr) ? 34 : 22);
+              this.lightningArcs.push({
+                points: [
+                  { x: px, y: py },
+                  { x: cr.x, y: ty },
+                ],
+                color: '#fcd98a',
+                coreColor: '#fffbeb',
+                width: (def.spec === 'b' ? 3.4 : 2.6) - hop * 0.2,
+                age: 0,
+                life: 0.25,
+                style: 'photonspire',
+              });
+              px = cr.x;
+              py = ty;
+              this.damageCreature(cr, Math.round((st.dmg || 16.2) * Math.max(0.55, Math.pow(0.86, hop))), {
+                damageType: 'true',
+                source: def.type,
+                sourceDef: def,
+              });
+            });
+            sound.sfx('zap', 60);
+          }
+        }
+      } else if (def.type === 'photon') {
+----- END EDIT -----
+
+===== EDIT 6 of 15 (near line 9260; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray' || this.buildSel === 'ion' || this.buildSel === 'phasesniper' || this.buildSel === 'photon'
+            ? 104
+            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'drone'
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'missile' || this.buildSel === 'plasma'
+            ? 104
+----- REPLACE it with this exact text -----
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray' || this.buildSel === 'ion' || this.buildSel === 'phasesniper' || this.buildSel === 'photon'
+            ? 104
+            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'photonspire' || this.buildSel === 'drone'
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'missile' || this.buildSel === 'plasma'
+            ? 104
+----- END EDIT -----
+
+===== EDIT 7 of 15 (near line 10424; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion' || def.type === 'phasesniper' || def.type === 'photon'
+        ? 104
+        : def.type === 'tesla' || def.type === 'prism'
+        ? 108
+        : def.type === 'drone'
+        ? 76
+----- REPLACE it with this exact text -----
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion' || def.type === 'phasesniper' || def.type === 'photon'
+        ? 104
+        : def.type === 'tesla' || def.type === 'prism' || def.type === 'photonspire'
+        ? 108
+        : def.type === 'drone'
+        ? 76
+----- END EDIT -----
+
+===== EDIT 8 of 15 (near line 12004; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 24
+        : cr.type === 'glyphwisp'
+        ? 15
+        : cr.type === 'tombswarm'
+        ? 15
+        : cr.type === 'gundrone'
+----- REPLACE it with this exact text -----
+        ? 24
+        : cr.type === 'glyphwisp'
+        ? 15
+        : cr.type === 'nullswarm'
+        ? 18
+        : cr.type === 'mirrorknight'
+        ? 26
+        : cr.type === 'tombswarm'
+        ? 15
+        : cr.type === 'gundrone'
+----- END EDIT -----
+
+===== EDIT 9 of 15 (near line 12102; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 'rgba(28, 12, 8, 0.62)'
+        : cr.type === 'fireelemental'
+        ? 'rgba(154, 52, 18, 0.42)'
+        : cr.type === 'obsidianknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'vaultguardian' || cr.type === 'voidhulk' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
+        ? 'rgba(15, 10, 24, 0.56)'
+        : cr.type === 'emberhound'
+        ? 'rgba(28, 14, 10, 0.42)'
+----- REPLACE it with this exact text -----
+        ? 'rgba(28, 12, 8, 0.62)'
+        : cr.type === 'fireelemental'
+        ? 'rgba(154, 52, 18, 0.42)'
+        : cr.type === 'obsidianknight' || cr.type === 'mirrorknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'vaultguardian' || cr.type === 'voidhulk' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
+        ? 'rgba(15, 10, 24, 0.56)'
+        : cr.type === 'emberhound'
+        ? 'rgba(28, 14, 10, 0.42)'
+----- END EDIT -----
+
+===== EDIT 10 of 15 (near line 12268; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? -9
+        : -10 + Math.sin(cr.animPhase * 1.05) * 4.5
+      : cr.type === 'obsidianknight'
+      ? calmLocomotion
+        ? 0
+        : -Math.abs(Math.sin(cr.animPhase * 0.6)) * 3.2
+      : cr.type === 'glyphwisp'
+      ? calmLocomotion
+        ? -9
+        : -9 + Math.sin(cr.animPhase * 0.48) * 3.0
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? -9
+        : -10 + Math.sin(cr.animPhase * 1.05) * 4.5
+      : cr.type === 'obsidianknight' || cr.type === 'mirrorknight'
+      ? calmLocomotion
+        ? 0
+        : -Math.abs(Math.sin(cr.animPhase * 0.6)) * 3.2
+      : cr.type === 'glyphwisp' || cr.type === 'nullswarm'
+      ? calmLocomotion
+        ? -9
+        : -9 + Math.sin(cr.animPhase * 0.48) * 3.0
+----- END EDIT -----
+
+===== EDIT 11 of 15 (near line 12414; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.7) * 0.05
+      : cr.type === 'obsidianknight'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.6) * 0.03
+      : cr.type === 'glyphwisp'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.42) * 0.035
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.7) * 0.05
+      : cr.type === 'obsidianknight' || cr.type === 'mirrorknight'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.6) * 0.03
+      : cr.type === 'glyphwisp' || cr.type === 'nullswarm'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.42) * 0.035
+----- END EDIT -----
+
+===== EDIT 12 of 15 (near line 12521; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 66
+        : cr.type === 'cinderimp' || cr.type === 'ashimp'
+        ? 64
+        : cr.type === 'obsidianknight' || cr.type === 'vaultguardian'
+        ? 102
+        : cr.type === 'runegolem'
+        ? 106
+----- REPLACE it with this exact text -----
+        ? 66
+        : cr.type === 'cinderimp' || cr.type === 'ashimp'
+        ? 64
+        : cr.type === 'obsidianknight' || cr.type === 'vaultguardian' || cr.type === 'mirrorknight'
+        ? 102
+        : cr.type === 'runegolem'
+        ? 106
+----- END EDIT -----
+
+===== EDIT 13 of 15 (near line 12539; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 80
+        : cr.type === 'glyphwisp'
+        ? 54
+        : cr.type === 'rockcharger'
+        ? 96
+        : cr.type === 'emberhound'
+----- REPLACE it with this exact text -----
+        ? 80
+        : cr.type === 'glyphwisp'
+        ? 54
+        : cr.type === 'nullswarm'
+        ? 52
+        : cr.type === 'rockcharger'
+        ? 96
+        : cr.type === 'emberhound'
+----- END EDIT -----
+
+===== EDIT 14 of 15 (near line 13373; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? 60
+      : cr.type === 'shrieker' || cr.type === 'weaver' || cr.type === 'wyvern'
+      ? 54
+      : cr.type === 'wisp' || cr.type === 'glyphwisp' || cr.type === 'bat' || cr.type === 'eelstrike' || cr.type === 'tiderunner'
+      ? 44
+      : 52;
+    const barH = cfg.isBoss ? 8 : 6;
+----- REPLACE it with this exact text -----
+      ? 60
+      : cr.type === 'shrieker' || cr.type === 'weaver' || cr.type === 'wyvern'
+      ? 54
+      : cr.type === 'wisp' || cr.type === 'glyphwisp' || cr.type === 'nullswarm' || cr.type === 'bat' || cr.type === 'eelstrike' || cr.type === 'tiderunner'
+      ? 44
+      : 52;
+    const barH = cfg.isBoss ? 8 : 6;
+----- END EDIT -----
+
+===== EDIT 15 of 15 (near line 15604; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        continue;
+      }
+
+      if (arc.style === 'gammaray') {
+        // S-403 look: thin, straight, soft-edged yellow-green Gamma Ray fading out cleanly under 0.2s (no shadowBlur, no white flash).
+        const p0 = arc.points[0];
+----- REPLACE it with this exact text -----
+        continue;
+      }
+
+      if (arc.style === 'photonspire') {
+        // S-469 look: AI Studio may restyle. A thin gold line with a soft edge and a small dot where it lands. It only fades; in calm
+        // motion it holds steady for its quarter second.
+        const p0 = arc.points[0];
+        const p1 = arc.points[arc.points.length - 1];
+        const a = this.isCalmMotion() ? 0.8 : alpha;
+        ctx.save();
+        ctx.shadowBlur = 0;
+        for (const [color, width, share] of [
+          [arc.color, arc.width * 2.6, 0.28],
+          ['#b7791f', arc.width * 1.5, 0.75],
+          [arc.coreColor, arc.width * 0.8, 0.95],
+        ] as Array<[string, number, number]>) {
+          ctx.globalAlpha = a * share;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = a * 0.8;
+        ctx.fillStyle = arc.color;
+        ctx.beginPath();
+        ctx.arc(p1.x, p1.y, arc.width * 1.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        continue;
+      }
+
+      if (arc.style === 'gammaray') {
+        // S-403 look: thin, straight, soft-edged yellow-green Gamma Ray fading out cleanly under 0.2s (no shadowBlur, no white flash).
+        const p0 = arc.points[0];
+----- END EDIT -----

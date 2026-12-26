@@ -1,0 +1,523 @@
+diff -ru /home/user/work/s466/src/balance/planned/plannedLevels.ts /home/user/work/s469/src/balance/planned/plannedLevels.ts
+--- a/src/balance/planned/plannedLevels.ts	2026-12-26 20:36:51.000000000 +0000
++++ b/src/balance/planned/plannedLevels.ts	2026-12-26 20:58:04.505633201 +0000
+@@ -194,7 +194,7 @@
+ // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
+ // Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198), the Cryo Cannon the eighth (S-235; the Net Boat was the seventh), the Rocket Launcher the ninth (S-248), the Prism Tower the tenth (S-255).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile' && t !== 'orbital' && t !== 'chrono' && t !== 'arclance' && t !== 'gammaray' && t !== 'ion' && t !== 'phasesniper' && t !== 'photon'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile' && t !== 'orbital' && t !== 'chrono' && t !== 'arclance' && t !== 'gammaray' && t !== 'ion' && t !== 'phasesniper' && t !== 'photon' && t !== 'photonspire'
+ );
+ 
+ /**
+diff -ru /home/user/work/s466/src/balance/sim.ts /home/user/work/s469/src/balance/sim.ts
+--- a/src/balance/sim.ts	2026-12-26 20:36:51.000000000 +0000
++++ b/src/balance/sim.ts	2026-12-26 20:58:04.504837851 +0000
+@@ -2339,7 +2339,8 @@
+       // S-400: the Gamma Ray's glow goes on hurting a creature wherever it walks. No armor stops it.
+       if ((cr.glowT || 0) > 0) {
+         cr.glowT = Math.max(0, (cr.glowT || 0) - dt);
+-        this.damageCreature(cr, (cr.glowDps || 0) * dt, { damageType: 'true', isDot: true, source: cr.glowOwner });
++        // S-469: a level may weaken the glow (trapPower.gammaray), as in the game.
++        this.damageCreature(cr, (cr.glowDps || 0) * trapPowerFor(this.level, 'gammaray') * dt, { damageType: 'true', isDot: true, source: cr.glowOwner });
+         if (!cr.alive) continue;
+       }
+       const crCfg = cr.cfg;
+@@ -2896,7 +2897,9 @@
+           } else {
+             // S-198: the chain never aims or jumps at a creature zap cannot hurt (the Jelly Drifter), as in the game.
+             // S-255: a chain of light (the Prism) skips what lasers cannot hurt instead.
+-            const cannot = this.getDefenderDef(def.type)?.damageType === 'laser' ? laserCannotHurt : zapCannotHurt;
++            // S-469: a chain of true damage (the Photon Spire) can hurt every creature, so it skips none.
++            const chainType = this.getDefenderDef(def.type)?.damageType;
++            const cannot = chainType === 'true' ? () => false : chainType === 'laser' ? laserCannotHurt : zapCannotHurt;
+             const inRange = this.sortTargetsByPriority(
+               this.creatures.filter(
+                 (cr) =>
+diff -ru /home/user/work/s466/src/balance/testPlans.ts /home/user/work/s469/src/balance/testPlans.ts
+--- a/src/balance/testPlans.ts	2026-12-26 20:36:51.000000000 +0000
++++ b/src/balance/testPlans.ts	2026-12-26 20:58:04.505508218 +0000
+@@ -89,6 +89,7 @@
+   ion: 'b',
+   phasesniper: 'b',
+   photon: 'a',
++  photonspire: 'a',
+   shocktrap: 'a',
+ };
+ 
+@@ -177,6 +178,9 @@
+   // S-452: the Wraith's card says light and the ion beam; the Hulk's says the light cannon.
+   riftwraith: ['ion', 'photon', 'prism'],
+   voidhulk: ['photon', 'phasesniper', 'ion'],
++  // S-469: the Swarm's card says a photon chain; the Knight's says a photon. The rest are the ones that work in the Lab.
++  nullswarm: ['photonspire', 'prism', 'chrono'],
++  mirrorknight: ['photonspire', 'arclance', 'phasesniper'],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff -ru /home/user/work/s466/src/components/BattleHUD.tsx /home/user/work/s469/src/components/BattleHUD.tsx
+--- a/src/components/BattleHUD.tsx	2026-12-26 20:51:26.000000000 +0000
++++ b/src/components/BattleHUD.tsx	2026-12-26 20:58:04.504154148 +0000
+@@ -1113,7 +1113,7 @@
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'radar', 'missile', 'orbital', 'arclance', 'gammaray', 'ion', 'phasesniper', 'photon'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'radar', 'missile', 'orbital', 'arclance', 'gammaray', 'ion', 'phasesniper', 'photon', 'photonspire'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff -ru /home/user/work/s466/src/data/ellSpanish.ts /home/user/work/s469/src/data/ellSpanish.ts
+--- a/src/data/ellSpanish.ts	2026-12-26 20:51:26.774427730 +0000
++++ b/src/data/ellSpanish.ts	2026-12-26 20:58:04.505986040 +0000
+@@ -2600,6 +2600,21 @@
+       },
+     },
+   },
++  // S-469 (Claude). New lines for the Spanish teacher review.
++  photonspire: {
++    nameEs: 'Torre de Fotones',
++    descEs: 'Lanza un fotón que salta de bestia en bestia en una cadena. Las placas no lo paran, y el espejo no lo hace rebotar. Ponla donde las bestias se juntan.',
++    spec: {
++      a: {
++        nameEs: 'Red de Fotones',
++        descEs: 'Una cadena más larga que alcanza a más bestias.',
++      },
++      b: {
++        nameEs: 'Arco de Fotones',
++        descEs: 'Una cadena corta con golpes mucho más fuertes.',
++      },
++    },
++  },
+   // S-452 (Claude). New lines for the Spanish teacher review.
+   photon: {
+     nameEs: 'Cañón de Fotones',
+diff -ru /home/user/work/s466/src/data/intel.ts /home/user/work/s469/src/data/intel.ts
+--- a/src/data/intel.ts	2026-12-26 20:36:51.000000000 +0000
++++ b/src/data/intel.ts	2026-12-26 20:58:04.505727702 +0000
+@@ -377,6 +377,21 @@
+     esDoes: 'El robot que manda en la fortaleza. Es enorme y lento, con una capa de metal y un escudo. Si lo hieres, envía una escolta que vuela a su lado.',
+     esBeats: 'Un rayo puede atravesar el escudo. Nadie puede sujetarlo.',
+   },
++  // S-469 (Claude, W8-L2 brief). New Spanish lines for the Spanish teacher review.
++  nullswarm: {
++    id: 'nullswarm',
++    does: 'A tight cloud of tiny beasts that moves like one beast. It is fast and not hard to hurt.',
++    beats: 'Zap can not hurt it, so do not set a shock trap for it. Null swarms keep close, so a photon chain can jump from one to the next.',
++    esDoes: 'Una nube apretada de bestias diminutas que se mueve como una sola bestia. Es rápida y no es difícil hacerle daño.',
++    esBeats: 'La descarga eléctrica no le hace daño, así que no le pongas una trampa eléctrica. Los enjambres van muy juntos, así que una cadena de fotones puede saltar de uno a otro.',
++  },
++  mirrorknight: {
++    id: 'mirrorknight',
++    does: 'A slow knight in plates of glass. A beam bounces off the glass, so the ion beam and the sky beam can not hurt it.',
++    beats: 'The plates and the shell make shots and darts weak. A photon goes right through the plates.',
++    esDoes: 'Un caballero lento con placas de espejo. Los rayos de luz rebotan en ellas, así que el rayo de iones y el rayo del cielo no le hacen daño.',
++    esBeats: 'Las placas y el escudo debilitan los disparos y los dardos. Un fotón atraviesa las placas.',
++  },
+   // S-452 (Claude, W8-L1 brief). New Spanish lines for the Spanish teacher review.
+   riftwraith: {
+     id: 'riftwraith',
+diff -ru /home/user/work/s466/src/data/level1.ts /home/user/work/s469/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-26 20:51:26.772884563 +0000
++++ b/src/data/level1.ts	2026-12-26 20:58:04.503752689 +0000
+@@ -152,7 +152,8 @@
+   | 'gammaray'
+   | 'ion'
+   | 'phasesniper'
+-  | 'photon';
++  | 'photon'
++  | 'photonspire';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -254,7 +255,9 @@
+   | 'vaultdrake'
+   | 'vaultkeeper'
+   | 'riftwraith'
+-  | 'voidhulk';
++  | 'voidhulk'
++  | 'nullswarm'
++  | 'mirrorknight';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -412,7 +415,7 @@
+   // Per-level creature count scale for one difficulty. 1.0 = no change. Bosses are never scaled.
+   countScale?: Partial<Record<DifficultyId, number>>;
+   // S-284: road trap power on this level. Multiplies the damage over time of a road trap (Spike Pit, Poison Fog, Shock
+-  // Trap) on this level only. S-400: a 'chrono' row does the same to the Chrono Tower's harm; its slow never changes. The game and the Balance Lab both read it through trapPowerFor. Missing = 1 (no change).
++  // Trap) on this level only. S-400: a 'chrono' row does the same to the Chrono Tower's harm; its slow never changes. S-469: a 'gammaray' row does the same to the Gamma Ray's glow; its own ray never changes. The game and the Balance Lab both read it through trapPowerFor. Missing = 1 (no change).
+   // Claude sets it from the ground-hold check (docs/LEVEL-WORKFLOW.md). Do not change without Claude.
+   trapPower?: Partial<Record<DefenderType, number>>;
+   // Optional wave list for one difficulty. Uses only creature types already in waves. Missing = use waves.
+@@ -2893,6 +2896,42 @@
+       },
+     },
+   },
++  // S-469: Photon Spire (World 8 Level 2). A photon that jumps from creature to creature, ground and air, each jump 86% of the one
++  // before (the Tesla chain's steps). Its damage is true damage: no coat, shell, glass or sand takes anything off it, so its chain
++  // aims at and jumps to every creature. Both specialties open with the tower. The planned numbers (Power Plan, locked Dec 9). The
++  // Balance Lab fights it as behavior 'tesla' with true damage. Do not change without Claude.
++  photonspire: {
++    id: 'photonspire',
++    name: 'Photon Spire',
++    shortName: 'Spire',
++    desc: 'It sends out a photon that jumps from beast to beast in a chain. Plates do not stop it, and glass does not bounce it back. Set it where beasts bunch up.',
++    kind: 'tower',
++    cost: 270,
++    up: [180, 270],
++    behavior: 'tesla',
++    damageType: 'true',
++    levels: [
++      { dmg: 16.2, range: 10, rate: 1.2, chain: 4, chainRange: 4.5 },
++      { dmg: 23.3, range: 10, rate: 1.2, chain: 4, chainRange: 4.5 },
++      { dmg: 32.3, range: 10, rate: 1.2, chain: 4, chainRange: 4.5 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Photon Web',
++        desc: 'A longer chain that can reach more beasts.',
++        cost: 350,
++        stats: { dmg: 33.3, range: 10.5, rate: 1.25, chain: 6, chainRange: 5 },
++      },
++      b: {
++        id: 'b',
++        name: 'Photon Arc',
++        desc: 'A short chain with much harder hits.',
++        cost: 350,
++        stats: { dmg: 50.8, range: 11, rate: 1.3, chain: 2, chainRange: 3.4 },
++      },
++    },
++  },
+ };
+ 
+ // S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+@@ -3119,6 +3158,7 @@
+   'ion',
+   'phasesniper',
+   'photon',
++  'photonspire',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -4008,6 +4048,33 @@
+     slowResist: 0.5,
+     armor: 0.55,
+   },
++  // S-469: World 8 Level 2 creatures, the planned numbers (Power Plan, locked Dec 9). A zap does nothing to a Null Swarm (the Jelly
++  // Drifter rule). A beam does nothing to a Mirror Knight (the Mirror Crab rule); it wears plates and a shield (the Obsidian Knight
++  // rule). Do not change without Claude.
++  nullswarm: {
++    id: 'nullswarm',
++    name: 'Null Swarm',
++    hp: 120,
++    speed: 2.3,
++    anchor: 1,
++    shards: 2,
++    hit: 10,
++    size: 1.0,
++    electricResist: 1,
++  },
++  mirrorknight: {
++    id: 'mirrorknight',
++    name: 'Mirror Knight',
++    hp: 700,
++    speed: 0.9,
++    anchor: 4,
++    shards: 14,
++    hit: 18,
++    size: 1.2,
++    armor: 0.4,
++    laserResist: 1,
++    shielded: true,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+diff -ru /home/user/work/s466/src/data/loadoutGroups.ts /home/user/work/s469/src/data/loadoutGroups.ts
+--- a/src/data/loadoutGroups.ts	2026-12-26 20:36:51.000000000 +0000
++++ b/src/data/loadoutGroups.ts	2026-12-26 20:58:04.504213425 +0000
+@@ -16,7 +16,7 @@
+ 
+ export const LOADOUT_GROUPS: LoadoutGroup[] = [
+   { id: 'light', name: 'Light', nameEs: 'Luz', hint: 'Beams and blasts of light.', hintEs: 'Rayos y destellos de luz.',
+-    members: ['laser', 'prism', 'orbital', 'ion', 'photon'] },
++    members: ['laser', 'prism', 'orbital', 'ion', 'photon', 'photonspire'] },
+   { id: 'blast', name: 'Blast', nameEs: 'Explosión', hint: 'Shells, rockets and fire that hit a pack.', hintEs: 'Proyectiles, cohetes y fuego que golpean a un grupo.',
+     members: ['ember', 'flak', 'flame', 'mortar', 'rocket', 'plasma', 'missile'] },
+   { id: 'zap', name: 'Zap', nameEs: 'Descarga', hint: 'Electric hits.', hintEs: 'Golpes eléctricos.',
+diff -ru /home/user/work/s466/src/game/CanvasBattleEngine.ts /home/user/work/s469/src/game/CanvasBattleEngine.ts
+--- a/src/game/CanvasBattleEngine.ts	2026-12-26 20:36:51.000000000 +0000
++++ b/src/game/CanvasBattleEngine.ts	2026-12-26 20:58:04.527712880 +0000
+@@ -578,7 +578,7 @@
+   width: number;
+   age: number;
+   life: number;
+-  style?: 'harpoon_shot' | 'harpoon_pin' | 'laser' | 'gravity_tug' | 'hornet_jam' | 'arclance' | 'gammaray' | 'phasesniper';
++  style?: 'harpoon_shot' | 'harpoon_pin' | 'laser' | 'gravity_tug' | 'hornet_jam' | 'arclance' | 'gammaray' | 'phasesniper' | 'photonspire';
+   // S-242 / S-244 look-only fields for Harpoon, Rail, Tesla, and Laser upgrade visuals
+   harpoonLook?: 'l2' | 'l3' | 'chain' | 'anchor';
+   railBright?: boolean;
+@@ -2857,7 +2857,7 @@
+           ? '#e4c38c'
+           : cr.type === 'vaultkeeper'
+           ? '#fcd34d'
+-          : cr.type === 'riftwraith' || cr.type === 'voidhulk'
++          : cr.type === 'riftwraith' || cr.type === 'voidhulk' || cr.type === 'nullswarm' || cr.type === 'mirrorknight'
+           ? '#a78bfa'
+           : '#a3e635';
+       if (cr.type !== 'crystalspider' && cr.type !== 'shadowtwin' && cr.type !== 'vaultkeeper' && cr.type !== 'riftwraith' && cr.type !== 'voidhulk') {
+@@ -3095,7 +3095,17 @@
+   }
+ 
+   /** S-320 look-only: small fading spark on Storm Mech's metal coat (~0.3s) and "No effect" text at most once every 2s. */
++  // S-469: when "No effect" was last shown over a Null Swarm. They come in packs, so one mark stands for the pack.
++  private swarmNoEffectAt = -9;
++
+   private triggerStormMechZapNoEffect(cr: CreatureRuntime, isDot = false) {
++    if (cr.type === 'nullswarm') {
++      if (this.clock - this.swarmNoEffectAt >= 1.6) {
++        this.swarmNoEffectAt = this.clock;
++        this.spawnFloatingText(cr.x, cr.y - 60, 'No effect', '#cbd5e1', 0.68);
++      }
++      return;
++    }
+     if (cr.type !== 'stormmech') return;
+     if (!isDot || (cr.zapSparkCd || 0) <= 0) {
+       cr.zapSparkTimer = 0.3;
+@@ -3639,7 +3649,8 @@
+       // S-400: the Gamma Ray's glow goes on hurting a creature wherever it walks. No armor stops it. The Lab does the same.
+       if ((cr.glowT || 0) > 0) {
+         cr.glowT = Math.max(0, (cr.glowT || 0) - dt);
+-        this.damageCreature(cr, (cr.glowDps || 0) * dt, { damageType: 'true', isDot: true, source: 'gammaray', sourceDef: cr.glowSource || undefined });
++        // S-469: a level may weaken the glow (trapPower.gammaray). The ray's own hit stays.
++        this.damageCreature(cr, (cr.glowDps || 0) * trapPowerFor(this.level, 'gammaray') * dt, { damageType: 'true', isDot: true, source: 'gammaray', sourceDef: cr.glowSource || undefined });
+         if (!cr.alive) continue;
+       }
+       // S-236: a cooled Magma Slug cannot heal.
+@@ -4753,6 +4764,71 @@
+             sound.sfx('cannonFire', 60);
+           }
+         }
++      } else if (def.type === 'photonspire') {
++        // S-469 Photon Spire: ground and air. One photon hits the first creature, then jumps to the closest one within chainRange, up
++        // to chain creatures, each jump 86% of the one before (never under 55%). True damage, so no creature is skipped and no coat,
++        // shell, glass or sand cuts it. Same targets, timing and jumps as the Balance Lab (behavior 'tesla', true damage). Change no
++        // number here without Claude.
++        def.cd -= dt * rateBoost;
++        if (def.cd <= 0) {
++          const rangePx = (st.range || 10) * this.RANGE_UNIT_PX;
++          const first =
++            this.sortTargetsByPriority(
++              this.creatures.filter(
++                (cr) => cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++              ),
++              def.targetMode
++            )[0] || null;
++          if (first) {
++            def.cd = 1 / (st.rate || 1.2);
++            def.recoil = 0.2;
++            def.facingLeft = first.x < def.pad.x;
++            const reach = (st.chainRange || 4.5) * this.RANGE_UNIT_PX;
++            const struck: CreatureRuntime[] = [first];
++            while (struck.length < Math.max(1, st.chain || 4)) {
++              const prev = struck[struck.length - 1];
++              let next: CreatureRuntime | null = null;
++              let best = reach;
++              for (const cand of this.creatures) {
++                if (!cand.alive || struck.includes(cand) || !this.canTarget(cand)) continue;
++                const d = Math.hypot(cand.x - prev.x, cand.y - prev.y);
++                if (d <= best) {
++                  best = d;
++                  next = cand;
++                }
++              }
++              if (!next) break;
++              struck.push(next);
++            }
++            // S-469 look: AI Studio may restyle. One thin pale gold line from the star at the top of the spire to each creature in
++            // turn, gone in a quarter of a second. No flash, no shake.
++            let px = def.pad.x;
++            let py = def.pad.y - 86;
++            struck.forEach((cr, hop) => {
++              const ty = cr.y - (this.isFlying(cr) ? 34 : 22);
++              this.lightningArcs.push({
++                points: [
++                  { x: px, y: py },
++                  { x: cr.x, y: ty },
++                ],
++                color: '#fcd98a',
++                coreColor: '#fffbeb',
++                width: (def.spec === 'b' ? 3.4 : 2.6) - hop * 0.2,
++                age: 0,
++                life: 0.25,
++                style: 'photonspire',
++              });
++              px = cr.x;
++              py = ty;
++              this.damageCreature(cr, Math.round((st.dmg || 16.2) * Math.max(0.55, Math.pow(0.86, hop))), {
++                damageType: 'true',
++                source: def.type,
++                sourceDef: def,
++              });
++            });
++            sound.sfx('zap', 60);
++          }
++        }
+       } else if (def.type === 'photon') {
+         // S-452 Photon Cannon: ground and air. A slow ball of light that bursts over the splash where it lands. True damage, so no
+         // coat, shell or sand cuts it. Target and timing match the Balance Lab (an Ember Cannon shot). Change no number here
+@@ -9260,7 +9336,7 @@
+             ? 106
+             : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray' || this.buildSel === 'ion' || this.buildSel === 'phasesniper' || this.buildSel === 'photon'
+             ? 104
+-            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'drone'
++            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'photonspire' || this.buildSel === 'drone'
+             ? 108
+             : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'missile' || this.buildSel === 'plasma'
+             ? 104
+@@ -10424,7 +10500,7 @@
+         ? 106
+         : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion' || def.type === 'phasesniper' || def.type === 'photon'
+         ? 104
+-        : def.type === 'tesla' || def.type === 'prism'
++        : def.type === 'tesla' || def.type === 'prism' || def.type === 'photonspire'
+         ? 108
+         : def.type === 'drone'
+         ? 76
+@@ -12004,6 +12080,10 @@
+         ? 24
+         : cr.type === 'glyphwisp'
+         ? 15
++        : cr.type === 'nullswarm'
++        ? 18
++        : cr.type === 'mirrorknight'
++        ? 26
+         : cr.type === 'tombswarm'
+         ? 15
+         : cr.type === 'gundrone'
+@@ -12102,7 +12182,7 @@
+         ? 'rgba(28, 12, 8, 0.62)'
+         : cr.type === 'fireelemental'
+         ? 'rgba(154, 52, 18, 0.42)'
+-        : cr.type === 'obsidianknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'vaultguardian' || cr.type === 'voidhulk' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
++        : cr.type === 'obsidianknight' || cr.type === 'mirrorknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'vaultguardian' || cr.type === 'voidhulk' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
+         ? 'rgba(15, 10, 24, 0.56)'
+         : cr.type === 'emberhound'
+         ? 'rgba(28, 14, 10, 0.42)'
+@@ -12268,11 +12348,11 @@
+       ? calmLocomotion
+         ? -9
+         : -10 + Math.sin(cr.animPhase * 1.05) * 4.5
+-      : cr.type === 'obsidianknight'
++      : cr.type === 'obsidianknight' || cr.type === 'mirrorknight'
+       ? calmLocomotion
+         ? 0
+         : -Math.abs(Math.sin(cr.animPhase * 0.6)) * 3.2
+-      : cr.type === 'glyphwisp'
++      : cr.type === 'glyphwisp' || cr.type === 'nullswarm'
+       ? calmLocomotion
+         ? -9
+         : -9 + Math.sin(cr.animPhase * 0.48) * 3.0
+@@ -12414,11 +12494,11 @@
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.7) * 0.05
+-      : cr.type === 'obsidianknight'
++      : cr.type === 'obsidianknight' || cr.type === 'mirrorknight'
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.6) * 0.03
+-      : cr.type === 'glyphwisp'
++      : cr.type === 'glyphwisp' || cr.type === 'nullswarm'
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.42) * 0.035
+@@ -12521,7 +12601,7 @@
+         ? 66
+         : cr.type === 'cinderimp' || cr.type === 'ashimp'
+         ? 64
+-        : cr.type === 'obsidianknight' || cr.type === 'vaultguardian'
++        : cr.type === 'obsidianknight' || cr.type === 'vaultguardian' || cr.type === 'mirrorknight'
+         ? 102
+         : cr.type === 'runegolem'
+         ? 106
+@@ -12539,6 +12619,8 @@
+         ? 80
+         : cr.type === 'glyphwisp'
+         ? 54
++        : cr.type === 'nullswarm'
++        ? 52
+         : cr.type === 'rockcharger'
+         ? 96
+         : cr.type === 'emberhound'
+@@ -13373,7 +13455,7 @@
+       ? 60
+       : cr.type === 'shrieker' || cr.type === 'weaver' || cr.type === 'wyvern'
+       ? 54
+-      : cr.type === 'wisp' || cr.type === 'glyphwisp' || cr.type === 'bat' || cr.type === 'eelstrike' || cr.type === 'tiderunner'
++      : cr.type === 'wisp' || cr.type === 'glyphwisp' || cr.type === 'nullswarm' || cr.type === 'bat' || cr.type === 'eelstrike' || cr.type === 'tiderunner'
+       ? 44
+       : 52;
+     const barH = cfg.isBoss ? 8 : 6;
+@@ -15602,6 +15684,36 @@
+         ctx.fill();
+         ctx.restore();
+         continue;
++      }
++
++      if (arc.style === 'photonspire') {
++        // S-469 look: AI Studio may restyle. A thin gold line with a soft edge and a small dot where it lands. It only fades; in calm
++        // motion it holds steady for its quarter second.
++        const p0 = arc.points[0];
++        const p1 = arc.points[arc.points.length - 1];
++        const a = this.isCalmMotion() ? 0.8 : alpha;
++        ctx.save();
++        ctx.shadowBlur = 0;
++        for (const [color, width, share] of [
++          [arc.color, arc.width * 2.6, 0.28],
++          ['#b7791f', arc.width * 1.5, 0.75],
++          [arc.coreColor, arc.width * 0.8, 0.95],
++        ] as Array<[string, number, number]>) {
++          ctx.globalAlpha = a * share;
++          ctx.strokeStyle = color;
++          ctx.lineWidth = width;
++          ctx.beginPath();
++          ctx.moveTo(p0.x, p0.y);
++          ctx.lineTo(p1.x, p1.y);
++          ctx.stroke();
++        }
++        ctx.globalAlpha = a * 0.8;
++        ctx.fillStyle = arc.color;
++        ctx.beginPath();
++        ctx.arc(p1.x, p1.y, arc.width * 1.7, 0, Math.PI * 2);
++        ctx.fill();
++        ctx.restore();
++        continue;
+       }
+ 
+       if (arc.style === 'gammaray') {
+diff -ru /home/user/work/s466/src/game/sprites.ts /home/user/work/s469/src/game/sprites.ts
+--- a/src/game/sprites.ts	2026-12-26 20:51:26.773484294 +0000
++++ b/src/game/sprites.ts	2026-12-26 20:58:04.528648833 +0000
+@@ -57,6 +57,9 @@
+   | 'photon'
+   | 'riftwraith'
+   | 'voidhulk'
++  | 'photonspire'
++  | 'nullswarm'
++  | 'mirrorknight'
+   | 'gildedbeetle'
+   | 'crystalspider'
+   | 'ashtitan'
+@@ -219,6 +222,9 @@
+   photon: '/src/assets/images/sprite_photon_cannon_1798226651233.jpg', // S-452
+   riftwraith: '/src/assets/images/sprite_rift_wraith_1798226765276.jpg', // S-452
+   voidhulk: '/src/assets/images/sprite_void_hulk_1798226902733.jpg', // S-452
++  photonspire: '/src/assets/images/sprite_photon_spire_1798314556808.jpg', // S-469
++  nullswarm: '/src/assets/images/sprite_null_swarm_1798314681570.jpg', // S-469
++  mirrorknight: '/src/assets/images/sprite_mirror_knight_1798314786137.jpg', // S-469
+   ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+   fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+   shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',

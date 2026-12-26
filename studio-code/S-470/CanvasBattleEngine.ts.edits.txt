@@ -1,0 +1,54 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (2 edits)
+Written and tested by Claude on Studio commit 9656c90 plus the prompts before S-470. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 17629; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // S-438: on Keeper Throne it sits on the wall to the right of the door, clear of the steps, the road and the boss's name bar.
+    const riftOnWall = this.level.id === 'w7-l5';
+    // S-457: on Rift Edge it sits on the bare rock to the left of the first rift, above the second road, so it covers no creature.
+    const riftOnRock = this.level.id === 'w8-l1';
+    this.drawWorldPill(
+      ctx,
+      riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : riftOnRock ? this.riftPos.x - 189 : this.riftPos.x + 28,
+----- REPLACE it with this exact text -----
+    // S-438: on Keeper Throne it sits on the wall to the right of the door, clear of the steps, the road and the boss's name bar.
+    const riftOnWall = this.level.id === 'w7-l5';
+    // S-457: on Rift Edge it sits on the bare rock to the left of the first rift, above the second road, so it covers no creature.
+    // S-470: Null Field the same.
+    const riftOnRock = this.level.id === 'w8-l1' || this.level.id === 'w8-l2';
+    this.drawWorldPill(
+      ctx,
+      riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : riftOnRock ? this.riftPos.x - 189 : this.riftPos.x + 28,
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 17653; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const anchorRightOfLamp = this.level.id === 'w7-l5';
+    // S-453: Rift Edge's roads come in from the right and the Warden stands on the left, so the badge sits up and to the left of both.
+    const anchorLeftOfWarden = this.level.id === 'w8-l1';
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      anchorBesideLamp ? this.campPos.x - 140 : anchorRightOfLamp ? this.campPos.x + 200 : anchorLeftOfWarden ? this.campPos.x - 226 : this.campPos.x,
+      anchorRightOfLamp ? this.campPos.y - 54 : anchorLeftOfWarden ? this.campPos.y - 76 : anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
+      anchorLabel,
+      this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+      '#ecfeff'
+----- REPLACE it with this exact text -----
+    const anchorRightOfLamp = this.level.id === 'w7-l5';
+    // S-453: Rift Edge's roads come in from the right and the Warden stands on the left, so the badge sits up and to the left of both.
+    const anchorLeftOfWarden = this.level.id === 'w8-l1';
+    // S-470: on Null Field the road comes in from above and the Warden stands on the right, so the badge sits over the crates.
+    const anchorOverCrates = this.level.id === 'w8-l2';
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      anchorBesideLamp ? this.campPos.x - 140 : anchorRightOfLamp ? this.campPos.x + 200 : anchorLeftOfWarden ? this.campPos.x - 226 : anchorOverCrates ? this.campPos.x + 134 : this.campPos.x,
+      anchorRightOfLamp ? this.campPos.y - 54 : anchorLeftOfWarden ? this.campPos.y - 76 : anchorOverCrates ? this.campPos.y - 86 : anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
+      anchorLabel,
+      this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+      '#ecfeff'
+----- END EDIT -----

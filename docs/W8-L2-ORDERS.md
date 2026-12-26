@@ -131,11 +131,11 @@ Every phrase holds a pool word and has 3 to 5 words (Mr. Scott, Dec 26). Each wr
 > diameter of the blast zone
 <!-- end check -->
 
-## Scout reports (placed against the draft waves, Dec 26)
+## Scout reports (placed for the built level, Dec 26)
 
 World 8 rule (DESIGN.md section 38): each report leaves one thing unsaid, and its question asks the student to work it out from the clues (inference). The answer word is never in the report as the answer. Three or four sentences. Reports may be hidden for the bonus, as in Worlds 6 and 7.
 
-Placed against the draft waves in the brief (section 5): report 1 comes before Wave 1 (one null swarm alone), report 2 before Wave 3, report 3 before Wave 4, report 4 before Wave 5, report 5 before Wave 6 and report 6 before Wave 7. Each is true on every difficulty: a null swarm is in Waves 1 and 3 to 7 and a glass knight in Waves 2 to 7 on Easy too. The reports say only what is certain about the creatures, so they stay true if a count changes at stage 1b. Checked at stage 1b (Dec 26): the wave list changed only in Shadow Twins, Tomb Swarm and Null Swarm counts, and all six reports are still true.
+**Placed again at stage 2 (Dec 26).** The game opens a scout report before Waves 2, 4 and 6 on a 7 wave level (a battle order comes before Waves 3, 5 and 7), and never before Wave 1. So the three a student meets are: **report 4 before Wave 2** (the first glass knight comes in Wave 2), **report 3 before Wave 4** (a tight pack and the photon mast) and **report 5 before Wave 6** (a beam and a glass knight). The other three are kept in the file for Waves 3, 5 and 7 (reports 2, 1 and 6), as on Rift Edge, in case a level gets more cards later. Each is true on every difficulty: a null swarm is in Waves 1 and 3 to 7 and a glass knight in Waves 2 to 7 on Easy too.
 
 <!-- check: w8-l2 -->
 > Report 1. A null swarm is on the way. A scout saw it from a kilometer off and ran to a telegram for the camp. The swarm got to the camp gate before the telegram did.

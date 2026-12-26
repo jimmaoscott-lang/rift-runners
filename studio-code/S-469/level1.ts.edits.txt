@@ -1,0 +1,180 @@
+EDITS FOR src/data/level1.ts  (6 edits)
+Written and tested by Claude on Studio commit 9656c90 plus the prompts before S-469. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 152; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'gammaray'
+  | 'ion'
+  | 'phasesniper'
+  | 'photon';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'gammaray'
+  | 'ion'
+  | 'phasesniper'
+  | 'photon'
+  | 'photonspire';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 254; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'vaultdrake'
+  | 'vaultkeeper'
+  | 'riftwraith'
+  | 'voidhulk';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'vaultdrake'
+  | 'vaultkeeper'
+  | 'riftwraith'
+  | 'voidhulk'
+  | 'nullswarm'
+  | 'mirrorknight';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 412; inside: export interface LevelConfig {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // Per-level creature count scale for one difficulty. 1.0 = no change. Bosses are never scaled.
+  countScale?: Partial<Record<DifficultyId, number>>;
+  // S-284: road trap power on this level. Multiplies the damage over time of a road trap (Spike Pit, Poison Fog, Shock
+  // Trap) on this level only. S-400: a 'chrono' row does the same to the Chrono Tower's harm; its slow never changes. The game and the Balance Lab both read it through trapPowerFor. Missing = 1 (no change).
+  // Claude sets it from the ground-hold check (docs/LEVEL-WORKFLOW.md). Do not change without Claude.
+  trapPower?: Partial<Record<DefenderType, number>>;
+  // Optional wave list for one difficulty. Uses only creature types already in waves. Missing = use waves.
+----- REPLACE it with this exact text -----
+  // Per-level creature count scale for one difficulty. 1.0 = no change. Bosses are never scaled.
+  countScale?: Partial<Record<DifficultyId, number>>;
+  // S-284: road trap power on this level. Multiplies the damage over time of a road trap (Spike Pit, Poison Fog, Shock
+  // Trap) on this level only. S-400: a 'chrono' row does the same to the Chrono Tower's harm; its slow never changes. S-469: a 'gammaray' row does the same to the Gamma Ray's glow; its own ray never changes. The game and the Balance Lab both read it through trapPowerFor. Missing = 1 (no change).
+  // Claude sets it from the ground-hold check (docs/LEVEL-WORKFLOW.md). Do not change without Claude.
+  trapPower?: Partial<Record<DefenderType, number>>;
+  // Optional wave list for one difficulty. Uses only creature types already in waves. Missing = use waves.
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 2893; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-469: Photon Spire (World 8 Level 2). A photon that jumps from creature to creature, ground and air, each jump 86% of the one
+  // before (the Tesla chain's steps). Its damage is true damage: no coat, shell, glass or sand takes anything off it, so its chain
+  // aims at and jumps to every creature. Both specialties open with the tower. The planned numbers (Power Plan, locked Dec 9). The
+  // Balance Lab fights it as behavior 'tesla' with true damage. Do not change without Claude.
+  photonspire: {
+    id: 'photonspire',
+    name: 'Photon Spire',
+    shortName: 'Spire',
+    desc: 'It sends out a photon that jumps from beast to beast in a chain. Plates do not stop it, and glass does not bounce it back. Set it where beasts bunch up.',
+    kind: 'tower',
+    cost: 270,
+    up: [180, 270],
+    behavior: 'tesla',
+    damageType: 'true',
+    levels: [
+      { dmg: 16.2, range: 10, rate: 1.2, chain: 4, chainRange: 4.5 },
+      { dmg: 23.3, range: 10, rate: 1.2, chain: 4, chainRange: 4.5 },
+      { dmg: 32.3, range: 10, rate: 1.2, chain: 4, chainRange: 4.5 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Photon Web',
+        desc: 'A longer chain that can reach more beasts.',
+        cost: 350,
+        stats: { dmg: 33.3, range: 10.5, rate: 1.25, chain: 6, chainRange: 5 },
+      },
+      b: {
+        id: 'b',
+        name: 'Photon Arc',
+        desc: 'A short chain with much harder hits.',
+        cost: 350,
+        stats: { dmg: 50.8, range: 11, rate: 1.3, chain: 2, chainRange: 3.4 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 3119; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'ion',
+  'phasesniper',
+  'photon',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'ion',
+  'phasesniper',
+  'photon',
+  'photonspire',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 4007; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    size: 1.2,
+    slowResist: 0.5,
+    armor: 0.55,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    size: 1.2,
+    slowResist: 0.5,
+    armor: 0.55,
+  },
+  // S-469: World 8 Level 2 creatures, the planned numbers (Power Plan, locked Dec 9). A zap does nothing to a Null Swarm (the Jelly
+  // Drifter rule). A beam does nothing to a Mirror Knight (the Mirror Crab rule); it wears plates and a shield (the Obsidian Knight
+  // rule). Do not change without Claude.
+  nullswarm: {
+    id: 'nullswarm',
+    name: 'Null Swarm',
+    hp: 120,
+    speed: 2.3,
+    anchor: 1,
+    shards: 2,
+    hit: 10,
+    size: 1.0,
+    electricResist: 1,
+  },
+  mirrorknight: {
+    id: 'mirrorknight',
+    name: 'Mirror Knight',
+    hp: 700,
+    speed: 0.9,
+    anchor: 4,
+    shards: 14,
+    hit: 18,
+    size: 1.2,
+    armor: 0.4,
+    laserResist: 1,
+    shielded: true,
+  },
+};
+
+----- END EDIT -----

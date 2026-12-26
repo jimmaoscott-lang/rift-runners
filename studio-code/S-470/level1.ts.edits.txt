@@ -1,0 +1,249 @@
+EDITS FOR src/data/level1.ts  (2 edits)
+Written and tested by Claude on Studio commit 9656c90 plus the prompts before S-470. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 16586; inside: export const W8_L2_CUTSCENES: Record<CutsceneId, CutsceneScript> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  },
+};
+
+export const W8_LEVEL2: LevelConfig = {
+  ...W8_LEVEL1,
+  id: 'w8-l2',
+----- REPLACE it with this exact text -----
+  },
+};
+
+// S-470 (Claude, Dec 26): Null Field waves, one road. The first Null Swarm comes alone at the end of Wave 1, and the first Mirror Knight
+// alone at the end of Wave 2. Easy has its own list (half the counts, and one Rift Wraith, in Wave 7 only). Source:
+// tools/power-plan/step9w8l2/waves_traced.json in the director's repo. Do not change without Claude.
+export const W8_L2_WAVES: WaveDef[] = [
+  {
+    hp: 1,
+    groups: [
+      { type: 'tombswarm', count: 8, gap: 0.4 },
+      { type: 'vaultguardian', count: 2, gap: 1.8, delay: 2.2 },
+      { type: 'nullswarm', count: 1, gap: 0.5, delay: 10.4 },
+    ],
+  },
+  {
+    hp: 1.18,
+    groups: [
+      { type: 'jettrooper', count: 4, gap: 0.6 },
+      { type: 'crystalspider', count: 3, gap: 0.9, delay: 2.2 },
+      { type: 'shadowtwin', count: 2, gap: 1, delay: 4.4 },
+      { type: 'mirrorknight', count: 1, gap: 1.8, delay: 12.6 },
+    ],
+  },
+  {
+    hp: 1.4,
+    groups: [
+      { type: 'nullswarm', count: 8, gap: 0.5 },
+      { type: 'mirrorknight', count: 1, gap: 1.8, delay: 2.2 },
+      { type: 'shadowtwin', count: 1, gap: 1, delay: 4.4 },
+      { type: 'gundrone', count: 4, gap: 0.7, delay: 6.6 },
+      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
+      { type: 'tombswarm', count: 4, gap: 0.4, delay: 11 },
+    ],
+  },
+  {
+    hp: 1.65,
+    groups: [
+      { type: 'mirrorknight', count: 2, gap: 1.8 },
+      { type: 'nullswarm', count: 10, gap: 0.5, delay: 2.2 },
+      { type: 'crystalspider', count: 3, gap: 0.9, delay: 4.4 },
+      { type: 'voidhulk', count: 1, gap: 3, delay: 6.6 },
+      { type: 'tombswarm', count: 6, gap: 0.4, delay: 8.8 },
+    ],
+  },
+  {
+    hp: 1.95,
+    groups: [
+      { type: 'nullswarm', count: 12, gap: 0.5 },
+      { type: 'mirrorknight', count: 3, gap: 1.8, delay: 2.2 },
+      { type: 'shadowtwin', count: 2, gap: 1, delay: 4.4 },
+      { type: 'tombswarm', count: 12, gap: 0.4, delay: 6.6 },
+      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
+    ],
+  },
+  {
+    hp: 2.25,
+    groups: [
+      { type: 'voidhulk', count: 1, gap: 3 },
+      { type: 'mirrorknight', count: 3, gap: 1.8, delay: 2.2 },
+      { type: 'nullswarm', count: 14, gap: 0.5, delay: 4.4 },
+      { type: 'riftwraith', count: 1, gap: 1, delay: 6.6 },
+      { type: 'crystalspider', count: 4, gap: 0.9, delay: 8.8 },
+      { type: 'gundrone', count: 5, gap: 0.7, delay: 11 },
+    ],
+  },
+  {
+    hp: 2.6,
+    groups: [
+      { type: 'mirrorknight', count: 4, gap: 1.8 },
+      { type: 'nullswarm', count: 18, gap: 0.5, delay: 2.2 },
+      { type: 'runegolem', count: 2, gap: 2, delay: 4.4 },
+      { type: 'riftwraith', count: 2, gap: 1, delay: 6.6 },
+      { type: 'voidhulk', count: 1, gap: 3, delay: 8.8 },
+      { type: 'shadowtwin', count: 3, gap: 1, delay: 11 },
+      { type: 'crystalspider', count: 3, gap: 0.9, delay: 13.2 },
+      { type: 'jettrooper', count: 5, gap: 0.6, delay: 15.4 },
+    ],
+  },
+];
+
+export const W8_L2_WAVES_EASY: WaveDef[] = [
+  {
+    hp: 1,
+    groups: [
+      { type: 'tombswarm', count: 4, gap: 0.4 },
+      { type: 'vaultguardian', count: 1, gap: 1.8, delay: 2.2 },
+      { type: 'nullswarm', count: 1, gap: 0.5, delay: 10.4 },
+    ],
+  },
+  {
+    hp: 1.18,
+    groups: [
+      { type: 'jettrooper', count: 2, gap: 0.6 },
+      { type: 'crystalspider', count: 2, gap: 0.9, delay: 2.2 },
+      { type: 'shadowtwin', count: 1, gap: 1, delay: 4.4 },
+      { type: 'mirrorknight', count: 1, gap: 1.8, delay: 12.6 },
+    ],
+  },
+  {
+    hp: 1.4,
+    groups: [
+      { type: 'nullswarm', count: 4, gap: 0.5 },
+      { type: 'mirrorknight', count: 1, gap: 1.8, delay: 2.2 },
+      { type: 'shadowtwin', count: 1, gap: 1, delay: 4.4 },
+      { type: 'gundrone', count: 2, gap: 0.7, delay: 6.6 },
+      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
+      { type: 'tombswarm', count: 2, gap: 0.4, delay: 11 },
+    ],
+  },
+  {
+    hp: 1.65,
+    groups: [
+      { type: 'mirrorknight', count: 1, gap: 1.8 },
+      { type: 'nullswarm', count: 5, gap: 0.5, delay: 2.2 },
+      { type: 'crystalspider', count: 2, gap: 0.9, delay: 4.4 },
+      { type: 'voidhulk', count: 1, gap: 3, delay: 6.6 },
+      { type: 'tombswarm', count: 3, gap: 0.4, delay: 8.8 },
+    ],
+  },
+  {
+    hp: 1.95,
+    groups: [
+      { type: 'nullswarm', count: 6, gap: 0.5 },
+      { type: 'mirrorknight', count: 2, gap: 1.8, delay: 2.2 },
+      { type: 'shadowtwin', count: 1, gap: 1, delay: 4.4 },
+      { type: 'tombswarm', count: 6, gap: 0.4, delay: 6.6 },
+      { type: 'runegolem', count: 1, gap: 2, delay: 8.8 },
+    ],
+  },
+  {
+    hp: 2.25,
+    groups: [
+      { type: 'voidhulk', count: 1, gap: 3 },
+      { type: 'mirrorknight', count: 2, gap: 1.8, delay: 2.2 },
+      { type: 'nullswarm', count: 7, gap: 0.5, delay: 4.4 },
+      { type: 'crystalspider', count: 2, gap: 0.9, delay: 6.6 },
+      { type: 'gundrone', count: 2, gap: 0.7, delay: 8.8 },
+    ],
+  },
+  {
+    hp: 2.6,
+    groups: [
+      { type: 'mirrorknight', count: 2, gap: 1.8 },
+      { type: 'nullswarm', count: 9, gap: 0.5, delay: 2.2 },
+      { type: 'runegolem', count: 1, gap: 2, delay: 4.4 },
+      { type: 'riftwraith', count: 1, gap: 1, delay: 6.6 },
+      { type: 'voidhulk', count: 1, gap: 3, delay: 6.6 },
+      { type: 'shadowtwin', count: 2, gap: 1, delay: 8.8 },
+      { type: 'crystalspider', count: 2, gap: 0.9, delay: 11 },
+      { type: 'jettrooper', count: 2, gap: 0.6, delay: 13.2 },
+    ],
+  },
+];
+
+export const W8_LEVEL2: LevelConfig = {
+  ...W8_LEVEL1,
+  id: 'w8-l2',
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 16602; inside: export const W8_LEVEL2: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  realWords: W8_L2_REAL_WORDS,
+  runes: W8_L2_RUNES,
+  cutscenes: W8_L2_CUTSCENES,
+};
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+----- REPLACE it with this exact text -----
+  realWords: W8_L2_REAL_WORDS,
+  runes: W8_L2_RUNES,
+  cutscenes: W8_L2_CUTSCENES,
+  // S-470: the Null Field map, traced from the painting (Dec 26). One rift and one road that crosses over itself, so every creature
+  // walks through the crossing twice. The null glass, the open rift and the north edge are no-build. Do not change a point without
+  // Claude.
+  backdropImage: '/src/assets/images/map_w8_l2_null_field_1798314298586.jpg',
+  pathUv: [
+    [0.3007, 0.0895], [0.3007, 0.2275], [0.3175, 0.2759], [0.3677, 0.3208], [0.4714, 0.4137], [0.5752, 0.5065],
+    [0.6254, 0.5515], [0.6421, 0.5998], [0.6421, 0.6495], [0.6234, 0.6829], [0.5671, 0.6829], [0.4704, 0.6829],
+    [0.3736, 0.6829], [0.3173, 0.6829], [0.2986, 0.6495], [0.2986, 0.5973], [0.3153, 0.5489], [0.3655, 0.5038],
+    [0.4671, 0.4124], [0.5688, 0.321], [0.619, 0.2759], [0.6545, 0.2609], [0.742, 0.2609], [0.7686, 0.2911],
+    [0.82, 0.4885],
+  ],
+  extraPathsUv: [],
+  riftUv: [0.3007, 0.0895],
+  extraRiftsUv: [],
+  campUv: [0.82, 0.4885],
+  wardenUv: [0.88, 0.56],
+  riverUv: [],
+  noBuildZones: [],
+  noBuildPolys: [
+    {
+      label: "No tower can stand over the rift",
+      points: [
+        [0, 0], [1, 0], [1, 0.0997], [0.7871, 0.0997], [0.78, 0.1253], [0.7714, 0.0997],
+        [0, 0.0997],
+      ],
+    },
+    {
+      label: "No tower can stand over the rift",
+      points: [
+        [0, 0.6202], [0.0143, 0.6368], [0.0536, 0.6458], [0.0857, 0.6266], [0.0929, 0.6202], [0.1179, 0.6355],
+        [0.1357, 0.656], [0.15, 0.6752], [0.1714, 0.6841], [0.2, 0.6739], [0.205, 0.6969], [0.2271, 0.7097],
+        [0.2357, 0.7481], [0.2464, 0.7673], [0.27, 0.7673], [0.2743, 0.7928], [0.2929, 0.821], [0.3071, 0.8223],
+        [0.325, 0.8504], [0.3186, 0.8824], [0.325, 0.9079], [0.34, 0.9335], [0.33, 0.9655], [0.33, 1],
+        [0, 1],
+      ],
+    },
+    {
+      label: "No tower can stand on the null glass",
+      points: [
+        [0.395, 0.0844], [0.5443, 0.0844], [0.5229, 0.156], [0.5086, 0.188], [0.5014, 0.2379], [0.4857, 0.266],
+        [0.47, 0.2992], [0.4543, 0.2685], [0.4414, 0.2302], [0.4271, 0.2123], [0.4221, 0.1637], [0.4079, 0.1381],
+      ],
+    },
+  ],
+  bridgePolys: [],
+  waterPolys: [],
+  startCrystals: 820,
+  defenders: [...W8_LEVEL1.defenders, 'photonspire'],
+  lockedSpecs: {},
+  // The Chrono Tower does two fifths of its harm here, as on Rift Edge (its slow is unchanged). The Gamma Ray's glow does half.
+  trapPower: { chrono: 0.4, gammaray: 0.5 },
+  waves: W8_L2_WAVES,
+  wavesByDifficulty: { easy: W8_L2_WAVES_EASY },
+  // S-470: health from the smart plans on the traced map (Dec 26; Expert judged with a 95% reader), and 10% more creatures on
+  // Expert. Do not change without Claude.
+  balance: { easy: 0.16, normal: 0.4, hard: 0.52, expert: 0.56 },
+  countScale: { expert: 1.1 },
+  enemiesSummary: 'Fast Null Swarms that a zap can not hurt, and slow Mirror Knights that a beam can not hurt',
+};
+
+// Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+----- END EDIT -----
