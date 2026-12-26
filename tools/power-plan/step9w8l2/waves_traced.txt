@@ -1,0 +1,8 @@
+total 88274 {'mirrorknight': 0.23, 'nullswarm': 0.18, 'crystalspider': 0.14, 'voidhulk': 0.11, 'shadowtwin': 0.1, 'runegolem': 0.07, 'tombswarm': 0.04, 'gundrone': 0.04, 'jettrooper': 0.04, 'riftwraith': 0.04, 'vaultguardian': 0.01} fliers 0.08 sand 0.04
+1 [('tombswarm', 8, 0), ('vaultguardian', 2, 2.2), ('nullswarm', 1, 10.4)]
+2 [('jettrooper', 4, 0), ('crystalspider', 3, 2.2), ('shadowtwin', 2, 4.4), ('mirrorknight', 1, 12.6)]
+3 [('nullswarm', 8, 0), ('mirrorknight', 1, 2.2), ('shadowtwin', 1, 4.4), ('gundrone', 4, 6.6), ('runegolem', 1, 8.8), ('tombswarm', 4, 11.0)]
+4 [('mirrorknight', 2, 0), ('nullswarm', 10, 2.2), ('crystalspider', 3, 4.4), ('voidhulk', 1, 6.6), ('tombswarm', 6, 8.8)]
+5 [('nullswarm', 12, 0), ('mirrorknight', 3, 2.2), ('shadowtwin', 2, 4.4), ('tombswarm', 12, 6.6), ('runegolem', 1, 8.8)]
+6 [('voidhulk', 1, 0), ('mirrorknight', 3, 2.2), ('nullswarm', 14, 4.4), ('riftwraith', 1, 6.6), ('crystalspider', 4, 8.8), ('gundrone', 5, 11.0)]
+7 [('mirrorknight', 4, 0), ('nullswarm', 18, 2.2), ('runegolem', 2, 4.4), ('riftwraith', 2, 6.6), ('voidhulk', 1, 8.8), ('shadowtwin', 3, 11.0), ('crystalspider', 3, 13.2), ('jettrooper', 5, 15.4)]

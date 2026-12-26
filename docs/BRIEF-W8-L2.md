@@ -10,12 +10,12 @@ Null Field is the second level of World 8, The Rift Core. Its two new creatures 
 |---|---|
 | Level | W8-L2 Null Field, World 8: The Rift Core |
 | Reading lesson | Greek word parts: tele- and auto-, photo- and micro-, bio- and geo-, graph and -meter. ph says f. Phrase cards stay at 3 to 5 words |
-| Map | Own map, sketch below. **One road that crosses itself: it comes down, loops round and passes over its own first stretch before it reaches the camp** |
+| Map | Own map, painted and traced (section 1b). **One road that crosses itself: it comes down, loops round and passes over its own first stretch before it reaches the camp** |
 | New tower | Photon Spire (a chain of light that jumps from creature to creature; goes through armor and shields; nothing on this level is safe from it) |
 | New creatures | Null Swarm (small, fast, comes in a tight pack; zaps cannot hurt it), Mirror Knight (armored, shielded; beams of light cannot hurt it) |
 | Waves | 7 |
 | Start | 820 crystals |
-| Health (draft, on the sketch) | Easy 0.16 with half the creatures, Normal 0.36, Hard 0.46, Expert 0.52 with 10% more creatures |
+| Health (stage 1b, on the painted map) | Easy 0.16 with half the creatures, Normal 0.40, Hard 0.52, Expert 0.56 with 10% more creatures |
 | Level-only settings | The Chrono Tower's harm is 0.4 of normal, as on the last four levels. **New: the Gamma Ray's glow is 0.5 of normal on this level** (section 6, rule 4) |
 
 ## 1. The map (sketch)
@@ -31,6 +31,51 @@ Picture: [docs/W8-L2-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 - **This level's map idea:** a road that crosses itself. Two roads have crossed each other before (W5-L1 and W7-L2), and that made a student choose a road. Here there is one road, and the question is where one tower can hit the same creature two or three times. That is also where a chain of light does its best work: creatures going down the first slant and creatures coming up the second are close enough at the crossing for the Photon Spire's light to jump between them.
 - **The Lab can already run this.** A creature moves by distance along the road, so a road that passes over itself needs no new rule. **Stage 2 must check two things in the game:** that a road trap laid at the crossing counts creatures on both passes, and that the road is drawn cleanly where it overlaps. The map picture carries the road, so the second one is mostly the painter's job.
 - Tries: `m1.json` (14 shapes: square loops 0.82 to 1.33, loops on the north side 0.87 to 1.25, three figure eights 0.76 to 1.02, two spirals 0.50 and 0.61) and `m2.json` (seven more figure eights, 0.92 to 1.05). X3 is the pick: it scores 1.02, its camp is well clear of the loop, and it leaves room for the null glass.
+
+## 1b. Stage 1b: the traced map (Dec 26, Claude, Opus)
+
+Mr. Scott painted the map and synced it (Studio 19af795, art only: one picture, 1400 x 782, 146 KB; lint and build pass). **Where this section and the sketch numbers in sections 1 and 5 to 9 differ, this section is the one to build.**
+
+- **The painting follows the sketch; no redo.** One rift, one road, a flat crossing in the middle, a closed loop of open rock below it, the null glass above it, and the lamp at the end. The crossing is at (0.47, 0.41), the same as the sketch.
+- **1,617 tower spots, all on open rock** ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-map-traced.jpg)). No tower on the open rift (north edge and south-west corner), the null glass, the swirl, the four crystal clusters, the lamp or the two crates. Heat cracks and loose stones are rock. Trace tools: `tools/placement/w8l2/`.
+- **Measured centre line (painting px):** rift x 421, down to y 204, first slant to (899, 443), down to y 534, south road back to x 418, up to y 441, second slant to (890, 204), right to x 1065, down to the lamp at (1148, 382). Worst turn 56 degrees in 20 px (limit 180). Warden (0.88, 0.56), open rock.
+- **Coverage score 1.15, a little over the band (0.9 to 1.1; sketch 1.02).** The painted road is 2,189 px, 8% shorter than the sketch, so a tower sees more of it: a medium tower inside the loop sees up to 48% of the road. The health numbers below answer that. A repaint is not worth it.
+- **The south-west rift climbs to 0.62 of the height** (sketch 0.80). That ground was far from the road.
+- **Dark creatures will show.** The rock's average brightness is 112 of 255 (Rift Edge 119) and the road is about 180. Nothing a creature walks on is black.
+- **Plans on the painting:** A moved two towers, B one, C two, E three.
+
+### One change to the waves
+
+**One Shadow Twin fewer in Waves 3, 5 and 7** (mix v6). In their place: 4 Tomb Swarm in Wave 3, 4 more in Wave 5 and 2 more Null Swarm in Wave 7. The Intel cards plan lost Hard to Shadow Twins. At Hard 0.48 this took it from 4 wins of 8 to 7. It hardly helps a strong plan (the same plan has headroom 1.64 on the old list and 1.68 on this one). The scout reports never name a Shadow Twin, and all six stay true.
+
+### Health on the real map
+
+| | Health | Robot wins | Band |
+|---|---|---|---|
+| Easy | **0.16** (as drafted), half the creatures | 90.8% (4 seeds) | 85 to 95 |
+| Normal | **0.40** (draft 0.36) | 65.2% (4 seeds) | 60 to 70 |
+| Hard | **0.52** (draft 0.46) | 27.1% (8 seeds) | set by the headroom check, not the robot |
+| Expert | **0.56** (draft 0.52), 10% more creatures | plans A, C, E win 36, 26 and 21 of 40 | set by smart plans |
+
+**Hard is settled at 0.52 (Claude).**
+- The best plan (A, improved on the painting) has headroom 1.68 at 0.48, 1.61 at 0.50, **1.56 at 0.52** and 1.50 at 0.54. The rule is 1.35 to 1.55, and one step of noise is about 0.02. C and E sit at 1.36 and 1.35. All three win 40 of 40 with the 80% reader.
+- **The robot wins 27%, under its old band of 40 to 50, and that is accepted.** Six seeds average 35. The other two (101 and 707) fall from 32 and 37 at 0.46 on the draft waves to 1 and 4 here, and they pull the average down. At 0.48 it won 40.5%, but there a player who plans well would have had more room than on Rift Edge Hard before it was raised, which Mr. Scott found too easy.
+- **A student who only follows the Intel cards now wins Hard about half the time** (4 of 8; on the sketch 0 of 8).
+- Mr. Scott's play (stage 8) is the final check. If Hard feels too hard, 0.48 is the next number down.
+
+**Normal neighbors:** 0.38 gives 67.2%, 0.42 gives 63.2%. **Easy neighbor:** 0.20 gives 90.8%, the same as 0.16.
+
+**Expert, 40 fresh rolls with a 95% reader** (A, C, E): at 0.52, 38, 34, 35; at 0.54, 38, 32, 27; **at 0.56, 36, 26, 21**; at 0.58, 36, 15, 9. It can still be won without the Photon Spire (C) and without the Gamma Ray (E). Rift Edge Expert, which Mr. Scott called tough and about right, reads 27, 9 and 25.
+
+### The checks
+
+- **Rule 3 (Hard 0.52, limit 15 under control): passes for every tower.** On eight seeds (control 27.1%): Plasma 0.5 under, Gamma Ray 0.5 over, Arc Lance 1.6 over, Photon Spire 5.4 over. On four seeds: Mortar 3.2 under, Poison Fog 2.0 under. The other 28 towers on two seeds with a high control (41.5%), so a fail could show: the lowest are Radar 8.0 under and Tesla 7.5 under. The sketch's two doubts (Arc Lance 11.2 under, and 27 rows on a weak seed) are settled.
+- **Ground-hold check (Expert 0.56): passes.** All 30 walls lose 10 of 10. `search.mts` tried 1,000 versions of each of four walls and none wins. Plan A wins 8 of 8 and its top tower, the Gamma Ray, deals 28% (limit 60). Top road trap share 30% (Poison Fog) (limit 35).
+- **Smart plans** (`smart/*_traced.json`): A, C and E each win 8 of 8 on Easy, Normal and Hard with the Anchor at 14.8 or more. Careless plan B: Easy 8 of 8, Normal and Hard 0 of 8, Expert 0 of 40.
+- **Test Plans.** Intel cards: Easy 8 of 8, Normal 8 of 8, Hard 4 of 8. One of each: 8, 8 and 0. Random plans: Easy 38 of 40, Normal 10 of 40, Hard 0 of 40. Every other plan loses Hard.
+- **Zap towers alone** still lose on every difficulty to the Null Swarm, as planned.
+- **Final waves and health:** `tools/power-plan/step9w8l2/waves_traced.json`. Raw output: `results/traced/`.
+- **Not done:** the Test Plans alarms list (stage 6). Nothing was played in a browser: the picture is not wired into a level. How a road trap at the crossing counts creatures on both passes is a stage 2 check. The tower ground was checked by eye; stage 2 runs `spot_check.py` and `engine_grid.py`. The Arc Lance, Drone Bay and Shock Trap still waste shots on the Null Swarm; every number here was run that way.
 
 ## 2. How the waves come in
 
@@ -70,6 +115,8 @@ The plan's numbers, kept as they are:
 
 ## 5. The waves (draft)
 
+**Changed at stage 1b:** one Shadow Twin fewer in Waves 3, 5 and 7, with small creatures in their place. The final list is `tools/power-plan/step9w8l2/waves_traced.json` (section 1b).
+
 Normal, Hard and Expert list (Expert sends 10% more of each). `tools/power-plan/step9w8l2/waves_draft.json`.
 
 | Wave | Creatures, in order |
@@ -97,6 +144,8 @@ Normal, Hard and Expert list (Expert sends 10% more of each). `tools/power-plan/
 7. **A road that crosses itself** (section 1): road traps at the crossing, and how the road is drawn there.
 
 ## 7. Health (draft, on the sketch)
+
+**Replaced by section 1b.** Kept to show how the draft was reached.
 
 | | Health | Robot wins | Band |
 |---|---|---|---|
@@ -253,4 +302,4 @@ One message with six short answers is all this needs. "Yes to all" works.
 5. **Six-beat words.** autobiography, microbiology and biodiversity are the longest words in the game so far. Keep them here, or hold them for the boss?
 6. **Optional.** Which of these do your students meet in their other classes this year: biology, geology, geography, geometry, ecology, perimeter, diameter, thermometer? Those go on the phrase cards first.
 
-**For you to know, no answer needed:** Hard is a draft at 0.46 and will be looked at again on your painted map. On the sketch the robot wins less often than its usual range there, and a student who only follows the Intel cards loses Hard. The Gamma Ray's glow is half strength on this level only; at full strength it carried the level by itself.
+**Settled at stage 1b (Hard 0.52, section 1b).** As written at stage 1: Hard is a draft at 0.46 and will be looked at again on your painted map. On the sketch the robot wins less often than its usual range there, and a student who only follows the Intel cards loses Hard. The Gamma Ray's glow is half strength on this level only; at full strength it carried the level by itself.

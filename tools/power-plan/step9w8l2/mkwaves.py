@@ -57,6 +57,18 @@ MIXES['v5'] = [
  [('voidhulk', 1), ('mirrorknight', 3), ('nullswarm', 14), ('riftwraith', 1), ('crystalspider', 4), ('gundrone', 5)],
  [('mirrorknight', 4), ('nullswarm', 16), ('runegolem', 2), ('riftwraith', 2), ('voidhulk', 1), ('shadowtwin', 4), ('crystalspider', 3), ('jettrooper', 5)],
 ]
+# v6 and v7 (stage 1b, Dec 26): fewer Shadow Twins (the Intel cards plan lost Hard to them). v6 takes one from Waves 3, 5 and 7 and
+# puts Tomb Swarm in; v7 also takes one from Wave 2 and one more from Wave 7.
+import copy
+def less(base, cuts, adds):
+    m = copy.deepcopy(MIXES[base])
+    for w, n in cuts.items(): m[w - 1] = [(g[0], g[1] - n) + tuple(g[2:]) if g[0] == 'shadowtwin' else g for g in m[w - 1]]
+    for w, (t, n) in adds.items():
+        if any(g[0] == t for g in m[w - 1]): m[w - 1] = [(g[0], g[1] + n) + tuple(g[2:]) if g[0] == t else g for g in m[w - 1]]
+        else: m[w - 1].append((t, n))
+    return m
+MIXES['v6'] = less('v5', {3: 1, 5: 1, 7: 1}, {3: ('tombswarm', 4), 5: ('tombswarm', 4), 7: ('nullswarm', 2)})
+MIXES['v7'] = less('v5', {2: 1, 3: 1, 5: 1, 7: 2}, {3: ('tombswarm', 4), 5: ('tombswarm', 4), 7: ('nullswarm', 4)})
 mix = MIXES[os.environ.get('MIX', 'v1')]
 def build(se=None, drop=()):
     out = []

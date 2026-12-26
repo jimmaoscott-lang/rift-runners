@@ -1,0 +1,5 @@
+smart/A_opt.json expert 0.52 wins of 40: 38 Anchor left 11.8 leaks {'shadowtwin': 2.0, 'glyphwisp': 1.8, 'riftwraith': 0.3} dmg {'gammaray': 28, 'mortar': 17, 'photonspire': 13, 'tesla': 13, 'plasma': 10}
+smart/A_opt.json expert 0.54 wins of 40: 36 Anchor left 8.6 leaks {'shadowtwin': 2.1, 'glyphwisp': 1.7, 'voidhulk': 0.5} dmg {'gammaray': 28, 'mortar': 17, 'photonspire': 13, 'tesla': 13, 'plasma': 10}
+smart/A_opt.json expert 0.56 wins of 40: 30 Anchor left 6.8 leaks {'glyphwisp': 2.3, 'shadowtwin': 2.1, 'riftwraith': 0.6} dmg {'gammaray': 28, 'mortar': 17, 'tesla': 13, 'photonspire': 13, 'plasma': 10}
+smart/A_opt.json expert 0.58 wins of 40: 20 Anchor left 3.1 leaks {'glyphwisp': 3.3, 'shadowtwin': 2.3, 'riftwraith': 0.8} dmg {'gammaray': 28, 'mortar': 17, 'tesla': 13, 'photonspire': 13, 'plasma': 10}
+smart/A_opt.json expert 0.6 wins of 40: 9 Anchor left 0.8 leaks {'glyphwisp': 4.1, 'shadowtwin': 2.3, 'jettrooper': 1.0} dmg {'gammaray': 28, 'mortar': 18, 'tesla': 13, 'photonspire': 13, 'plasma': 10}

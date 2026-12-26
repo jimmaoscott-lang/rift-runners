@@ -1,0 +1,35 @@
+radar        {'202': 31, '404': 36} avg 33.5  control on the same seeds 41.5  diff -8.0
+tesla        {'202': 32, '404': 36} avg 34.0  control on the same seeds 41.5  diff -7.5
+chrono       {'202': 37, '404': 32} avg 34.5  control on the same seeds 41.5  diff -7.0
+ion          {'202': 35, '404': 35} avg 35.0  control on the same seeds 41.5  diff -6.5
+phasesniper  {'202': 42, '404': 28} avg 35.0  control on the same seeds 41.5  diff -6.5
+ember        {'202': 35, '404': 37} avg 36.0  control on the same seeds 41.5  diff -5.5
+golem        {'202': 37, '404': 36} avg 36.5  control on the same seeds 41.5  diff -5.0
+gravity      {'202': 35, '404': 38} avg 36.5  control on the same seeds 41.5  diff -5.0
+missile      {'202': 37, '404': 36} avg 36.5  control on the same seeds 41.5  diff -5.0
+harpoon      {'202': 34, '404': 40} avg 37.0  control on the same seeds 41.5  diff -4.5
+rocket       {'202': 35, '404': 39} avg 37.0  control on the same seeds 41.5  diff -4.5
+photon       {'202': 35, '404': 40} avg 37.5  control on the same seeds 41.5  diff -4.0
+acid         {'202': 42, '404': 34} avg 38.0  control on the same seeds 41.5  diff -3.5
+rail         {'202': 38, '404': 38} avg 38.0  control on the same seeds 41.5  diff -3.5
+mortar       {'202': 40, '303': 34, '404': 27, '606': 42} avg 35.8  control on the same seeds 39.0  diff -3.2
+cryo         {'202': 41, '404': 36} avg 38.5  control on the same seeds 41.5  diff -3.0
+fog          {'202': 30, '303': 42, '404': 35, '606': 41} avg 37.0  control on the same seeds 39.0  diff -2.0
+lens         {'202': 39, '404': 40} avg 39.5  control on the same seeds 41.5  diff -2.0
+sonic        {'202': 43, '404': 36} avg 39.5  control on the same seeds 41.5  diff -2.0
+archer       {'202': 42, '404': 38} avg 40.0  control on the same seeds 41.5  diff -1.5
+laser        {'202': 41, '404': 39} avg 40.0  control on the same seeds 41.5  diff -1.5
+prism        {'202': 42, '404': 39} avg 40.5  control on the same seeds 41.5  diff -1.0
+orbital      {'202': 41, '404': 41} avg 41.0  control on the same seeds 41.5  diff -0.5
+plasma       {'101': 14, '202': 31, '303': 32, '404': 24, '505': 34, '606': 40, '707': 2, '808': 36} avg 26.6  control on the same seeds 27.1  diff -0.5
+drone        {'202': 42, '404': 41} avg 41.5  control on the same seeds 41.5  diff +0.0
+flak         {'202': 41, '404': 42} avg 41.5  control on the same seeds 41.5  diff +0.0
+none         {'101': 1, '202': 42, '303': 35, '404': 41, '505': 22, '606': 38, '707': 4, '808': 34} avg 27.1  control on the same seeds 27.1  diff +0.0
+shocktrap    {'202': 42, '404': 41} avg 41.5  control on the same seeds 41.5  diff +0.0
+spike        {'202': 42, '404': 41} avg 41.5  control on the same seeds 41.5  diff +0.0
+foam         {'202': 40, '404': 44} avg 42.0  control on the same seeds 41.5  diff +0.5
+gammaray     {'101': 21, '202': 34, '303': 37, '404': 33, '505': 39, '606': 23, '707': 1, '808': 33} avg 27.6  control on the same seeds 27.1  diff +0.5
+frost        {'202': 39, '404': 47} avg 43.0  control on the same seeds 41.5  diff +1.5
+arclance     {'101': 20, '202': 34, '303': 37, '404': 36, '505': 34, '606': 32, '707': 2, '808': 35} avg 28.8  control on the same seeds 27.1  diff +1.6
+flame        {'202': 49, '404': 42} avg 45.5  control on the same seeds 41.5  diff +4.0
+photonspire  {'101': 23, '202': 44, '303': 38, '404': 36, '505': 36, '606': 33, '707': 13, '808': 37} avg 32.5  control on the same seeds 27.1  diff +5.4

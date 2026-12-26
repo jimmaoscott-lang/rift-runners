@@ -28,3 +28,14 @@ Everything the brief (`docs/BRIEF-W8-L2.md`) ran. The Studio repo is never chang
 | `results/` | **Final numbers:** `easyw.txt` (Easy), `final_normal.txt` (Normal), `r3.txt` and `r3/` (Hard control on 8 seeds and Rule 3, at 0.46), `plans40.txt` (Expert), `smart_enh.txt`, `headroom.txt`, `gh/gh.txt`, `gh/gh_search.txt`, `tp_final.txt` and `tp.txt` (Normal row), `zapcheck_easy.txt`, `solo.txt`. **First pass:** `r3_h042.txt`, `headroom_h042.txt`, `plans40_firstpass.txt`, `smart_enh_firstpass.txt`, `zapcheck_easy050.txt`, `gh/gh_x050.txt`, `s3.txt` (robot on the same Normal and Hard waves). **Earlier mixes:** `c1` to `c6`, `s1`, `s2`. `opt/` plan search logs, `robot/` robot best plans |
 
 A robot cell takes about 45 seconds for one seed and uses more than one core; run three side by side at most. One battle of a saved plan takes about 0.05 seconds.
+
+## Stage 1b (Dec 26): the traced map
+
+`source ./env.sh` first (it sets `MAP=./map_traced.json` and the scratch paths). After `patch_scratch.sh`, run `python3 ground.py <scratch>`, so the Lab allows the same tower spots as the traced ground. `map_traced.json` is written by `tools/placement/w8l2/make_map.py`.
+
+| File | What it is |
+|---|---|
+| `waves_traced.json`, `waves_traced.txt` | **The waves and health after stage 1b:** mix v6 (one Shadow Twin fewer in Waves 3, 5 and 7), health 0.16 / 0.40 / 0.52 / 0.56. Made with `MIX=v6 EASY=0.5 EASYDROP=riftwraith EASYLAST=riftwraith XC=1.1 CHRONO=0.4 GAMMA=0.5 H=0.16,0.40,0.52,0.56 OUT=waves_traced.json python3 mkwaves.py`. `tries/waves_t_v6.json` and `waves_t_v7.json` are the tuning copies |
+| `smart/*_traced.json` | The smart plans on the painting, improved on mix v6 at Expert 0.56 (B is the sketch plan moved to legal ground). `smart/tries/*_firstfit.json` are the sketch plans moved to legal ground and `*_opt.json` the step between. Older output calls the final plans `A_v6`, `C_v6`, `E_v6` |
+| `hr.sh`, `chain_traced.sh` | Headroom for several plans and healths side by side; the long robot runs |
+| `results/traced/` | `robot_v5.txt` (robot Hard on the draft waves), `robot_hard.txt` (v6 at 0.48 and 0.50), `robot_ne.txt` (Easy and Normal), `r3.txt` and `r3/` (Hard 0.52 control and Rule 3), `headroom_final.txt`, `hr*/` (headroom tries), `p40_*.txt`, `smart_enh.txt`, `gh.txt` and `walls/` (ground-hold check), `search/`, `tp_traced.txt` (Test Plans), `opt/` (plan search logs), `diag_*.txt` |

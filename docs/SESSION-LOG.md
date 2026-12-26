@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 26, 2026 (third session, Opus): Null Field stage 1b, the traced map and Hard
+
+Studio 19af795, read only (art only; lint and build pass). [Test 209](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [brief section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md).
+
+- **Mr. Scott:** painted and synced the Null Field map. It follows the sketch; no redo.
+- **Traced:** 1,617 tower spots ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-map-traced.jpg)); tools in `tools/placement/w8l2/`. Coverage 1.15, a little over the band, answered with health.
+- **Decided (Claude):** health 0.16 / 0.40 / 0.52 / 0.56. One Shadow Twin fewer in Waves 3, 5 and 7. Hard is set by the headroom check (1.56) and the robot's 27% is accepted. The headroom rule now says to improve the plan on the real map first ([LEVEL-WORKFLOW](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/LEVEL-WORKFLOW.md)).
+- **Settled from the brief:** Intel cards win Hard 4 of 8 (0 of 8 on the sketch); Rule 3 passes for every tower on good seeds; the ground-hold check passes.
+- **Open for stage 2:** a road trap at the crossing, the road drawn at the crossing, the Easy wave list, the aim of the Arc Lance, Drone Bay and Shock Trap at a Null Swarm, `spot_check.py` and `engine_grid.py`.
+- **Not done:** golden plans for Worlds 4 to 7 (robot v3.3). Not tested: a browser, audio, a real mic, a Chromebook.
+- Lab scratch: `patch_scratch.sh`, then `ground.py`, then `source env.sh` in `tools/power-plan/step9w8l2/`.
+
+**Start here next (Sonnet):** W8-L2 stage 2.
+
+---
+
 ## Dec 26, 2026 (second session, Opus then Fable): mic and sound fixes, Rift Edge closed, the Null Field brief
 
 Studio 7c82bbf, then e6c1ffb, read only. [Test 207](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [Test 208](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

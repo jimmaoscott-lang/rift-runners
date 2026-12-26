@@ -4,6 +4,16 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 209: the Null Field map is synced and traced (Studio 19af795, December 26)
+
+Art only: one picture (`map_w8_l2_null_field_1798314298586.jpg`, 1400 x 782, 146 KB) and a log line. It is not wired into a level, so nothing was played in a browser. Lint and build pass.
+
+**Ranked: nothing open.** The painting matches every line of its check list on the [World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md): one rift, one road, one flat crossing, a closed loop of open rock, the black glass clear of the road, a pale road on middle grey brown rock, no bridge, no text. Traced: [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-map-traced.jpg). Health on it: [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md).
+
+**Mr. Scott checks by hand:** nothing.
+
+---
+
 ## Test 208: S-462, S-463 and S-464 are synced and pass (Studio e6c1ffb, December 26)
 
 Mr. Scott ran the three prompts, synced, and reports they pass his listen test. Claude's check of the synced build agrees. Limits: no audio by ear, no real mic, no Chromebook.

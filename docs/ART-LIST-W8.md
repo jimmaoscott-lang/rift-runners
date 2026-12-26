@@ -127,7 +127,7 @@ The map: a flat field of rock deeper inside the Rift Core, with one rift and one
 
 **Order for W8-L2 (map first):** the map (W8-L2-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W8-L2-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files.
 
-### [ ] W8-L2-A. Map: Null Field
+### [x] W8-L2-A. Map: Null Field (painted and synced Dec 26, Studio 19af795; traced, no redo)
 
 - **Where used:** the battlefield of W8-L2. Claude traces the road, the null glass and the tower ground on it (stage 1b), so the road shape must follow the layout below and the sketch [docs/W8-L2-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-map-sketch.png) (grey brown = rock for towers, dark violet = the open rift, black with a pale edge = the null glass, tan = the road, small arrows = the way creatures walk).
 - **Layout (fractions of width and height, 0,0 is the top left):**

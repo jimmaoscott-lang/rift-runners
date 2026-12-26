@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W8-L2 Null Field on the traced map (December 26, 2026; stage 1b, scratch copy of Studio 19af795)
+
+Health: Easy 0.16 at half counts, Normal 0.40, Hard 0.52, Expert 0.56 with 10% more creatures. Robot 90.8 / 65.2 (four seeds) / 27.1 (eight seeds; Hard is set by headroom). Hard headroom: plan A 1.56, C (no Photon Spire) 1.36, E (no Gamma Ray) 1.35; each wins 40 of 40. Expert, 40 fresh rolls with a 95% reader: A 36, C 26, E 21. Careless plan B wins Easy 8 of 8 and loses the rest. Intel cards win 8, 8 and 4 of 8 on Easy, Normal and Hard. Rule 3 passes (lowest: Radar 8.0 under). Ground-hold check passes (30 walls lose 10 of 10). Coverage 1.15. Full numbers: [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md).
+
 ## Hard headroom, Worlds 5 to 8, and Rift Edge Hard 0.40 (December 26, 2026; Studio 0aa880a, [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
 
 **Headroom:** how many times harder the creatures could be before the level's best saved plan wins half its rolls (16 fresh rolls, the Lab's reader for the difficulty, Lab pay before S-460). Tool and raw output: `tools/difficulty/headroom/`.

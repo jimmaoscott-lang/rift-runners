@@ -1,13 +1,13 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio e6c1ffb).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio 19af795).
 
-**Where the game is:** 36 of 41 levels are built. Rift Edge is closed. 5 levels are left, all in World 8. The next one, Null Field, has its brief and waits for your answers and your map.
+**Where the game is:** 36 of 41 levels are built. Rift Edge is closed. 5 levels are left, all in World 8. The next one, Null Field, has its brief and its traced map. Claude writes its code next.
 
 ## Now: World 8 Level 2, Null Field
 
 - [x] N1. (Done Dec 26) Answer Claude's six questions at the end of the [Null Field brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md). "Yes to all" works.
-- [ ] N2. Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L2-A), sync, and tell Claude.
+- [x] N2. (Done Dec 26; traced, no redo needed, [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-map-traced.jpg)) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L2-A), sync, and tell Claude.
 - [ ] N3. Any time before the World batch: the three pictures (W8-L2-B to D): Photon Spire, Null Swarm, Mirror Knight.
 
 ## Done: World 8 Level 1, Rift Edge (closed Dec 26)
