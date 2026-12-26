@@ -2,7 +2,7 @@
 
 Written December 26, 2026 (Claude, Opus), with the W8-L2 brief. Checked with `tools/word_plan/check_passages.py` (0 flags). Keys, tap choices and phrase cards: `tools/battle-orders/w8l2_orders.py`.
 
-Null Field teaches the Greek word parts tele- and auto-, photo- and micro-, bio- and geo- (with -ology), graph and -meter, and the spelling ph for the sound f. Phrase cards go on, one step longer (4 to 6 words). Names on the cards: the Photon Spire is "the photon mast" (spire fails the checker), what it sends out "a photon" or "the photon chain", the Photon Cannon is now "the photon cannon", the Null Swarm "the null swarm", the Mirror Knight "the glass knight" (mirror fails the checker), its armor "plates", its shield "the shell", a laser "a beam", electric damage "zap", the Shock Trap "the shock trap", the Rift Anchor "the camp", the level "the null zone" (field fails the checker). No card says spire, mirror, shield, field, armor, laser, arc, small, six, half or gun.
+Null Field teaches the Greek word parts tele- and auto-, photo- and micro-, bio- and geo- (with -ology), graph and -meter, and the spelling ph for the sound f. Phrase cards go on at 3 to 5 words, as on Rift Edge (Mr. Scott, Dec 26). Names on the cards: the Photon Spire is "the photon mast" (spire fails the checker), what it sends out "a photon" or "the photon chain", the Photon Cannon is now "the photon cannon", the Null Swarm "the null swarm", the Mirror Knight "the glass knight" (mirror fails the checker), its armor "plates", its shield "the shell", a laser "a beam", electric damage "zap", the Shock Trap "the shock trap", the Rift Anchor "the camp", the level "the null zone" (field fails the checker). No card says spire, mirror, shield, field, armor, laser, arc, small, six, half or gun.
 
 ## Battle orders (48, 5 a battle)
 
@@ -59,76 +59,76 @@ Null Field teaches the Greek word parts tele- and auto-, photo- and micro-, bio-
 
 ## Phrase cards (16, four for each lock)
 
-Every phrase holds a pool word and has 4 to 6 words. Each wrong choice changes one word: the first changes a word near the start, the second changes the last word. Mic: read the phrase aloud. Tap: read it, hear three recorded phrases, pick the match (48 clips). No timer.
+Every phrase holds a pool word and has 3 to 5 words (Mr. Scott, Dec 26). Each wrong choice changes one word: the first changes a word near the start, the second changes the last word. Mic: read the phrase aloud. Tap: read it, hear three recorded phrases, pick the match (48 clips). No timer.
 
 | Lock | Phrase the student reads | Wrong choice 1 | Wrong choice 2 |
 |---|---|---|---|
-| tele-, auto- | a telescope on the camp wall | a telephone on the camp wall | a telescope on the camp hill |
-| tele-, auto- | send a telegram to the camp | send a telegraph to the camp | send a telegram to the crew |
-| tele-, auto- | an automatic lock on the gate | an electric lock on the gate | an automatic lock on the crate |
+| tele-, auto- | a telescope on the wall | a telephone on the wall | a telescope on the hill |
+| tele-, auto- | a telegram for the camp | a telegraph for the camp | a telegram for the crew |
+| tele-, auto- | an automatic gate lock | an electric gate lock | an automatic gate latch |
 | tele-, auto- | autograph the last scout report | photograph the last scout report | autograph the last scout record |
-| photo-, micro- | a photon jumps to each beast | a spark jumps to each beast | a photon jumps to each knight |
+| photo-, micro- | a photon hits each beast | a spark hits each beast | a photon hits each knight |
 | photo-, micro- | photograph the knight up close | telegraph the knight up close | photograph the knight up high |
-| photo-, micro- | a microscope in the camp tent | a microphone in the camp tent | a microscope in the camp tank |
+| photo-, micro- | a microscope in the tent | a microphone in the tent | a microscope in the tank |
 | photo-, micro- | speak into the microphone | shout into the microphone | speak into the telephone |
-| bio-, geo- | study the biology of a swarm | study the geology of a swarm | study the biology of a storm |
-| bio-, geo- | the geography of the null zone | the geometry of the null zone | the geography of the next zone |
+| bio-, geo- | the biology of a swarm | the geology of a swarm | the biology of a storm |
+| bio-, geo- | geography of the null zone | geometry of the null zone | geography of the next zone |
 | bio-, geo- | a bionic arm of steel | a biometric arm of steel | a bionic arm of stone |
 | bio-, geo- | the ecology of the rift | the geology of the rift | the ecology of the reef |
-| graph, -meter | graph the speed of each wave | check the speed of each wave | graph the speed of each beast |
-| graph, -meter | a thermometer in the cold wind | a speedometer in the cold wind | a thermometer in the cold wave |
+| graph, -meter | graph the wave speed | check the wave speed | graph the wave size |
+| graph, -meter | a thermometer in the wind | a speedometer in the wind | a thermometer in the wave |
 | graph, -meter | one kilometer from the camp | one centimeter from the camp | one kilometer from the cliff |
-| graph, -meter | the diameter of the blast ring | the perimeter of the blast ring | the diameter of the blast zone |
+| graph, -meter | diameter of the blast ring | perimeter of the blast ring | diameter of the blast zone |
 
 <!-- check: w8-l2 -->
-> a telescope on the camp wall
-> a telephone on the camp wall
-> a telescope on the camp hill
-> send a telegram to the camp
-> send a telegraph to the camp
-> send a telegram to the crew
-> an automatic lock on the gate
-> an electric lock on the gate
-> an automatic lock on the crate
+> a telescope on the wall
+> a telephone on the wall
+> a telescope on the hill
+> a telegram for the camp
+> a telegraph for the camp
+> a telegram for the crew
+> an automatic gate lock
+> an electric gate lock
+> an automatic gate latch
 > autograph the last scout report
 > photograph the last scout report
 > autograph the last scout record
-> a photon jumps to each beast
-> a spark jumps to each beast
-> a photon jumps to each knight
+> a photon hits each beast
+> a spark hits each beast
+> a photon hits each knight
 > photograph the knight up close
 > telegraph the knight up close
 > photograph the knight up high
-> a microscope in the camp tent
-> a microphone in the camp tent
-> a microscope in the camp tank
+> a microscope in the tent
+> a microphone in the tent
+> a microscope in the tank
 > speak into the microphone
 > shout into the microphone
 > speak into the telephone
-> study the biology of a swarm
-> study the geology of a swarm
-> study the biology of a storm
-> the geography of the null zone
-> the geometry of the null zone
-> the geography of the next zone
+> the biology of a swarm
+> the geology of a swarm
+> the biology of a storm
+> geography of the null zone
+> geometry of the null zone
+> geography of the next zone
 > a bionic arm of steel
 > a biometric arm of steel
 > a bionic arm of stone
 > the ecology of the rift
 > the geology of the rift
 > the ecology of the reef
-> graph the speed of each wave
-> check the speed of each wave
-> graph the speed of each beast
-> a thermometer in the cold wind
-> a speedometer in the cold wind
-> a thermometer in the cold wave
+> graph the wave speed
+> check the wave speed
+> graph the wave size
+> a thermometer in the wind
+> a speedometer in the wind
+> a thermometer in the wave
 > one kilometer from the camp
 > one centimeter from the camp
 > one kilometer from the cliff
-> the diameter of the blast ring
-> the perimeter of the blast ring
-> the diameter of the blast zone
+> diameter of the blast ring
+> perimeter of the blast ring
+> diameter of the blast zone
 <!-- end check -->
 
 ## Scout reports (placed against the draft waves, Dec 26)
@@ -138,7 +138,7 @@ World 8 rule (DESIGN.md section 38): each report leaves one thing unsaid, and it
 Placed against the draft waves in the brief (section 5): report 1 comes before Wave 1 (one null swarm alone), report 2 before Wave 3, report 3 before Wave 4, report 4 before Wave 5, report 5 before Wave 6 and report 6 before Wave 7. Each is true on every difficulty: a null swarm is in Waves 1 and 3 to 7 and a glass knight in Waves 2 to 7 on Easy too. The reports say only what is certain about the creatures, so they stay true if a count changes at stage 1b.
 
 <!-- check: w8-l2 -->
-> Report 1. A null swarm is on the way. A scout saw it from a kilometer off and ran to send a telegram to the camp. The swarm got to the camp gate before the telegram did.
+> Report 1. A null swarm is on the way. A scout saw it from a kilometer off and ran to a telegram for the camp. The swarm got to the camp gate before the telegram did.
 > Report 2. The crew set a shock trap for the first null swarm we saw. The swarm went right over the trap and did not slow down. The crew packed the trap away after that.
 > Report 3. A null swarm keeps in a tight pack, nose to tail. The scouts say that one photon could go a long way in a pack like that. The crew wants a photon mast up before the next swarm.
 > Report 4. A scout hit a glass knight with ten darts. The knight did not even slow down. Then one photon hit it, and the knight dropped to one knee.

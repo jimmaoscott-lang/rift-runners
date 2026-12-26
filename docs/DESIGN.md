@@ -1257,7 +1257,8 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **ch says k:** the checker has no key for it yet. Stage 2 adds a `ch_k` key to `tools/phonics.py` and swaps in technology and one or two more words (biochemist, biotech) if they pass. If the key is not small work, the card moves to W8-L3. microchip stays as the word where ch says ch.
 - **The strong beat moves** in 16 words (biology, photography, thermometer), and the part changes its sound. A tap on a part tile plays its clear form; a tap on the word plays it as said. One card teaches it: "The strong beat can move in a long word: photograph, photography." It is the World 6 flex again: try it one way, then the other, and keep the one that is a word. On the mic the word as said is right; a part-by-part read in clear forms opens the Sound check and is never a miss by itself; kilometer has two right readings.
 - **Rule cards:** one for each lock with the meanings (far, self, light, tiny, life, earth, write or draw, measure) and a Spanish note; -ology, ph and the strong beat as cards only. Every part is a close cognate in Spanish; the ph card says Spanish spells the sound with f.
-- **Phrase cards** stay at about 1 Forge card in 4 and grow one step: 4 to 6 words. 16 phrases.
+- **Phrase cards** stay at about 1 Forge card in 4 and at 3 to 5 words (Mr. Scott, Dec 26: keep 3 to 5). 16 phrases.
+- The six-beat words stay (Mr. Scott, Dec 26). His students are in grades 9 to 12 and meet every subject in the pool, so no word is put first.
 - **Names in the reading text:** "the photon mast" (spire can not be read), "the null swarm", "the glass knight" (mirror can not be read), "the shell" (shield), "plates" (armor), "a beam" (laser), "the null zone" (field), "tiny" (small).
 - No new heart words and no Rift Seal. Scout reports keep inference questions.
 

@@ -9,7 +9,7 @@ Null Field is the second level of World 8, The Rift Core. Its two new creatures 
 | | |
 |---|---|
 | Level | W8-L2 Null Field, World 8: The Rift Core |
-| Reading lesson | Greek word parts: tele- and auto-, photo- and micro-, bio- and geo-, graph and -meter. ph says f. Phrase cards grow to 4 to 6 words |
+| Reading lesson | Greek word parts: tele- and auto-, photo- and micro-, bio- and geo-, graph and -meter. ph says f. Phrase cards stay at 3 to 5 words |
 | Map | Own map, sketch below. **One road that crosses itself: it comes down, loops round and passes over its own first stretch before it reaches the camp** |
 | New tower | Photon Spire (a chain of light that jumps from creature to creature; goes through armor and shields; nothing on this level is safe from it) |
 | New creatures | Null Swarm (small, fast, comes in a tight pack; zaps cannot hurt it), Mirror Knight (armored, shielded; beams of light cannot hurt it) |
@@ -177,7 +177,7 @@ All in `tools/power-plan/step9w8l2/smart/`. A, C and E each win 8 of 8 on Easy, 
 6. **Each part card gives the meaning in one line,** with a Spanish note. Every part is the same or nearly the same in Spanish (tele, auto, foto, micro, bio, geo, -logía, -grafo and -grafía, -metro), so this is another strong level for emergent bilingual students. One caution on the ph card: Spanish spells this sound with f (foto, teléfono, gráfico), and the note says so.
 7. **The meaning is only claimed where the parts add up.** telescope (far, look), microscope, thermometer and biology do. The cards do not use automotive or graphite to teach a meaning.
 8. **Tap choices keep one part and change the other,** the World 7 rule: telescope with microscope and telegraph; biology with geology and biography; thermometer with speedometer and thermal. Real words get real words. Written at stage 2.
-9. **Phrase cards go on at about 1 Forge card in 4,** one step longer: 4 to 6 words (Rift Edge had 3 to 5). 16 phrases, four for each lock. Each holds a pool word. Each wrong choice changes exactly one word: the first changes a word near the start, the second changes the last word, so the whole phrase has to be read. No pair that the mic cannot split (no last and lost). Rules as on Rift Edge: two reads, pays for two words, counts toward the lock of its pool word, no timer.
+9. **Phrase cards go on at about 1 Forge card in 4,** at 3 to 5 words, the same as Rift Edge (Mr. Scott, Dec 26; the draft had 4 to 6 and was cut back). 16 phrases, four for each lock. Each holds a pool word. Each wrong choice changes exactly one word: the first changes a word near the start, the second changes the last word, so the whole phrase has to be read. No pair that the mic cannot split (no last and lost). Rules as on Rift Edge: two reads, pays for two words, counts toward the lock of its pool word, no timer.
 10. **Scout reports keep inference questions** (3 to 4 sentences, one thing left unsaid). They come before Waves 1, 3, 4, 5, 6 and 7 and are true on every difficulty's draft waves.
 11. **No new heart words and no Rift Seal** on this level.
 
@@ -195,7 +195,7 @@ All in `tools/power-plan/step9w8l2/smart/`. A, C and E each win 8 of 8 on Easy, 
 
 **Cards a student reads** ([docs/W8-L2-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-ORDERS.md); `check_passages.py` 0 flags, 295 distinct words; order tool `tools/battle-orders/w8l2_orders.py`, 48 orders and 16 phrases ok)
 - 48 battle orders, 12 for each lock. The key of every order is a pool word of that lock (the tool checks it). All three choices fit the words next to the blank, and "a" or "an" never gives the answer away (the tool checks it).
-- 16 phrase cards, 4 to 6 words.
+- 16 phrase cards, 3 to 5 words.
 - 6 scout reports with inference questions, placed against the draft waves (section 5): report 1 before Wave 1, report 2 before Wave 3, then 3, 4, 5 and 6 before Waves 4, 5, 6 and 7. They say only what is certain about the two new creatures and the Photon Spire, so they stay true if a count changes at stage 1b.
 - Intel and tower card text for the Null Swarm, the Mirror Knight, the Photon Spire and its two specialties.
 - **Names on the cards:** "the photon mast", "a photon", "the photon chain", "the photon cannon" (it was "the light cannon" on Rift Edge), "the null swarm", "the glass knight", "plates", "the shell", "a beam", "zap", "the shock trap", "the null zone", "the camp".
@@ -240,7 +240,9 @@ The map request asks for one road that plainly passes over itself, middle grey b
 - The Test Plans alarms list needs the built level (stage 6).
 - The reading pay with this level's cards was not run; the Lab used the World 8 pay as built for Rift Edge, phrase cards on.
 
-## 13. Questions for Mr. Scott
+## 13. Questions for Mr. Scott (answered Dec 26)
+
+**His answers:** 1 yes, the road that crosses itself. 2 yes, "the photon mast" and "the glass knight" on the reading cards. 3 yes to both looks. 4 keep phrases at 3 to 5 words. 5 the six-beat words are fine here. 6 his students range from 9th to 12th grade and meet all of these subjects, so no word is put first.
 
 One message with six short answers is all this needs. "Yes to all" works.
 

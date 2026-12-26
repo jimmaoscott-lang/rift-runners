@@ -34,6 +34,8 @@ Rules:
 
 ## Mr. Scott's decisions (copy these into your BUILD.md)
 
+- World 8 Level 2, Null Field (Dec 26): one road that crosses over itself, with black null glass above the crossing where no tower stands. Reading cards say "the photon mast" and "the glass knight"; the tower button says Photon Spire and the creature card says Mirror Knight. Null Swarm: a tight cloud of small dark shards with a pale glow. Mirror Knight: a knight in plates that shine like mirrors. No skulls, no bones. Phrase cards stay at 3 to 5 words. The six-beat words stay.
+
 Settled. Do not change them unless Mr. Scott says so.
 
 - Worlds 7 and 8 word plan (Claude, Dec 22; Mr. Scott approved): World 7 pools carry more middle school words; W7-L4 teaches Latin roots without graph and ph; W8-L1 teaches Latin prefixes and W8-L2 Greek parts. Each world keeps 4 levels and a boss. Word lists come only from the director's prompts.

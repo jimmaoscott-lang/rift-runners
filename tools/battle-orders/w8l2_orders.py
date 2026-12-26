@@ -2,7 +2,7 @@
 docs/W8-L2-ORDERS.md word for word. Each order: (key, [two wrong choices]). The key is in the order; neither choice is.
 All three choices fit the words next to the blank (DESIGN.md, S-413 rule). The key of every order is a pool word of the
 lock the order belongs to (orders 1 to 12 tele- and auto-, 13 to 24 photo- and micro-, 25 to 36 bio- and geo-, 37 to 48
-graph and -meter); the tool checks it against docs/word-plan.json. Phrases have 4 to 6 words.
+graph and -meter); the tool checks it against docs/word-plan.json. Phrases have 3 to 5 words (Mr. Scott, Dec 26).
 --ts prints the TypeScript bank; --check OUT.md writes a check file of the keys and choices for
 tools/word_plan/check_passages.py.
 Run: python3 -I tools/battle-orders/w8l2_orders.py [--ts | --check OUT.md]
@@ -30,22 +30,22 @@ KEYS = [
 LOCKS = ['tele_auto', 'photo_micro', 'bio_geo', 'graph_meter']
 # Phrase cards: (lock, pool word, phrase, [two phrases that change one word]).
 PHRASES = [
-    ('tele_auto', 'telescope', 'a telescope on the camp wall', ['a telephone on the camp wall', 'a telescope on the camp hill']),
-    ('tele_auto', 'telegram', 'send a telegram to the camp', ['send a telegraph to the camp', 'send a telegram to the crew']),
-    ('tele_auto', 'automatic', 'an automatic lock on the gate', ['an electric lock on the gate', 'an automatic lock on the crate']),
+    ('tele_auto', 'telescope', 'a telescope on the wall', ['a telephone on the wall', 'a telescope on the hill']),
+    ('tele_auto', 'telegram', 'a telegram for the camp', ['a telegraph for the camp', 'a telegram for the crew']),
+    ('tele_auto', 'automatic', 'an automatic gate lock', ['an electric gate lock', 'an automatic gate latch']),
     ('tele_auto', 'autograph', 'autograph the last scout report', ['photograph the last scout report', 'autograph the last scout record']),
-    ('photo_micro', 'photon', 'a photon jumps to each beast', ['a spark jumps to each beast', 'a photon jumps to each knight']),
+    ('photo_micro', 'photon', 'a photon hits each beast', ['a spark hits each beast', 'a photon hits each knight']),
     ('photo_micro', 'photograph', 'photograph the knight up close', ['telegraph the knight up close', 'photograph the knight up high']),
-    ('photo_micro', 'microscope', 'a microscope in the camp tent', ['a microphone in the camp tent', 'a microscope in the camp tank']),
+    ('photo_micro', 'microscope', 'a microscope in the tent', ['a microphone in the tent', 'a microscope in the tank']),
     ('photo_micro', 'microphone', 'speak into the microphone', ['shout into the microphone', 'speak into the telephone']),
-    ('bio_geo', 'biology', 'study the biology of a swarm', ['study the geology of a swarm', 'study the biology of a storm']),
-    ('bio_geo', 'geography', 'the geography of the null zone', ['the geometry of the null zone', 'the geography of the next zone']),
+    ('bio_geo', 'biology', 'the biology of a swarm', ['the geology of a swarm', 'the biology of a storm']),
+    ('bio_geo', 'geography', 'geography of the null zone', ['geometry of the null zone', 'geography of the next zone']),
     ('bio_geo', 'bionic', 'a bionic arm of steel', ['a biometric arm of steel', 'a bionic arm of stone']),
     ('bio_geo', 'ecology', 'the ecology of the rift', ['the geology of the rift', 'the ecology of the reef']),
-    ('graph_meter', 'graph', 'graph the speed of each wave', ['check the speed of each wave', 'graph the speed of each beast']),
-    ('graph_meter', 'thermometer', 'a thermometer in the cold wind', ['a speedometer in the cold wind', 'a thermometer in the cold wave']),
+    ('graph_meter', 'graph', 'graph the wave speed', ['check the wave speed', 'graph the wave size']),
+    ('graph_meter', 'thermometer', 'a thermometer in the wind', ['a speedometer in the wind', 'a thermometer in the wave']),
     ('graph_meter', 'kilometer', 'one kilometer from the camp', ['one centimeter from the camp', 'one kilometer from the cliff']),
-    ('graph_meter', 'diameter', 'the diameter of the blast ring', ['the perimeter of the blast ring', 'the diameter of the blast zone']),
+    ('graph_meter', 'diameter', 'diameter of the blast ring', ['perimeter of the blast ring', 'diameter of the blast zone']),
 ]
 BAN = r'\bgun|\bfire\b|tower|shield|\bmech\b|missile|\bdrone\b|arrow|guard|\bhalf\b|laser|prism|phase|crystal|spire|mirror|field|armor|\barc\b|\bsmall|\bsix\b'
 
@@ -69,7 +69,7 @@ def orders():
         assert not re.search(BAN, t.lower()), (i, t)
         out.append(('w8b%02d' % i, t, k, o))
     for (lock, w, p, o) in PHRASES:
-        assert w in p.split() and len(p.split()) in (4, 5, 6) and '| %s |' % p in doc, p
+        assert w in p.split() and len(p.split()) in (3, 4, 5) and '| %s |' % p in doc, p
         assert lock_of.get(w) == lock, (p, 'the pool word is not in this lock')
         for x in o:
             a, b = p.split(), x.split()

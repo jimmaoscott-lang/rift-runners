@@ -6,7 +6,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Now: World 8 Level 2, Null Field
 
-- [ ] N1. Answer Claude's six questions at the end of the [Null Field brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md). "Yes to all" works.
+- [x] N1. (Done Dec 26) Answer Claude's six questions at the end of the [Null Field brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md). "Yes to all" works.
 - [ ] N2. Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L2-A), sync, and tell Claude.
 - [ ] N3. Any time before the World batch: the three pictures (W8-L2-B to D): Photon Spire, Null Swarm, Mirror Knight.
 
