@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 25, 2026 (thirty-sixth part, Opus): Rift Edge stage 6 passes; Build C is one prompt; S-455 and S-456 not synced
+
+Studio 25f4324, read only. [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Pass:** S-452, S-453, S-454, the same as the prewritten code. Moved to the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). No health change.
+- **Not there:** S-455 (looks) and S-456 (clips) are not on GitHub or the live site.
+- **Listening list:** only "dispute" is wrong. That is the old clip; S-456 already fixes it.
+- **Build C (S-457, Claude):** the Rift label moves off the first road, and Worlds 6, 7 and 8 get their own edge color. Code in `studio-code/S-457`.
+- **Tools:** `w8l1/s457_patch.py`, `w8l1/s457_look.py`; `w8l1_words_play.py` keeps the scout report closed in its tap part.
+- Not tested: S-455, S-456, audio by ear, a real mic, a Chromebook.
+
+**Start here next (Sonnet):** after S-455, S-456 and S-457 are synced, stage 7: check the three, then hand Mr. Scott stage 8 (play Normal and Expert, 10 words and 5 phrases on the mic).
+
+---
+
 ## Dec 25, 2026 (thirty-fifth part, Opus): Rift Edge Words batch passes; three sound pages rebuilt (W8-L1 stages 3 and 4)
 
 Studio 833e47f, read only. [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting: Rift Edge (World 8 Level 1), S-456 and S-452 to S-455.** S-447 to S-451 are built and tested (Test 201). Everything older is tested too; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
+**Waiting: Rift Edge (World 8 Level 1), S-455, S-456 and S-457.** S-447 to S-454 are built and tested (Tests 201 and 202). Everything older is tested too; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
 ---
 
@@ -24,22 +24,15 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## W8-L1 Rift Edge: the Words batch and the World batch (stage 2, Dec 25)
+## W8-L1 Rift Edge: what is left (Dec 25)
 
-The first World 8 level. Run one prompt at a time, in this order. The code was tested on Studio 02faa1d. The three pictures are already in the Studio.
+S-455 and S-456 are not on GitHub or on the live site (newest Studio commit: 25f4324, with S-452 to S-454). They may be built in AI Studio and not synced, or not built at all.
 
-**Words batch:** S-447 to S-451 are done.
-
-**Clip fix**
-1. **S-456** (dispute again, and the four clips left out). **Sync now.**
-
-**World batch** (can start as soon as S-449 is built; it does not wait for the clips)
-1. **S-452** (Photon Cannon, Rift Wraith, Void Hulk). No sync.
-2. **S-453** (map, waves and health). No sync.
-3. **S-454** (scout reports). **Sync now.**
-4. **S-455** (how the light, the wraith and the hulk look). **Sync now.**
-
-Then tell Claude for the test. Build C (fixes) is written after that.
+1. Ask AI Studio: **"Does docs/SESSION-LOG.md have an entry for S-455 and one for S-456? Do not change anything."**
+2. If both are there, sync now. If one is missing, run that prompt, then sync.
+   - **S-455** (how the light, the wraith and the hulk look). **Sync now.**
+   - **S-456** (dispute again, and the four clips left out). **Sync now.**
+3. **S-457** (Build C: the Rift label off the road, and the green edge). **Sync now.** Then tell Claude.
 
 ---
 
@@ -47,7 +40,7 @@ Then tell Claude for the test. Build C (fixes) is written after that.
 
 Status: ready
 Prewritten code: no (audio only)
-Goes with: Test 201, problems 1 and 2. Run it any time, before or after the World batch. **Sync now.** Uses voice credits.
+Goes with: Test 201, problems 1 and 2; Test 202, problem 1 (not on GitHub yet). Run it any time. **Sync now.** Uses voice credits.
 
 Why: The clip for "dispute" is six seconds of the voice talking about its instructions. Four clips failed the check in S-450 and S-451, partly because Claude's check was too strict. It is easier here.
 
@@ -87,118 +80,11 @@ Claude tests after: `clip_scan.py --hear` against 833e47f; exactly these five en
 
 ---
 
-## S-452: Photon Cannon, Rift Wraith and Void Hulk
-
-Status: ready
-Prewritten code: yes, [studio-code/S-452](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-452)
-Goes with: W8-L1 stage 5 (Build B, World). First in the batch. S-449 must be built. No sync.
-
-Why: The new tower and the two new creatures, the same in the game and in the Balance Lab.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-452: Photon Cannon, Rift Wraith and Void Hulk. Do only this task. S-449 must already be built.
-
-This is prewritten code: copy studio-code/S-452 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/balance/planned/plannedLevels.ts, src/game/sprites.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
-Do not copy S-452.patch.
-The three pictures are already in src/assets/images and the code points at them. Do not change them.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The Photon Cannon sends one slow, wide blast of light, on the ground and in the air. No coat, shell or sand takes anything off it. No limit on how many. Both of its specialties, Photon Burst and Photon Lance, are open from the start. (Mr. Scott and Claude, Dec 25, S-452)
-- The Rift Wraith follows the Sand Wraith rule: only light, true damage and Meteor hurt it until an Ion Beam hit makes it solid. Health 420. (Claude, Dec 25, S-452)
-- The Void Hulk has 1,500 health, walks very slowly and wears thick plates. A slow does half as much to it. (Claude, Dec 25, S-452)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-452: Photon Cannon, Rift Wraith and Void Hulk (studio-code/S-452)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play any older level for one wave: it works as before.
-3. Do not sync yet. Run S-453.
-
-Claude tests after: Studio equals studio-code/S-452; s452_454.test.mts after S-454; saved plans of the older levels 0 moved.
-
----
-
-## S-453: Rift Edge map, waves and health
-
-Status: ready
-Prewritten code: yes, [studio-code/S-453](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-453)
-Goes with: W8-L1 stage 5 (Build B, World). Run after S-452. No sync.
-
-Why: The traced map, its tower ground, seven waves, and the health the smart plans set.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-453: Rift Edge map, waves and health. Do only this task. S-452 must already be built.
-
-This is prewritten code: copy studio-code/S-453 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/buildGround.ts, src/game/CanvasBattleEngine.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-453.patch.
-Leave alone: every other file. The Rift Edge painting is already in src/assets/images; do not change it. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Rift Edge has two rifts and two roads that run side by side with a glowing crack between them. They meet only at the camp. No tower stands on the crack or over the open rift. (Mr. Scott and Claude, Dec 25, S-453)
-- Rift Edge health: Easy 0.12 with half the creatures, Normal 0.30, Hard 0.36, Expert 0.38 with 10% more creatures; 820 start crystals. The Chrono Tower does two fifths of its harm here. (Claude, Dec 25, smart plans on the traced map, S-453)
-- World 8 opens Arc Spear, Gamma Burst, Ion Storm and Ghost Round. Nothing is locked on Rift Edge. (Mr. Scott's reward rule, Dec 9; S-453)
-- On Rift Edge the Rift label sits to the right of the first road, and the Rift Anchor badge up and to the left of the lamp. (Claude, Dec 25, S-453)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-453: Rift Edge map, waves and health (studio-code/S-453)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Open Rift Edge: your own map, two purple rifts, and two pale roads with a violet crack between them.
-3. The label "The Rift" is to the right of the first road. "Rift Anchor 20/20" is up and to the left of the lamp.
-4. Try to place a tower on the crack: the game says no.
-5. Do not sync yet. Run S-454.
-
-Claude tests after: Studio equals studio-code/S-453; `built_vs_draft.mts` 0 different; `w8l1_world_play.py` parts a and b; both labels at 1366 x 650 and 1093 x 500.
-
----
-
-## S-454: Rift Edge scout reports
-
-Status: ready
-Prewritten code: yes, [studio-code/S-454](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-454)
-Goes with: W8-L1 stage 5 (Build B, World). Run after S-453. **Sync now.**
-
-Why: A scout report before Waves 2 to 7. In World 8 each question asks the student to work something out from the clues.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-454: Rift Edge scout reports. Do only this task. S-453 must already be built.
-
-This is prewritten code: copy studio-code/S-454 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/scoutReports.ts: use the .edits.txt file with the same name.
-Do not copy S-454.patch or s452_454.test.mts.
-Leave alone: every other file. Every older level's scout reports must stay as they are. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- World 8 scout reports ask inference questions: each report leaves one thing unsaid, and the student works it out from the clues. (Claude, Dec 25, S-454)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-454: Rift Edge scout reports (studio-code/S-454)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Rift Edge to Wave 2: a scout report opens and asks "The ground shakes with each step. What can you tell about the hulk? It is ...".
-3. **Sync now.** Then run S-455.
-
-Claude tests after: Studio equals studio-code/S-454; s452_454.test.mts 7 of 7; `w8l1_world_play.py` 40 of 40 at both sizes.
-
----
-
 ## S-455: Rift Edge looks
 
 Status: ready
 Prewritten code: no (look only)
-Goes with: W8-L1 stage 5. Run after S-454 is synced. **Sync now.**
+Goes with: W8-L1 stage 5; Test 202, problem 1 (not on GitHub yet). **Sync now.**
 
 Why: Claude's code draws a plain ball of light, a plain ring, and simple walks. The look is AI Studio's job.
 
@@ -227,6 +113,41 @@ Done when (Mr. Scott checks):
 5. **Sync now.** Then tell Claude for the test.
 
 Claude tests after: no number, target or timing changed (diff); flash measure on the blast and both falls; calm motion; drawing cost; the ring equals the blast; both labels where S-453 put them.
+
+---
+
+## S-457: Rift Edge Build C: the Rift label off the road, and the green edge
+
+Status: ready
+Prewritten code: yes, [studio-code/S-457](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-457)
+Goes with: W8-L1 stage 7 (Build C); Test 202, problems 2 and 3. Run after S-455 and S-456. **Sync now.**
+
+Why: The label "The Rift" sits on top of the creatures on the first road, so students cannot see them well. Worlds 6, 7 and 8 also show a strip of grass green above and below the map on a full screen.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-457: move the Rift label on Rift Edge, and give Worlds 6, 7 and 8 their own edge color. Do only this task.
+
+This is prewritten code: copy studio-code/S-457 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt.
+Leave alone: every other file, the Rift Anchor badge, the labels on every other level, the map paintings, every number, creature, tower, wave, sound and word. Everything S-455 changed must stay. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+In "Mr. Scott's decisions" in BUILD.md, find the line that starts "- On Rift Edge the Rift label sits to the right of the first road" and replace that whole line with this one, copied exactly:
+- On Rift Edge the Rift label sits on the bare rock to the left of the first rift, and the Rift Anchor badge up and to the left of the lamp. (Claude, Dec 25, S-457; replaces S-453)
+Then add this line:
+- Each world from World 2 on has its own dark edge color behind the map. Give a new world its own color, never World 1's green. (Claude, Dec 25, S-457)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-457: Rift label off the road, edge color for Worlds 6 to 8 (studio-code/S-457)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Rift Edge on a full screen: "The Rift" is on the rock to the left of the first rift, and no green shows above or below the map.
+3. Send Wave 1: no creature on the first road walks behind the label.
+4. **Sync now.** Then tell Claude.
+
+Claude tests after: Studio equals S-455's file plus studio-code/S-457; `s457_look.py`; `w8l1_world_play.py` a to c at both full sizes, a and v at the two short sizes.
 
 ---
 

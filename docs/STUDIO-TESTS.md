@@ -4,6 +4,64 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 202: Rift Edge stage 6, and Build C (Studio 25f4324, December 25); prompt S-457
+
+Rift Edge passes its stage 6 test for the map, waves, new tower and creatures (S-452 to S-454). Health does not change. **S-455 and S-456 are not on GitHub or on the live site, so they are not tested.** Build C is one small picture prompt, [S-457](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Limits: no audio by ear, no real mic, no Chromebook.
+
+**Ranked**
+
+1. **(Rank 2, sure) S-455 and S-456 did not arrive.** The newest Studio commit holds S-452 to S-454 only. There is no log entry for either one, and the word file is the same as before (1,257 clips). The "dispute" clip Mr. Scott marked wrong is the old six second take, and S-456 is its fix. No new prompt is needed for it. "tents" is now in a scout report, so until S-456 that word plays in the computer's own voice.
+2. **(Rank 3, sure, fixed by S-457) The label "The Rift" covers creatures on the first road.** It hides part of every creature there for 18.5% of the road, and a hulk's health bar on the second road for the same share. Claude chose that spot in S-453. Moved to the bare rock left of the rift: 0% on both roads in the short windows. On a full screen 6.5% of the first road is left, a hulk's shoulder as it leaves the rift; no health bar is covered.
+3. **(Rank 4, sure, fixed by S-457) Green strips above and below the map** on a full screen in Worlds 6, 7 and 8. They had no edge color of their own and used World 1's grass green.
+4. **(Rank 4, sure, no change) On a full screen the second rift is almost off the left edge.** Only its glow shows. With the browser bars showing it is in full view. Older levels with a rift at the very edge do the same (Siren Reef, Hangar Nine, Rune Hall). Showing more of the map would move the view on every level.
+5. **(Rank 4, sure, no change) At 1093 x 500 a hulk's health bar is behind the top bar** for its first steps out of the rift.
+6. **(Rank 4, known) A student who follows only the Intel cards wins Hard 2 of 8** (Easy 8, Normal 7). The same as stage 2 and the same shape as Keeper Throne.
+
+**Mr. Scott's listening list:** one wrong, "dispute". He did not mark "a complete wall", "commit" or the clips that start late, so Test 201 problems 3 to 6 are closed.
+
+**The code**
+
+| Check | Result |
+|---|---|
+| Lint, build | pass; the live site serves this build |
+| S-452 to S-454 against studio-code | the same in all 10 code files, byte for byte |
+| BUILD.md lines (8) and session log entries (3) | in |
+| `s452_454.test.mts` | 7 of 7 |
+| `s447_449.test.mts` with clips | 11 of 12; the miss is the clips S-456 records |
+| Older levels, saved plans on 833e47f and this build | 36 levels, 1,164 battles, 0 different; level data the same |
+
+**Played in the browser**
+
+| Check | 1366 x 768 | 1093 x 614 | 1366 x 650 | 1093 x 500 |
+|---|---|---|---|---|
+| Map, placement, waves (a) | 19 of 19 | 19 of 19 | 19 of 19 | 19 of 19 |
+| Photon Cannon, Rift Wraith, Void Hulk (b) | 15 of 15 | 15 of 15 | not run | not run |
+| Scout report and Intel cards (c) | 6 of 6 | 6 of 6 | not run | not run |
+| Phrase cards by tap | 11 of 11 | 11 of 11 | not run | not run |
+| Phrase cards by mic (a stand-in answers) | not run | 8 of 8 | not run | not run |
+| Rule cards, tiles, battle order | not run | 26 of 26 | not run | not run |
+
+The tap script stopped at first: a scout report now opens before Wave 2 and holds the Forge, as designed. The script is fixed; the game was right.
+
+**Balance on the built level** (every number matches stage 2)
+
+| Check | Result |
+|---|---|
+| Smart plans, Expert, 95% reader, 40 rolls | A 39, C (no Photon Cannon) 36, E (no Ion Beam) 38 |
+| Plans A, C and E, Easy to Hard, 8 rolls | 8 of 8 each |
+| Careless plan B | Easy 8 of 8 (Anchor 14); Normal and Hard 0 of 8, Expert 0 of 40 |
+| Ground-hold check, 30 walls | passes |
+| Test Plans | one alarm, "Photon Cannon on Hard", answered by plan C as before |
+| Robot, floor alarm only | Normal 69% (4 seeds), Hard 39% (8 seeds, two of them low), a hair under its 40 to 50 band |
+
+**S-457 on a scratch copy:** the edit file gives exactly the tested file; lint and build pass; part a 19 of 19 at 1366 x 768 and 1093 x 500, part c 6 of 6 at 1093 x 614.
+
+**Still to test after the sync:** S-455 (flash measure, calm motion, drawing cost, the ring against the blast) and S-456 (`clip_scan.py`).
+
+**New tool:** `tools/studio-tests/w8l1/s457_look.py`.
+
+---
+
 ## Test 201: the Rift Edge Words batch, S-447 to S-451 (Studio 833e47f, December 25); W8-L1 stages 3 and 4
 
 The code passes with nothing to fix. The sounds need one small prompt, **S-456**: one new clip is badly wrong and four are missing. Limits: no audio by ear, no real mic, no Chromebook.

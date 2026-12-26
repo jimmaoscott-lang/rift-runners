@@ -1,0 +1,57 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (2 edits)
+Written and tested by Claude on Studio commit 25f4324. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 8827; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? '#0b252b'
+        : this.level.worldId === 'w5'
+        ? '#1f1614'
+        : '#1b3a22';
+    ctx.fillRect(0, 0, this.viewW, this.viewH);
+
+----- REPLACE it with this exact text -----
+        ? '#0b252b'
+        : this.level.worldId === 'w5'
+        ? '#1f1614'
+        : this.level.worldId === 'w6'
+        ? '#141c2b'
+        : this.level.worldId === 'w7'
+        ? '#1a1512'
+        : this.level.worldId === 'w8'
+        ? '#1c0a26'
+        : '#1b3a22';
+    ctx.fillRect(0, 0, this.viewW, this.viewH);
+
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 17043; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const riftBesideGate = this.level.id === 'w6-l5';
+    // S-438: on Keeper Throne it sits on the wall to the right of the door, clear of the steps, the road and the boss's name bar.
+    const riftOnWall = this.level.id === 'w7-l5';
+    // S-453: on Rift Edge it sits to the right of the road that leaves the first rift.
+    const riftRightOfRoad = this.level.id === 'w8-l1';
+    this.drawWorldPill(
+      ctx,
+      riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : riftRightOfRoad ? this.riftPos.x + 206 : this.riftPos.x + 28,
+      riftBesideGate ? this.riftPos.y + 20 : riftOnWall ? this.riftPos.y + 42 : riftRightOfRoad ? riftLabelY + 20 : riftLabelY,
+      riftLabel,
+      '#d946ef',
+      '#fdf4ff'
+----- REPLACE it with this exact text -----
+    const riftBesideGate = this.level.id === 'w6-l5';
+    // S-438: on Keeper Throne it sits on the wall to the right of the door, clear of the steps, the road and the boss's name bar.
+    const riftOnWall = this.level.id === 'w7-l5';
+    // S-457: on Rift Edge it sits on the bare rock to the left of the first rift, above the second road, so it covers no creature.
+    const riftOnRock = this.level.id === 'w8-l1';
+    this.drawWorldPill(
+      ctx,
+      riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : riftOnRock ? this.riftPos.x - 189 : this.riftPos.x + 28,
+      riftBesideGate ? this.riftPos.y + 20 : riftOnWall ? this.riftPos.y + 42 : riftOnRock ? riftLabelY - 19 : riftLabelY,
+      riftLabel,
+      '#d946ef',
+      '#fdf4ff'
+----- END EDIT -----

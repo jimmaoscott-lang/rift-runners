@@ -107,6 +107,10 @@ Everything is written and tested on a scratch copy of Studio 02faa1d. The Studio
 - Headless Chrome at 1366 x 768 and 1093 x 614: words 45 of 45, world 40 of 40. Both map labels are clear at all four window sizes. Saved plans for the two levels before this one: 0 moved.
 - **Not tested:** audio (the clips are not recorded), a real mic, a Chromebook.
 
+## 1d. Stage 6 (Dec 25, Claude, Opus)
+
+The built level passes ([Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Every balance number matches section 1c. The label "The Rift" moves to the left of the first rift (S-457).
+
 ## 2. How the waves come in
 
 Most groups take turns: one creature on the outside road, the next on the inside road. A single big creature takes one road, and the two roads take turns at that too. Both rifts are open from Wave 1.

@@ -23,6 +23,115 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 <!-- Moved December 25, 2026 (Test 201): S-447 to S-451, the Rift Edge Words batch. -->
 
+<!-- Moved December 25, 2026 (Test 202): S-452 to S-454, the Rift Edge World batch code. -->
+
+## S-452: Photon Cannon, Rift Wraith and Void Hulk
+
+Status: tested (Studio 25f4324, Dec 25, Test 202)
+Prewritten code: yes, [studio-code/S-452](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-452)
+Goes with: W8-L1 stage 5 (Build B, World). First in the batch. S-449 must be built. No sync.
+
+Why: The new tower and the two new creatures, the same in the game and in the Balance Lab.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-452: Photon Cannon, Rift Wraith and Void Hulk. Do only this task. S-449 must already be built.
+
+This is prewritten code: copy studio-code/S-452 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/balance/planned/plannedLevels.ts, src/game/sprites.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
+Do not copy S-452.patch.
+The three pictures are already in src/assets/images and the code points at them. Do not change them.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Photon Cannon sends one slow, wide blast of light, on the ground and in the air. No coat, shell or sand takes anything off it. No limit on how many. Both of its specialties, Photon Burst and Photon Lance, are open from the start. (Mr. Scott and Claude, Dec 25, S-452)
+- The Rift Wraith follows the Sand Wraith rule: only light, true damage and Meteor hurt it until an Ion Beam hit makes it solid. Health 420. (Claude, Dec 25, S-452)
+- The Void Hulk has 1,500 health, walks very slowly and wears thick plates. A slow does half as much to it. (Claude, Dec 25, S-452)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-452: Photon Cannon, Rift Wraith and Void Hulk (studio-code/S-452)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play any older level for one wave: it works as before.
+3. Do not sync yet. Run S-453.
+
+Claude tests after: Studio equals studio-code/S-452; s452_454.test.mts after S-454; saved plans of the older levels 0 moved.
+
+---
+
+## S-453: Rift Edge map, waves and health
+
+Status: tested (Studio 25f4324, Dec 25, Test 202)
+Prewritten code: yes, [studio-code/S-453](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-453)
+Goes with: W8-L1 stage 5 (Build B, World). Run after S-452. No sync.
+
+Why: The traced map, its tower ground, seven waves, and the health the smart plans set.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-453: Rift Edge map, waves and health. Do only this task. S-452 must already be built.
+
+This is prewritten code: copy studio-code/S-453 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/buildGround.ts, src/game/CanvasBattleEngine.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-453.patch.
+Leave alone: every other file. The Rift Edge painting is already in src/assets/images; do not change it. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Rift Edge has two rifts and two roads that run side by side with a glowing crack between them. They meet only at the camp. No tower stands on the crack or over the open rift. (Mr. Scott and Claude, Dec 25, S-453)
+- Rift Edge health: Easy 0.12 with half the creatures, Normal 0.30, Hard 0.36, Expert 0.38 with 10% more creatures; 820 start crystals. The Chrono Tower does two fifths of its harm here. (Claude, Dec 25, smart plans on the traced map, S-453)
+- World 8 opens Arc Spear, Gamma Burst, Ion Storm and Ghost Round. Nothing is locked on Rift Edge. (Mr. Scott's reward rule, Dec 9; S-453)
+- On Rift Edge the Rift label sits to the right of the first road, and the Rift Anchor badge up and to the left of the lamp. (Claude, Dec 25, S-453)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-453: Rift Edge map, waves and health (studio-code/S-453)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Rift Edge: your own map, two purple rifts, and two pale roads with a violet crack between them.
+3. The label "The Rift" is to the right of the first road. "Rift Anchor 20/20" is up and to the left of the lamp.
+4. Try to place a tower on the crack: the game says no.
+5. Do not sync yet. Run S-454.
+
+Claude tests after: Studio equals studio-code/S-453; `built_vs_draft.mts` 0 different; `w8l1_world_play.py` parts a and b; both labels at 1366 x 650 and 1093 x 500.
+
+---
+
+## S-454: Rift Edge scout reports
+
+Status: tested (Studio 25f4324, Dec 25, Test 202)
+Prewritten code: yes, [studio-code/S-454](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-454)
+Goes with: W8-L1 stage 5 (Build B, World). Run after S-453. **Sync now.**
+
+Why: A scout report before Waves 2 to 7. In World 8 each question asks the student to work something out from the clues.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-454: Rift Edge scout reports. Do only this task. S-453 must already be built.
+
+This is prewritten code: copy studio-code/S-454 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/scoutReports.ts: use the .edits.txt file with the same name.
+Do not copy S-454.patch or s452_454.test.mts.
+Leave alone: every other file. Every older level's scout reports must stay as they are. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 8 scout reports ask inference questions: each report leaves one thing unsaid, and the student works it out from the clues. (Claude, Dec 25, S-454)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-454: Rift Edge scout reports (studio-code/S-454)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Rift Edge to Wave 2: a scout report opens and asks "The ground shakes with each step. What can you tell about the hulk? It is ...".
+3. **Sync now.** Then run S-455.
+
+Claude tests after: Studio equals studio-code/S-454; s452_454.test.mts 7 of 7; `w8l1_world_play.py` 40 of 40 at both sizes.
+
+---
+
 ## S-447: Latin prefix words: tiles, rule cards and the mic
 
 Status: tested (Studio 833e47f, Dec 25, Test 201)
