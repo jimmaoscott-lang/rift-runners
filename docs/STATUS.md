@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 26, 2026. Newest Studio commit: 0aa880a (Dec 26: everything through S-458). S-459 and S-460 are not run yet. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 26, 2026. Newest Studio commit: 0aa880a (Dec 26: everything through S-458). S-459, S-460 and S-461 are not run yet. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
@@ -8,6 +8,7 @@ Updated December 26, 2026. Newest Studio commit: 0aa880a (Dec 26: everything thr
 - Built: 36 of 41 levels. Worlds 1 to 7 are closed. Five are left, all in World 8. The first, Rift Edge, is in the game with its words, its own map, the Photon Cannon and two new creatures.
 
 ## Latest news
+- Dec 26 (later): Mr. Scott won Rift Edge on Expert with the Anchor at 2 of 20 and called it tough and about right. **Expert 0.38 is locked.** He may have read during the wave on his Hard win, which gave him extra crystals; Hard 0.40 still stands on the Lab's numbers, and he tries it first on his dials (Hard, Creature health 111%). New prompt S-461 puts the Loadout window in groups (Light, Blast, Zap, Shots, Slow, Acid, On the road, See hidden).
 - Dec 26, [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Mr. Scott won Rift Edge on Hard with a full Anchor and said the levels are drifting easy. He is right about Hard: a good build wins Hard with room to spare on every level of Worlds 5 to 8, and the room grew from World 5 (1.5 times) to World 7 (1.8 times). **Rift Edge Hard goes from 0.36 to 0.40 (S-459).** Expert has not drifted. A second find: the Lab paid its reader more for a Mega Forge than the game does (231 against 115 in World 8), so its Expert numbers were too kind; S-460 fixes the Lab. With the game's pay a 95% reader wins Rift Edge Expert 27 times in 40 with the best plan, and a reader who never misses 37. No Expert number changes until Mr. Scott plays it. S-458 passes.
 - Dec 25, [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Rift Edge passes stage 7. S-456 (four of five clips) and S-457 are in and live. One sound tile, "ma" in submarine, is left for a small prompt, S-458. **Rift Edge is ready to play.**
 - Dec 25, [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): Rift Edge passes its stage 6 test. Health stays 0.12 / 0.30 / 0.36 / 0.38. The looks (S-455) pass too ([Test 203](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-456 (five clips) is not run yet, so "dispute" is still the old clip. Mr. Scott marked no other clip wrong. Build C is one small prompt, S-457: the Rift label off the road, and no green edge in Worlds 6 to 8.
@@ -21,6 +22,6 @@ Updated December 26, 2026. Newest Studio commit: 0aa880a (Dec 26: everything thr
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott:** run S-459, then S-460, and sync: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Play Rift Edge on Normal and Expert, with 10 words and 5 phrases on the mic. Tell Claude how Expert felt, and whether he presses the Playtest button while a wave is running. Answer one question: may Claude raise Hard on the eight levels of Worlds 6 and 7 where it has the most room?
+- **Mr. Scott:** try Hard at 111% on the dials, then run S-459, S-460 and S-461 and sync (dial back to 100%): [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Play Rift Edge on Normal, and read 10 words and 5 phrases on the mic. Answer one question: may Claude raise Hard on the eight levels of Worlds 6 and 7 where it has the most room?
 - **Claude (Opus):** test S-459 and S-460, save new golden plans for Worlds 4 to 8, close Rift Edge (stage 9), then the World 8 Level 2 brief with the Hard headroom rule.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

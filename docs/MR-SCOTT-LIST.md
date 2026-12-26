@@ -16,10 +16,11 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R5a, R5b. (Done Dec 25, both synced, [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-456 and S-457.
 - [ ] R5d. On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), listen to four clips: dispute, insult, tents, transblap.
 - [x] R5e. (Done Dec 26, passes, [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-458, the "ma" sound in submarine. Tap the "ma" tile once in the game to hear it.
-- [ ] R5f. **Do this next.** Run S-459, then S-460, then **sync**. S-459 makes Rift Edge Hard harder (you won it with a full Anchor). S-460 fixes a money mistake in the Balance Lab; nothing in the game changes. Prompts: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+- [ ] R5f. **Do this next.** Try the new Hard before it goes in: Settings, Builder dials, Hard row, Creature health 111. Play Rift Edge on Hard and do not read while creatures are on the road. Tell Claude if it is still too easy.
+- [ ] R5g. Run S-459, S-460 and S-461, then **sync**. Then set the Hard dial back to 100. S-459 makes Rift Edge Hard harder. S-460 fixes a money mistake in the Balance Lab; nothing in the game changes. S-461 puts the Loadout window in groups. Prompts: [docs/STUDIO-PROMPTS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
 - [ ] R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
-- [ ] R7. Play Rift Edge on Normal and Expert. With a headset, read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong, and how Expert felt.
-- [ ] R8. Two answers for Claude ([Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): (a) Do you press the Playtest button while a wave is running? (b) May Claude raise Hard on eight levels in Worlds 6 and 7, where a good build has the most room to spare?
+- [ ] R7. Play Rift Edge on Normal (Expert is done: Dec 26, Anchor 2 of 20, about right). With a headset, read 10 words and 5 phrases aloud on the mic. The words are also on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html). So far only robot voices have tried them. Tell Claude what is wrong.
+- [ ] R8. One answer for Claude ([Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): may Claude raise Hard on eight levels in Worlds 6 and 7, where a good build has the most room to spare?
 
 ## Done: World 7 Level 5, Keeper Throne (the boss)
 

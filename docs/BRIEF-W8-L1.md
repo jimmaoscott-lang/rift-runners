@@ -113,7 +113,7 @@ The built level passes ([Test 202](https://github.com/jimmaoscott-lang/rift-runn
 
 ## 1e. Hard after Mr. Scott's play (Dec 26, Claude, Opus)
 
-Mr. Scott won Hard with the Anchor at 20 of 20. **Hard is 0.40 (S-459), was 0.36.** Robot 38.2% on four seeds; plans A, C, E win 40, 39, 39 of 40; Rule 3 holds (Ion Beam 12.2 under). The Lab's Mega Forge pay was too high (S-460): with the game's pay a 95% reader wins Expert 0.38 27, 9 and 25 times in 40 with plans A, C and E, and a reader who never misses 37, 30 and 39. Expert stays at 0.38 until he plays it. Full story: [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+Mr. Scott won Hard with the Anchor at 20 of 20. **Hard is 0.40 (S-459), was 0.36.** Robot 38.2% on four seeds; plans A, C, E win 40, 39, 39 of 40; Rule 3 holds (Ion Beam 12.2 under). The Lab's Mega Forge pay was too high (S-460): with the game's pay a 95% reader wins Expert 0.38 27, 9 and 25 times in 40 with plans A, C and E, and a reader who never misses 37, 30 and 39. Mr. Scott then won Expert with the Anchor at 2 of 20 and called it tough and about right, so Expert 0.38 is locked. Full story: [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
 
 ## 2. How the waves come in
 

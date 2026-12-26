@@ -29,6 +29,8 @@ Mr. Scott won Rift Edge on Hard with the Anchor at 20 of 20 and said the levels 
 | Best six-tower build, reader who never misses | 40, 20.0 | 40, 19.6 | 40, 16.1 |
 | Robot's winning plans, four seeds (Lab pay) | 46.8% | 38.2% | 29.5% |
 
+**Later the same day (Mr. Scott).** He won Rift Edge on **Expert with the Anchor at 2 of 20**: "that was tough so it is pretty good I think." **Expert 0.38 is played and locked.** His build in the picture: Stone Golem and Gravity Snare on the first road with Spike Pits and Poison Fog, four Ion Beams, a Prism Tower, a Radar Tower, a Chrono Tower. It matches the Lab with the game's pay (a reader who never misses wins, with little to spare). He also said he may have read during the wave on his Hard win, so that win had more crystals than a student would have (problem 5) and overstates how easy Hard is. The case for Hard 0.40 rests on the Lab rows above, which use no reading during a wave, so S-459 stands. He tries it first on his dials: Hard, Creature health 111%, with no reading while creatures are on the road. He asked for the Loadout window in groups: prompt S-461.
+
 **S-458:** passes. words2 has 1,261 clips (1,260 before), the one new clip is syl:ma at 0.49 seconds, no other clip moved, no code changed, lint and build pass. Moved to the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). Not heard by ear.
 
 **Not done:** the Hard numbers of the eight levels in Worlds 6 and 7 with headroom over 1.55 are unchanged. That is a question for Mr. Scott (closed levels). Tools: `tools/difficulty/headroom/`, `tools/studio-tests/s460/`, `tools/power-plan/step9w8l1/` (README, Dec 26).

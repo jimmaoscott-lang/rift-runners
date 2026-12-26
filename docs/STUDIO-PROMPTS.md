@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting: S-459 and S-460 (Dec 26).** S-447 to S-458 are built and tested (Tests 201 to 205). Everything older is tested too; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
+**Waiting: S-459, S-460 and S-461 (Dec 26).** S-447 to S-458 are built and tested (Tests 201 to 205). Everything older is tested too; the finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
 ---
 
@@ -24,9 +24,9 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## Rift Edge Hard and the Lab's Mega Forge pay (Dec 26, Test 205)
+## Rift Edge Hard, the Lab's Mega Forge pay, and the Loadout in groups (Dec 26, Test 205)
 
-Two small prompts, in order: **S-459**, then **S-460**. One sync after S-460. Neither adds art or audio.
+Three small prompts, in order: **S-459**, **S-460**, **S-461**. One sync after S-461. None adds art or audio. Before S-459, Mr. Scott can try its number on his dials: Hard, Creature health 111%, then back to 100% once S-459 is in.
 
 ---
 
@@ -71,7 +71,7 @@ Claude tests after: the diff is that one line, the comment and the BUILD.md line
 
 Status: ready
 Prewritten code: yes, [studio-code/S-460](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-460/README.md)
-Goes with: [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Run after S-459. **Sync after this one.**
+Goes with: [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Run after S-459.
 
 Why: The game gives 115 crystals for a Mega Forge in every world. The Balance Lab gave its reader more in Worlds 4 to 8 (231 in World 8), so the Lab thought Expert was easier than it is. This changes the Lab only. Nothing a student sees or earns changes.
 
@@ -97,9 +97,48 @@ Must keep working: the Balance Lab screen (Builder Mode) opens and runs a level;
 Done when (Mr. Scott checks):
 1. Lint and build pass.
 2. AI Studio says it changed two code files, both in src/balance/.
-3. **Sync now.**
 
 Claude tests after: the two files equal the tested ones (`apply_edits_check.py`); `tools/studio-tests/s460/s460.test.mts` passes 5 of 5; new golden plans saved for Worlds 4 to 8.
+
+---
+
+## S-461: The Loadout window in groups (Light, Blast, Zap and so on)
+
+Status: ready
+Prewritten code: yes for the group list, [studio-code/S-461](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-461/README.md); the look is AI Studio's
+Goes with: Mr. Scott's ask, Dec 26. Run after S-460. **Sync after this one.**
+
+Why: The Loadout window lists up to 28 defenders in one long run. Groups by what a defender does let a student find "something with light" fast.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-461: in the Loadout window, show the defenders in named groups. Do only this task.
+
+Prewritten code is in the repo jimmaoscott-lang/rift-runners, folder studio-code/S-461/. Read its README.md first. Copy loadoutGroups.ts exactly to src/data/loadoutGroups.ts: do not retype, reorder, rename or improve it. Which defender is in which group, and the group names, are Claude's.
+
+Files to change: src/data/loadoutGroups.ts (new), src/App.tsx (the Loadout window only: the block that starts with "{loadoutOpen && otherDefenders.length > 0 && ("), BUILD.md, docs/SESSION-LOG.md.
+Leave alone: the bottom bar and its 6 most recent defenders, handleSelectFromLoadout and what a tap does, every cost and number, src/data/level1.ts, src/game/, src/balance/, all words, clips and speech code.
+
+1. In the Loadout window, replace the one grid of otherDefenders with one section for each entry of groupLoadout(otherDefenders), in the order it returns them.
+2. Each section has a heading with the group's name in large bold text (at least 16 px, Lexend, high contrast) and its hint beside or under it in small text. When settings.spanishCaptions is on, show nameEs and hintEs under them in the cyan caption style the window already uses.
+3. Under each heading, show that group's defenders with the same cards as now (picture, name, Select, cost, "Open ground" or "On trail", Total, description, Spanish line), in the same two-column grid. Do not change a card.
+4. The look is yours: give each heading a thin line or a little space so the groups are easy to tell apart, in the window's own colors. No new art, no icons that need new files, no flashing or motion.
+5. The window must still scroll inside itself and never push off the screen at 1366 x 768, 1093 x 614, 1366 x 650 and 1093 x 500. Keep the top line, the X button, the bottom note and the Close button.
+6. In BUILD.md, under "Mr. Scott's decisions", add this line:
+- The Loadout window shows its defenders in groups by what they do: Light, Blast, Zap, Shots, Slow, Acid, On the road, See hidden. The groups and their members live in src/data/loadoutGroups.ts; a new defender is added to a group there by Claude. (Mr. Scott, Dec 26, S-461)
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-461: the Loadout window in groups".
+
+Must keep working: tapping a defender in the Loadout picks it, closes the window and puts it on the bottom bar; Escape and the X close the window; the count in "Loadout (N Ready)"; Spanish supports; save data; student screens show no developer tools.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On Rift Edge, open Loadout: headings Light, Blast, Zap, Shots, Slow, Acid, On the road, See hidden (a group whose defenders are all on your bottom bar does not show).
+3. Tap a defender in any group: the window closes and it is on the bottom bar, ready to place.
+4. **Sync now.**
+
+Claude tests after: `tools/studio-tests/s461/s461.test.mts` 9 of 9; the window at the four screen sizes on Rift Edge and on a World 1 level (few defenders); a tap still selects; the file equals the prewritten one.
 
 ---
 

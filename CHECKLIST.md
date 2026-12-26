@@ -184,11 +184,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 25, [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L1 stage 7, test S-456 and S-457
   - [x] (Done Dec 26, Studio 0aa880a, [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-458, the "ma" sound tile, then sync
   - [x] (Done Dec 26, [Test 205](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude (Opus): Mr. Scott's Hard win with a full Anchor: Hard checked for drift across Worlds 5 to 8 (the headroom measure), Rift Edge Hard 0.40, the Lab's Mega Forge pay found
-  - [ ] Mr. Scott: S-459 (Rift Edge Hard 0.40), then S-460 (the Lab's Mega Forge pay), then sync
+  - [x] (Done Dec 26: Anchor 2 of 20, "tough, pretty good"; Expert 0.38 locked) Mr. Scott: Rift Edge on Expert
+  - [ ] Mr. Scott: try Hard at Creature health 111% on the dials (no reading during a wave), then S-459 (Rift Edge Hard 0.40), S-460 (the Lab's Mega Forge pay), S-461 (the Loadout in groups), then sync; dial back to 100%
+  - [ ] Claude: test S-461 at the four screen sizes
   - [ ] Claude: test S-459 and S-460; save new golden plans for Worlds 4 to 8 (robot v3.3)
   - [ ] Mr. Scott decides: raise Hard on the eight levels of Worlds 6 and 7 with headroom over 1.55 (Hangar Nine, Cloud Deck, Storm Gantry, Vault Gate, Rune Hall, Gilded Crypt, Shifting Sands, Keeper Throne) to World 5's level? If yes, Claude (Opus) sets the numbers in one prompt
   - [ ] Claude: after S-460, judge every World 5 to 8 Expert again with the game's pay; change a number only where Mr. Scott's own play disagrees with it
-  - [ ] Mr. Scott: W8-L1 stage 8, play Normal and Expert
+  - [ ] Mr. Scott: W8-L1 stage 8, play Normal (Expert done Dec 26)
   - [ ] Mr. Scott: read 10 Rift Edge words and 5 phrases aloud on the mic (the Latin prefix mic rule and the phrase cards have only heard robot voices)
   - [x] (Done Dec 25, Studio 02faa1d) Mr. Scott: the three W8-L1 sprites ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-B to D), any time before the World batch
   - [x] Mr. Scott: the three W7-L5 sprites (art list W7-L5-B to D) (Dec 25, Studio a627dd6)
