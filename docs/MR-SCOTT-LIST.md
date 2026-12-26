@@ -1,14 +1,18 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio 19af795).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio 9656c90).
 
-**Where the game is:** 36 of 41 levels are built. Rift Edge is closed. 5 levels are left, all in World 8. The next one, Null Field, has its brief and its traced map. Claude writes its code next.
+**Where the game is:** 36 of 41 levels are built. Rift Edge is closed. 5 levels are left, all in World 8. The next one, Null Field, is written and tested. It is ready for you to build in three batches.
 
 ## Now: World 8 Level 2, Null Field
 
 - [x] N1. (Done Dec 26) Answer Claude's six questions at the end of the [Null Field brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md). "Yes to all" works.
 - [x] N2. (Done Dec 26; traced, no redo needed, [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-map-traced.jpg)) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L2-A), sync, and tell Claude.
-- [ ] N3. Any time before the World batch: the three pictures (W8-L2-B to D): Photon Spire, Null Swarm, Mirror Knight.
+- [x] N3. (Done Dec 26, all three match the art list) The three pictures: Photon Spire, Null Swarm, Mirror Knight.
+- [ ] N4. **The Words batch** on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), in order: S-465, S-466, S-467 (sync), S-468 (sync). S-467 and S-468 use voice credits. Then come back to Claude.
+- [ ] N5. Listen to the new clips on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), after Claude says it is ready.
+- [ ] N6. **The World batch,** in order: S-469, S-470, S-471 (sync), S-472 (sync). Then come back to Claude for the test.
+- [ ] N7. S-473, the "Start fresh on this device" button, with the last batch. It erases all the game's saves on that computer, so press it only when you are ready to start over.
 
 ## Done: World 8 Level 1, Rift Edge (closed Dec 26)
 

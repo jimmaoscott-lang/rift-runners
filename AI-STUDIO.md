@@ -255,7 +255,9 @@ Settled. Do not change them unless Mr. Scott says so.
 - Rift Edge Hard 0.40 is played and locked (Mr. Scott, Dec 26: won on his dials with the Anchor at 1 of 20, "perfect"). S-459 puts the number in.
 - Rift Edge Expert 0.38 is played and locked (Mr. Scott, Dec 26: won with the Anchor at 2 of 20, tough and about right).
 - The Loadout window shows its defenders in groups by what they do: Light, Blast, Zap, Shots, Slow, Acid, On the road, See hidden (Mr. Scott, Dec 26, S-461). The groups live in src/data/loadoutGroups.ts; Claude adds a new defender to a group.
-- S-456 to S-464 are built and tested (Dec 26). Do not run them again. Nothing is waiting; the next batch is the World 8 Level 2 Words batch.
+- Null Field (World 8 Level 2) is ready to build in three batches (Claude, Dec 26). Words: S-465 to S-468. World: S-469 to S-472. Fixes: S-473 and whatever Claude's test finds. Run them in number order, only when Mr. Scott says so. All its words, orders, phrases, reports, waves and health come from studio-code; never write your own.
+- A sound tile of a Greek word part plays its clear form (bio is BY-oh) and the whole word plays as it is said (Claude, Dec 26, S-465).
+- S-456 to S-464 are built and tested (Dec 26). Do not run them again.
 - Phrase reads (Claude, Dec 26, S-463): a phrase card borrows the Forge's mic and never opens its own; nothing said after the press is thrown away; the read sends itself after 4 seconds of sound softer than 0.3 of the reader's own loudness; only a mic that never opened ends a read as "no-mic".
 - Word sounds (Claude, Dec 26, S-464): a clip download that fails is tried twice more; if all three fail the browser's voice says the word; a word is never skipped in silence.
 - Rift Edge (World 8 Level 1) is closed (Dec 26). Health 0.12 / 0.30 / 0.40 / 0.38. Do not change its words, waves or health.

@@ -4,6 +4,23 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 26, 2026 (fourth session, Opus): Null Field stage 2, the code and nine prompts
+
+Studio 9656c90, read only. [Test 210](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [brief section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md).
+
+- **Written and tested:** S-465 (Greek word parts), S-466 (words, orders, phrases), S-469 (tower and creatures), S-470 (map, waves, health), S-471 (scout reports), S-473 (Start fresh button). Prompts only: S-467 and S-468 (180 clips, 8 rule lines), S-472 (looks).
+- **Checker:** a `ch_k` key in `tools/phonics.py`; technology and biochemist joined the pool.
+- **Decided (Claude):** the mic rule for Greek words; the second card order; report placement on Waves 2, 4 and 6; a road trap on the crossing belongs to the second pass; one "No effect" mark for a pack ([DESIGN section 39](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md)).
+- **Corrected:** Photon Arc's jump is 3.4 (the brief said 4.5; every Lab run used 3.4).
+- **Rift Scan:** the World 8 group and the fourth story are written ([RIFT-SCAN](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)). No prompt yet: groups 13 to 15 and the unpracticed words come first.
+- **Robot voices:** 2,744 word readings and 128 phrase readings, about $1.60.
+- Tools: `tools/studio-tests/w8l2/` and `tools/robot-voice-test/w8l2/`, each with a README.
+- **Not done:** golden plans for Worlds 4 to 7 (robot v3.3). Not tested: audio by ear, a real mic, a Chromebook.
+
+**Start here next (Sonnet):** W8-L2 stage 4, after Mr. Scott syncs S-468.
+
+---
+
 ## Dec 26, 2026 (third session, Opus): Null Field stage 1b, the traced map and Hard
 
 Studio 19af795, read only (art only; lint and build pass). [Test 209](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [brief section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md).

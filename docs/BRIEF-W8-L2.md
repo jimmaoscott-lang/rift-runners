@@ -77,6 +77,22 @@ Mr. Scott painted the map and synced it (Studio 19af795, art only: one picture, 
 - **Final waves and health:** `tools/power-plan/step9w8l2/waves_traced.json`. Raw output: `results/traced/`.
 - **Not done:** the Test Plans alarms list (stage 6). Nothing was played in a browser: the picture is not wired into a level. How a road trap at the crossing counts creatures on both passes is a stage 2 check. The tower ground was checked by eye; stage 2 runs `spot_check.py` and `engine_grid.py`. The Arc Lance, Drone Bay and Shock Trap still waste shots on the Null Swarm; every number here was run that way.
 
+## 1c. Stage 2: the code and the prompts (Dec 26, Claude, Opus)
+
+Built and tested on a scratch copy of Studio 9656c90. Prompts S-465 to S-473 are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); every check is in [Test 210](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Health did not change.** The built level gives the same answer as the level the health was set on in 64 of 64 battles.
+- **ch says k:** the checker has the key. technology and biochemist are in the pool, and the card ships (a card only, never a lock).
+- **A road trap at the crossing** hurts creatures on both passes (twice the harm of a trap on the flat road). The game refused most of the crossing, because the first pass is too close to the rift for traps. S-470 gives such a trap to the second pass. No other level changes.
+- **The road at the crossing** is part of the painting and reads clean. The game draws nothing over it.
+- **Easy's own wave list** works as built.
+- **Photon Arc's jump is 3.4.** The table in section 3 said 4.5, but every Lab run used 3.4 (the Lab's own default), so 3.4 is what the health was set on.
+- **Scout reports open only before Waves 2, 4 and 6** on a level with seven waves; battle orders open before Waves 3, 5 and 7. The two weakness reports a student needs most (darts and the knight, beams and the knight) and the chain report sit on 2, 4 and 6. The same is true on Rift Edge and older levels: their reports for Waves 3, 5 and 7 never open.
+- **The Arc Lance, Drone Bay and Shock Trap still aim at a Null Swarm** and waste the shot, as in every run. Left alone.
+- **One "No effect" mark for a pack** every 1.6 seconds, so a swarm does not fill the screen with marks.
+- **Tower ground:** 0 of 42 Lab spots refused. The game and the ground map differ on 2 points of the grid, both a rounding at the road's edge.
+- **The mic** on robot voices: 304 of 377 right readings pass, 61 open the Sound check, 12 miss. Another real word passes 3 times in 560.
+
 ## 2. How the waves come in
 
 One rift, one road, one line. Each group follows the one before it. The Null Swarm walks close together (half a second apart), so a whole pack is on the crossing at once. Mirror Knights come 1.8 seconds apart.
@@ -91,7 +107,7 @@ The plan's numbers, kept as they are:
 | Upgrade 1 | 180 | 23.3 | 10 | 1.2 | 4 | 4.5 |
 | Upgrade 2 | 270 | 32.3 | 10 | 1.2 | 4 | 4.5 |
 | Photon Web (specialty, 350) | | 33.3 | 10.5 | 1.25 | 6 | 5.0 |
-| Photon Arc (specialty, 350) | | 50.8 | 11 | 1.3 | 2 | 4.5 |
+| Photon Arc (specialty, 350) | | 50.8 | 11 | 1.3 | 2 | 3.4 |
 
 - **Its damage is "true" damage,** like the Photon Cannon's: armor and shields take nothing off it, and it hurts wraiths.
 - **It works like a Tesla Tower made of light:** one shot jumps along a chain of creatures. It hits ground and air.
@@ -245,7 +261,7 @@ All in `tools/power-plan/step9w8l2/smart/`. A, C and E each win 8 of 8 on Easy, 
 **Cards a student reads** ([docs/W8-L2-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-ORDERS.md); `check_passages.py` 0 flags, 295 distinct words; order tool `tools/battle-orders/w8l2_orders.py`, 48 orders and 16 phrases ok)
 - 48 battle orders, 12 for each lock. The key of every order is a pool word of that lock (the tool checks it). All three choices fit the words next to the blank, and "a" or "an" never gives the answer away (the tool checks it).
 - 16 phrase cards, 3 to 5 words.
-- 6 scout reports with inference questions, placed against the draft waves (section 5): report 1 before Wave 1, report 2 before Wave 3, then 3, 4, 5 and 6 before Waves 4, 5, 6 and 7. They say only what is certain about the two new creatures and the Photon Spire, so they stay true if a count changes at stage 1b.
+- 6 scout reports with inference questions, placed against the draft waves (section 5): placed at stage 2 before Waves 2 to 7 (section 1c; a report can never open before Wave 1). They say only what is certain about the two new creatures and the Photon Spire, so they stay true if a count changes at stage 1b.
 - Intel and tower card text for the Null Swarm, the Mirror Knight, the Photon Spire and its two specialties.
 - **Names on the cards:** "the photon mast", "a photon", "the photon chain", "the photon cannon" (it was "the light cannon" on Rift Edge), "the null swarm", "the glass knight", "plates", "the shell", "a beam", "zap", "the shock trap", "the null zone", "the camp".
 - **Words the checker refuses, and what the cards say instead:** spire: "mast". mirror: "glass". shield: "shell". field: "zone". armor: "plates". laser: "beam". small: "tiny". arc: the Photon Arc card leaves the word out. six: no card gives the number. nothing: "can not hurt it". as, speck, memory, walk, odd and group also fail and are not used. photon, null, knight, swarm, chain, web and lens pass.

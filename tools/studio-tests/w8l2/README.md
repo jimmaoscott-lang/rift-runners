@@ -1,0 +1,11 @@
+# W8-L2 Null Field: stage 2 tools (Dec 26, 2026)
+
+Every patch script changes a scratch copy, never the Studio. Chain them in number order: s465, s466, s469, s470 (it runs `s470_badges.py`), s471, s473.
+
+- `s###_patch.py STUDIO_COPY`: writes one prompt's code. `pack.sh PREV THIS ### [COMMIT]` then makes `studio-code/S-###` and runs `apply_edits_check.py`. `mkcopies.sh` makes the first copies.
+- `cliplists.py [--write]`: the clip lists in `docs/drafts/w8l2-*.json`.
+- `s465_466.test.mts` and `s469_471.test.mts`: rule tests. Run from the Studio root; the first lines say which settings they need.
+- `built_vs_draft.mts DRAFT BUILT`: the built level against the Lab copy the health was set on.
+- `later_pass.mts BEFORE AFTER`: levels where a road trap's spot changed. Only w8-l2 may.
+- `replay.mts`, `rep.py`: older mic readings, old code against new.
+- `w8l2_words_play.py`, `w8l2_world_play.py W H PORT PARTS`, `s473_play.py W H PORT`: headless Chrome. Need `PYTHONPATH=tools/studio-tests/pyshim`, `SHOTS=<folder>` and a built copy served by `range_server.py`; `s473_play.py` also needs `STUDIO=<copy>`.

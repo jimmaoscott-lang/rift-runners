@@ -1254,12 +1254,16 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **Locks (4), 16 real words each:** tele- and auto-; photo- and micro-; bio- and geo- (with two -ology words); graph and -meter. 12 made-up words, share 0.15, tap only. Pool: `tools/word_plan/w8l2_mkpool.py`, 0 flags. 47 of 64 are middle school words.
 - **A word belongs to the lock of its first Greek part.** The Greek part is its own tile: the first tile in locks 1 to 3, the graph or meter tile in lock 4.
 - **ph says f** is taught here (21 pool words) on a card that is never a lock. From this level on, cards may say "photon".
-- **ch says k:** the checker has no key for it yet. Stage 2 adds a `ch_k` key to `tools/phonics.py` and swaps in technology and one or two more words (biochemist, biotech) if they pass. If the key is not small work, the card moves to W8-L3. microchip stays as the word where ch says ch.
+- **ch says k:** the checker has a `ch_k` key (stage 2, Dec 26). technology and biochemist are in the pool. It is a card, never a lock. microchip stays as the word where ch says ch.
 - **The strong beat moves** in 16 words (biology, photography, thermometer), and the part changes its sound. A tap on a part tile plays its clear form; a tap on the word plays it as said. One card teaches it: "The strong beat can move in a long word: photograph, photography." It is the World 6 flex again: try it one way, then the other, and keep the one that is a word. On the mic the word as said is right; a part-by-part read in clear forms opens the Sound check and is never a miss by itself; kilometer has two right readings.
 - **Rule cards:** one for each lock with the meanings (far, self, light, tiny, life, earth, write or draw, measure) and a Spanish note; -ology, ph and the strong beat as cards only. Every part is a close cognate in Spanish; the ph card says Spanish spells the sound with f.
 - **Phrase cards** stay at about 1 Forge card in 4 and at 3 to 5 words (Mr. Scott, Dec 26: keep 3 to 5). 16 phrases.
 - The six-beat words stay (Mr. Scott, Dec 26). His students are in grades 9 to 12 and meet every subject in the pool, so no word is put first.
 - **Names in the reading text:** "the photon mast" (spire can not be read), "the null swarm", "the glass knight" (mirror can not be read), "the shell" (shield), "plates" (armor), "a beam" (laser), "the null zone" (field), "tiny" (small).
+- **The mic on Greek words (stage 2, Dec 26, S-465).** The word as said is right. Every part read in its clear form with the strong beat not moved (by-oh-LOH-jee) opens the Sound check, because that student has decoded the word and needs the last step. The first part not heard (scope for telescope) opens the Sound check. Another part (geology for biology) or a missing last part is a miss. One sound half off in a long clear word opens the Sound check. kilometer is right both ways.
+- **A word can have a second card beside its lock's card.** When more than one fits, the order is ch says k, -ology, the strong beat, ph says f.
+- **No mark for the strong beat is drawn on the word.** The card and the tap on the whole word teach it.
+- **The Rift Scan's World 8 group and fourth story** are written in `docs/RIFT-SCAN.md` (Dec 26), not built.
 - No new heart words and no Rift Seal. Scout reports keep inference questions.
 
 ## Word clip voices (Dec 21, 2026)

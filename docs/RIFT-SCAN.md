@@ -60,6 +60,34 @@ Mr. Scott asked whether the same test at the end is a fair measure. Claude's ans
 - **Grade level claims** come only from the school's own reading test, given before and after by the teacher. Those scores never go in either repo.
 - The record format does not change (new group ids, one more passage, one more entry in `pieces`).
 
+### Written Dec 26: the World 8 group and the fourth story (Claude, with Null Field's stage 2)
+
+Text only. Nothing here is built. The prompts wait until groups 13 to 15 and the unpracticed words for groups 1 to 12 are written, because a scan with a gap in the middle would break the stop rule.
+
+**Group 16, `greek-latin-parts`** (World 8's Latin prefixes and Greek parts), in order:
+
+| Word | Kind | Practiced in the game? | Tap choices | Clip |
+|---|---|---|---|---|
+| intercept | real, Latin | yes, Rift Edge | from the Rift Edge list | exists |
+| transblap | made-up, Latin | yes, Rift Edge | from the Rift Edge list | exists |
+| geomagnetic | real, Greek | no | geometric, geothermal | new: /dʒioʊmæɡˈnɛtɪk/ |
+| autoshog | made-up, Greek | no | photoshog, autoblap | new: /ɔtoʊˈʃɑɡ/, say "aw-toe-SHOG" |
+
+geomagnetic and autoshog must stay out of every level, order, card and passage. geomagnetic is rare enough that few students know it by sight, and every part of it is taught.
+
+**Story 4, `scan-trench`:** 90 words, 5 sentences, about 6th grade on the Flesch-Kincaid formula (6.6). Its own words-per-minute number, kept out of `wcpmMiddle`. One screen line for each sentence, as in the other stories. The third and fourth lines are long; the reader's line length is checked when it is built.
+
+<!-- check: w8-l2 Scan passage 4 (scan-trench) -->
+Kit, the one biologist on the submarine, had tracked the same faint pulse for three days. Her microphone picked it up from the bottom of the trench, where no ship had visited in ten years. The pulse began at ten each morning and stopped at exactly ten each night, and no whale is that exact. Kit printed a graph of the pattern and took it to the captain, who inspected it in silence. Then he switched off the lights, stopped the submarine, and instructed the crew to speak in whispers.
+<!-- end check -->
+
+<!-- check: w8-l2 Scan questions 4 -->
+When did the pulse stop? at ten each night. at ten each morning. at midnight.
+What did the captain think made the pulse? a crew that could detect them. a whale in the trench. a broken microphone.
+<!-- end check -->
+
+The first question is the detail question, the second is the inference question. The first choice is right in both. Checked with `tools/word_plan/check_passages.py`: 0 flags. New clips: began, captain, detect, faint, inspected, instructed, lights, morning, picked, printed, silence, switched, tracked, trench, visited, whispers, years.
+
 ## Rules for both parts (structured literacy practice)
 
 - **Every word can be heard** (hard rule). Tapping a word to hear it is always allowed. A word heard before it was answered counts as not right, and the record says it was heard.

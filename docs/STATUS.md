@@ -1,13 +1,14 @@
 # Where We Are Now
 
-Updated December 26, 2026. Newest Studio commit: 19af795 (Dec 26: everything through S-464, plus the Null Field map picture). No prompt is waiting. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 26, 2026. Newest Studio commit: 9656c90 (Dec 26: everything through S-464, plus the Null Field map and its three sprites). Nine prompts are waiting: S-465 to S-473. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html
-- Built: 36 of 41 levels. Worlds 1 to 7 are closed. Five are left, all in World 8. The first, Rift Edge, is closed. The second, Null Field, has its brief and its traced map; its code is next.
+- Built: 36 of 41 levels. Worlds 1 to 7 are closed. Five are left, all in World 8. The first, Rift Edge, is closed. The second, Null Field, is written and tested, and waits for its three batches.
 
 ## Latest news
+- Dec 26 (latest), **Null Field stage 2 is done** ([Test 210](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): the code and nine prompts, S-465 to S-473 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). The built level plays the same as the one its health was set on (64 of 64 battles). ch says k is in. A road trap on the crossing hits creatures both times they pass. A seven-wave level only opens scout reports before Waves 2, 4 and 6, so the most useful three sit there. The Rift Scan's World 8 group and fourth story are written ([docs/RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)), not built. S-473 is the "Start fresh on this device" button.
 - Dec 26 (latest), the Null Field map is painted, synced and traced ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-map-traced.jpg), [Test 209](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)); no redo. **Health is settled: 0.16 / 0.40 / 0.52 / 0.56** ([brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md)). Three waves lose one Shadow Twin each, and a student who follows the Intel cards now wins Hard about half the time (never on the sketch).
 - Dec 26, the [Null Field brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md) (World 8 Level 2) is written. Reading: Greek word parts (tele, auto, photo, micro, bio, geo, graph, meter), ph says f, phrases of 3 to 5 words. World: one road that crosses itself, the Photon Spire (a chain of light), the Null Swarm (zaps cannot hurt it) and the Mirror Knight (beams cannot hurt it). Mr. Scott answered the six questions (all yes; phrases stay at 3 to 5 words). The [World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md) has the four Level 2 pieces.
 - Dec 26, [Test 208](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): S-462, S-463 and S-464 are synced and pass, and Mr. Scott's listen test passes. **Rift Edge is closed.** Health 0.12 / 0.30 / 0.40 / 0.38.
@@ -19,7 +20,8 @@ Updated December 26, 2026. Newest Studio commit: 19af795 (Dec 26: everything thr
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott, any time before the World batch:** the three Null Field pictures ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L2-B to D): Photon Spire, Null Swarm, Mirror Knight.
-- **Claude (Sonnet):** Null Field stage 2: the code, the three batches, the "ch says k" checker key, the Rift Scan's World 8 group, and the "Start fresh" button. The stage 2 checks are listed in the [brief, sections 1b and 6](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md).
+- **Mr. Scott:** the Null Field Words batch, S-465 to S-468 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Sync after S-467 and after S-468.
+- **Claude (Sonnet), after that sync:** stage 4. Check the new clips (`clip_scan.py --hear`), rebuild the listening, mic test and learning card pages. Then Mr. Scott listens and runs the World batch.
+- **Claude (Opus), a quiet session:** the Rift Scan's World 5, 6 and 7 groups and the unpracticed words for groups 1 to 12, then its prompts. It must be in before the first tracked student.
 - **Claude, a quiet session:** golden plans for Worlds 4 to 7 with robot v3.3.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

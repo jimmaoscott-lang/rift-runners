@@ -150,7 +150,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w8_l2_null_field_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W8-L2-B. Photon Spire (tower sprite)
+### [x] W8-L2-B. Photon Spire (tower sprite)
 
 - **Where used:** the new tower (code id `photonspire`, cost 270). Tower bar, Loadout, Level Report, Intel and the map.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a tall, thin spire of dark steel that ends in three pale gold prongs, and held between the prongs a small star of white gold light with a dark rim. Two thin pale gold rings around the spire.
@@ -163,7 +163,7 @@ Save as src/assets/images/map_w8_l2_null_field_<number>.jpg, 1400 x 782 JPG, und
 Make a game sprite of a Photon Spire defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg). A wooden barrel base with iron bands and one small purple gem. On top, a tall, thin spire of dark steel that ends in three pale gold prongs. Between the prongs, at the very tip, sits a small star of white and pale gold light with a thin dark rim around it. Two thin pale gold rings go around the spire. No copper coil, no blue sparks, no glass prism, no cannon mouth, no barrel pointing sideways. Front view, turned a little to the right. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no glow outside the dark outline, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_photon_spire_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W8-L2-C. Null Swarm (creature sprite)
+### [x] W8-L2-C. Null Swarm (creature sprite)
 
 - **Where used:** the new fast ground creature (code id `nullswarm`, health 120, drawn at normal size). It comes in big groups. A zap does nothing to it.
 - **Must show:** one tight cloud of many small, sharp shards and motes, black and deep violet, flying close together in the shape of an arrowhead that points right, with one pale blue white glow at the heart of the cloud that shows between the shards. No body, no face, no wings, no legs.
@@ -176,7 +176,7 @@ Make a game sprite of a Photon Spire defender for a teen fantasy tower defense g
 Make a game sprite of a Null Swarm creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. One tight cloud of many small, sharp shards and motes of black and deep violet glass, flying close together in the shape of an arrowhead that points to the right, seen from the side and a little above. At the heart of the cloud there is one pale blue white glow that shows through the gaps between the shards. The shards are packed so closely that the cloud reads as a single dark shape with a ragged edge. Cold and fast, not cute. No body, no face, no eyes, no wings, no legs, no insects, no skull, no bones. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, dark outline around the whole cloud. Save as src/assets/images/sprite_null_swarm_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W8-L2-D. Mirror Knight (creature sprite)
+### [x] W8-L2-D. Mirror Knight (creature sprite)
 
 - **Where used:** the new heavy ground creature (code id `mirrorknight`, health 700, slow, drawn 1.2 times a normal creature). Beams of light do nothing to it, and its shield cuts most other hits in half.
 - **Must show:** a tall, broad figure in a full suit of polished mirrored plates over black and deep violet, each plate with a hard bright edge and a streak of reflected violet sky, a closed helmet with one thin slit that glows pale blue white, and a tall mirrored shield held in front on its right side (the side it walks toward). No sword. Walking right, seen from the side and a little above.

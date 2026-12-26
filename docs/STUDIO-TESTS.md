@@ -4,6 +4,40 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 210: Null Field stage 2, the code is written and tested; prompts S-465 to S-473 (Studio 9656c90, December 26)
+
+Studio 9656c90 adds the three Null Field sprites (art only). All three match the [World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md). Lint and build pass. Everything below ran on a scratch copy; nothing is in the Studio yet. Limits: robot voices only, no audio by ear, no real mic, no Chromebook.
+
+**Ranked**
+1. **(Rank 3, fixed in S-470) A road trap could not stand on most of the crossing.** The game counts the nearest pass of the road, and the first pass is in the quarter of the road next to the rift, where no trap may go. A student who thinks "the crossing is the best spot" would have been told no. Sure (seen in the game and in the Lab).
+2. **(Rank 4, worked around) Scout reports for Waves 3, 5 and 7 never open on a seven-wave level.** Battle orders take those waves. The same is true on Rift Edge and older levels. Null Field's three most useful reports sit on 2, 4 and 6. Sure (read in the code, seen in the browser).
+3. **(Rank 4, left alone) The Arc Lance, Drone Bay and Shock Trap still aim at a Null Swarm** and waste the shot. The health was set that way.
+4. **(Watch) One robot reading in six of a Greek word opens the Sound check** though it was right. These are the long words. Mr. Scott's own 10 words on the mic will say more than robots can.
+
+| Check | Result |
+|---|---|
+| Lint, build, edit files against the tested files (S-465, 466, 469, 470, 471, 473) | pass |
+| Words: decodable and classroom-safe, 76 words, 48 orders, 16 phrases, 6 reports | 0 flags |
+| `s465_466.test.mts`; again on the finished level | 13 of 13; 12 of 12 |
+| `s469_471.test.mts` | 9 of 9 |
+| Robot voices, 64 words: right readings | 304 pass, 61 Sound check, 12 miss, of 377 |
+| Another real word read instead; first part left off | 3 of 560 pass; 0 of 69 pass |
+| Phrases: right readings pass; wrong readings caught | 55 of 64; 62 of 64 |
+| Older mic readings, old code against new | 25,946, 0 different |
+| Words in the browser (cards, tap, mic) | 29, 11 and 10, all pass at 1366 x 768 and 1093 x 614 |
+| World in the browser (a, b, c) | 19, 17 and 6, all pass at both sizes |
+| Rift label and Anchor badge at 1366 x 650 and 1093 x 500 | clear of the road |
+| Built level against the level the health was set on | 64 battles, 0 different |
+| Ground-hold check on the built level | passes |
+| Older levels against their saved plans | 37 levels, 1,196 battles, 0 different |
+| Tower ground: `spot_check.py`; `engine_grid.py` | 0 of 42 refused; 2 rounding points |
+| `later_pass.mts`: where the crossing rule changes a trap spot | Null Field only, of 38 levels |
+| Start fresh button (`s473_play.py`) | 11 of 11 at both sizes; the game is then the same as in a new browser |
+
+**Mr. Scott checks by hand:** the Done when lists on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+---
+
 ## Test 209: the Null Field map is synced and traced (Studio 19af795, December 26)
 
 Art only: one picture (`map_w8_l2_null_field_1798314298586.jpg`, 1400 x 782, 146 KB) and a log line. It is not wired into a level, so nothing was played in a browser. Lint and build pass.
