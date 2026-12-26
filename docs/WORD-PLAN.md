@@ -657,37 +657,18 @@ Runes: con-flimp, com-blap, con-vump, in-shog, im-plish, in-chib, ex-clug, sub-f
 ### W8-L2 Null Field
 
 - **Map:** Stand-in: Stonewatch Pass (w3-l2)
-- **Locks:** punctuation
-- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 65 real words, 15 runes.
-- Punctuation: commas, periods, question marks change how a sentence sounds.
+- **Locks:** tele- and auto-, photo- and micro-, bio- and geo- (with -ology), graph and -meter
+- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 64 real words, 12 runes, tap only.
+- Rewritten Dec 26 with the W8-L2 brief, `tools/word_plan/w8l2_mkpool.py`. The Greek part is its own tile; a word is shown here by its tiles. Words marked ^ move the stress, so a part changes its sound (bio in biology). 16 phrase cards are in [docs/W8-L2-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-ORDERS.md).
 
 | Pattern | Real words |
 |---|---|
-| review: a_e | state* |
-| review: start blends br cr dr tr pr gl pl sl sm sn sw sk sc fl tw qu | branch, trade |
-| review: three-letter blends (str spr scr spl thr shr squ) | strike |
-| review: drop e (hoping) | ru-ling |
-| review: -ed (three sounds) | e-lec-ted [ed_id], pro-tec-ted [ed_id] |
-| review: ee | free-dom |
-| review: -er and -est | vo-ter, wor-ker |
-| review: three or more syllables | a-mend-ment*, re-pub-lic*, de-moc-ra-cy*, can-di-date*, e-qual-i-ty*, in-du-stry*, im-mig-rant*, doc-u-ment*, in-de-pen-dence*, col-o-nist*, rep-re-sent*, rep-re-sen-ta-tive*, ex-ec-u-tive*, fed-er-al*, cit-i-zen, lib-er-ty*, pres-i-dent*, cap-i-tal* |
-| review: o_e | vote* |
-| review: open syllable V/CV (ro-bot) | pro-test*, e-qual*, re-form*, de-bate*, com-ma*, ve-to*, e-lect*, pro-gram* |
-| review: ph says f | tel-eg-raph* |
-| review: -s and -es | rights, tax-es, can-di-dates |
-| review: -tion and -sion | e-lec-tion*, con-sti-tu-tion*, seg-re-ga-tion*, in-ven-tion*, rev-o-lu-tion*, na-tion* |
-| review: V/V (li-on) | pa-tri-ot*, loy-a-list |
-| review: VCC/CV and VC/CCV (hun-dred) | suf-frage*, ex-claim*, con-gress* |
-| review: VC/CV (bas-ket) | prog-ress*, sen-tence, sup-reme*, mar-ket, im-port*, ex-port*, jus-tice*, pub-lic*, prob-lem* |
-| review: flex VC/V (cam-el) | sen-ate*, prof-it* |
-| review: y says long e (happy) | trea-ty, coun-ty |
+| tele- and auto- | tele-phone, tele-graph, tele-scope, tele-gram, tele-photo, tele-port, tele-cast, tele-path-ic, auto, auto-mat-ic, auto-graph, auto-pi-lot, auto-mate, auto-ma-tion, auto-mo-tive, auto-bio-gra-phy^ |
+| photo- and micro- | photo, pho-ton, photo-graph, photo-cop-y, photo-graph-ic, photo-gen-ic, photo-gra-phy^, photo-e-lec-tric, micro-scope, micro-phone, micro-wave, micro-chip, mi-crobe, micro-film, micro-scop-ic, micro-bio-lo-gy^ |
+| bio- and geo- (with -ology) | bio-lo-gy^, bio-gra-phy^, bio-lo-gist^, bio-mass, bio-nic^, bio-met-ric, bio-di-ver-si-ty, geo-lo-gy^, geo-gra-phy^, geo-me-try^, geo-lo-gist^, geo-ther-mal, geo-met-ric, geo-graph-ic, ec-ology, zo-ology |
+| graph and -meter | graph, graph-ic, graph-ics, graph-ite, graph-ing, pho-no-graph, pol-y-graph, in-fo-graph-ic, meter, ther-mo-meter^, speed-o-meter^, ki-lo-meter^, cen-ti-meter, mil-li-meter, di-a-meter^, per-i-meter^ |
 
-Runes: VC/CV (bas-ket): lap-jim, chap-lim; consonant-le (can-dle): cred-dle, breb-ble; three or more syllables: jem-li-bab, bit-jo-rab; -ing: stun-ing, trog-ing; -tion and -sion: di-tion, ti-tion; un-: un-brod, un-flen; re-: re-jon, re-dren; -ly: chimp-ly
-
-Spanish swap tap sets (word: choice that shows the swap, far choice):
-
-- b/v: vote: bote, vite; voter: boter, viter; branch: vranch, brunch; veto: beto, voto
-- short a/short o: branch: bronch, brunch
+Runes: tele-flimp, auto-blap, tele-vump, photo-shog, micro-plish, photo-zump, bio-clug, geo-flimp, bio-vump, blap-graph, clug-meter, zump-graph
 
 ### W8-L3 Hydra Pools
 

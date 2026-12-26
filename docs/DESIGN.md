@@ -1248,6 +1248,19 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **Reading text:** [docs/W8-L1-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L1-ORDERS.md): 48 battle orders, 16 phrases, 6 scout reports, card text. 0 flags.
 - **Game calls made with the reading and the balance in mind (Claude):** two roads side by side with a crack between them, so one wide blast can reach both; the planned Photon Cannon, Rift Wraith and Void Hulk numbers kept; one Rift Wraith and one Vault Drake fewer in most waves than the first mix, so a plan with little light still has a chance on Easy. Mr. Scott approved the map idea, the phrase share, the card name and both looks (Dec 25).
 
+
+## 39. W8-L2 Null Field: Greek word parts (decided December 26, 2026, Claude; brief `docs/BRIEF-W8-L2.md`)
+
+- **Locks (4), 16 real words each:** tele- and auto-; photo- and micro-; bio- and geo- (with two -ology words); graph and -meter. 12 made-up words, share 0.15, tap only. Pool: `tools/word_plan/w8l2_mkpool.py`, 0 flags. 47 of 64 are middle school words.
+- **A word belongs to the lock of its first Greek part.** The Greek part is its own tile: the first tile in locks 1 to 3, the graph or meter tile in lock 4.
+- **ph says f** is taught here (21 pool words) on a card that is never a lock. From this level on, cards may say "photon".
+- **ch says k:** the checker has no key for it yet. Stage 2 adds a `ch_k` key to `tools/phonics.py` and swaps in technology and one or two more words (biochemist, biotech) if they pass. If the key is not small work, the card moves to W8-L3. microchip stays as the word where ch says ch.
+- **The strong beat moves** in 16 words (biology, photography, thermometer), and the part changes its sound. A tap on a part tile plays its clear form; a tap on the word plays it as said. One card teaches it: "The strong beat can move in a long word: photograph, photography." It is the World 6 flex again: try it one way, then the other, and keep the one that is a word. On the mic the word as said is right; a part-by-part read in clear forms opens the Sound check and is never a miss by itself; kilometer has two right readings.
+- **Rule cards:** one for each lock with the meanings (far, self, light, tiny, life, earth, write or draw, measure) and a Spanish note; -ology, ph and the strong beat as cards only. Every part is a close cognate in Spanish; the ph card says Spanish spells the sound with f.
+- **Phrase cards** stay at about 1 Forge card in 4 and grow one step: 4 to 6 words. 16 phrases.
+- **Names in the reading text:** "the photon mast" (spire can not be read), "the null swarm", "the glass knight" (mirror can not be read), "the shell" (shield), "plates" (armor), "a beam" (laser), "the null zone" (field), "tiny" (small).
+- No new heart words and no Rift Seal. Scout reports keep inference questions.
+
 ## Word clip voices (Dec 21, 2026)
 
 Word clip voices (Mr. Scott, Dec 21; S-353): a word clip may use a voice other than Leda if it sounds good and is easy to understand. Claude's rule for reading: on one word card, the word and its tap choices use the same voice, so a student cannot pick the answer by the voice. A re-take of one choice therefore uses the voice of the word beside it (Leda for every clip recorded so far).

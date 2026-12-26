@@ -4,6 +4,32 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 208: S-462, S-463 and S-464 are synced and pass (Studio e6c1ffb, December 26)
+
+Mr. Scott ran the three prompts, synced, and reports they pass his listen test. Claude's check of the synced build agrees. Limits: no audio by ear, no real mic, no Chromebook.
+
+**Ranked: nothing open from this batch.** Test 206 problems 3, 5, 8 and 9 are closed. Problem 10 (room talk) is better and stays on watch: a loud room still needs the tap on the button.
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| S-463 and S-464 against studio-code | `speech.ts`, `sealReading.ts`, `phraseCard.ts`, `PhraseCard.tsx` and `audio.ts` are the tested files, byte for byte; the scout report card has the preload effect |
+| `s463_mic.test.mts` on the synced build | 9 of 9 |
+| `s463_quiet.test.mts` | passes |
+| Phrase card in headless Chrome, 1366 x 768 and 1093 x 614 | 8 of 8 at both |
+| Hear with one download in four failing (`s464_hear.py`) | 38 of 38 words heard |
+| S-462 (`s463_464/s462_look.py`) at 1366 x 768, 1093 x 614, 1366 x 650, 1093 x 500 | the report hint is 14 px, bold, with the speaker icon; the question has a Hear button and the hint under it; Hear reads the question and a second press stops it; no page scroll; also with the report hidden at 1093 x 500 |
+| Console | clean (the one "not found" line is Claude's test server, which has no speech checker) |
+| BUILD.md | the three new lines are in |
+
+**Rift Edge is closed with no condition left.** No problem ranked 1 or 2 is open, so World 8 Level 2 can build when its batches are ready.
+
+**Still open, low rank:** Test 206 problem 6 ("invent" on the word mic) and problem 12 ("Final wave" at a bonus wave). **Still to do:** golden plans for Worlds 4 to 7 with robot v3.3.
+
+**Mr. Scott checks by hand:** nothing new. If a phrase read ever again loses its first word or ends with "The mic could not check that one", tell Claude what was on the screen.
+
+---
+
 ## Test 207: the mic and sound fixes are written and tested, and Rift Edge is closed (Studio 7c82bbf, December 26); prompts S-463 and S-464
 
 No new sync: the Studio is still 7c82bbf (lint and build pass). This test is about the fixes for Test 206, problems 5, 8, 9 and 10. The code was written and tested on a scratch copy and waits in [studio-code/S-463](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-463) and [studio-code/S-464](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-464). Limits: robot voices only, no real mic, no audio by ear, no Chromebook, no real TV. The speech checker was reached directly this time, so the robot readings were scored by the real checker.
