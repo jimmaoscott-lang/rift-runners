@@ -6,9 +6,11 @@
 # locks 1 to 3; the graph or meter tile in lock 4), a second taught Greek part is one tile too (tele|photo, auto|bio|gra|phy),
 # a one-beat rest is one tile and a longer rest is split into its beats. The syllables say how the word sounds, and they can
 # differ from the tiles where the stress moves (tiles bio|lo|gy, sounds bi-ol-o-gy). Three words blend the part into the
-# rest, so their tiles are beats: pho|ton, mi|crobe, and ec|ology and zo|ology, which show -ology instead.
-# Left out because the checker cannot read them (tools/word_plan/check_passages.py): every word where ch says k (technology,
-# biotech, biochemist, chronometer: the sequence has no key for it), television, automobile, biosphere, paragraph, barometer,
+# rest, so their tiles are beats: pho|ton, mi|crobe, tech|no|lo|gy, and ec|ology, which shows -ology instead.
+# Stage 2 (Dec 26): the checker reads ch as k from this level on (key ch_k, tools/phonics.py), so technology took the place of zoology
+# and biochemist the place of geographic.
+# Left out because the checker cannot read them (tools/word_plan/check_passages.py): chronometer (not in the dictionary),
+# television, automobile, biosphere, paragraph, barometer,
 # and words the dictionary does not list or that are too rare (autofocus, autocorrect, photocell, photoshoot, microgram,
 # biofuel, geode, pictograph, digraph).
 # Runes: a Greek part and a made-up base whose clip already works, tap only (noSpeak).
@@ -28,10 +30,10 @@ SETS = {
                  'micro-scope=mi-cro-scope micro-phone=mi-cro-phone micro-wave=mi-cro-wave micro-chip=mi-cro-chip '
                  'mi-crobe=mi-crobe micro-film=mi-cro-film micro-scop-ic=mi-cro-scop-ic micro-bio-lo-gy=mi-cro-bi-ol-o-gy'),
  'bio_geo': ('bio-lo-gy=bi-ol-o-gy bio-gra-phy=bi-og-ra-phy bio-lo-gist=bi-ol-o-gist bio-mass=bi-o-mass bio-nic=bi-on-ic '
-             'bio-met-ric=bi-o-met-ric bio-di-ver-si-ty=bi-o-di-ver-si-ty '
+             'bio-met-ric=bi-o-met-ric bio-di-ver-si-ty=bi-o-di-ver-si-ty bio-chem-ist=bi-o-chem-ist '
              'geo-lo-gy=ge-ol-o-gy geo-gra-phy=ge-og-ra-phy geo-me-try=ge-om-e-try geo-lo-gist=ge-ol-o-gist '
-             'geo-ther-mal=ge-o-ther-mal geo-met-ric=ge-o-met-ric geo-graph-ic=ge-o-graph-ic '
-             'ec-ology=e-col-o-gy zo-ology=zo-ol-o-gy'),
+             'geo-ther-mal=ge-o-ther-mal geo-met-ric=ge-o-met-ric '
+             'ec-ology=e-col-o-gy tech-no-lo-gy=tech-nol-o-gy'),
  'graph_meter': ('graph=graph graph-ic=graph-ic graph-ics=graph-ics=graphic+s graph-ite=graph-ite graph-ing=graph-ing=graph+ing '
                  'pho-no-graph=pho-no-graph pol-y-graph=pol-y-graph in-fo-graph-ic=in-fo-graph-ic '
                  'meter=me-ter ther-mo-meter=ther-mom-e-ter speed-o-meter=speed-om-e-ter ki-lo-meter=ki-lom-e-ter '
@@ -44,7 +46,7 @@ PARTS = ['tele', 'auto', 'photo', 'micro', 'bio', 'geo', 'ology', 'graph', 'mete
 LOCK_PARTS = {'tele_auto': ['tele', 'auto'], 'photo_micro': ['photo', 'micro'], 'bio_geo': ['bio', 'geo', 'ology'],
               'graph_meter': ['graph', 'meter']}
 # The part blends into the rest of the word, so the tiles are beats and the first beat is the target.
-BLENDED = {'photon': 'photo', 'microbe': 'micro'}
+BLENDED = {'photon': 'photo', 'microbe': 'micro', 'technology': 'ology'}
 # Everyday words; the other 47 are middle school words (grades 4 to 8 science, math and social studies).
 EVERYDAY = set('telephone telecast teleport auto autograph autopilot photo photograph photocopy photogenic microphone '
                'microwave microchip graphic graphics meter speedometer'.split())
@@ -87,8 +89,8 @@ lv.update(name='Null Field', locks=list(SETS), teaches=[], runeShare=0.15, need=
           note='Greek word parts tele- and auto-, photo- and micro-, bio- and geo- (with two -ology words), graph and -meter, plus '
                'the "ph says f" card and phrase cards (docs/W8-L2-ORDERS.md). The Greek part is its own tile; "syl" says how the '
                'word sounds and can differ from the tiles where the stress moves ("stressShift" names the part that changes). '
-               'Made-up word share 0.15; runes are a Greek part plus a made-up base and tap only (noSpeak). No word where ch says k: '
-               'the checker has no key for it yet.')
+               'Made-up word share 0.15; runes are a Greek part plus a made-up base and tap only (noSpeak). In technology and '
+               'biochemist ch says k (key ch_k, stage 2).')
 if not os.environ.get('DRY'):
     d['levels'] = [lv if x['id'] == 'w8-l2' else x for x in d['levels']]
     json.dump(d, open(P, 'w'), indent=1, ensure_ascii=False)

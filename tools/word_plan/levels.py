@@ -102,7 +102,7 @@ LEVELS = [
          locks=["phrase"], teaches=[], rune=0.15,
          note="Phrase reading. Forge cards are short phrases built from this pool (written later with the Seal texts)."),
     dict(id="w8-l2", world=8, name="Null Field", map="Stand-in: Stonewatch Pass (w3-l2)",
-         locks=["punct"], teaches=[], rune=0.15,
+         locks=["punct"], teaches=["ch_k"], rune=0.15,
          note="Punctuation: commas, periods, question marks change how a sentence sounds."),
     dict(id="w8-l3", world=8, name="Hydra Pools", map="Stand-in: Skyreach Bridge (w3-l3)",
          locks=["dialogue"], teaches=[], rune=0.15,

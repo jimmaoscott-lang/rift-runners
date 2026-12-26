@@ -24,6 +24,7 @@ Pattern keys (where taught is set by the plan, docs/word-plan.json):
   ee ea ai ay igh oa ow ou oi oy aw au oo ew ue   vowel teams (ow and oo have two sounds)
   ea_short             ea says short e (head)
   kn_wr ph             silent k and w, ph says f
+  ch_k                 ch says k in Greek words (tech, chem, chronometer), World 8 Level 2
   ar or ore oar er ir ur air are ear eer w_rule   r-controlled (w_rule: want, war, word)
   compound vccv open vcv_flex y_i y_e cle vcccv syl_team multi3   syllables (World 6)
   s_es ed ing dbl drop_e er_est ly ful_less ness_ment y_to_i un re pre dis_mis
@@ -47,6 +48,7 @@ for b in ("str", "spr", "scr", "spl", "thr", "shr", "squ"):
 ONSET_KEY["kn"] = "kn_wr"
 ONSET_KEY["wr"] = "kn_wr"
 ONSET_KEY["ph"] = "ph"
+ONSET_KEY["chr"] = "ch_k"
 ONSET_KEY["phr"] = "ph"
 
 # vowel spellings, longest first: key, expected CMU vowels, r follows in CMU
@@ -116,6 +118,7 @@ class Alt:
         a.keys = set(self.keys)
         a.exp = list(self.exp)
         a.probs = list(self.probs)
+        a.ch_k = getattr(self, "ch_k", False)
         a.tiles = list(self.tiles)
         a.target = self.target
         return a
@@ -514,6 +517,17 @@ def analyze(word, syl=None, morph=None):
             a.tail = [{"S", "Z"}] if last == "s" else [{"T", "D"}] if last == "ed" else []
             if last == "es":
                 a.tail = [{"S", "Z"}]
+    # W8-L2 (Dec 26): every word with ch has a second reading where ch says k. It needs the key ch_k in place of ch, and
+    # sound_matches() then asks the dictionary for a K there (technology), so chip can not pass as a ch_k word.
+    if "ch" in w.replace("tch", ""):
+        hard = []
+        for a in alts:
+            b = a.copy()
+            b.tail = a.tail
+            b.ch_k = True
+            b.keys = (a.keys - {"ch"}) | {"ch_k"}
+            hard.append(b)
+        alts = [a for a in alts if "ch_k" not in a.keys] + hard
     return alts
 
 
@@ -686,11 +700,11 @@ def _rule_cost(parts):
 SINGLE_PH = {"b": ["B"], "c": ["K"], "d": ["D"], "f": ["F"], "g": ["G"], "h": ["HH"], "j": ["JH"], "k": ["K"],
              "l": ["L"], "m": ["M"], "n": ["N", "NG"], "p": ["P"], "r": ["R"], "s": ["S", "Z"], "t": ["T"],
              "v": ["V"], "w": ["W"], "y": ["Y"], "z": ["Z"]}
-UNIT_PH = {"sh": [["SH"]], "ch": [["CH"]], "th": [["TH", "DH"]], "wh": [["W", "HH"]], "ph": [["F"]],
+UNIT_PH = {"sh": [["SH"]], "ch": [["CH"]], "th": [["TH", "DH"]], "wh": [["W", "HH"]], "ph": [["F"]], "chr": [["K"], ["R"]],
            "qu": [["K"], ["W"]], "kn": [["N"]], "wr": [["R"]], "ck": [["K"]], "ng": [["NG"]],
            "nk": [["NG", "N"], ["K"]], "tch": [["CH"]], "dge": [["JH"]], "ff": [["F"]], "ll": [["L"]],
            "ss": [["S", "Z"]], "zz": [["Z"]], "x": [["K", "G"], ["S", "Z"]]}
-UNIT_ORDER = ["tch", "dge", "sh", "ch", "th", "wh", "ph", "qu", "kn", "wr", "ck", "ng", "nk", "ff", "ll", "ss", "zz"]
+UNIT_ORDER = ["tch", "chr", "dge", "sh", "ch", "th", "wh", "ph", "qu", "kn", "wr", "ck", "ng", "nk", "ff", "ll", "ss", "zz"]
 MARK_PH = {"ce": [["S"]], "ge": [["JH"]], "se": [["S", "Z"]], "ze": [["Z"]], "ve": [["V"]], "e": []}
 
 
@@ -735,6 +749,8 @@ def expected_consonants(alt):
         out += e
         prev_syl, prev_key = syl, seg[1]
     out += getattr(alt, "tail", [])
+    if getattr(alt, "ch_k", False):
+        out = [["K"] if e == ["CH"] else e for e in out]
     return out
 
 

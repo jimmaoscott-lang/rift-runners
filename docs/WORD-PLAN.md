@@ -665,7 +665,7 @@ Runes: con-flimp, com-blap, con-vump, in-shog, im-plish, in-chib, ex-clug, sub-f
 |---|---|
 | tele- and auto- | tele-phone, tele-graph, tele-scope, tele-gram, tele-photo, tele-port, tele-cast, tele-path-ic, auto, auto-mat-ic, auto-graph, auto-pi-lot, auto-mate, auto-ma-tion, auto-mo-tive, auto-bio-gra-phy^ |
 | photo- and micro- | photo, pho-ton, photo-graph, photo-cop-y, photo-graph-ic, photo-gen-ic, photo-gra-phy^, photo-e-lec-tric, micro-scope, micro-phone, micro-wave, micro-chip, mi-crobe, micro-film, micro-scop-ic, micro-bio-lo-gy^ |
-| bio- and geo- (with -ology) | bio-lo-gy^, bio-gra-phy^, bio-lo-gist^, bio-mass, bio-nic^, bio-met-ric, bio-di-ver-si-ty, geo-lo-gy^, geo-gra-phy^, geo-me-try^, geo-lo-gist^, geo-ther-mal, geo-met-ric, geo-graph-ic, ec-ology, zo-ology |
+| bio- and geo- (with -ology) | bio-lo-gy^, bio-gra-phy^, bio-lo-gist^, bio-mass, bio-nic^, bio-met-ric, bio-di-ver-si-ty, bio-chem-ist, geo-lo-gy^, geo-gra-phy^, geo-me-try^, geo-lo-gist^, geo-ther-mal, geo-met-ric, ec-ology, tech-no-lo-gy |
 | graph and -meter | graph, graph-ic, graph-ics, graph-ite, graph-ing, pho-no-graph, pol-y-graph, in-fo-graph-ic, meter, ther-mo-meter^, speed-o-meter^, ki-lo-meter^, cen-ti-meter, mil-li-meter, di-a-meter^, per-i-meter^ |
 
 Runes: tele-flimp, auto-blap, tele-vump, photo-shog, micro-plish, photo-zump, bio-clug, geo-flimp, bio-vump, blap-graph, clug-meter, zump-graph

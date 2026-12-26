@@ -18,7 +18,7 @@ KEYS = [
     ('photocopy', ['photograph', 'graph']), ('photographic', ['telepathic', 'perfect']), ('photogenic', ['microscopic', 'bionic']),
     ('photography', ['geography', 'geometry']), ('microscope', ['telescope', 'speedometer']), ('microphone', ['telephone', 'phonograph']),
     ('microchip', ['microbe', 'meter']), ('microbe', ['photon', 'microchip']), ('microscopic', ['invisible', 'automatic']),
-    ('biology', ['geology', 'zoology']), ('biography', ['photograph', 'graph']), ('biologist', ['geologist', 'scout']),
+    ('biology', ['geology', 'technology']), ('biography', ['photograph', 'graph']), ('biologist', ['geologist', 'scout']),
     ('bionic', ['telepathic', 'photogenic']), ('biometric', ['geometric', 'magnetic']), ('biodiversity', ['geography', 'biology']),
     ('geology', ['geography', 'geometry']), ('geography', ['geometry', 'geology']), ('geometry', ['biology', 'graphics']),
     ('geologist', ['biologist', 'crew']), ('geothermal', ['automatic', 'electric']), ('ecology', ['geology', 'biology']),

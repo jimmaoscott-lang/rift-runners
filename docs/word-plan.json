@@ -36174,7 +36174,7 @@
    ],
    "teaches": [],
    "runeShare": 0.15,
-   "note": "Greek word parts tele- and auto-, photo- and micro-, bio- and geo- (with two -ology words), graph and -meter, plus the \"ph says f\" card and phrase cards (docs/W8-L2-ORDERS.md). The Greek part is its own tile; \"syl\" says how the word sounds and can differ from the tiles where the stress moves (\"stressShift\" names the part that changes). Made-up word share 0.15; runes are a Greek part plus a made-up base and tap only (noSpeak). No word where ch says k: the checker has no key for it yet.",
+   "note": "Greek word parts tele- and auto-, photo- and micro-, bio- and geo- (with two -ology words), graph and -meter, plus the \"ph says f\" card and phrase cards (docs/W8-L2-ORDERS.md). The Greek part is its own tile; \"syl\" says how the word sounds and can differ from the tiles where the stress moves (\"stressShift\" names the part that changes). Made-up word share 0.15; runes are a Greek part plus a made-up base and tap only (noSpeak). In technology and biochemist ch says k (key ch_k, stage 2).",
    "need": {
     "reads": 49,
     "real": 59,
@@ -37006,6 +37006,30 @@
      "part": "bio"
     },
     {
+     "w": "biochemist",
+     "kind": "real",
+     "syl": "bi-o-chem-ist",
+     "pattern": "bio_geo",
+     "keys": [
+      "ch_k",
+      "e",
+      "i",
+      "multi",
+      "multi3",
+      "open",
+      "st",
+      "v_v",
+      "vcv_flex"
+     ],
+     "tiles": [
+      "bio",
+      "chem",
+      "ist"
+     ],
+     "targetTileIdx": 0,
+     "part": "bio"
+    },
+    {
      "w": "geology",
      "kind": "real",
      "syl": "ge-ol-o-gy",
@@ -37146,30 +37170,6 @@
      "part": "geo"
     },
     {
-     "w": "geographic",
-     "kind": "real",
-     "syl": "ge-o-graph-ic",
-     "pattern": "bio_geo",
-     "keys": [
-      "a",
-      "gr",
-      "i",
-      "multi",
-      "multi3",
-      "open",
-      "ph",
-      "v_v",
-      "vcv_flex"
-     ],
-     "tiles": [
-      "geo",
-      "graph",
-      "ic"
-     ],
-     "targetTileIdx": 0,
-     "part": "geo"
-    },
-    {
      "w": "ecology",
      "kind": "real",
      "syl": "e-col-o-gy",
@@ -37190,24 +37190,28 @@
      "part": "ology"
     },
     {
-     "w": "zoology",
+     "w": "technology",
      "kind": "real",
-     "syl": "zo-ol-o-gy",
+     "syl": "tech-nol-o-gy",
      "pattern": "bio_geo",
      "keys": [
+      "ch_k",
+      "e",
       "multi",
       "multi3",
       "o",
       "open",
-      "v_v",
+      "vccv",
       "vcv_flex",
       "y_e"
      ],
      "tiles": [
-      "zo",
-      "ology"
+      "tech",
+      "no",
+      "lo",
+      "gy"
      ],
-     "targetTileIdx": 1,
+     "targetTileIdx": 0,
      "part": "ology"
     },
     {
