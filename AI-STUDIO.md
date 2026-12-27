@@ -34,6 +34,7 @@ Rules:
 
 ## Mr. Scott's decisions (copy these into your BUILD.md)
 
+- World 8 Level 4 (Dec 27): the level is **Blackout Hollow** and its new ground creature is the **Gloom Moth** (id `gloommoth`). The old names Leech Hollow and Rift Leech are not used anywhere a student can see. One road in an S across the floor of a sunken hollow; no tower stands on the slope. Reading cards say "the nova tower", "the glass drake" and "the moth"; the buttons say Nova Bomb, Prism Drake and Gloom Moth. Passage cards are three sentences read three times, and "See my pace" shows only when tapped.
 - World 8 Level 2, Null Field (Dec 26): one road that crosses over itself, with black null glass above the crossing where no tower stands. Reading cards say "the photon mast" and "the glass knight"; the tower button says Photon Spire and the creature card says Mirror Knight. Null Swarm: a tight cloud of small dark shards with a pale glow. Mirror Knight: a knight in plates that shine like mirrors. No skulls, no bones. Phrase cards stay at 3 to 5 words. The six-beat words stay.
 
 Settled. Do not change them unless Mr. Scott says so.

@@ -1,4 +1,4 @@
-"""W8-L4 Leech Hollow battle orders with keys, and the 8 passage cards with their 24 questions (Claude, Dec 27, W8-L4 brief).
+"""W8-L4 Blackout Hollow battle orders with keys, and the 8 passage cards with their 24 questions (Claude, Dec 27, W8-L4 brief).
 The order text is docs/W8-L4-ORDERS.md word for word. Each order: (key, [two wrong choices]). The key is in the order once;
 neither choice is. All three choices fit the words next to the blank (DESIGN.md, S-413 rule). The key of every order is a
 pool word of the lock the order belongs to (orders 1 to 12 con_com, 13 to 24 in_im, 25 to 36 ex_sub, 37 to 48 inter_trans),
@@ -46,18 +46,18 @@ PASSAGES = [
     ('con_com', ['The scouts have no telepathy.', '"Then communicate with a flag!" the captain said.',
                  'Now each scout on the rim can connect with the camp.'],
      [(1, 2, 'flag', ['lamp', 'horn']), (2, 1, 'telepathy', ['telegraph', 'telescope']), (3, 3, 'rim', ['road', 'floor'])]),
-    ('in_im', ['Leeches inhabit the floor of the hollow, and they jam any tower close by.',
+    ('in_im', ['Moths inhabit the floor of the hollow, and they jam any tower close by.',
                'One jammed the microchip in my camera!', 'Now my report is incomplete.'],
      [(1, 1, 'floor', ['rim', 'slope']), (2, 3, 'report', ['map', 'plan']), (3, 2, 'camera', ['radar', 'truck'])]),
     ('in_im', ['The scout took up photography on the rim.', '"Did you include the drake?" the captain asked.',
                'The scout held up a print of one impolite drake.'],
      [(1, 2, 'include', ['catch', 'feed']), (2, 1, 'photography', ['geography', 'zoology']), (3, 3, 'impolite', ['sleepy', 'tiny'])]),
-    ('ex_sub', ['It is subzero in the hollow at night.', '"Expect leeches at dawn," the biologist said.',
-                'They wake when the floor warms, and they come in packs.'],
-     [(1, 3, 'packs', ['pairs', 'waves']), (2, 2, 'biologist', ['captain', 'scout']), (3, 1, 'subzero', ['quiet', 'dark'])]),
+    ('ex_sub', ['It is subzero in the hollow at night.', '"Expect moths at dusk," the biologist said.',
+                'They wake when the floor cools, and they come in swarms.'],
+     [(1, 3, 'swarms', ['pairs', 'waves']), (2, 2, 'biologist', ['captain', 'scout']), (3, 1, 'subzero', ['quiet', 'dark'])]),
     ('ex_sub', ['The camp trucks run on biofuel.', 'Can the scouts explore the hollow and extend the map?',
-                'A leech drank the whole tank!'],
-     [(1, 1, 'biofuel', ['steam', 'gas']), (2, 3, 'tank', ['jug', 'pot']), (3, 2, 'map', ['road', 'trail'])]),
+                'A moth swarm is in the tank!'],
+     [(1, 1, 'biofuel', ['steam', 'gas']), (2, 3, 'tank', ['tent', 'cab']), (3, 2, 'map', ['road', 'trail'])]),
     ('inter_trans', ['A glass drake has translucent plates, so no beam can hurt it.', 'Did the altimeter show how high it flies?',
                      'Yes, the scout graphed each trip.'],
      [(1, 1, 'beam', ['dart', 'bolt']), (2, 2, 'high', ['fast', 'far']), (3, 3, 'trip', ['wave', 'pack'])]),

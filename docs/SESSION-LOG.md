@@ -4,6 +4,13 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (tenth session, later): W8-L4 is renamed Blackout Hollow; the Rift Leech is the Gloom Moth
+
+- **Mr. Scott's answers to the five questions:** yes to all. One change: no leeches ("gross"). Of four choices he picked Blackout Hollow, with the Gloom Moth.
+- **Renamed:** the [Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md), the [cards](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-ORDERS.md) (about 25 orders, 3 passages, 3 scout reports, the Intel card; "a moth swarm"), the [art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md) (new creature request, new map file name), the word plan, DESIGN section 41, AI-STUDIO.md decisions. Checkers: 0 flags.
+- **Not renamed:** the Lab tools and results (`riftleech`), and the entry below. No number changed and nothing was run again in the Lab.
+- **Next:** he paints the map (W8-L4-A). Then stage 1b (Sonnet).
+
 ## Dec 27, 2026 (tenth session): the W8-L4 brief, Leech Hollow; S-495 passes
 
 Studio 9f75816, read only. [Leech Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md), [Test 225](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Two helper sessions ran the Lab and wrote the reading text; Claude set the map idea and the reading design.

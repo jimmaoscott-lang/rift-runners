@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**No prompt is ready.** S-495 is built and tested (Dec 27, Studio 9f75816, [Test 225](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Do not run it again. Next prompts come with World 8 Level 4, Leech Hollow, after its map is painted ([Leech Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md)).
+**No prompt is ready.** S-495 is built and tested (Dec 27, Studio 9f75816, [Test 225](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Do not run it again. Next prompts come with World 8 Level 4, Blackout Hollow, after its map is painted ([Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md)).
 
 World 8 Level 3, Hydra Pools, is closed ([Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-478 to S-486 and S-488 to S-494 are built and tested. Do not run them again. S-487 is cancelled.
 

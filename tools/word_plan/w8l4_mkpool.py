@@ -1,4 +1,4 @@
-# w8l4_mkpool.py: writes the W8-L4 Leech Hollow pool into docs/word-plan.json and the "### W8-L4 Leech Hollow" part of
+# w8l4_mkpool.py: writes the W8-L4 Blackout Hollow pool into docs/word-plan.json and the "### W8-L4 Blackout Hollow" part of
 # docs/WORD-PLAN.md (Claude, Dec 27, W8-L4 brief). Replaces the Dec 6 "passage" draft. Made-up word share 0.15: pool 64 real
 # words and 12 runes. Four locks, 16 real words (8 Latin, 8 Greek) and 3 runes each. No new word part. Hydra Pools mixed
 # inside each family; this level mixes across the two families, one Latin pair from Rift Edge with one Greek pair from
@@ -105,7 +105,7 @@ for k in LOCKS:
 bad = [e['w'] for e in real + runes if e.pop('_unread', False) and B.P.cmu_has(e['w'])]
 old = next(x for x in d['levels'] if x['id'] == 'w8-l4')
 lv = dict(old)
-lv.update(name='Leech Hollow', locks=LOCKS, lockGroups=GROUPS, teaches=[], runeShare=0.15, need={'reads': 49, 'real': 59, 'runes': 11},
+lv.update(name='Blackout Hollow', locks=LOCKS, lockGroups=GROUPS, teaches=[], runeShare=0.15, need={'reads': 49, 'real': 59, 'runes': 11},
           realWords=real, runes=runes, swapSets=[],
           note='Passage cards: a short passage of three sentences, read three times (docs/W8-L4-ORDERS.md). No new word part. '
                'Four locks, each one Latin prefix pair of W8-L1 with one Greek pair of W8-L2 (lockGroups; "pattern" is the lock, '
@@ -115,7 +115,7 @@ lv.update(name='Leech Hollow', locks=LOCKS, lockGroups=GROUPS, teaches=[], runeS
 if not os.environ.get('DRY'):
     d['levels'] = [lv if x['id'] == 'w8-l4' else x for x in d['levels']]
     json.dump(d, open(P, 'w'), indent=1, ensure_ascii=False)
-    sec = ['### W8-L4 Leech Hollow', '', '- **Map:** ' + lv['map'], '- **Locks:** ' + '; '.join(LABEL[k] for k in LOCKS),
+    sec = ['### W8-L4 Blackout Hollow', '', '- **Map:** ' + lv['map'], '- **Locks:** ' + '; '.join(LABEL[k] for k in LOCKS),
            '- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: %d real words, %d runes, tap only.' % (len(real), len(runes)),
            '- Rewritten Dec 27 with the W8-L4 brief, `tools/word_plan/w8l4_mkpool.py`. No new word part: every lock holds one Latin '
            'prefix pair from Rift Edge and one Greek pair from Null Field. Words marked * come back from W8-L1 to W8-L3; the rest are '
@@ -126,7 +126,7 @@ if not os.environ.get('DRY'):
         sec.append('| %s | %s |' % (LABEL[k], ', '.join('-'.join(e['tiles']) + ('*' if e.get('back') else '') + ('^' if e.get('stressShift') else '') for e in real if e['pattern'] == k)))
     sec += ['', 'Runes: ' + ', '.join('-'.join(e['tiles']) for e in runes), '', '']
     md = open(MD, encoding='utf-8').read()
-    a = md.index('### W8-L4 Leech Hollow'); b = md.index('### ', a + 5)
+    a = md.index('### W8-L4 Blackout Hollow'); b = md.index('### ', a + 5)
     open(MD, 'w', encoding='utf-8').write(md[:a] + '\n'.join(sec) + md[b:])
 from collections import Counter
 ws = {e['w'] for e in real}

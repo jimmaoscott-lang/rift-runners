@@ -1287,7 +1287,7 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **W8-L4 takes "short passages read again".** This level stops at one sentence. Section 41 is how.
 - No new heart words and no Rift Seal.
 
-## 41. W8-L4 Leech Hollow: a passage, read again (decided December 27, 2026, Claude; brief `docs/BRIEF-W8-L4.md`)
+## 41. W8-L4 Blackout Hollow: a passage, read again (decided December 27, 2026, Claude; brief `docs/BRIEF-W8-L4.md`)
 
 - **No new word part.** The lesson is the last step before the boss's story cards: a short passage, read three times. Reading the same text again with feedback is the best supported way to build fluency (accuracy first, then ease and expression), and it is what the old "short timed passages" row was always meant to be. Nothing is timed on screen.
 - **Locks (4), 16 real words each, every one a mix across the two families:** con-, com- with tele-, auto-; in-, im- with photo-, micro-; ex-, sub- with bio-, geo-; inter-, trans- with graph, -meter. Rift Edge taught the Latin prefixes, Null Field the Greek parts, Hydra Pools mixed each family with itself. This level puts a Latin pair and a Greek pair in one lock, so a student has to tell them apart on sight. 12 made-up words, share 0.15, tap only.
@@ -1307,7 +1307,8 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **The boss takes the story cards.** This level stops at three sentences.
 - No new heart words and no Rift Seal.
 - **Eleven first picks failed the checkers and were swapped:** television, autocorrect, incorrect, photosynthesis, photocopier, geologic, transcript, paragraph, barometer, pedometer, submarine gave way to telepathy, autocomplete, imprint, photoshoot, photocopies, geoscience, translucent, topographic, altimeter, graphed, subzero. Eight new words are not in the pronouncing dictionary and pass by a new checker rule: a taught World 8 part plus a rest that passes (auto + focus).
-- **The game side:** the Rift Leech jams the closest tower (reach 4.5, every 4 seconds, 2 seconds), and Hard needs a slow tower, so its Intel card says both: stand well back, and slow the pack so the blast can load.
+- **Names (Mr. Scott, Dec 27):** the level is Blackout Hollow and its creature the Gloom Moth. They were Leech Hollow and the Rift Leech; he found leeches gross. Cards say "the moth" and "a moth swarm".
+- **The game side:** the Gloom Moth jams the closest tower (reach 4.5, every 4 seconds, 2 seconds), and Hard needs a slow tower, so its Intel card says both: stand well back, and slow the pack so the blast can load.
 
 ## Word clip voices (Dec 21, 2026)
 

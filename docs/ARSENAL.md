@@ -212,7 +212,7 @@ Shade Stalker plan (Mr. Scott's camo idea): one Shade Stalker scouts in wave 2 o
 | 1 | **Photon Cannon** (bright flash, huge blast, slow) | Rift Wraith (Phase), Void Hulk (huge, Armored) | Photon Cannon |
 | 2 | **Photon Spire** (photon chain between creatures) | Null Swarm (Shock does nothing), Mirror Knight (Mirror, Shielded) | Photon Spire |
 | 3 | **Starfall Array** (rains photon bolts on a wide area) | Rift Hydra (splits into three), Shade Lord (Camo, Shielded) | Starfall plus Radar |
-| 4 | **Nova Bomb** (charges, then wipes an area) | Rift Leech (weakens nearby defenders), Prism Drake (Flying, Mirror) | Nova for leech packs |
+| 4 | **Nova Bomb** (charges, then wipes an area) | Rift Leech (weakens nearby defenders; renamed Gloom Moth Dec 27, Mr. Scott), Prism Drake (Flying, Mirror) | Nova for leech packs |
 | 5 | **Rift Breaker** (photon beam that cuts a straight line) | Star Eater (eats shots, huge), Entropy Mites (fast swarm, Phase) | Rift Breaker down the line |
 | Boss: The Heart of the Rift | **Photon Fortress** (the final defender, slow charge, screen-wide flash) | The Heart of the Rift, Rift Champions | Everything the student has learned |
 

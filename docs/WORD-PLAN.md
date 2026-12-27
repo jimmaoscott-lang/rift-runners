@@ -686,7 +686,7 @@ Runes: tele-flimp, auto-blap, tele-vump, photo-shog, micro-plish, photo-zump, bi
 
 Runes: con-shog, im-flotch, in-zump, ex-flimp, sub-shog, trans-clug, tele-zump, auto-clug, micro-vump, geo-shog, bio-plish, flimp-meter
 
-### W8-L4 Leech Hollow
+### W8-L4 Blackout Hollow
 
 - **Map:** Stand-in: Crucible Bastion (w2-l4)
 - **Locks:** con-, com-, tele- and auto-; in-, im-, photo- and micro-; ex-, sub-, bio- and geo- (with -ology); inter-, trans-, graph and -meter

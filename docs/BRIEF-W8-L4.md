@@ -1,18 +1,20 @@
-# W8-L4 Leech Hollow: level brief (stage 1)
+# W8-L4 Blackout Hollow: level brief (stage 1)
+
+**Renamed December 27 (Mr. Scott):** the level was Leech Hollow and the creature the Rift Leech. He found leeches gross. The level is now **Blackout Hollow** and the creature the **Gloom Moth**. Only the names, the look and the card text changed; every number is the same. The plan data and the Lab files still say `riftleech`; the game gets the id `gloommoth` at stage 2.
 
 Written December 27, 2026 (Claude). Two helper sessions did the Lab runs and the reading text; Claude set the map idea and the reading design and made the calls marked "Decided". Studio 9f75816, read only. All numbers come from the Balance Lab on a scratch copy with the planned tower and creatures added. The map here is a sketch; stage 1b repeats the health runs on Mr. Scott's painted map. Lab tools: `tools/power-plan/step9w8l4/` ([README](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/power-plan/step9w8l4/README.md)).
 
-Leech Hollow is the fourth level of World 8, The Rift Core, and the last one before the boss. Its road winds across the floor of a sunken hollow. A new creature shuts off any tower that stands close to the road, so a student has to choose between the floor (close and strong) and the rim (safe and far). In reading, the sentence cards grow into short passages, and each passage is read three times.
+Blackout Hollow is the fourth level of World 8, The Rift Core, and the last one before the boss. Its road winds across the floor of a sunken hollow. A new creature shuts off any tower that stands close to the road, so a student has to choose between the floor (close and strong) and the rim (safe and far). In reading, the sentence cards grow into short passages, and each passage is read three times.
 
 ## Where the level stands
 
 | | |
 |---|---|
-| Level | W8-L4 Leech Hollow, World 8: The Rift Core |
+| Level | W8-L4 Blackout Hollow, World 8: The Rift Core |
 | Reading lesson | Passage cards: three sentences, read three times. No new word part: four locks, each mixing one Latin prefix pair of Rift Edge with one Greek pair of Null Field, 10 returning words and 6 new ones a lock |
 | Map | Own map, to be painted ([sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png); section 1). **One road in an S across the floor of a hollow. A ring of steep slope round the floor takes no tower** |
 | New tower | Nova Bomb (loads slowly, then one blast hits a very wide patch of road; goes through armor and shields) |
-| New creatures | Rift Leech (ground, in packs; shuts off the closest tower for 2 seconds), Prism Drake (flies, armored; a beam does nothing to it) |
+| New creatures | Gloom Moth (ground, in swarms; shuts off the closest tower for 2 seconds), Prism Drake (flies, armored; a beam does nothing to it) |
 | Waves | 7 |
 | Start | 820 crystals |
 | Health (draft, on the sketch) | Easy 0.30 with half the creatures, Normal 0.40, Hard 0.58, Expert 0.60 with 10% more creatures |
@@ -22,15 +24,15 @@ Leech Hollow is the fourth level of World 8, The Rift Core, and the last one bef
 
 Picture: [docs/W8-L4-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png) (light brown = the floor, dark red brown = the slope, grey = the rim, tan = the road, dark violet = the open rift, small arrows = the way creatures walk). Data: `tools/power-plan/step9w8l4/map.json`.
 
-- **This level's map idea: low ground and high ground.** Rift Edge gave a ledge, Null Field a crossing, Hydra Pools water. Here the road lies in a hollow. Tower ground is the floor beside the road or the rim above it, and the slope between them takes nothing. The floor sees the most road and is where the leeches reach. The rim is out of their reach and sees much less.
+- **This level's map idea: low ground and high ground.** Rift Edge gave a ledge, Null Field a crossing, Hydra Pools water. Here the road lies in a hollow. Tower ground is the floor beside the road or the rim above it, and the slope between them takes nothing. The floor sees the most road and is where the moths reach. The rim is out of their reach and sees much less.
 - **One rift** on the north edge at (0.5625, 0.09). **One road,** 2,130 px long. **Rift Anchor** (the camp) at (0.475, 0.633), inside the hollow. Warden at (0.534, 0.661).
 - **The road's path:** straight down from the rift through a gap in the slope ("the way in") to (0.5625, 0.19); a bend to the east; east along the top of the floor at 0.256 high to (0.775, 0.256); the east hairpin, out to (0.828, 0.35); back west across the whole floor at 0.444 high (the long middle road) to (0.2375, 0.444); the west hairpin, out to (0.184, 0.539); then east at 0.633 high to the camp.
 - **The floor** is the road, 55 px each side of it, and the two pockets between its legs: the **east pocket** around (0.70, 0.356) and the **west pocket** around (0.3125, 0.533). The camp stands in a small yard of floor.
 - **The slope** is one band 90 px wide all round the floor, open only where the road comes in. Message when tapped: "No tower can stand on the slope". The north edge is open rift, as before: "No tower can stand over the rift".
 - **The rim** is everything outside the slope.
 - **Coverage score 1.02** (band 0.9 to 1.1). 1,138 tower spots: 247 on the floor, 891 on the rim. The sharpest turn is 23 degrees in 20 px of road.
-- **The floor.** The best spot is in the west pocket: a medium tower sees 44% of the road (target: at least 35%). The east pocket gives 42%. Every floor spot is inside a leech's reach of one stretch of road, and about half the floor is inside reach of two.
-- **The rim.** The nearest rim spot is 134 px from the road, and a leech reaches 117 px, so **no rim spot can be shut off.** The best rim spot is north-west, around (0.45, 0.267): a tower with a reach of 9 (the Nova Bomb) sees 22% of the road and a Starfall Array sees 42%. Most rim ground sees less: only 28 of the 891 rim spots give a reach of 9 as much as 15% of the road.
+- **The floor.** The best spot is in the west pocket: a medium tower sees 44% of the road (target: at least 35%). The east pocket gives 42%. Every floor spot is inside a moth's reach of one stretch of road, and about half the floor is inside reach of two.
+- **The rim.** The nearest rim spot is 134 px from the road, and a moth reaches 117 px, so **no rim spot can be shut off.** The best rim spot is north-west, around (0.45, 0.267): a tower with a reach of 9 (the Nova Bomb) sees 22% of the road and a Starfall Array sees 42%. Most rim ground sees less: only 28 of the 891 rim spots give a reach of 9 as much as 15% of the road.
 - **The rim costs road, more than reach.** Every tower with a reach of 8 or more can fire from the rim. Only the Flamethrower, the Acid Sprayer and the Rift Crystal Launcher cannot. What a rim tower gives up is how much road it sees.
 - **No spot lets a Starfall see nearly the whole road.** The best is 58% (a floor spot between the legs; limit 60).
 - **The Lab can already run this.** No new rule is needed for the map: the slope is a no-build shape with its own message, as the pool was.
@@ -39,7 +41,7 @@ Picture: [docs/W8-L4-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 
 ## 2. How the waves come in
 
-One rift, one road, one line. Each group starts 2.2 seconds after the one before it. Rift Leeches come 0.6 seconds apart, Prism Drakes 1.3, Rift Hydras 2.2, Shade Lords 1.4, Null Swarm half a second.
+One rift, one road, one line. Each group starts 2.2 seconds after the one before it. Gloom Mothes come 0.6 seconds apart, Prism Drakes 1.3, Rift Hydras 2.2, Shade Lords 1.4, Null Swarm half a second.
 
 ## 3. The Nova Bomb
 
@@ -54,36 +56,36 @@ The plan's numbers, kept as they are:
 | Nova Shell (specialty, 380) | | 645.4 | 9.5 | 0.15 | 3.5 |
 
 - **One blast about every six seconds, on a very wide patch,** ground and air. True damage: it passes armor and shields and hurts a Prism Drake.
-- **Good at:** a pack. A leech pack walks close together, and one blast takes all of it.
-- **Bad at:** anything alone and quick, and the six seconds between blasts. A leech that shuts it off as it is about to fire costs it a whole pack.
+- **Good at:** a swarm. A moth swarm crawls close together, and one blast takes all of it.
+- **Bad at:** anything alone and quick, and the six seconds between blasts. A moth that shuts it off as it is about to fire costs it a whole swarm.
 - **What it is worth, one tower alone on Normal** (`results/solo.txt`; the camp cannot fall in this run). Harm per crystal:
   - North-west rim: Nova 11.9 (Supernova 10.9, Nova Shell 5.7). Gamma Ray 17.3, Tesla 15.4, Arc Lance 13.4, Mortar 13.0, Phase Sniper 12.4, Plasma 12.0, Starfall 11.1.
   - West pocket, on the floor: Nova 6.0. Arc Lance 8.1, Phase Sniper 7.1, Flamethrower 6.7, Tesla 6.7.
-  - So alone it is an average buy. Its worth shows in a full plan, against packs.
+  - So alone it is an average buy. Its worth shows in a full plan, against swarms.
 - **How much it matters: it decides Expert.** Three Novas deal 42% of plan A's damage on Expert (limit 60). Take them out and plan A wins 12 of 40 at 0.54 and none at 0.62. The best plan built without a Nova (plan C) wins 17 of 40 at the same health. On Hard the no-Nova plan wins 39 of 40, and the robot does about as well without it (Rule 3: 5.1 under control, limit 15).
 - **Decided (Claude): the numbers stay for now.** The level's newest tower may be the key to its Expert. If the gap is still this wide on the painted map, stage 1b tries 15% off its damage together with a lower Expert (15% off alone costs plan A up to three wins and cannot lift plan C).
 - **Nova Shell is the weaker specialty everywhere** it was tried. Stage 1b looks at it once the map is real.
 - No reward path: both specialties open with it.
 - The shell flies in a slow arc, and where it lands one wide soft ring opens and fades. No flash, no shake.
 
-## 4. The Rift Leech and the Prism Drake
+## 4. The Gloom Moth and the Prism Drake
 
 | | Health | Speed | Anchor damage | Crystals | Notes |
 |---|---|---|---|---|---|
-| Rift Leech | 380 | 1.4 | 2 | 9 | Every 4 seconds it shuts off the closest tower within 4.5 (117 px) for 2 seconds. Never a road trap or a Golem |
+| Gloom Moth | 380 | 1.4 | 2 | 9 | Every 4 seconds it shuts off the closest tower within 4.5 (117 px) for 2 seconds. Never a road trap or a Golem |
 | Prism Drake | 560 | 1.3 | 3 | 12 | Flies. Armor 0.3. A laser does nothing to it |
 
-- **The leech is the lesson of the level, and it is data only.** The rule is built: the Hornet Drone has shut off towers from World 6 on (range 3.5, every 6 seconds, 2 seconds). The leech uses the same rule with its own numbers. A student already knows the dim tower.
+- **The moth is the lesson of the level, and it is data only.** It is a big dark moth that crawls along the road with its wings folded, so it is a ground creature, and it dims the light of any tower it gets near. The rule is built: the Hornet Drone has shut off towers from World 6 on (range 3.5, every 6 seconds, 2 seconds). The moth uses the same rule with its own numbers. A student already knows the dim tower.
 - **Decided (Claude): reach 4.5, every 4 seconds, for 2 seconds.** Tried from 5 / 3 / 2.5 down to the Hornet's own numbers (`results/jamgrid.txt`):
-  - At 5 / 3 / 2.5 a plan with every tower on the floor wins 15 of 40 on Normal and the robot loses 25 points. The leech alone would decide the level.
-  - At the Hornet's numbers the floor plan wins 35 of 40. The leech would hardly matter.
+  - At 5 / 3 / 2.5 a plan with every tower on the floor wins 15 of 40 on Normal and the robot loses 25 points. The moth alone would decide the level.
+  - At the Hornet's numbers the floor plan wins 35 of 40. The moth would hardly matter.
   - **At 4.5 / 4 / 2 a floor-only plan and a rim-only plan each win 23 of 40.** The two kinds of ground are worth the same, so the choice is a real one.
   - A careless plan with every tower on the floor still wins Easy 35 times in 40.
-- **What a student sees.** One tower alone beside the road is off 87% of the time a pack of four is in its reach. Four towers side by side share the jams and are each off 42 to 46% of the time. Over a whole battle, floor towers are off about a tenth of the time. So one tower by the road is a poor buy, and a group does better.
+- **What a student sees.** One tower alone beside the road is off 87% of the time a swarm of four is in its reach. Four towers side by side share the jams and are each off 42 to 46% of the time. Over a whole battle, floor towers are off about a tenth of the time. So one tower by the road is a poor buy, and a group does better.
 - **The Prism Drake is data only too.** Four towers do nothing to it: the Laser Turret, the Prism Tower, the Orbital Laser and the Ion Beam. Eleven more cannot hit anything that flies. Best against it per crystal: Gamma Ray, Arc Lance, Harpoon, Phase Sniper, Missile Silo.
-- **The pair asks for two things at once:** a blast for the packs, kept out of reach or in a group, and something that hits the sky without a beam.
-- **A slow tower is needed on Hard, so the leech card says so** (the rule from Hydra Pools). Plan A with its two Chrono Towers taken out wins 0 of 40 on Hard; with them, 40. The card now ends: "A tower that slows the pack gives the blast time to load."
-- The plan's old `disables` flag on the leech is dropped; `jam` does the job.
+- **The pair asks for two things at once:** a blast for the swarms, kept out of reach or in a group, and something that hits the sky without a beam.
+- **A slow tower is needed on Hard, so the moth card says so** (the rule from Hydra Pools). Plan A with its two Chrono Towers taken out wins 0 of 40 on Hard; with them, 40. The card now ends: "A tower that slows the swarm gives the blast time to load."
+- The plan's old `disables` flag on the moth is dropped; `jam` does the job.
 
 ## 5. The waves (draft)
 
@@ -91,17 +93,17 @@ Normal, Hard and Expert list (Expert sends 10% more of each). `tools/power-plan/
 
 | Wave | Creatures, in order |
 |---|---|
-| 1 | 10 Tomb Swarm, then **1 Rift Leech alone** |
-| 2 | 4 Jet Troopers, 4 Rift Leeches, 4 Null Swarm, then **1 Prism Drake alone** |
-| 3 | 5 Rift Leeches, 2 Prism Drakes, 1 Rift Hydra, 6 Null Swarm, 3 Hornet Drones |
-| 4 | 5 Rift Leeches, 2 Shade Lords, 3 Prism Drakes, 1 Mirror Knight, 1 Rift Hydra |
-| 5 | 5 Rift Leeches, 3 Prism Drakes, 2 Shade Lords, 8 Null Swarm, 1 Mirror Knight, 1 Rift Hydra |
-| 6 | 6 Rift Leeches, 3 Prism Drakes, 2 Rift Hydras, 2 Shade Lords, 2 Mirror Knights, 8 Null Swarm, 4 Hornet Drones |
-| 7 (Final Wave) | 6 Rift Leeches, 4 Prism Drakes, 2 Rift Hydras, 3 Shade Lords, 2 Mirror Knights, 1 Void Hulk, 4 Rift Leeches, 8 Null Swarm, 4 Jet Troopers |
+| 1 | 10 Tomb Swarm, then **1 Gloom Moth alone** |
+| 2 | 4 Jet Troopers, 4 Gloom Mothes, 4 Null Swarm, then **1 Prism Drake alone** |
+| 3 | 5 Gloom Mothes, 2 Prism Drakes, 1 Rift Hydra, 6 Null Swarm, 3 Hornet Drones |
+| 4 | 5 Gloom Mothes, 2 Shade Lords, 3 Prism Drakes, 1 Mirror Knight, 1 Rift Hydra |
+| 5 | 5 Gloom Mothes, 3 Prism Drakes, 2 Shade Lords, 8 Null Swarm, 1 Mirror Knight, 1 Rift Hydra |
+| 6 | 6 Gloom Mothes, 3 Prism Drakes, 2 Rift Hydras, 2 Shade Lords, 2 Mirror Knights, 8 Null Swarm, 4 Hornet Drones |
+| 7 (Final Wave) | 6 Gloom Mothes, 4 Prism Drakes, 2 Rift Hydras, 3 Shade Lords, 2 Mirror Knights, 1 Void Hulk, 4 Gloom Mothes, 8 Null Swarm, 4 Jet Troopers |
 
-- **Easy:** half of every count; the two lone scouts stay. Packs are 2 or 3 leeches. The Shade Lord is plainly visible on Easy, as before. The full list is `wavesEasy` in the file.
-- **Totals:** 36 Rift Leeches, 16 Prism Drakes, 7 Rift Hydras, 9 Shade Lords, 6 Mirror Knights, 34 listed Null Swarm, 1 Void Hulk, 8 Jet Troopers, 7 Hornet Drones, 10 Tomb Swarm.
-- **Share of all creature health:** Rift Leeches 26%, Rift Hydras 18% (their Null Swarm counted in), Prism Drakes 17%, Shade Lords 11%, Mirror Knights 9%, Null Swarm 8%, Void Hulk 4%, Jet Troopers 3%, Hornet Drones 3%, Tomb Swarm 1%. The two new creatures are 43%. Fliers 23%. Total 102,827 at health 1 (Hydra Pools 95,277).
+- **Easy:** half of every count; the two lone scouts stay. Swarms are 2 or 3 moths. The Shade Lord is plainly visible on Easy, as before. The full list is `wavesEasy` in the file.
+- **Totals:** 36 Gloom Mothes, 16 Prism Drakes, 7 Rift Hydras, 9 Shade Lords, 6 Mirror Knights, 34 listed Null Swarm, 1 Void Hulk, 8 Jet Troopers, 7 Hornet Drones, 10 Tomb Swarm.
+- **Share of all creature health:** Gloom Mothes 26%, Rift Hydras 18% (their Null Swarm counted in), Prism Drakes 17%, Shade Lords 11%, Mirror Knights 9%, Null Swarm 8%, Void Hulk 4%, Jet Troopers 3%, Hornet Drones 3%, Tomb Swarm 1%. The two new creatures are 43%. Fliers 23%. Total 102,827 at health 1 (Hydra Pools 95,277).
 - **The lessons of the last two levels are in:** a light Wave 1, each new creature first seen alone, no Rift Wraith anywhere, and at most 40 kills a wave (cap 80).
 - **Only this one mix was tried.** A lighter Wave 2 is the first thing stage 1b tries (section 8).
 
@@ -112,7 +114,7 @@ Normal, Hard and Expert list (Expert sends 10% more of each). `tools/power-plan/
 3. **The slope** is a no-build shape with the message "No tower can stand on the slope", built the way the pool and the rift edge are.
 4. **No Net Boat and no deep water** on this level. Nothing is copied from the Hydra Pools pool.
 5. **Chrono harm 0.4 and Gamma Ray glow 0.5: both kept (Decided, Claude),** so both towers behave as they did on the last two levels. Road traps at full power; the ground-hold check passes with them as built.
-6. **Two test plan lines (Decided, Claude).** Rift Leech: Nova Bomb, Chrono Tower, Mortar. Prism Drake: Gamma Ray, Sonic Cannon, Arc Lance. This pair did best of those tried (section 8).
+6. **Two test plan lines (Decided, Claude).** Gloom Moth: Nova Bomb, Chrono Tower, Mortar. Prism Drake: Gamma Ray, Sonic Cannon, Arc Lance. This pair did best of those tried (section 8).
 7. **Easy has its own wave list** (`wavesEasy`), as on the last two levels.
 8. **Passage cards** (section 10): a new kind of Forge card, three reads, a line after the second and third reads, "Hear it", "See my pace", and one rule card.
 
@@ -208,13 +210,13 @@ Rift Edge taught the Latin prefixes, Null Field the Greek parts, and Hydra Pools
 **Cards a student reads** ([docs/W8-L4-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-ORDERS.md); `check_passages.py` 0 flags, 357 distinct words; order tool `tools/battle-orders/w8l4_orders.py`, 48 orders, 8 passage cards and 24 questions ok)
 - **8 passage cards.** Two of them:
   - A scout sent a plan by telegraph at dawn. Did the captain confirm it? Yes, and the crew will construct a nova by the road.
-  - The camp trucks run on biofuel. Can the scouts explore the hollow and extend the map? A leech drank the whole tank!
+  - It is subzero in the hollow at night. "Expect moths at dusk," the biologist said. They wake when the floor cools, and they come in swarms.
 - Each kind of mark (a comma, a question mark, an exclamation mark, a quote with a tag) shows on four of the eight cards.
 - 48 battle orders, 12 for each lock; 13 are dialogue.
 - 6 scout reports with inference questions. First pick for the three that open: report 1 before Wave 2 (the tower by the road goes dark and the one on the rim keeps on), report 3 before Wave 4 (three beams do nothing to a glass drake), report 4 before Wave 6 (the nova is slow and its blast is wide).
-- Intel and tower card text for the Rift Leech, the Prism Drake, the Nova Bomb and its two specialties.
-- **Names on the cards:** "the nova" or "the nova tower" (bomb cannot be read), "a blast", "the leech", "a leech pack", "the glass drake" (prism cannot be read; the Mirror Knight was "the glass knight"), "the hollow", "the floor", "the slope", "the rim". A leech will "jam" a tower, the Hornet Drone card's word. The Nova Shell card says "Shell".
-- **For stage 2 to check against the built numbers:** report 4 says one blast lit the road "from bend to bend", and the leech card says "a few seconds".
+- Intel and tower card text for the Gloom Moth, the Prism Drake, the Nova Bomb and its two specialties.
+- **Names on the cards:** "the nova" or "the nova tower" (bomb cannot be read), "a blast", "the moth", "a moth swarm", "the glass drake" (prism cannot be read; the Mirror Knight was "the glass knight"), "the hollow", "the floor", "the slope", "the rim". A moth will "jam" a tower, the Hornet Drone card's word. The Nova Shell card says "Shell".
+- **For stage 2 to check against the built numbers:** report 4 says one blast lit the road "from bend to bend", and the moth card says "a few seconds".
 - **Checked by one reader only:** that the wrong choices fit and that only the passage tells the answer. The loosest questions are card 7 read 2, card 2 read 2, card 6 read 1 and card 8 read 3. The loosest orders are 8, 23, 43, 44 and 48.
 
 **Clips stage 2 will need** (counted against both sound manifests in the Studio at 9f75816)
@@ -233,7 +235,7 @@ The eight passage clips matter most. Each is the model a student hears on "Hear 
 
 ## 11. Art
 
-[docs/ART-LIST-W8.md, Level 4](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md): W8-L4-A the map (first, then sync so Claude can trace it), W8-L4-B Nova Bomb, W8-L4-C Rift Leech, W8-L4-D Prism Drake. Each has a request ready to paste.
+[docs/ART-LIST-W8.md, Level 4](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md): W8-L4-A the map (first, then sync so Claude can trace it), W8-L4-B Nova Bomb, W8-L4-C Gloom Moth, W8-L4-D Prism Drake. Each has a request ready to paste.
 
 ## 12. What was not done or not tested
 
@@ -253,14 +255,14 @@ The eight passage clips matter most. Each is the model a student hears on "Hear 
 - Eight new words are not in the pronouncing dictionary (autofocus, autocomplete, photoshoot, microplastic, subtotal, biofuel, geoscience, graphed). They pass by rule: a taught part plus a rest that passes. Same kind as "graphing" on Null Field.
 - The Test Plans alarms list needs the built level (stage 6). The reading pay with passage cards was not run.
 
-## 13. Questions for Mr. Scott
+## 13. Questions for Mr. Scott (answered Dec 27)
 
-One message with five short answers is all this needs. "Yes to all" works.
+**His answers:** the map is fine, the passage cards are fine, "See my pace" stays, the card names are fine, the looks are fine. **One change: no leeches.** He picked Blackout Hollow, with the Gloom Moth as its creature. The questions below are as he was asked them, with the new names.
 
-1. **The map.** One road in an S across the floor of a sunken hollow ([sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png)). Towers go on the floor beside the road, where a leech can shut them off, or up on the rim, where they are safe and see less road. Nothing can stand on the slope between. Good for this level?
+1. **The map.** One road in an S across the floor of a sunken hollow ([sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png)). Towers go on the floor beside the road, where a moth can shut them off, or up on the rim, where they are safe and see less road. Nothing can stand on the slope between. Good for this level?
 2. **Passage cards.** The sentence cards become short passages of three sentences (18 to 26 words), and each one is read three times, with a few word cards between reads. A read pays for three words. On the mic it is read one sentence at a time. Is three sentences, three times, right for your students?
 3. **"See my pace".** After the third read a student may tap "See my pace" and see their own words a minute for the three reads, side by side. Nothing shows unless they tap, there is no goal and no clock on screen, and the tap path never shows a number. Keep it, or leave words a minute out of the student's view?
 4. **Names on the reading cards.** The buttons say Nova Bomb and Prism Drake. The cards a student reads say "the nova tower" and "the glass drake", because bomb and prism cannot be read with the patterns taught. Fine?
-5. **The looks.** The Nova Bomb: a steel cradle holding one large shell of dark glass with a pale light inside; no fuse, no cartoon bomb. The Rift Leech: a low, ringed crawler in dark violet with thin pale threads trailing off it; no teeth, no slime. The Prism Drake: a lean flying drake with plates like clear cut crystal. Fine for your students?
+5. **The looks.** The Nova Bomb: a steel cradle holding one large shell of dark glass with a pale light inside; no fuse, no cartoon bomb. The creature that jams towers (asked as the Rift Leech, now the Gloom Moth: a big dark moth that crawls with its wings folded, with a faint pale glow on its wing edges). The Prism Drake: a lean flying drake with plates like clear cut crystal. Fine for your students?
 
-**For you to know, no answer needed.** A leech shuts a tower off for 2 seconds, the same dim tower the Hornet Drone has caused from World 6 on; here it happens much more often. Expert leans on the Nova Bomb more than any level has leaned on its new tower, and that is the number most likely to change on your painted map.
+**For you to know, no answer needed.** A moth shuts a tower off for 2 seconds, the same dim tower the Hornet Drone has caused from World 6 on; here it happens much more often. Expert leans on the Nova Bomb more than any level has leaned on its new tower, and that is the number most likely to change on your painted map.

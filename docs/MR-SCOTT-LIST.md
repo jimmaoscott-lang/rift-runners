@@ -2,13 +2,13 @@
 
 One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 9f75816).
 
-**Where the game is:** 39 of 41 levels are built. World 8 Level 3, Hydra Pools, is closed. The [Leech Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md) is written and waits for your five answers and your map.
+**Where the game is:** 39 of 41 levels are built. World 8 Level 3, Hydra Pools, is closed. The [Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md) is written and your answers are in. It waits for your map.
 
-## World 8 Level 4, Leech Hollow
+## World 8 Level 4, Blackout Hollow
 
-- [ ] L1. Answer Claude's five questions at the end of the [Leech Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md). "Yes to all" works.
+- [x] L1. (Done Dec 27: yes to all, and the level is now Blackout Hollow with the Gloom Moth) Answer Claude's five questions at the end of the [Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md). "Yes to all" works.
 - [ ] L2. Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L4-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png)), sync, and tell Claude.
-- [ ] L3. Any time before the World batch: the three pictures (same art list, pieces W8-L4-B to D): Nova Bomb, Rift Leech, Prism Drake.
+- [ ] L3. Any time before the World batch: the three pictures (same art list, pieces W8-L4-B to D): Nova Bomb, Gloom Moth, Prism Drake.
 - [ ] L4. Claude traces the map and writes the three batches. Nothing for you until then.
 
 ## The mic fix is in (about 5 minutes)

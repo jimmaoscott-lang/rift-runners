@@ -1,4 +1,6 @@
-# W8-L4 Leech Hollow: stage 1 Lab tools (Dec 27, 2026)
+# W8-L4 Blackout Hollow: stage 1 Lab tools (Dec 27, 2026)
+
+**Names:** Mr. Scott renamed the level (it was Leech Hollow) and the Rift Leech (now the Gloom Moth) after these runs. The tools and results keep the old names and the id `riftleech`. The numbers are unchanged.
 
 Everything the Lab part of the brief ran. The Studio repo is never changed; all runs use a scratch copy. Copied from `../step9w8l3/` and changed for this level.
 
