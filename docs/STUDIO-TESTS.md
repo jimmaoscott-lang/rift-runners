@@ -4,6 +4,53 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 219: S-488 and the Hydra Pools Words batch pass; four clips are missing; three sound pages rebuilt (Studio 337aab9, December 27)
+
+S-488, S-478 to S-482 and the three Hydra Pools pictures are synced. All of `src/` is the same, byte for byte, as the prewritten code. Limits: no audio by ear, no real mic, no Chromebook.
+
+**Ranked**
+1. **(Rank 3, fix is S-489) Four clips are missing.** AI Studio left them out after all its tries: the made-up words imflotch and transclug, and the two parts "bal" and "ance" of imbalance. The computer's own voice says them until then and may say them wrong. Three can be made from clips the game has; transclug is recorded again with an easier check. Sure.
+2. **(Rank 4, his ear decides) Two sentence clips to listen to closely.** "That plan is impossible!": the checker heard the p of plan as a k (14 of 100). "Did you write a telegram?": the voice goes up only a little at the end, and the other 11 questions rise clearly. Not sure either is wrong.
+3. **(Rank 4, watch, same as Test 211) About 1 new clip in 6 has a quarter second of near silence before the word** (looked, instinct, profess). Nothing to do unless a tap feels slow.
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| Code against S-488, S-478, S-479 and S-480 | identical |
+| `s488.test.mts`, 15,246 saved replies | 7 of 7 |
+| S-488 in the browser (fake mic, his saved replies) at 1366 x 768, 1093 x 614 and 1093 x 500 | 60 of 60 |
+| `s478_480.test.mts` with clips | 13 of 14; the one miss is the four clips |
+| Older words on the mic, 32,046 scored readings | 0 different, apart from the S-488 blend words (116, by design) |
+| `word_gate.mts` | every game word passes both limits |
+| Hydra Pools in the browser, 1366 x 768 and 1093 x 614 | sentence by tap 16 of 16, by mic 13 of 13, cards 44 of 45 at both; the one miss is the clips |
+| Sentence card, largest text, 1366 x 650 and 1093 x 500 | 16 of 16 at both |
+| S-483, S-484 and S-485 on this build | every edit still fits |
+| The three pictures against the art list | all match, 512 x 512 |
+
+**The sounds**
+
+| Check | Result |
+|---|---|
+| Clips in | 51 of 55, then 93 of 93, and all 5 mark lines |
+| Older clips | none moved, none changed; words/ is closed |
+| Too long, or extra talking | none |
+| The game's own speech checker on the new clips | 84 of 84 words heard right, lowest score 92; 47 of 48 sentences heard word for word (it missed one quick "the"); 5 of 5 mark lines |
+| Does the voice go up on a question? (measured pitch) | clearly in 11 of 12 |
+
+**Pages rebuilt (stage 4)**, each checked in a browser at both sizes, no console errors:
+
+- [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): Hydra Pools sentences, word parts, card words and level words. Changed only shows exactly the 144 new clips. Sentences show with their capital letter and marks, so the reading can be judged. The four from S-489 will join by themselves.
+- [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html): Hydra Pools is on top and the S-488 rule is in. Seven saved robot readings gave the right answer, 7 of 7.
+- [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html): the five mark lines are on it.
+
+**Script fixes, no game problem:** two stops in `w8l3_words_play.py` came from the script (it kept forging after the Forge rested on full crystals, and it did not wait for the recorded sentence).
+
+**Not run:** map edges and balance. The level stands on the Null Field map until S-484.
+
+**Mr. Scott checks by hand:** the 144 clips ([listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html)), the five mark lines ([learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html)), and blast and blend on the real mic in World 2 Level 5.
+
+---
+
 ## Test 218: Mr. Scott's Sheet data and the blend rule on the mic (Studio 7ba812d, December 27)
 
 Mr. Scott sent three tabs of his teacher Sheet (Levels, Missed words, Scans) and a mic test list. Nothing new was synced. Only his Dec 26 night sitting counts (one code, 15 battles on Hard and one scan, every word read right; his earlier rows hold misses made on purpose). The Sheet files are not in the repo. His marked mic tries are in [mic-fixtures/2026-12-27b.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/mic-fixtures/2026-12-27b.json).

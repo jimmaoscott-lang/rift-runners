@@ -33,6 +33,7 @@ async def cards(b):
     ck("the lock bar shows the four locks", all(k in i['t'] for k in ('con-, in-', 'ex-, inter-', 'tele-, photo-', 'bio-, -meter'))); ck("no sideways scroll", not i['x'])
     await pg.evaluate("() => { window.__eng.paused = true; }"); await pg.screenshot(path=f"{OUT}/w8l3_open_{Wd}x{Ht}.png")
     for w, says in WORDS:
+      print('crystals', await crystals(pg)); await pg.evaluate("() => { window.__eng.crystals = 100; }"); await pg.wait_for_timeout(200)  # the Forge rests when the crystals are full (Test 219)
       ok = await swap(pg, w); t = await wrong(pg, w); ck(f"a miss on {w} opens its rule card", ok and len(t) > 40 and (not says or says in t), t[:160].replace('\n', ' ')); await pg.screenshot(path=f"{OUT}/w8l3_card_{w}_{Wd}x{Ht}.png")
       if t:
         fit = await pg.evaluate("() => { const d = document.querySelector('[role=dialog]')?.getBoundingClientRect(); return d && d.top >= 0 && d.bottom <= innerHeight; }"); ck(f"the {w} card fits the screen", fit); await close(pg)
@@ -96,6 +97,7 @@ async def mic(b):
     if small: ck("a light little word is not a miss", s is None or not s['miss'], s and s['miss'])
     else: ck("a missed word turns amber and the phrase stays", s and [re.sub('[^a-z]', '', x.lower()) for x in s['miss']] == [w1], s and s['miss'])
     await pg.screenshot(path=f"{OUT}/w8l3_phrase_amber_{Wd}x{Ht}.png")
+    if s and s['mic'] == 'model': await pg.wait_for_timeout(4500); s = await pg.evaluate(CARD)  # a small word passed: the recorded sentence plays first (Test 219)
     if s is None: await to_phrase(pg)
     st['bad'] = None; c0 = await crystals(pg); await say(); s = await pg.evaluate(CARD); fb = await pg.evaluate(FB)
     if PHR or os.environ.get('CLIPS'): ck("after a right read the recorded sentence plays, and the card waits for it", s and s['mic'] == 'model' and 'LISTEN' in s['text'] and 'how the marks sound' in fb, [s, fb[:200]]); await pg.screenshot(path=f"{OUT}/w8l3_model_{Wd}x{Ht}.png")

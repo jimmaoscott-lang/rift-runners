@@ -4,19 +4,19 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready (Dec 27): one mic fix, S-488.** It stands alone. Run it first tomorrow, before S-478, or any time later; it syncs with the next sync. It is the first prompt below, under "Mic fix".
+**Ready (Dec 27): S-489**, four missing Hydra Pools clips. It is the first prompt below. It stands alone: run it before S-483 if you can, and sync right after it.
 
-**Ready (Dec 27): World 8 Level 3, Hydra Pools, in three batches** ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md)). Run them in this order.
+**Ready (Dec 27): World 8 Level 3, Hydra Pools** ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md)). The Words batch is built and tested ([Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). What is left, in this order:
 
 | Batch | Prompts, in order | Sync |
 |---|---|---|
-| **A. Words** | S-478, S-479, S-480, S-481, S-482 | after S-481 and after S-482 |
-| **B. World** (needs the three pictures, [art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L3-B to D) | S-483, S-484, S-485, S-486 | after S-485 and after S-486 |
+| **A follow-up** | S-489 | right after it |
+| **B. World** (the three pictures it needs are in) | S-483, S-484, S-485, S-486 | after S-485 and after S-486 |
 | **C. Fixes and balance** | S-487 is on hold. Claude adds the fixes after your listening list and the stage 6 test | with the batch |
 
-Batch B can start as soon as S-480 is built; it does not need the clips.
+Batch B can start now; it does not need the four clips.
 
-S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
+S-447 to S-482 and S-488 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
 ---
 
@@ -36,262 +36,47 @@ CLAUDE TESTS AFTER:
 
 ---
 
-# Mic fix
+# Batch A follow-up: four clips
 
-## S-488: A short first sound in a blend opens the Sound check
+## S-489: The four Hydra Pools clips that are missing
 
 Status: ready
-Prewritten code: yes, [studio-code/S-488](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-488)
-Goes with: [Test 218](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Stands alone. No sync of its own.
+Prewritten code: no (audio only; three samples to hear are in [studio-code/S-489](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-489))
+Goes with: [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Run it any time, best before S-483. **Sync now.** Uses a few voice credits.
 
-Why: Mr. Scott read blast and blend right 13 times on the mic test page and 5 were refused. Only the "b" was weak; the rest of each word scored 85 to 95. He had to stress the b to be sure of a pass. A student should get credit for a natural reading. With this fix, such a reading passes and the Forge asks one Sound check (blast, last, fast).
+Why: AI Studio left out four clips after all its tries. Until they are in, the computer's own voice says them. Three can be made from clips the game already has. The fourth, transclug, failed only because the voice said "tranz". Many people say trans- that way, so it is now allowed.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-488: A short first sound in a blend opens the Sound check. Do only this task.
-
-This is prewritten code: copy studio-code/S-488 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/lib/speech.ts: use speech.ts.edits.txt (4 blocks).
-Do not copy S-488.patch or s488.test.mts.
-Leave alone: every other file. Do not change any number in speech.ts. Speech checking for every other word, voice fits, Spanish supports, the Sound check screen, tap mode and save data must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- A word that starts with an l or r blend (blast, clock, grin) is not refused for a short first sound when the rest of the word is clear. It passes and the Forge asks one Sound check. (Claude, from Mr. Scott's mic tries, Dec 27, S-488)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-488: a short first sound in an l or r blend opens the Sound check (studio-code/S-488)."
-
-Done when:
-- npm run lint and npm run build pass.
-- src/lib/speech.ts has the three numbers BLEND_LEAD_DOUBT_LEAD = 40, BLEND_LEAD_DOUBT_LIQUID = 84 and BLEND_LEAD_DOUBT_WORD = 85.
-- No other file changed, except BUILD.md and docs/SESSION-LOG.md.
-- Mr. Scott: in World 2 Level 5 with the mic on, read blast and blend a few times in a normal voice. Each one is accepted, or shows the Sound check with three sound buttons. Tap the right sound and it pays.
-```
-
-CLAUDE TESTS AFTER:
-- `src/lib/speech.ts` equals the tested file (`tools/studio-tests/apply_edits_check.py`), and `studio-code/S-488/s488.test.mts` passes 7 of 7 on the synced build.
-- `tools/studio-tests/w1w5-mic/s488_e2e.py` passes at three sizes.
-- Rebuild the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) (`node tools/mic-test/build.mjs <Studio folder>`), since speech checking changed.
-
----
-
-# Batch A: Words
-
-## S-478: Hydra Pools word parts: new words and lock names
-
-Status: ready
-Prewritten code: yes, [studio-code/S-478](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-478)
-Goes with: W8-L3 stage 3 (Build A, Words). First in the batch. No sync.
-
-Why: Hydra Pools teaches no new word part. It mixes the parts of Rift Edge and Null Field and gives them new words. The tiles, cards and mic need to know those words, and a lock that holds two older locks needs its own name.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-478: Hydra Pools word parts: new words and lock names. Do only this task.
-
-This is prewritten code: copy studio-code/S-478 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/BattleHUD.tsx, src/components/TitleScreen.tsx, src/data/greekWords.ts, src/data/latinWords.ts, src/data/level1.ts, src/lib/metrics.ts, src/lib/tapCheck.ts: use the .edits.txt file with the same name.
-Do not copy S-478.patch.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- A level may group two older locks into one (lockGroups) and give that lock its own name (lockNames). The words keep their older rule cards, tiles and mic rules. (Claude, Dec 27, S-478)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-478: Hydra Pools word parts: new words and lock names (studio-code/S-478)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Nothing new shows yet. Open Null Field: the four locks at the bottom have the same names as before, and one word works.
-3. Do not sync yet. Run S-479.
-
-Claude tests after: Studio equals studio-code/S-478; s478_480.test.mts after S-480; the mic replay gives the same answer on all saved readings.
-
----
-
-## S-479: Sentence cards
-
-Status: ready
-Prewritten code: yes, [studio-code/S-479](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-479)
-Goes with: W8-L3 stage 3 (Build A, Words). Run after S-478. No sync.
-
-Why: From Hydra Pools on, a phrase card can be a whole sentence with its capital letter and marks. The card teaches what the mark asks of the voice. The mic checks only the words.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-479: sentence cards. Do only this task. S-478 must already be built.
-
-This is prewritten code: copy studio-code/S-479 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/PhraseCard.tsx, src/components/RuneForgePanel.tsx, src/data/phrases.ts, src/lib/phraseCard.ts: use the .edits.txt file with the same name.
-Do not copy S-479.patch.
-Leave alone: every other file. The phrase cards of Rift Edge and Null Field must look and work as before. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Sentence cards are whole sentences of 4 or 5 words with their marks. The marks are taught and never scored: the mic checks the words only. (Mr. Scott and Claude, Dec 27, S-479)
-- After a sentence is read right on the mic, the card plays the recorded sentence once so the student hears the mark. One tap goes on. (Mr. Scott, Dec 27, S-479)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-479: sentence cards (studio-code/S-479)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Open Null Field and forge words until a phrase card comes. It looks and works as before.
-3. Do not sync yet. Run S-480.
-
-Claude tests after: Studio equals studio-code/S-479; s478_480.test.mts after S-480; `w8l3_words_play.py` tap and mic at both sizes.
-
----
-
-## S-480: Hydra Pools words, locks, battle orders and sentences
-
-Status: ready
-Prewritten code: yes, [studio-code/S-480](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-480)
-Goes with: W8-L3 stage 3 (Build A, Words). Run after S-479. No sync.
-
-Why: The third World 8 level: its words, four mixed locks, scene captions, 48 battle orders and 16 sentence cards.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-480: Hydra Pools words, locks, battle orders and sentences. Do only this task. S-479 must already be built.
-
-This is prewritten code: copy studio-code/S-480 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/battleOrders.ts, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/data/phrases.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-480.patch or s478_480.test.mts.
-Leave alone: every other file. Do not change any picture. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Hydra Pools is World 8 Level 3, with 64 real words and 12 made-up words from Claude's list only. Made-up words are tap only. No new word part: four Rift Locks mix the parts of Rift Edge and Null Field, half words that come back and half new words. (Claude, Dec 27, S-480)
-- Hydra Pools cards say "the star tower" for the Starfall Array, because starfall and array can not be read yet. (Mr. Scott, Dec 27, S-480)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-480: Hydra Pools words, locks, battle orders and sentences (studio-code/S-480)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. World 8 on the title screen shows a third level, Hydra Pools.
-3. Open Hydra Pools. It borrows the Null Field map for now. The locks say con-, in- and ex-, inter- and tele-, photo- and bio-, -meter.
-4. Forge words until a sentence card comes. It has a capital letter and marks, and a line that says what the mark means. It has no recorded voice yet.
-5. Do not sync yet. Run S-481.
-
-Claude tests after: Studio equals studio-code/S-480; s478_480.test.mts 13 of 13; `w8l3_words_play.py` cards, tap and mic at both sizes; `word_gate.mts`.
-
----
-
-## S-481: Hydra Pools clips 1: words, made-up words, word parts and five mark lines
-
-Status: ready
-Prewritten code: no (audio only)
-Goes with: W8-L3 stage 3 (Build A, Words). Run after S-480. **Sync now.** Uses voice credits.
-
-Why: The new words, tiles and mark lines need the recorded voice.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-481: record 55 new clips into words2 and 5 mark lines into ui. Audio only: change no code. Do only this task. S-480 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
-
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and older rule clips.
-
-Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has (1441 is expected).
-Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
-1. The list is docs/drafts/w8l3-word-ipa.json in the rift-runners repo (55 keys). Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound; "say" is a hint for how to say it.
-   Watch these. Capital letters mark the loud part:
-   - aw-TON-uh-mee, fuh-TOG-ruh-fer, jee-OG-ruh-fer, oh-DOM-uh-ter, zoh-OL-uh-jee, meth-uh-DOL-uh-jee.
-   - tell-uh-SKOP-ik, jee-uh-GRAFF-ik, trans-at-LAN-tik, trans-LAY-shun, in-kum-PLEET, im-BAL-unss, in-TUR-prit.
-   - TELL-uh-thon, AW-tuh-may-tid, KOM-ent, SUB-plot, IN-ter-vul, GRAFF-ih-kul are loud at the start.
-   - biome is BY-ome, two beats, and rhymes with home at the end. biotech is BY-oh-teck. microbes and microscopes end in a clear z or s sound: MY-crobes (z), MY-crow-scopes (s).
-   - The th in telethon and methodology is the th of thin. Every ph is an f sound.
-   - The 14 keys that start with syl: are word parts alone, short and clear. The "say" line shows the sound. No word before or after them. For syl:ance, syl:val, syl:ted and syl:pret the vowel is very short. If one of these four still fails after 5 tries, leave it out: Claude will cut it from a clip the game already has.
-   For the made-up words in this table skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column). Give the voice ONLY the "Say this" text, never the key spelling. The blind check may write one of these as two words; that is fine.
-   | Key name | Say this | Must sound like | Must NOT sound like |
-   | conshog | con-SHOG | CON as in "concrete", then SHOG: rhymes with "dog" /kɑnˈʃɑg/ | shog alone, inshog |
-   | imflotch | im-FLOTCH | IM as in "import", then FLOTCH: rhymes with "watch" /ɪmˈflɑtʃ/ | flotch alone, inflotch |
-   | inzump | in-ZUMP | IN as in "inside", then ZUMP: UMP as in "jump" /ɪnˈzʌmp/ | zump alone, unzump |
-   | exflimp | eks-FLIMP | EKS as in "export", then FLIMP: IMP as in "limp" /ɛksˈflɪmp/ | flimp alone, exclimp |
-   | subshog | sub-SHOG | SUB as in "subway", then SHOG: rhymes with "dog" /sʌbˈʃɑg/ | shog alone, sushog |
-   | transclug | trans-CLUG | TRANS as in "transport", then CLUG: rhymes with "plug" /tɹænsˈklʌg/ | clug alone, transplug |
-   | telezump | tell-uh-ZUMP | TELL-uh as in "telephone", then ZUMP: UMP as in "jump" /tɛləˈzʌmp/ | televump, zump alone |
-   | autoclug | aw-toe-CLUG | AW-toe as in "auto", then CLUG: rhymes with "plug" /ɔtoʊˈklʌg/ | clug alone, autoplug |
-   | microvump | my-crow-VUMP | MY-crow as in "microchip", then a clear v: VUMP, UMP as in "jump" /maɪkɹoʊˈvʌmp/ | biovump, "micro bump", "micro pump" |
-   | geoshog | jee-oh-SHOG | JEE-oh, two full beats, then SHOG: rhymes with "dog" /dʒioʊˈʃɑg/ | shog alone, a hard g |
-   | bioplish | by-oh-PLISH | BY-oh, two full beats, then PLISH: rhymes with "wish" /baɪoʊˈplɪʃ/ | microplish, "by a plish", "publish" |
-   | flimpmeter | FLIMP-meeter | FLIMP: IMP as in "limp", loud, then MEE-ter /ˈflɪmpmitɚ/ | meter alone, flipmeter |
-2. The blind check must match the "ipa" part by part: the same vowels, the same loud part, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/, /ʌ/ or /ɪ/. Up to 5 tries per key (8 for a made-up word); if a key still fails, leave it out, finish the rest and name it in your reply.
-3. Length check, before packing: a one-word clip must be shorter than 2.2 seconds after cleaning. Throw away a longer take, or a take with any extra words.
-4. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
-5. Mark lines, 5, recorded and packed into public/assets/audio/ui/sprite.mp3 and its manifest like the other rule clips.
-   rule.mark_period.v1: "A period ends a sentence. Stop, and let your voice drop."
-   rule.mark_comma.v1: "A comma is a short pause. Do not stop."
-   rule.mark_question.v1: "A question mark ends a question. Let your voice go up at the end."
-   rule.mark_exclamation.v1: "An exclamation mark shows a strong feeling. Read it with a strong voice."
-   rule.mark_quote.v1: "Quotation marks hold the exact words that a person said. Read them the way that person would say them."
-6. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 55 more "en" clips than before you started (1496). None of the 55 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-482 records.
-7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-481: Hydra Pools clips 1: words, made-up words, word parts and five mark lines (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says words2 has 55 more clips (1496) and words/ is closed. If it left any clip out, tell Claude which ones.
-2. In Hydra Pools, tap a new word such as geographer: you hear the recorded voice. On a sentence card, tap the line about the mark: a recorded voice reads it.
-3. **Sync now.** Then run S-482.
-
-Claude tests after: `clip_scan.py --hear` against the build before; words2 gains exactly the 55 keys at its end; ui gains the 5 ids; words/ unchanged; check:audio.
-
----
-
-## S-482: Hydra Pools clips 2: tap choices, card words and sentences
-
-Status: ready
-Prewritten code: no (audio only)
-Goes with: W8-L3 stage 3 (Build A, Words). Run after S-481 is synced. **Sync now.** Uses voice credits.
-
-Why: Students hear each tap choice, each word on a card, and the three sentences on a sentence card. The sentence clips are the lesson: they show what the mark sounds like.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-482: record 93 new clips into words2. Audio only: change no code. Do only this task. S-481 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+Task S-489: add the four missing Hydra Pools clips to words2. Audio only: change no code. Do only this task.
 
 Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337; read it, never write it), every other clip, the "es" Spanish audio, UI sounds and rule clips.
 
-Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has.
-Voice Leda for every clip, American English, normal speed. Record with the process in docs/VOICE-RECORDING.md.
-1. There are three lists in the rift-runners repo: docs/drafts/w8l3-choice-ipa.json (19 keys), docs/drafts/w8l3-card-ipa.json (26 keys) and docs/drafts/w8l3-sentence-ipa.json (48 keys). Record every key in the three files except _note, using the key exactly as the clip name. "ipa" is how it must sound.
-   Watch these:
-   - ih-KON-uh-mee for economy. JEE-nome for genome. at-LAN-tik with a very soft first a. MARE-uh-thon for marathon. pruh-FESS, kun-SIST, IN-stinkt.
-   - pose, protons, probes, finds, needs, rains, scans, tells and jobs end in a z sound. scopes, telescopes, laps, shapes and bolts end in an s sound.
-   - asked is "askt", looked is "lookt", joked is "jokt", shocked is "shokt", all one beat. groaned, yelled, bored and amazed end in a d sound.
-2. The 48 sentences. The key is the clip name: the words in small letters with no marks, for example "explain it the captain said". Give the voice the "say" text, which has the capital letter and the marks.
-   - Read each sentence the way its marks ask, clearly, the way a good reader reads aloud. The clip teaches the mark.
-   - Comma sentences: a short pause at the comma, then the voice drops at the period.
-   - Questions: a real question. The voice goes up at the end.
-   - Exclamations: a strong feeling and a strong voice. Do not shout.
-   - Quotation marks: say the words inside them the way that person would say them, then the last part ("she said", "the captain groaned") in a plain voice.
-   - The three sentences of one card must have the same feeling and speed, so the voice does not give the answer away.
-   - Every word must be clear, with no pause except at a comma or a closing quotation mark. a is said "uh" and the is said "thuh".
-   - The blind check must hear every word of the sentence, in order, with none missing or changed.
-3. The blind check for the single words must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/, /ʌ/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply.
-4. Length check, before packing: a one-word clip must be shorter than 2.2 seconds and a sentence clip shorter than 4 seconds after cleaning. Throw away a longer take, or a take with any extra words.
-5. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Do not cut a sentence at the pause after its comma. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
-6. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 93 more "en" clips than before you started (1589 when S-481 left none out). None of the new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest", except a key S-481 left out.
-7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-482: Hydra Pools clips 2: tap choices, card words and sentences (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+Part 1. Make three clips. Record nothing for these and call no voice model. Run these exact commands from the project root:
+ffmpeg -y -i public/assets/audio/words2/sprite.mp3 -af "atrim=start=2141.3734:end=2141.7734,asetpts=PTS-STARTPTS,afade=t=out:st=0.33:d=0.07,apad=pad_dur=0.16" -ar 24000 -ac 1 /tmp/syl_bal.wav
+ffmpeg -y -i public/assets/audio/words2/sprite.mp3 -af "atrim=start=2141.7884:end=2142.2134,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.015,volume=2.5dB,apad=pad_dur=0.14" -ar 24000 -ac 1 /tmp/syl_ance.wav
+ffmpeg -y -i public/assets/audio/words/sprite.mp3 -i public/assets/audio/words2/sprite.mp3 -filter_complex "[0]atrim=start=3038.4974:end=3038.8974,asetpts=PTS-STARTPTS,afade=t=out:st=0.30:d=0.10,volume=-3dB[a];[1]atrim=start=675.4888:end=676.3211,asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1" -ar 24000 -ac 1 /tmp/imflotch.wav
+The results are 0.56, 0.57 and 1.23 seconds long. Do not trim them, clean them or change their loudness. Their keys are syl:bal, syl:ance and imflotch.
+
+Part 2. Record one made-up word. Voice Leda, American English, normal speed, no pause in the middle. Skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction). Give the voice ONLY the "Say this" text, never the key spelling.
+| Key name | Say this | Must sound like | Also fine | Must NOT sound like |
+| transclug | trans-CLUG | TRANS as in "transport", then CLUG: rhymes with "plug" /tɹænsˈklʌg/ | a z sound at the end of trans: /tɹænzˈklʌg/; the check writes it as two words, "trans clug" | clug alone, transplug |
+Up to 8 tries. If it still fails, leave it out, finish the rest and say so in your reply. The clip must be shorter than 2.2 seconds after cleaning. Throw away a take with any extra words. Clean it the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB.
+
+Part 3. Append all four to the end of public/assets/audio/words2/sprite.mp3 the same way S-482 appended its clips (24,000 Hz, mono, 64 kbps constant bit rate, the same quiet gap of about 0.3 seconds between clips). Add their entries to "en" in its manifest.json. Do not move any other clip.
+Then run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 1589 "en" clips (1585 before). None of the four keys may appear on a FAIL line.
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-489: four Hydra Pools clips, three made from older clips and one recorded (words2)" with the check:audio summary and the number of tries for transclug.
 
 Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
 ```
 
 Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says words2 has 93 more clips. If it left any clip out, tell Claude which ones.
-2. On a sentence card in Hydra Pools, tap 1, 2 and 3: each plays a whole sentence, read the way its mark asks.
-3. Read one sentence right on the mic: the recorded sentence plays once, and then the next word comes.
-4. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
+1. Lint and build pass; AI Studio says words2 has 1589 clips. If it left transclug out, tell Claude.
+2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), find imflotch, transclug, syl:bal and syl:ance and listen. Imflotch is two older clips joined, so listen for a gap.
 
-Claude tests after: `clip_scan.py --hear`; words2 gains exactly the 93 keys, nothing else moved; s478_480.test.mts with CLIPS=1; rebuild the listening page, the mic test page and the learning card page (stage 4).
+Claude tests after: `clip_scan.py` against 337aab9 (four new clips, none changed); `s478_480.test.mts` with CLIPS=1 passes 14 of 14.
 
 ---
 

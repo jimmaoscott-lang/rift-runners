@@ -52,7 +52,7 @@ async def one(b, W, H, name, r, pick):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'])
-        for (W, H) in [(1366, 768), (1093, 614), (1093, 500)]:
+        for (W, H) in [tuple(map(int, x.split('x'))) for x in os.environ.get('SIZES', '1366x768,1093x614,1093x500').split(',')]:  # SIZES=1093x500 runs one, so three can go side by side
             for name, r, pick in CASES: await one(b, W, H, name, r, pick)
         await b.close()
     print('FAILED' if bad else 'ALL PASS', bad)

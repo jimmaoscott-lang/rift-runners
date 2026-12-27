@@ -8,6 +8,7 @@ Set RECHECK_LEVELS=w4-l1,... to take those levels' words out of BASELINE too, so
 (Dec 11: Saltglass Shore's level words had never been on the page).
 EXTRA_WORDS_JSON (optional, Dec 10): {"title": "...", "words": [...]} for words that are in no level list
 (battle order and Rift Seal words; make it with tools/studio-tests/keepwords.mts). They get their own section at the top.
+An extra file may carry "shown" (Dec 27): {clip name: text to show}, for sentence cards with their marks (const SHOWN).
 An extra file may carry "tags" (Dec 20), e.g. ["word parts"] for a section of syl: part clips.
 Set CHANGED_SINCE=OLD_MANIFEST.json (Dec 20; since S-337 give a merged file whose words2 clips carry the third item 2, as man does) to show every clip whose start or length moved since that build.
 Set NEW_AS_CHANGED=1 to keep the page's old BASELINE as it is (new clips stay out of it), so brand-new clips
@@ -49,8 +50,10 @@ if "w3-l6" not in dump["levels"]:
     levels.append(["w3-l6", ["a_e", "i_e", "o_e", "u_e"], rows,
                    boss.LEVEL_NAME + " (not built yet: new clips arrive with S-120)"])
 
+shown = {}
 for xp in sys.argv[3:]:
     extra = json.load(open(xp, encoding="utf-8"))
+    shown.update(extra.get("shown") or {})
     have = {x for l in levels for r in l[2] for x in [r[0]] + r[1]}
     rows = [[w, [], "real"] for w in sorted(set(extra["words"])) if w not in have]
     if rows:
@@ -104,6 +107,9 @@ s = open(p, encoding="utf-8").read()
 if "const UNUSED=" not in s:
     s = s.replace("const LEVELS=[", "const UNUSED=[];\nconst LEVELS=[", 1)
 _u = s.index("const UNUSED="); s = s[:_u] + "const UNUSED=" + json.dumps(unused) + ";" + s[s.index("\n", _u):]
+if "const SHOWN=" not in s:
+    s = s.replace("const LEVELS=[", "const SHOWN={};\nconst LEVELS=[", 1)
+_h = s.index("const SHOWN="); s = s[:_h] + "const SHOWN=" + json.dumps(shown, ensure_ascii=False).replace("</", "<\\/") + ";" + s[s.index("\n", _h):]
 BASE = "const BASE='https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/words/';\n"
 i = s.index("const LEVELS=["); j = s.index("const BASELINE=", i); k = s.index("};", j) + 2
 s = s[:i] + "const LEVELS=" + json.dumps(levels, ensure_ascii=False) + ";\n" + BASE + \

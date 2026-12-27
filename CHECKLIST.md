@@ -219,9 +219,12 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27, Studio 7ba812d; follows the sketch) Mr. Scott: paint the Hydra Pools map ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L3-A), sync, tell Claude
   - [x] (Done Dec 27, [Test 216](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md); health 0.28 / 0.42 / 0.56 / 0.56, waves unchanged; open doubt: the Intel cards plan loses Hard) Claude: W8-L3 stage 1b on the painted map
   - [x] (Done Dec 27, [Test 217](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L3 stage 2, the code and three batches, S-478 to S-487
-  - [ ] Mr. Scott: the W8-L3 Words batch, S-478 to S-482 ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); sync after S-481 and after S-482)
-  - [ ] Claude (Sonnet): W8-L3 stage 4: test the Words batch (`CLIPS=1`), rebuild the listening, mic test and learning card pages
-  - [ ] Mr. Scott: the three W8-L3 sprites (art list W8-L3-B to D), any time before the World batch
+  - [x] (Done Dec 27, Studio 337aab9, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: the W8-L3 Words batch, S-478 to S-482 ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); sync after S-481 and after S-482)
+  - [x] (Done Dec 27, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): all pass, four clips missing) Claude: W8-L3 stage 4: test the Words batch, rebuild the three sound pages
+  - [ ] Mr. Scott: S-489, the four missing clips, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [ ] Mr. Scott: listen to the 144 new clips ([listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), Changed only) and the five mark lines ([learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html)). Closely: "That plan is impossible!" and "Did you write a telegram?"
+  - [ ] Claude, after S-489 is synced: `clip_scan.py` against 337aab9 and `s478_480.test.mts` with CLIPS=1 (14 of 14)
+  - [x] (Done Dec 27, all three match, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: the three W8-L3 sprites (art list W8-L3-B to D), any time before the World batch
   - [ ] Mr. Scott: the W8-L3 World batch, S-483 to S-486 (sync after S-485 and after S-486); S-487 stays on hold
   - [ ] Claude (Opus): W8-L3 stage 6 test, then the rest of Build C
   - [ ] Claude, in the W8-L4 brief: the draft pool splits "method" as meth | od; the word check now blocks that tile
@@ -302,8 +305,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Watch (Test 61): grip (g swallowed into r, 50), moth (th heard as t, 49), chib, chot, thab, one try each
 - [ ] Watch: grong. If students read it right and miss often, attach a mic test download and Claude checks the Azure numbers or makes it tap only
 - [x] (Answered Dec 27 from his mic tries, [Test 218](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): S-488 turns a short first sound with a clean rest of the word into a Sound check) Watch: the 92 limit for a first letter heard as l or r has thin room (correct blank 92 to 97, dropped-letter readings up to 89 over two Azure runs); decide from real mic tries (Test 53 problem 1)
-- [ ] Mr. Scott: run S-488 (the blend rule on the mic), then read blast and blend in W2-L5 in a normal voice ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
-- [ ] Claude, after S-488 is synced: its "Claude tests after" list; rebuild the mic test page; ask Mr. Scott for a fresh Sheet download after a few levels and compare with 39 refused in 826
+- [ ] Mr. Scott: (S-488 is in and passes, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) read blast and blend in W2-L5 in a normal voice ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+- [ ] Claude (S-488 is tested and the mic test page rebuilt, Dec 27): ask Mr. Scott for a fresh Sheet download after a few levels and compare with 39 refused in 826
 - [ ] Claude: "whum" is refused 4 times in 5 for a right reading (w scores 39 to 45, limit 50; Test 218 problem 3). Take it out of W2-L2 or give it its own limit, after a word count check
 - [ ] Claude: read the Rift Scan passage "scan-mine" to the checker word by word; a perfect reader got 44 of 52 twice (Test 218 problem 6)
 - [ ] Claude, with the hub design: battle minutes stop while the tab is hidden (a Dec 25 record shows the 180 minute cap; Test 218 problem 5)

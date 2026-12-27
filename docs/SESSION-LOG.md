@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (sixth session): S-488 and the Hydra Pools Words batch pass; three sound pages rebuilt (W8-L3 stage 4)
+
+Studio 337aab9, read only. [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **Pass:** S-488, S-478 to S-482, the three pictures. Code identical; 144 of 148 clips in, none older changed.
+- **Written: S-489** for the four missing clips (imflotch, transclug, syl:bal, syl:ance). Three are cut from older clips with exact commands, tested on a copy.
+- **Decided (Claude):** a z sound at the end of trans- is fine in a recorded clip (transclug). Both are standard.
+- **New check:** the new clips went to the game's own speech checker (`/check` for words, `/passage` for sentences; about 280 clips, about $0.20). It is a much better listener than pocketsphinx. Tools: `tools/studio-tests/clip_hear.py`.
+- **Pages:** the listening page can show a clip's marks (`shown` in an extras file). The learning card page has the mark lines. Listening page order: the w8l2 README order, then x000000000000, its a, its b. After listening, rebuild with CHANGED_SINCE set to the merged 337aab9 manifests.
+- **Scripts:** `w8l3_words_play.py` keeps crystals low and waits for the recorded sentence; `s488_e2e.py` takes SIZES, so sizes can run side by side.
+- Not tested: audio by ear, a real mic, a Chromebook, map edges, balance.
+
+**Start here next (Opus):** after the World batch (S-483 to S-486) is synced, W8-L3 stage 6. Look hard at Hard and the Intel cards plan. Take his listening list too.
+
+---
+
 ## Dec 27, 2026 (fifth session): Mr. Scott's Sheet data; the blend rule on the mic (S-488)
 
 Studio 7ba812d, read only. [Test 218](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).

@@ -52,10 +52,16 @@ const PH: any = existsSync(`${studio}/src/data/phrases.ts`) ? await import(pathT
 if (PH) {
   out.rules = { ...out.rules, phrase: { label: 'Phrase cards', shortLabel: 'phrase', show: 'connect', word: 'connect', ruleAudioId: 'rule.phrase.v1', ruleLine: PH.PHRASE_LINE } };
   for (const id of Object.keys(PH.PHRASE_BANKS)) out.levels[id]?.words.push({ w: 'phrase', kind: 'real', pattern: 'phrase', vowelSound: null, rule: 'phrase' });
+  // Dec 27 (S-479): the five lines for the marks on a sentence card.
+  for (const [mark, ls] of Object.entries((PH.MARK_LINES || {}) as Record<string, any[]>)) for (const l of ls) {
+    const k = l.id.split('.')[1], id = Object.keys(PH.PHRASE_BANKS).find((x) => PH.PHRASE_BANKS[x].some((q: any) => q.mark === mark));
+    if (!out.rules[k]) out.rules[k] = { label: `Sentence cards: ${k.slice(5)}`, shortLabel: k.slice(5), show: 'connect', word: 'connect', ruleAudioId: l.id, ruleLine: l.line };
+    if (id && !out.levels[id].words.some((w: any) => w.rule === k)) out.levels[id].words.push({ w: 'phrase', kind: 'real', pattern: k, vowelSound: null, rule: k });
+  }
 }
 // Dec 24: cards for word parts (World 6 and 7) play the rule line and then the student's own word part by part: no "as in".
 const AU: any = await import(pathToFileURL(`${studio}/src/lib/audio.ts`).href);
-out.syllable = Object.keys(out.rules).filter((k) => k === 'phrase' || AU.isSyllablePattern(k));
+out.syllable = Object.keys(out.rules).filter((k) => k === 'phrase' || k.startsWith('mark_') || AU.isSyllablePattern(k));
 out.packs = AU.WORD_PACKS || ['words'];
 writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
 console.log(Object.keys(out.rules).length, 'rules,', Object.keys(out.levels).length, 'levels');
