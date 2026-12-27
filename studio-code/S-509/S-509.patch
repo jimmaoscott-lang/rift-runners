@@ -1,0 +1,12 @@
+diff -ru /tmp/claude-0/s/329072744581/scratchpad/w/c/s507/src/data/level1.ts /tmp/claude-0/s/329072744581/scratchpad/w/c/s509/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-27 23:34:27.000000000 +0000
++++ b/src/data/level1.ts	2026-12-27 23:37:57.213384211 +0000
+@@ -17679,7 +17679,7 @@
+   wavesByDifficulty: { easy: W8_L4_WAVES_EASY },
+   // S-506: health from the smart plans on the traced map (Dec 27; Expert judged with a 95% reader), and 10% more creatures on
+   // Expert. Do not change without Claude.
+-  balance: { easy: 0.3, normal: 0.4, hard: 0.56, expert: 0.58 },
++  balance: { easy: 0.3, normal: 0.4, hard: 0.54, expert: 0.58 }, // S-509: Hard was 0.56
+   countScale: { expert: 1.1 },
+   enemiesSummary: 'Gloom Moths that jam the towers close to the road, and Prism Drakes that no beam can hurt',
+ };

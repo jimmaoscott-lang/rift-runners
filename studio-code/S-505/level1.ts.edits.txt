@@ -1,0 +1,162 @@
+EDITS FOR src/data/level1.ts  (5 edits)
+Written and tested by Claude on Studio commit 0f2983e plus the prompts before S-505. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 154; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'phasesniper'
+  | 'photon'
+  | 'photonspire'
+  | 'starfall';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'phasesniper'
+  | 'photon'
+  | 'photonspire'
+  | 'starfall'
+  | 'nova';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 260; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'nullswarm'
+  | 'mirrorknight'
+  | 'rifthydra'
+  | 'shadelord';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'nullswarm'
+  | 'mirrorknight'
+  | 'rifthydra'
+  | 'shadelord'
+  | 'gloommoth'
+  | 'prismdrake';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 2973; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-505: Nova Bomb (World 8 Level 4). It loads for about six seconds, then lobs one shell that bursts over a very wide patch of road,
+  // ground and air. Its damage is true damage: no coat, shell, glass or sand takes anything off it. It can not aim at a hidden creature,
+  // and its blast hurts one that stands near its target. Both specialties open with the tower. The planned numbers (Power Plan, locked
+  // Dec 9). The Balance Lab fights it as behavior 'ember' with true damage. Do not change without Claude.
+  nova: {
+    id: 'nova',
+    name: 'Nova Bomb',
+    shortName: 'Nova',
+    desc: 'It loads slowly. Then one blast hits a very wide patch of road. Plates and shells do not make it weak. It has a middle reach, and it is costly. Its job is a swarm.',
+    kind: 'tower',
+    cost: 300,
+    up: [200, 300],
+    behavior: 'ember',
+    damageType: 'true',
+    levels: [
+      { dmg: 193.6, range: 9, rate: 0.16, splash: 5 },
+      { dmg: 278.8, range: 9, rate: 0.16, splash: 5 },
+      { dmg: 387.2, range: 9, rate: 0.16, splash: 5 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Supernova',
+        desc: 'A wider blast.',
+        cost: 380,
+        stats: { dmg: 424.1, range: 9.5, rate: 0.17, splash: 6 },
+      },
+      b: {
+        id: 'b',
+        name: 'Nova Shell',
+        desc: 'A much harder hit on a tiny patch.',
+        cost: 380,
+        stats: { dmg: 645.4, range: 9.5, rate: 0.15, splash: 3.5 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 3201; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'photon',
+  'photonspire',
+  'starfall',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'photon',
+  'photonspire',
+  'starfall',
+  'nova',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 4143; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    camo: true,
+    camoEasyVisible: true,
+    shielded: true,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    camo: true,
+    camoEasyVisible: true,
+    shielded: true,
+  },
+  // S-505: World 8 Level 4 creatures. The planned health, speed and pay (Power Plan, locked Dec 9). The Gloom Moth (planned id riftleech;
+  // Mr. Scott named it Dec 27) crawls on the ground in swarms and jams the closest tower with the Hornet Drone's rule and its own
+  // numbers: within 4.5, every 4 seconds, for 2 seconds; never a road trap or a Golem. The Prism Drake flies, has a coat (30% off every
+  // hit), and a laser does nothing to it and never aims at it. Do not change without Claude.
+  gloommoth: {
+    id: 'gloommoth',
+    name: 'Gloom Moth',
+    hp: 380,
+    speed: 1.4,
+    anchor: 2,
+    shards: 9,
+    hit: 18,
+    size: 1.2,
+    jam: { range: 4.5, every: 4, seconds: 2 },
+  },
+  prismdrake: {
+    id: 'prismdrake',
+    name: 'Prism Drake',
+    hp: 560,
+    speed: 1.3,
+    anchor: 3,
+    shards: 12,
+    hit: 18,
+    size: 1.2,
+    flying: true,
+    armor: 0.3,
+    laserResist: 1,
+  },
+};
+
+----- END EDIT -----

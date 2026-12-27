@@ -1,0 +1,24 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit 0f2983e plus the prompts before S-509. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 17679; inside: export const W8_LEVEL4: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  wavesByDifficulty: { easy: W8_L4_WAVES_EASY },
+  // S-506: health from the smart plans on the traced map (Dec 27; Expert judged with a 95% reader), and 10% more creatures on
+  // Expert. Do not change without Claude.
+  balance: { easy: 0.3, normal: 0.4, hard: 0.56, expert: 0.58 },
+  countScale: { expert: 1.1 },
+  enemiesSummary: 'Gloom Moths that jam the towers close to the road, and Prism Drakes that no beam can hurt',
+};
+----- REPLACE it with this exact text -----
+  wavesByDifficulty: { easy: W8_L4_WAVES_EASY },
+  // S-506: health from the smart plans on the traced map (Dec 27; Expert judged with a 95% reader), and 10% more creatures on
+  // Expert. Do not change without Claude.
+  balance: { easy: 0.3, normal: 0.4, hard: 0.54, expert: 0.58 }, // S-509: Hard was 0.56
+  countScale: { expert: 1.1 },
+  enemiesSummary: 'Gloom Moths that jam the towers close to the road, and Prism Drakes that no beam can hurt',
+};
+----- END EDIT -----

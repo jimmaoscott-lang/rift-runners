@@ -192,13 +192,16 @@ if __name__ == '__main__':
             print('  { id: \'%s\', text: %s, key: \'%s\', others: [\'%s\', \'%s\'] },' % (i, q(t), k, o[0], o[1]))
         print('];')
         print()
-        print('// Passage cards. text carries every capital letter and mark; its clip is named by its words (phraseClip).')
-        print('// questions: one for each read; sentence counts from 1; the card shows that sentence with the answer taken out.')
-        print('export const W8_L4_PASSAGES = [')
+        print('// PASSAGES')
+        pw = pool()
+        print('export const W8_L4_PASSAGES: PassageEntry[] = [')
         for n, (lock, sents, qs) in enumerate(PASSAGES, 1):
-            print('  { id: \'w8p%02d\', lock: \'%s\', sentences: [%s],' % (n, lock, ', '.join(q(s) for s in sents)))
-            print('    questions: [%s] },' % ', '.join('{ read: %d, sentence: %d, answer: \'%s\', others: [\'%s\', \'%s\'] }' % (rd, si, k, o[0], o[1])
-                                                         for (rd, si, k, o) in qs))
+            word = next(w for w in low(' '.join(sents)) if pw.get(w, ('',))[0] == lock)
+            print('  {\n    id: \'w8h%02d\',\n    word: \'%s\',\n    sentences: [' % (n, word))
+            for t in sents: print('      %s,' % q(t))
+            print('    ],\n    questions: [')
+            for (rd, si, k, o) in qs: print('      { sentence: %d, answer: \'%s\', others: [\'%s\', \'%s\'] },' % (si, k, o[0], o[1]))
+            print('    ],\n  },')
         print('];')
     elif '--check' in sys.argv:
         p = sys.argv[sys.argv.index('--check') + 1]

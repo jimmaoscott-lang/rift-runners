@@ -1,0 +1,37 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit 0f2983e plus the prompts before S-505. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2656; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+  // S-483 (Claude). New lines for the Spanish teacher review.
+  starfall: {
+    nameEs: 'Lluvia de Estrellas',
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-505 (Claude). New lines for the Spanish teacher review.
+  nova: {
+    nameEs: 'Bomba Nova',
+    descEs: 'Carga despacio. Luego una sola explosión golpea un tramo muy ancho del camino. Las placas y los escudos no la debilitan. Tiene un alcance medio y es cara. Su trabajo es un enjambre.',
+    spec: {
+      a: {
+        nameEs: 'Supernova',
+        descEs: 'Una explosión más ancha.',
+      },
+      b: {
+        nameEs: 'Proyectil Nova',
+        descEs: 'Un golpe mucho más fuerte en un tramo muy pequeño.',
+      },
+    },
+  },
+  // S-483 (Claude). New lines for the Spanish teacher review.
+  starfall: {
+    nameEs: 'Lluvia de Estrellas',
+----- END EDIT -----

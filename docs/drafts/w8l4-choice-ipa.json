@@ -1,0 +1,59 @@
+{
+ "_note": "S-504: Blackout Hollow tap choices and bases. All real words. ipa = how it sounds.",
+ "dedicate": {
+  "ipa": "ˈdɛdəkeɪt",
+  "kind": "tap choice"
+ },
+ "community": {
+  "ipa": "kəˈmjunəti",
+  "kind": "tap choice"
+ },
+ "habit": {
+  "ipa": "ˈhæbət",
+  "kind": "tap choice"
+ },
+ "migrate": {
+  "ipa": "ˈmaɪgɹeɪt",
+  "kind": "tap choice"
+ },
+ "immigrant": {
+  "ipa": "ˈɪməgɹənt",
+  "kind": "tap choice"
+ },
+ "implore": {
+  "ipa": "ɪmˈplɔɹ",
+  "kind": "tap choice"
+ },
+ "section": {
+  "ipa": "ˈsɛkʃən",
+  "kind": "tap choice"
+ },
+ "recent": {
+  "ipa": "ˈɹisənt",
+  "kind": "tap choice"
+ },
+ "sympathy": {
+  "ipa": "ˈsɪmpəθi",
+  "kind": "tap choice"
+ },
+ "copies": {
+  "ipa": "ˈkɑpiz",
+  "kind": "tap choice"
+ },
+ "degradable": {
+  "ipa": "dɪˈgɹeɪdəbəl",
+  "kind": "tap choice"
+ },
+ "science": {
+  "ipa": "ˈsaɪəns",
+  "kind": "tap choice"
+ },
+ "topography": {
+  "ipa": "təˈpɑgɹəfi",
+  "kind": "tap choice"
+ },
+ "laughed": {
+  "ipa": "læft",
+  "kind": "tap choice"
+ }
+}

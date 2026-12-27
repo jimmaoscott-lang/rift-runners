@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (twelfth session, Opus): Blackout Hollow stage 2, the passage cards, the Nova Bomb and three batches; S-496 and S-497 pass
+
+Studio 0f2983e, read only. [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [brief section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md).
+
+- **Pass:** S-496 (words) and S-497 (23 voice clips). S-498 and S-499 are not run. The three W8-L4 pictures are synced and match the art list.
+- **Written and tested:** S-500 (word parts), S-501 (passage cards), S-502 (words, orders, passages), S-505 (tower, creatures), S-506 (map, waves, health), S-507 (scout reports), S-509 (Hard 0.54, on hold). Not prewritten: S-503 and S-504 (87 word clips, 8 passages, 4 card lines) and S-508 (looks).
+- **Decided (Claude):** the six points under "Decided while building" in Test 227, also in [DESIGN](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md) section 41. Passage ids are w8h01 to w8h08. Passage clips live in the ui pack (`passage.w8h01.v1`), because words2 is nearly full.
+- **99 new clips, 9 more than the brief said at most:** it had not counted new tap choices, bases and the card lines.
+- **Mic:** the robot voice test ran on the new words and passages (`tools/robot-voice-test/w8l4/`). Natural voices came from piper; flite and pico came from apt.
+- **Tools:** `tools/studio-tests/w8l4/` ([README](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w8l4/README.md)). `words_all.sh` and `world_all.sh` run the browser parts side by side in one to two minutes.
+- Not tested: audio by ear, a real mic, a Chromebook, a student.
+
+**Start here next (Sonnet, when Batch A is synced):** W8-L4 stage 4: check the clips and rebuild the listening page (it must play the eight passages from the ui pack), the mic test page and the learning card page (Read it again and the three read lines are new; set NEED). If S-498 and S-499 are synced, check them too. If Batch B is synced, stage 6 is Opus; the looks test for S-508 has to be written.
+
+---
+
 ## Dec 27, 2026 (eleventh session, Opus): W8-L4 stage 1b, the traced map; the World 5 cutscenes
 
 Studio d9b1085, read only. [Test 226](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

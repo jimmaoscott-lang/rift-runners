@@ -1,0 +1,26 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (1 edit)
+Written and tested by Claude on Studio commit 0f2983e plus the prompts before S-506. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 18764; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // S-438: on Keeper Throne it sits on the wall to the right of the door, clear of the steps, the road and the boss's name bar.
+    const riftOnWall = this.level.id === 'w7-l5';
+    // S-457: on Rift Edge it sits on the bare rock to the left of the first rift, above the second road, so it covers no creature.
+    // S-470: Null Field the same. S-484: Hydra Pools too.
+    const riftOnRock = this.level.id === 'w8-l1' || this.level.id === 'w8-l2' || this.level.id === 'w8-l3';
+    this.drawWorldPill(
+      ctx,
+      riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : riftOnRock ? this.riftPos.x - 189 : this.riftPos.x + 28,
+----- REPLACE it with this exact text -----
+    // S-438: on Keeper Throne it sits on the wall to the right of the door, clear of the steps, the road and the boss's name bar.
+    const riftOnWall = this.level.id === 'w7-l5';
+    // S-457: on Rift Edge it sits on the bare rock to the left of the first rift, above the second road, so it covers no creature.
+    // S-470: Null Field the same. S-484: Hydra Pools too. S-506: Blackout Hollow too.
+    const riftOnRock = this.level.id === 'w8-l1' || this.level.id === 'w8-l2' || this.level.id === 'w8-l3' || this.level.id === 'w8-l4';
+    this.drawWorldPill(
+      ctx,
+      riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : riftOnRock ? this.riftPos.x - 189 : this.riftPos.x + 28,
+----- END EDIT -----

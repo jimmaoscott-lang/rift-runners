@@ -20873,3 +20873,108 @@ Done when (Mr. Scott checks):
 2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), listen to these six again.
 
 Claude tests after: `clip_scan.py` against a655d2b (0 new clips, only these six changed); the speech checker on each.
+
+<!-- Moved December 27, 2026 (Test 227): S-495, S-496 and S-497, all tested. -->
+
+## S-496: The World 5 cutscene words
+
+Status: tested (Dec 27, Studio 0f2983e, Test 227)
+Prewritten code: yes (`studio-code/S-496/`: `cutsceneScripts.ts`, `s496.test.mts`; tested on Studio d9b1085)
+Goes with: Mr. Scott's request, Dec 27.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-496: put the World 5 cutscene words in the game. Do only this task. Files: src/data/cutsceneScripts.ts, BUILD.md, docs/SESSION-LOG.md.
+
+This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-496/. Read its README.md first.
+1. Copy studio-code/S-496/cutsceneScripts.ts over src/data/cutsceneScripts.ts exactly. Do not retype, reorder or improve it. Worlds 1 to 4 keep the same words; World 5 is new.
+2. Do not change src/App.tsx, src/components/CutscenePlayer.tsx, src/data/level1.ts or src/data/ellSpanish.ts.
+3. In BUILD.md, under Mr. Scott's decisions, add: "World 5 cutscenes (Mr. Scott, Dec 27): World 5 gets openings, victories and defeats like Worlds 1 to 4: words (S-496), Leda voice lines (S-497) and pictures (S-498, S-499). This is an approved exception to the cutscene pause. Titan Forge (W5-L5) has no victory scene: it keeps its video (public/assets/video/w5-boss-victory.mp4) until Mr. Scott provides a new boss win scene."
+
+Leave alone: every recorded clip, every picture and video, speech checking, words and runes, the battle, the Balance Lab, save data.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-496: World 5 cutscene words added (studio-code/S-496)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Cinder Gate (World 5 Level 1) with its opening: scene 1 of 2 starts "Welcome to the Ashfall Caldera, Runner."
+3. The scenes say "Voice unavailable" and show World 3 pictures until S-497 to S-499 are run. That is expected.
+
+CLAUDE TESTS AFTER:
+The file equals studio-code/S-496; `s496.test.mts`; `tools/studio-tests/s496_w5_cutscenes.py` 62 of 62 at both sizes.
+
+---
+
+## S-497: Record the World 5 cutscene voice lines (23 clips). Sync now
+
+Status: tested (Dec 27, Studio 0f2983e, Test 227)
+Prewritten code: no (audio only; the lines are in `studio-code/S-496/clips.json`)
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-497: record the Rift Warden's voice lines for the World 5 cutscenes. Do only this task. Files to add: public/assets/audio/tts-cache/Leda_<id>.mp3 (23 new files) and a docs/SESSION-LOG.md entry. Do not change any code.
+
+The lines are in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-496/clips.json. Record every entry of "w5". Use the "text" and "style" of each entry exactly. Use the Leda voice, mono MP3, 64 kbps, the same settings and loudness as the World 4 cutscene clips. The 23 ids:
+- w5-l01-open-v2-1, w5-l01-open-v2-2, w5-l01-vic-v2-1, w5-l01-vic-v2-2, w5-l01-def-v2-1
+- w5-l02-open-v2-1, w5-l02-open-v2-2, w5-l02-vic-v2-1, w5-l02-vic-v2-2, w5-l02-def-v2-1
+- w5-l03-open-v2-1, w5-l03-open-v2-2, w5-l03-vic-v2-1, w5-l03-vic-v2-2, w5-l03-def-v2-1
+- w5-l04-open-v2-1, w5-l04-open-v2-2, w5-l04-vic-v2-1, w5-l04-vic-v2-2, w5-l04-def-v2-1
+- w5-l05-open-v2-1, w5-l05-open-v2-2, w5-l05-def-v2-1
+
+Letters with spaces between them (a r, i r, o a r) are read as letter names, one at a time.
+
+Checks before you finish:
+- Listen to every file to the end. A line of 40 words runs about 13 to 18 seconds. If a clip is cut off, silent, or the voice changes, record it again.
+- Keep each file under 300 KB.
+- If the daily voice limit stops you, stop, name the ids still missing in the session log, and tell Mr. Scott. Do not use a different voice.
+
+Leave alone: every other audio file, every code file, the cutscene words, the pictures and the videos.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-497: 23 Leda cutscene clips recorded for World 5."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. Play the openings of Lava Steps and Titan Forge: Leda speaks each scene to the end. No "Voice unavailable".
+
+CLAUDE TESTS AFTER:
+`tools/studio-tests/cutscene_clip_check.py <studio> w5` (reads S-496's clips.json): 23 good; `s496.test.mts` with CLIPS and NEED_ALL.
+
+---
+
+## S-495: The "bal" sound tile in Hydra Pools
+
+Status: tested (Dec 27, Studio 9f75816, Test 225)
+Prewritten code: no (audio only; a sample to hear is in [studio-code/S-495](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-495))
+Goes with: [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. **Sync now.** No voice credits.
+
+Why: S-494 could not record "bal" in 8 tries, so the clip Mr. Scott marked wrong is still in the game. This one is made from two good clips in the same voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-495: replace one clip, syl:bal, in words2. Audio only: change no code. Do only this task.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337; read it, never write it), every other clip, the "es" Spanish audio, UI sounds and rule clips.
+
+1. Record nothing and call no voice model. Run this exact command from the project root:
+ffmpeg -y -i public/assets/audio/words/sprite.mp3 -filter_complex "[0]asplit[x][y];[x]atrim=start=3.2032:end=3.4432,asetpts=PTS-STARTPTS[a];[y]atrim=start=2654.5780:end=2654.9311,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.03:c1=hsin:c2=hsin,afade=t=out:st=0.533:d=0.03,volume=0.7dB,apad=pad_dur=0.12" -ar 24000 -ac 1 -c:a pcm_s16le /tmp/syl_bal.wav
+The result is 0.68 seconds long. Do not trim it, clean it or change its loudness.
+2. Append it to the end of public/assets/audio/words2/sprite.mp3 the same way S-494 appended its clips (24,000 Hz, mono, 64 kbps constant bit rate, the same quiet gap between clips) and point the "syl:bal" entry in manifest.json at it. The old take stays in the file, unused. Do not move any other clip.
+3. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must still show 1589 "en" clips. syl:bal may not appear on a FAIL line.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-495: the bal sound tile made from bag and pal (words2)" with the check:audio summary.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only. Only "bal" shows. It should rhyme with pal and start with a clear b.
+
+Claude tests after: `clip_scan.py` against 331c3d0 (only syl:bal changed); the speech checker on it.
+
+---

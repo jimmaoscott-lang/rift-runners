@@ -1,21 +1,24 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio d9b1085).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 0f2983e).
 
-**Where the game is:** 39 of 41 levels are built. World 8 Level 3, Hydra Pools, is closed. The [Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md) is written and your answers are in. Your map is in and traced ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-traced.jpg)). Claude writes its prompts next.
+**Where the game is:** 39 of 41 levels are built. World 8 Level 3, Hydra Pools, is closed. The [Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md) is written and your answers are in. Your map is in and traced ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-traced.jpg)). Its code and prompts are written and tested; they are ready for you to run.
 
 ## World 8 Level 4, Blackout Hollow
 
 - [x] L1. (Done Dec 27: yes to all, and the level is now Blackout Hollow with the Gloom Moth) Answer Claude's five questions at the end of the [Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md). "Yes to all" works.
 - [x] L2. (Done Dec 27, synced; it follows the sketch) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L4-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png)), sync, and tell Claude.
-- [ ] L3. Any time before the World batch: the three pictures (same art list, pieces W8-L4-B to D): Nova Bomb, Gloom Moth, Prism Drake.
-- [ ] L4. The map is traced and the health is set. Claude writes the three batches next. Nothing for you until then, except L3.
+- [x] L3. (Done Dec 27, all three match the art list) The three pictures: Nova Bomb, Gloom Moth, Prism Drake.
+- [x] L4. (Done Dec 27, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's three batches are written.
+- [ ] L5. **Batch A, Words** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): run S-500, S-501, S-502 and S-503, then sync. Run S-504, then sync. S-503 and S-504 use voice credits. Check each prompt's "Done when" list. Then tell Claude.
+- [ ] L6. **Batch B, World** (same page): run S-505, S-506 and S-507, then sync. Run S-508, then sync. You can do this before or after L7. Then tell Claude.
+- [ ] L7. After Claude rebuilds the listening page: listen to the new clips. The eight passages matter most. Each should sound like a good reader reading to a friend.
+- [ ] L8. After Claude's stage 6 test: play Blackout Hollow on Hard and once on Expert. Read one passage all three times on the mic, and say "telepathy" and "subtotal" when they come. Tell Claude only what felt wrong. **S-509 is on hold:** run it only if Hard is too hard.
 
 ## World 5 cutscenes (new, Dec 27)
 
-- [ ] C1. Read the World 5 part of the [cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) first if you want to change any words. After C2 a change means recording that line again.
-- [ ] C2. Run **S-496**, then **S-497** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. S-497 uses voice credits.
-- [ ] C3. Run **S-498**, look at the five pictures, sync. Run **S-499**, look at the five pictures, sync.
+- [x] C1, C2. (Done Dec 27, both pass, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-496, the words, and S-497, the voice.
+- [ ] C3. Run **S-498** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), look at the five pictures, sync. Run **S-499**, look at the five pictures, sync.
 - [ ] C4. Later, when you have it: your boss win scene for Titan Forge. Until then the Dec 18 video plays.
 
 ## The mic fix is in (about 5 minutes)

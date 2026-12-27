@@ -1,0 +1,139 @@
+EDITS FOR src/data/passages.ts  (1 edit)
+Written and tested by Claude on Studio commit 0f2983e plus the prompts before S-502. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 37; inside: export const READ_AGAIN: PassageLine & { title: string } = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  es: 'Leer otra vez no es empezar de cero. Cada lectura sale mejor.',
+};
+
+export const PASSAGE_BANKS: Record<string, PassageEntry[]> = {
+};
+
+----- REPLACE it with this exact text -----
+  es: 'Leer otra vez no es empezar de cero. Cada lectura sale mejor.',
+};
+
+// S-502 (Claude, Dec 27): Blackout Hollow. Two passages for each lock, and each kind of mark in four of the eight.
+export const W8_L4_PASSAGES: PassageEntry[] = [
+  {
+    id: 'w8h01',
+    word: 'telegraph',
+    sentences: [
+      "A scout sent a plan by telegraph at dawn.",
+      "Did the captain confirm it?",
+      "Yes, and the crew will construct a nova by the road.",
+    ],
+    questions: [
+      { sentence: 1, answer: 'dawn', others: ['noon', 'dusk'] },
+      { sentence: 3, answer: 'road', others: ['camp', 'rift'] },
+      { sentence: 2, answer: 'confirm', others: ['change', 'drop'] },
+    ],
+  },
+  {
+    id: 'w8h02',
+    word: 'telepathy',
+    sentences: [
+      "The scouts have no telepathy.",
+      "\"Then communicate with a flag!\" the captain said.",
+      "Now each scout on the rim can connect with the camp.",
+    ],
+    questions: [
+      { sentence: 2, answer: 'flag', others: ['lamp', 'horn'] },
+      { sentence: 1, answer: 'telepathy', others: ['telegraph', 'telescope'] },
+      { sentence: 3, answer: 'rim', others: ['road', 'floor'] },
+    ],
+  },
+  {
+    id: 'w8h03',
+    word: 'inhabit',
+    sentences: [
+      "Moths inhabit the floor of the hollow, and they jam any tower close by.",
+      "One jammed the microchip in my camera!",
+      "Now my report is incomplete.",
+    ],
+    questions: [
+      { sentence: 1, answer: 'floor', others: ['rim', 'slope'] },
+      { sentence: 3, answer: 'report', others: ['map', 'plan'] },
+      { sentence: 2, answer: 'camera', others: ['radar', 'truck'] },
+    ],
+  },
+  {
+    id: 'w8h04',
+    word: 'photography',
+    sentences: [
+      "The scout took up photography on the rim.",
+      "\"Did you include the drake?\" the captain asked.",
+      "The scout held up a print of one impolite drake.",
+    ],
+    questions: [
+      { sentence: 2, answer: 'include', others: ['catch', 'feed'] },
+      { sentence: 1, answer: 'photography', others: ['geography', 'zoology'] },
+      { sentence: 3, answer: 'impolite', others: ['sleepy', 'tiny'] },
+    ],
+  },
+  {
+    id: 'w8h05',
+    word: 'subzero',
+    sentences: [
+      "It is subzero in the hollow at night.",
+      "\"Expect moths at dusk,\" the biologist said.",
+      "They wake when the floor cools, and they come in swarms.",
+    ],
+    questions: [
+      { sentence: 3, answer: 'swarms', others: ['pairs', 'waves'] },
+      { sentence: 2, answer: 'biologist', others: ['captain', 'scout'] },
+      { sentence: 1, answer: 'subzero', others: ['quiet', 'dark'] },
+    ],
+  },
+  {
+    id: 'w8h06',
+    word: 'biofuel',
+    sentences: [
+      "The camp trucks run on biofuel.",
+      "Can the scouts explore the hollow and extend the map?",
+      "A moth swarm is in the tank!",
+    ],
+    questions: [
+      { sentence: 1, answer: 'biofuel', others: ['steam', 'gas'] },
+      { sentence: 3, answer: 'tank', others: ['tent', 'cab'] },
+      { sentence: 2, answer: 'map', others: ['road', 'trail'] },
+    ],
+  },
+  {
+    id: 'w8h07',
+    word: 'translucent',
+    sentences: [
+      "A glass drake has translucent plates, so no beam can hurt it.",
+      "Did the altimeter show how high it flies?",
+      "Yes, the scout graphed each trip.",
+    ],
+    questions: [
+      { sentence: 1, answer: 'beam', others: ['dart', 'bolt'] },
+      { sentence: 2, answer: 'high', others: ['fast', 'far'] },
+      { sentence: 3, answer: 'trip', others: ['wave', 'pack'] },
+    ],
+  },
+  {
+    id: 'w8h08',
+    word: 'infographic',
+    sentences: [
+      "The scout drew an infographic of the hollow.",
+      "\"Translate it for me!\" the captain said.",
+      "The graphics had no words at all.",
+    ],
+    questions: [
+      { sentence: 3, answer: 'words', others: ['lines', 'numbers'] },
+      { sentence: 1, answer: 'hollow', others: ['camp', 'rift'] },
+      { sentence: 2, answer: 'translate', others: ['copy', 'hold'] },
+    ],
+  },
+];
+
+export const PASSAGE_BANKS: Record<string, PassageEntry[]> = {
+  'w8-l4': W8_L4_PASSAGES,
+};
+
+----- END EDIT -----

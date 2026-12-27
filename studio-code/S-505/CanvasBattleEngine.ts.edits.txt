@@ -1,0 +1,502 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (21 edits)
+Written and tested by Claude on Studio commit 0f2983e plus the prompts before S-505. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 21 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 21 (near line 366; inside: interface CreatureRuntime {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+}
+
+interface ProjectileRuntime {
+  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo' | 'rocket' | 'plasma' | 'photon' | 'starfall';
+  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+  chill?: number;
+  sourceDef?: DefenderRuntime;
+----- REPLACE it with this exact text -----
+}
+
+interface ProjectileRuntime {
+  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo' | 'rocket' | 'plasma' | 'photon' | 'starfall' | 'nova';
+  // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+  chill?: number;
+  sourceDef?: DefenderRuntime;
+----- END EDIT -----
+
+===== EDIT 2 of 21 (near line 491; inside: interface RingEffect {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  photonStyle?: boolean;
+  /** S-486 look-only flag: subtle dark-brown outer hair-edge on Starfall Array's gold ring for contrast on pale roads. */
+  starfallStyle?: boolean;
+}
+
+interface NetCastFX {
+----- REPLACE it with this exact text -----
+  photonStyle?: boolean;
+  /** S-486 look-only flag: subtle dark-brown outer hair-edge on Starfall Array's gold ring for contrast on pale roads. */
+  starfallStyle?: boolean;
+  /** S-505 look-only flag: the Nova Bomb's ring, pale blue with a dark edge so it shows on the pale road. */
+  novaStyle?: boolean;
+}
+
+interface NetCastFX {
+----- END EDIT -----
+
+===== EDIT 3 of 21 (near line 2884; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          ? '#e4c38c'
+          : cr.type === 'vaultkeeper'
+          ? '#fcd34d'
+          : cr.type === 'riftwraith' || cr.type === 'voidhulk' || cr.type === 'nullswarm' || cr.type === 'mirrorknight' || cr.type === 'rifthydra' || cr.type === 'shadelord'
+          ? '#a78bfa'
+          : '#a3e635';
+      if (cr.type !== 'crystalspider' && cr.type !== 'shadowtwin' && cr.type !== 'vaultkeeper' && cr.type !== 'riftwraith' && cr.type !== 'voidhulk' && cr.type !== 'nullswarm' && cr.type !== 'mirrorknight' && cr.type !== 'rifthydra' && cr.type !== 'shadelord') {
+----- REPLACE it with this exact text -----
+          ? '#e4c38c'
+          : cr.type === 'vaultkeeper'
+          ? '#fcd34d'
+          : cr.type === 'riftwraith' || cr.type === 'voidhulk' || cr.type === 'nullswarm' || cr.type === 'mirrorknight' || cr.type === 'rifthydra' || cr.type === 'shadelord' || cr.type === 'gloommoth' || cr.type === 'prismdrake'
+          ? '#a78bfa'
+          : '#a3e635';
+      if (cr.type !== 'crystalspider' && cr.type !== 'shadowtwin' && cr.type !== 'vaultkeeper' && cr.type !== 'riftwraith' && cr.type !== 'voidhulk' && cr.type !== 'nullswarm' && cr.type !== 'mirrorknight' && cr.type !== 'rifthydra' && cr.type !== 'shadelord') {
+----- END EDIT -----
+
+===== EDIT 4 of 21 (near line 4051; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            const droneFaceLeft = cr.vx < -0.05;
+            this.lightningArcs.push({
+              points: [
+                { x: cr.x + (droneFaceLeft ? -14 : 14), y: cr.y - 36 },
+                { x: best.pad.x, y: best.pad.y - 44 },
+              ],
+              color: '#facc15',
+----- REPLACE it with this exact text -----
+            const droneFaceLeft = cr.vx < -0.05;
+            this.lightningArcs.push({
+              points: [
+                { x: cr.x + (droneFaceLeft ? -14 : 14), y: cr.y - (cr.type === 'gloommoth' ? 20 : 36) }, // S-505: a moth is on the ground
+                { x: best.pad.x, y: best.pad.y - 44 },
+              ],
+              color: '#facc15',
+----- END EDIT -----
+
+===== EDIT 5 of 21 (near line 4838; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              trailPts: [{ x: def.pad.x, y: def.pad.y - 58 }],
+            });
+            sound.sfx('cannonFire', 60);
+          }
+        }
+      } else if (def.type === 'starfall') {
+----- REPLACE it with this exact text -----
+              trailPts: [{ x: def.pad.x, y: def.pad.y - 58 }],
+            });
+            sound.sfx('cannonFire', 60);
+          }
+        }
+      } else if (def.type === 'nova') {
+        // S-505 Nova Bomb: ground and air. One big shell flies in an arc to the creature it picks and bursts over the splash where it
+        // lands. True damage, so no coat, shell or sand cuts it. Target and timing match the Balance Lab (an Ember Cannon shot). Change
+        // no number here without Claude.
+        def.cd -= dt * rateBoost;
+        if (def.cd <= 0) {
+          const rangePx = (st.range || 9) * this.RANGE_UNIT_PX;
+          const target =
+            this.sortTargetsByPriority(
+              this.creatures.filter(
+                (cr) => cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
+              ),
+              def.targetMode
+            )[0] || null;
+          if (target) {
+            def.cd = 1 / (st.rate || 0.16);
+            def.recoil = 0.6;
+            this.projectiles.push({
+              kind: 'nova',
+              sourceDef: def,
+              sx: def.pad.x,
+              sy: def.pad.y - 74,
+              x: def.pad.x,
+              y: def.pad.y - 74,
+              tx: target.x,
+              ty: target.y - 16,
+              target,
+              progress: 0,
+              duration: Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
+              arcHeight: 150, // S-505 look: AI Studio may restyle (a high, calm arc)
+              dmg: st.dmg || 193.6,
+              splashRadius: (st.splash || 5) * this.RANGE_UNIT_PX,
+              color: '#bfdbfe',
+            });
+            sound.sfx('cannonFire', 80);
+          }
+        }
+      } else if (def.type === 'starfall') {
+----- END EDIT -----
+
+===== EDIT 6 of 21 (near line 7501; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      const p = this.projectiles[i];
+      if (p.target.alive) {
+        p.tx = p.target.x;
+        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' || p.kind === 'cryo' || p.kind === 'plasma' || p.kind === 'photon' || p.kind === 'starfall' ? 14 : p.kind === 'flak' ? 34 : 22);
+      }
+      p.progress += dt / p.duration;
+      if (p.progress >= 1) {
+----- REPLACE it with this exact text -----
+      const p = this.projectiles[i];
+      if (p.target.alive) {
+        p.tx = p.target.x;
+        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' || p.kind === 'cryo' || p.kind === 'plasma' || p.kind === 'photon' || p.kind === 'starfall' || p.kind === 'nova' ? 14 : p.kind === 'flak' ? 34 : 22);
+      }
+      p.progress += dt / p.duration;
+      if (p.progress >= 1) {
+----- END EDIT -----
+
+===== EDIT 7 of 21 (near line 7619; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            }
+          }
+          sound.sfx('explosion', 55);
+        } else if (p.kind === 'starfall') {
+          // S-483: the bolts land. Every creature within the splash, ground or air, takes true damage.
+          const r = p.splashRadius || 0;
+----- REPLACE it with this exact text -----
+            }
+          }
+          sound.sfx('explosion', 55);
+        } else if (p.kind === 'nova') {
+          // S-505: the shell bursts. Every creature within the splash, ground or air, takes true damage.
+          const r = p.splashRadius || 0;
+          // S-505 look: AI Studio may restyle. One soft pale blue ring opens to the exact edge of the blast and fades once in 0.7 seconds.
+          // No flash, no shake. Calm motion: a plain thin ring that does not move.
+          const calm = this.isCalmMotion();
+          this.rings.push({
+            x: p.tx,
+            y: p.ty,
+            r0: calm ? r : Math.min(24, r * 0.16),
+            r1: r,
+            color: '#bfdbfe',
+            lineWidth: calm ? 2 : 4,
+            age: 0,
+            life: 0.7,
+            fillAlpha: calm ? 0 : 0.12,
+            still: calm,
+            photonStyle: true,
+            novaStyle: true,
+          });
+          for (const cr of this.creatures) {
+            if (!cr.alive) continue;
+            if (Math.hypot(cr.x - p.tx, cr.y - p.ty) <= r) {
+              this.damageCreature(cr, p.dmg, { damageType: 'true', source: 'nova', sourceDef: p.sourceDef });
+            }
+          }
+          sound.sfx('explosion', 60);
+        } else if (p.kind === 'starfall') {
+          // S-483: the bolts land. Every creature within the splash, ground or air, takes true damage.
+          const r = p.splashRadius || 0;
+----- END EDIT -----
+
+===== EDIT 8 of 21 (near line 9515; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 104
+            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'photonspire' || this.buildSel === 'drone'
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'missile' || this.buildSel === 'plasma'
+            ? 104
+            : this.buildSel === 'frost' || this.buildSel === 'net'
+            ? 102
+----- REPLACE it with this exact text -----
+            ? 104
+            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'photonspire' || this.buildSel === 'drone'
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'missile' || this.buildSel === 'plasma' || this.buildSel === 'nova'
+            ? 104
+            : this.buildSel === 'frost' || this.buildSel === 'net'
+            ? 102
+----- END EDIT -----
+
+===== EDIT 9 of 21 (near line 10698; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 108
+        : def.type === 'drone'
+        ? 76
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo' || def.type === 'rocket' || def.type === 'missile' || def.type === 'plasma'
+        ? 104
+        : def.type === 'frost' || def.type === 'net'
+        ? 102
+----- REPLACE it with this exact text -----
+        ? 108
+        : def.type === 'drone'
+        ? 76
+        : def.type === 'ember' || def.type === 'acid' || def.type === 'foam' || def.type === 'flak' || def.type === 'flame' || def.type === 'mortar' || def.type === 'cryo' || def.type === 'rocket' || def.type === 'missile' || def.type === 'plasma' || def.type === 'nova'
+        ? 104
+        : def.type === 'frost' || def.type === 'net'
+        ? 102
+----- END EDIT -----
+
+===== EDIT 10 of 21 (near line 12785; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 42
+        : cr.type === 'gunship' || cr.type === 'vaultguardian' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
+        ? 34
+        : cr.type === 'vaultdrake'
+        ? 26
+        : cr.type === 'crystalspider'
+        ? 28
+        : cr.type === 'sandwraith' || cr.type === 'riftwraith' || cr.type === 'shadowtwin'
+        ? 24
+----- REPLACE it with this exact text -----
+        ? 42
+        : cr.type === 'gunship' || cr.type === 'vaultguardian' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
+        ? 34
+        : cr.type === 'vaultdrake' || cr.type === 'prismdrake'
+        ? 26
+        : cr.type === 'crystalspider' || cr.type === 'gloommoth'
+        ? 28
+        : cr.type === 'sandwraith' || cr.type === 'riftwraith' || cr.type === 'shadowtwin'
+        ? 24
+----- END EDIT -----
+
+===== EDIT 11 of 21 (near line 12883; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+    // Ground contact shadow
+    ctx.fillStyle =
+      cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone' || cr.type === 'gunship' || cr.type === 'vaultdrake'
+        ? 'rgba(35, 18, 60, 0.28)'
+        : cr.type === 'smokephantom'
+        ? 'rgba(30, 41, 59, 0.30)'
+----- REPLACE it with this exact text -----
+
+    // Ground contact shadow
+    ctx.fillStyle =
+      cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone' || cr.type === 'gunship' || cr.type === 'vaultdrake' || cr.type === 'prismdrake'
+        ? 'rgba(35, 18, 60, 0.28)'
+        : cr.type === 'smokephantom'
+        ? 'rgba(30, 41, 59, 0.30)'
+----- END EDIT -----
+
+===== EDIT 12 of 21 (near line 12976; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+    // Animated locomotion by archetype
+    const bobY = isFrozen
+      ? cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'lavadrake' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone' || cr.type === 'gunship' || cr.type === 'vaultdrake'
+        ? cr.type === 'airship'
+          ? -28
+          : -22
+----- REPLACE it with this exact text -----
+
+    // Animated locomotion by archetype
+    const bobY = isFrozen
+      ? cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'lavadrake' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone' || cr.type === 'gunship' || cr.type === 'vaultdrake' || cr.type === 'prismdrake'
+        ? cr.type === 'airship'
+          ? -28
+          : -22
+----- END EDIT -----
+
+===== EDIT 13 of 21 (near line 13003; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? -26
+        : -26 + Math.sin(this.clock * 2.8 + cr.animPhase * 0.5) * 3.2
+      : cr.type === 'vaultdrake'
+      ? calmLocomotion
+        ? -26
+        : -26 + Math.sin(this.clock * 4.4 + cr.animPhase * 0.7 - 0.6) * 4.2
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? -26
+        : -26 + Math.sin(this.clock * 2.8 + cr.animPhase * 0.5) * 3.2
+      : cr.type === 'vaultdrake' || cr.type === 'prismdrake'
+      ? calmLocomotion
+        ? -26
+        : -26 + Math.sin(this.clock * 4.4 + cr.animPhase * 0.7 - 0.6) * 4.2
+----- END EDIT -----
+
+===== EDIT 14 of 21 (near line 13085; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? -3
+        : -3 + Math.sin(cr.animPhase * 1.7) * 1.4
+      : cr.type === 'crystalspider'
+      ? calmLocomotion
+        ? 0
+        : 1.5 - Math.abs(Math.sin(cr.animPhase * 2.2)) * 1.35
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? -3
+        : -3 + Math.sin(cr.animPhase * 1.7) * 1.4
+      : cr.type === 'crystalspider' || cr.type === 'gloommoth'
+      ? calmLocomotion
+        ? 0
+        : 1.5 - Math.abs(Math.sin(cr.animPhase * 2.2)) * 1.35
+----- END EDIT -----
+
+===== EDIT 15 of 21 (near line 13167; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(this.clock * 2.2 + cr.animPhase * 0.4) * 0.024
+      : cr.type === 'vaultdrake'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(this.clock * 4.4 + cr.animPhase * 0.7) * 0.038
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(this.clock * 2.2 + cr.animPhase * 0.4) * 0.024
+      : cr.type === 'vaultdrake' || cr.type === 'prismdrake'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(this.clock * 4.4 + cr.animPhase * 0.7) * 0.038
+----- END EDIT -----
+
+===== EDIT 16 of 21 (near line 13247; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? 0
+        : (facingLeft ? -0.045 : 0.045) + Math.sin(cr.animPhase * 1.5) * 0.024
+      : cr.type === 'crystalspider'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 2.2) * 0.032
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? 0
+        : (facingLeft ? -0.045 : 0.045) + Math.sin(cr.animPhase * 1.5) * 0.024
+      : cr.type === 'crystalspider' || cr.type === 'gloommoth'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 2.2) * 0.032
+----- END EDIT -----
+
+===== EDIT 17 of 21 (near line 13318; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 156
+        : cr.type === 'gunship'
+        ? 82
+        : cr.type === 'vaultdrake'
+        ? 80
+        : cr.type === 'fireelemental'
+        ? 92
+----- REPLACE it with this exact text -----
+        ? 156
+        : cr.type === 'gunship'
+        ? 82
+        : cr.type === 'vaultdrake' || cr.type === 'prismdrake'
+        ? 80
+        : cr.type === 'fireelemental'
+        ? 92
+----- END EDIT -----
+
+===== EDIT 18 of 21 (near line 13356; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 106
+        : cr.type === 'gildedbeetle'
+        ? 86
+        : cr.type === 'crystalspider'
+        ? 72
+        : cr.type === 'sandwraith'
+        ? 88
+----- REPLACE it with this exact text -----
+        ? 106
+        : cr.type === 'gildedbeetle'
+        ? 86
+        : cr.type === 'crystalspider' || cr.type === 'gloommoth'
+        ? 72
+        : cr.type === 'sandwraith'
+        ? 88
+----- END EDIT -----
+
+===== EDIT 19 of 21 (near line 14350; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      -drawH -
+      12 -
+      hopLift +
+      (cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone' || cr.type === 'gunship' || cr.type === 'vaultdrake'
+        ? -22
+        : cr.type === 'wisp' || cr.type === 'weaver' || cr.type === 'hoverbot'
+        ? -12
+----- REPLACE it with this exact text -----
+      -drawH -
+      12 -
+      hopLift +
+      (cr.type === 'bat' || cr.type === 'shrieker' || cr.type === 'wyvern' || cr.type === 'skyglider' || cr.type === 'jettrooper' || cr.type === 'cloudray' || cr.type === 'airship' || cr.type === 'gundrone' || cr.type === 'gunship' || cr.type === 'vaultdrake' || cr.type === 'prismdrake'
+        ? -22
+        : cr.type === 'wisp' || cr.type === 'weaver' || cr.type === 'hoverbot'
+        ? -12
+----- END EDIT -----
+
+===== EDIT 20 of 21 (near line 14483; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  private drawProjectiles(ctx: CanvasRenderingContext2D) {
+    for (const p of this.projectiles) {
+      if (p.kind === 'starfall') {
+        // S-486 look (replaces S-483 look): thin pale gold streaks with a crisp dark brown edge (high contrast on pale roads)
+        // fall straight down and land together: three over the blast, five thinner ones for Meteor Rain, one long thick streak for Star Spear.
+----- REPLACE it with this exact text -----
+
+  private drawProjectiles(ctx: CanvasRenderingContext2D) {
+    for (const p of this.projectiles) {
+      if (p.kind === 'nova') {
+        // S-505 look: AI Studio may restyle. A round shell of dark glass with a pale core and a dark edge, and a soft shadow on the ground
+        // that shows where it will land. It never blinks.
+        const size = p.sourceDef?.spec === 'b' ? 15 : p.sourceDef?.spec === 'a' ? 18 : 16;
+        ctx.save();
+        ctx.fillStyle = `rgba(15, 23, 42, ${(0.12 + 0.3 * Math.min(1, p.progress)).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.ellipse(p.tx, p.ty + 8, size * 1.5, size * 0.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        for (const [color, rad] of [['#0f172a', size + 2.5], ['#475569', size], ['#94a3b8', size * 0.62], ['#e0f2fe', size * 0.32]] as Array<[string, number]>) {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        continue;
+      }
+      if (p.kind === 'starfall') {
+        // S-486 look (replaces S-483 look): thin pale gold streaks with a crisp dark brown edge (high contrast on pale roads)
+        // fall straight down and land together: three over the blast, five thinner ones for Meteor Rain, one long thick streak for Star Spear.
+----- END EDIT -----
+
+===== EDIT 21 of 21 (near line 17779; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        // No white flash, no shadowBlur. Calm motion (r.still): one thin static ring at exact r1.
+        const fade = Math.max(0, 1 - t * t);
+        ctx.shadowBlur = 0;
+        if (r.still) {
+          if (r.starfallStyle) {
+            ctx.globalAlpha = fade * 0.65;
+----- REPLACE it with this exact text -----
+        // No white flash, no shadowBlur. Calm motion (r.still): one thin static ring at exact r1.
+        const fade = Math.max(0, 1 - t * t);
+        ctx.shadowBlur = 0;
+        if (r.novaStyle) {
+          // S-505 look: AI Studio may restyle. A dark blue edge under a pale blue ring, and a light wash inside while it opens.
+          if (r.fillAlpha && rad > 2) {
+            ctx.globalAlpha = fade * r.fillAlpha;
+            ctx.fillStyle = r.color;
+            ctx.beginPath();
+            ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          for (const [color, wide, a] of [['#1e2a4a', r.lineWidth + 3.2, 0.6], [r.color, r.lineWidth, 0.9]] as Array<[string, number, number]>) {
+            ctx.globalAlpha = fade * a;
+            ctx.strokeStyle = color;
+            ctx.lineWidth = wide;
+            ctx.beginPath();
+            ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+          continue;
+        }
+        if (r.still) {
+          if (r.starfallStyle) {
+            ctx.globalAlpha = fade * 0.65;
+----- END EDIT -----

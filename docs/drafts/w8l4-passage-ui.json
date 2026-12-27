@@ -1,0 +1,51 @@
+{
+ "_note": "S-504: 8 whole passages and 4 card lines for the ui pack. The key is the clip id. say = the text to give the voice, with its marks.",
+ "passage.w8h01.v1": {
+  "say": "A scout sent a plan by telegraph at dawn. Did the captain confirm it? Yes, and the crew will construct a nova by the road.",
+  "kind": "passage"
+ },
+ "passage.w8h02.v1": {
+  "say": "The scouts have no telepathy. \"Then communicate with a flag!\" the captain said. Now each scout on the rim can connect with the camp.",
+  "kind": "passage"
+ },
+ "passage.w8h03.v1": {
+  "say": "Moths inhabit the floor of the hollow, and they jam any tower close by. One jammed the microchip in my camera! Now my report is incomplete.",
+  "kind": "passage"
+ },
+ "passage.w8h04.v1": {
+  "say": "The scout took up photography on the rim. \"Did you include the drake?\" the captain asked. The scout held up a print of one impolite drake.",
+  "kind": "passage"
+ },
+ "passage.w8h05.v1": {
+  "say": "It is subzero in the hollow at night. \"Expect moths at dusk,\" the biologist said. They wake when the floor cools, and they come in swarms.",
+  "kind": "passage"
+ },
+ "passage.w8h06.v1": {
+  "say": "The camp trucks run on biofuel. Can the scouts explore the hollow and extend the map? A moth swarm is in the tank!",
+  "kind": "passage"
+ },
+ "passage.w8h07.v1": {
+  "say": "A glass drake has translucent plates, so no beam can hurt it. Did the altimeter show how high it flies? Yes, the scout graphed each trip.",
+  "kind": "passage"
+ },
+ "passage.w8h08.v1": {
+  "say": "The scout drew an infographic of the hollow. \"Translate it for me!\" the captain said. The graphics had no words at all.",
+  "kind": "passage"
+ },
+ "rule.passage_read1.v1": {
+  "say": "First read. Get each word.",
+  "kind": "card line"
+ },
+ "rule.passage_read2.v1": {
+  "say": "Second read. Keep the words and follow the marks.",
+  "kind": "card line"
+ },
+ "rule.passage_read3.v1": {
+  "say": "Third read. Make it sound like speaking.",
+  "kind": "card line"
+ },
+ "rule.read_again.v1": {
+  "say": "Good readers go back. The first read is for the words. The next read is for the sense and the sound.",
+  "kind": "card line"
+ }
+}

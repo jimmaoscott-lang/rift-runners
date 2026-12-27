@@ -238,9 +238,15 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27: yes to all; the level is renamed Blackout Hollow and the Rift Leech the Gloom Moth) Mr. Scott: answer the five questions at the end of the [Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md)
   - [x] (Done Dec 27, Studio d9b1085; follows the sketch) Mr. Scott: paint the W8-L4 map ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L4-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png)), sync, tell Claude
   - [x] (Done Dec 27, [Test 226](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md); health 0.30 / 0.40 / 0.56 / 0.58, waves unchanged; Expert needs the Nova Bomb, and that is kept) Claude: W8-L4 stage 1b on the painted map
-  - [ ] Claude, in W8-L4 stage 2: the Studio's planned data still says Leech Hollow and Rift Leech (`riftleech`). The prompts rename them to Blackout Hollow and Gloom Moth (`gloommoth`) and add the decision to the Studio BUILD.md
-  - [ ] Claude (Opus): W8-L4 stage 2: the passage card code (three reads, sentence by sentence on the mic, the line after a read, "Hear it", "See my pace", tap questions, the saved record), the Nova Bomb, and the three batches
-  - [ ] Mr. Scott: the three W8-L4 sprites (art list W8-L4-B to D), any time before the World batch
+  - [x] (Done Dec 27, in S-502 and S-505; the planned id `riftleech` stays inside the Lab data) Claude, in W8-L4 stage 2: the Studio's planned data still says Leech Hollow and Rift Leech (`riftleech`). The prompts rename them to Blackout Hollow and Gloom Moth (`gloommoth`) and add the decision to the Studio BUILD.md
+  - [x] (Done Dec 27, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude (Opus): W8-L4 stage 2: the passage card code (three reads, sentence by sentence on the mic, the line after a read, "Hear it", "See my pace", tap questions, the saved record), the Nova Bomb, and the three batches
+  - [ ] Mr. Scott: W8-L4 Batch A, Words: S-500 to S-503, sync, S-504, sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [ ] Claude (Sonnet): W8-L4 stage 4: check the clips; rebuild the listening page (with the eight passages, from the ui pack), the mic test page and the learning card page (Read it again and three read lines are new)
+  - [ ] Mr. Scott: W8-L4 Batch B, World: S-505 to S-507, sync, S-508, sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [ ] Claude (Opus): W8-L4 stage 6 test; write the looks test for S-508 (loading glow, ring, falls)
+  - [ ] Mr. Scott: play Blackout Hollow on Hard and Expert, and read one passage three times on the real mic, "telepathy" and "subtotal" too. S-509 (Hard 0.54) only if Hard is too hard
+  - [ ] Claude, in the W8-L5 brief: words2/sprite.mp3 is near its 20 MB limit, so the boss level needs a third word pack (words3): new pack in WORD_PACKS in audio.ts and in scripts/check-audio.mjs, words2 closed
+  - [x] (Done Dec 27, synced; they match the art list) Mr. Scott: the three W8-L4 sprites (art list W8-L4-B to D), any time before the World batch
   - [ ] Claude, a quiet session: cut the white gaps out of the Radar Tower's dish (SPRITE_HOLES, look only, Test 221)
   - [x] (Done Dec 27: the brief has no Net Boat and no deep water) Claude, in W8-L4: do not copy the Net Boat or the pool's `waterPolys` from W8-L3 unless the map has deep water
   - [x] (Done Dec 27: the Dec 6 draft pool is replaced; no "meth" tile) Claude, in the W8-L4 brief: the draft pool splits "method" as meth | od; the word check now blocks that tile
@@ -277,7 +283,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Rank 3 (Test 117): Laser Turret "Twin Laser" only draws its second beam; it does no damage (opens in World 5, so it can be bought now). S-258 built and checked (Dec 16)
 - [x] Test 119: Mountain Golem rebuild time and Firestorm burn stay as they are (Mr. Scott, Dec 16). Do not re-flag
   - [x] (Done Dec 27, S-496) World 5 cutscene scripts, all five levels ([scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md))
-  - [ ] Mr. Scott: run S-496 to S-499, the World 5 cutscenes ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)); sync after S-497, S-498 and S-499
+  - [x] (Done Dec 27, both pass, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-496 and S-497
+  - [ ] Mr. Scott: run S-498 and S-499, the World 5 cutscene pictures ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)); sync after each
   - [ ] Mr. Scott, later: the new World 5 boss win scene. Claude makes the finished video from his clips and replaces the Dec 18 one (S-283)
   - [ ] Worlds 6 to 8 still have caption-only stand-in scenes. Ask Mr. Scott when he wants them
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)

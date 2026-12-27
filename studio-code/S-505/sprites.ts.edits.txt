@@ -1,0 +1,45 @@
+EDITS FOR src/game/sprites.ts  (2 edits)
+Written and tested by Claude on Studio commit 0f2983e plus the prompts before S-505. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 63; inside: export type SpriteKey =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'starfall'
+  | 'rifthydra'
+  | 'shadelord'
+  | 'gildedbeetle'
+  | 'crystalspider'
+  | 'ashtitan'
+----- REPLACE it with this exact text -----
+  | 'starfall'
+  | 'rifthydra'
+  | 'shadelord'
+  | 'nova'
+  | 'gloommoth'
+  | 'prismdrake'
+  | 'gildedbeetle'
+  | 'crystalspider'
+  | 'ashtitan'
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 233; inside: export const SPRITE_URLS: Record<SpriteKey, string> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  starfall: '/src/assets/images/sprite_starfall_array_1798351321044.jpg', // S-483
+  rifthydra: '/src/assets/images/sprite_rift_hydra_1798350593989.jpg', // S-483
+  shadelord: '/src/assets/images/sprite_shade_lord_1798350759774.jpg', // S-483
+  ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+  fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+  shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',
+----- REPLACE it with this exact text -----
+  starfall: '/src/assets/images/sprite_starfall_array_1798351321044.jpg', // S-483
+  rifthydra: '/src/assets/images/sprite_rift_hydra_1798350593989.jpg', // S-483
+  shadelord: '/src/assets/images/sprite_shade_lord_1798350759774.jpg', // S-483
+  nova: '/src/assets/images/sprite_nova_bomb_1798404861982.jpg', // S-505
+  gloommoth: '/src/assets/images/sprite_gloom_moth_1798404982204.jpg', // S-505
+  prismdrake: '/src/assets/images/sprite_prism_drake_1798405163249.jpg', // S-505
+  ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+  fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+  shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',
+----- END EDIT -----

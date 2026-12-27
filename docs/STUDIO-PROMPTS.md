@@ -4,9 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready: S-496 to S-499, the World 5 cutscenes** (below, in order). S-495 is built and tested (Test 225); do not run it again. The prompts for World 8 Level 4, Blackout Hollow, come next: its map is traced ([Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md), section 1b).
+**Ready, in this order:** S-498 and S-499 (the World 5 cutscene pictures), then Blackout Hollow: Batch A, Words (S-500 to S-504), then Batch B, World (S-505 to S-508). S-509 is ON HOLD. The World 5 pictures and Blackout Hollow do not depend on each other, so either may go first; finish and sync one before you start the other.
 
-World 8 Level 3, Hydra Pools, is closed ([Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-478 to S-486 and S-488 to S-494 are built and tested. Do not run them again. S-487 is cancelled.
+S-495, S-496 and S-497 are built and tested. World 8 Level 3, Hydra Pools, is closed. S-478 to S-486 and S-488 to S-497 are built and tested. Do not run them again. S-487 is cancelled.
 
 S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -28,86 +28,17 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## World 5 cutscenes: S-496 to S-499 (run in this order)
+## World 5 cutscenes: S-498 and S-499 (run in this order)
 
-Mr. Scott, Dec 27: make the World 5 cutscenes in the style of the other worlds. The words are in [the cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) (World 5 section). **The boss win scene is his:** he sends it later, and until then Titan Forge keeps the video it has now (S-283). No prompt here touches it.
+Mr. Scott, Dec 27: make the World 5 cutscenes in the style of the other worlds. The words (S-496) and the voice (S-497) are in. These two prompts paint the pictures. The words are in [the cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) (World 5 section). **The boss win scene is his:** he sends it later, and until then Titan Forge keeps the video it has now (S-283). No prompt here touches it.
 
-Sync after S-497, after S-498 and after S-499. If the daily voice limit stops S-497, go on with S-498 and finish the voice the next day.
-
----
-
-## S-496: The World 5 cutscene words
-
-Status: ready
-Prewritten code: yes (`studio-code/S-496/`: `cutsceneScripts.ts`, `s496.test.mts`; tested on Studio d9b1085)
-Goes with: Mr. Scott's request, Dec 27.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-496: put the World 5 cutscene words in the game. Do only this task. Files: src/data/cutsceneScripts.ts, BUILD.md, docs/SESSION-LOG.md.
-
-This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-496/. Read its README.md first.
-1. Copy studio-code/S-496/cutsceneScripts.ts over src/data/cutsceneScripts.ts exactly. Do not retype, reorder or improve it. Worlds 1 to 4 keep the same words; World 5 is new.
-2. Do not change src/App.tsx, src/components/CutscenePlayer.tsx, src/data/level1.ts or src/data/ellSpanish.ts.
-3. In BUILD.md, under Mr. Scott's decisions, add: "World 5 cutscenes (Mr. Scott, Dec 27): World 5 gets openings, victories and defeats like Worlds 1 to 4: words (S-496), Leda voice lines (S-497) and pictures (S-498, S-499). This is an approved exception to the cutscene pause. Titan Forge (W5-L5) has no victory scene: it keeps its video (public/assets/video/w5-boss-victory.mp4) until Mr. Scott provides a new boss win scene."
-
-Leave alone: every recorded clip, every picture and video, speech checking, words and runes, the battle, the Balance Lab, save data.
-
-Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-496: World 5 cutscene words added (studio-code/S-496)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Open Cinder Gate (World 5 Level 1) with its opening: scene 1 of 2 starts "Welcome to the Ashfall Caldera, Runner."
-3. The scenes say "Voice unavailable" and show World 3 pictures until S-497 to S-499 are run. That is expected.
-
-CLAUDE TESTS AFTER:
-The file equals studio-code/S-496; `s496.test.mts`; `tools/studio-tests/s496_w5_cutscenes.py` 62 of 62 at both sizes.
-
----
-
-## S-497: Record the World 5 cutscene voice lines (23 clips). Sync now
-
-Status: ready (run after S-496)
-Prewritten code: no (audio only; the lines are in `studio-code/S-496/clips.json`)
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-497: record the Rift Warden's voice lines for the World 5 cutscenes. Do only this task. Files to add: public/assets/audio/tts-cache/Leda_<id>.mp3 (23 new files) and a docs/SESSION-LOG.md entry. Do not change any code.
-
-The lines are in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-496/clips.json. Record every entry of "w5". Use the "text" and "style" of each entry exactly. Use the Leda voice, mono MP3, 64 kbps, the same settings and loudness as the World 4 cutscene clips. The 23 ids:
-- w5-l01-open-v2-1, w5-l01-open-v2-2, w5-l01-vic-v2-1, w5-l01-vic-v2-2, w5-l01-def-v2-1
-- w5-l02-open-v2-1, w5-l02-open-v2-2, w5-l02-vic-v2-1, w5-l02-vic-v2-2, w5-l02-def-v2-1
-- w5-l03-open-v2-1, w5-l03-open-v2-2, w5-l03-vic-v2-1, w5-l03-vic-v2-2, w5-l03-def-v2-1
-- w5-l04-open-v2-1, w5-l04-open-v2-2, w5-l04-vic-v2-1, w5-l04-vic-v2-2, w5-l04-def-v2-1
-- w5-l05-open-v2-1, w5-l05-open-v2-2, w5-l05-def-v2-1
-
-Letters with spaces between them (a r, i r, o a r) are read as letter names, one at a time.
-
-Checks before you finish:
-- Listen to every file to the end. A line of 40 words runs about 13 to 18 seconds. If a clip is cut off, silent, or the voice changes, record it again.
-- Keep each file under 300 KB.
-- If the daily voice limit stops you, stop, name the ids still missing in the session log, and tell Mr. Scott. Do not use a different voice.
-
-Leave alone: every other audio file, every code file, the cutscene words, the pictures and the videos.
-
-Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-497: 23 Leda cutscene clips recorded for World 5."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass. Sync now.
-2. Play the openings of Lava Steps and Titan Forge: Leda speaks each scene to the end. No "Voice unavailable".
-
-CLAUDE TESTS AFTER:
-`tools/studio-tests/cutscene_clip_check.py <studio> w5` (reads S-496's clips.json): 23 good; `s496.test.mts` with CLIPS and NEED_ALL.
+Sync after S-498 and after S-499.
 
 ---
 
 ## S-498: World 5 cutscene pictures, part 1 (5 pictures). Sync now
 
-Status: ready (run after S-496)
+Status: ready
 Prewritten code: no (art and five picture lines)
 
 PASTE INTO AI STUDIO:
@@ -192,39 +123,408 @@ Only the nine image lines changed; `PICS=1 s496_w5_cutscenes.py` at both sizes (
 
 ---
 
-## S-495: The "bal" sound tile in Hydra Pools
+# Batch A, Words: Blackout Hollow (World 8 Level 4)
 
-Status: tested (Dec 27, Studio 9f75816, Test 225)
-Prewritten code: no (audio only; a sample to hear is in [studio-code/S-495](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-495))
-Goes with: [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. **Sync now.** No voice credits.
+Run S-500, S-501, S-502 and S-503, then sync. Run S-504, then sync. All code is written and tested ([Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 
-Why: S-494 could not record "bal" in 8 tries, so the clip Mr. Scott marked wrong is still in the game. This one is made from two good clips in the same voice.
+## S-500: Blackout Hollow word parts: new words
+
+Status: ready
+Prewritten code: yes, [studio-code/S-500](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-500)
+Goes with: W8-L4 stage 3 (Build A, Words). First in the batch. No sync.
+
+Why: Blackout Hollow teaches no new word part. It gives the parts of Rift Edge and Null Field 24 new words, and the tiles, cards and mic need to know them.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-495: replace one clip, syl:bal, in words2. Audio only: change no code. Do only this task.
+Task S-500: Blackout Hollow word parts: new words. Do only this task. The Studio must have S-497 or later.
+
+This is prewritten code: copy studio-code/S-500 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/greekWords.ts, src/data/latinWords.ts, src/lib/speech.ts, src/lib/tapCheck.ts: use the .edits.txt file with the same name.
+Do not copy S-500.patch.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The word telepathy starts with a weak beat (tuh-LEP-uh-thee), so on the mic its t may sound like d. (Claude, Dec 27, S-500)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-500: Blackout Hollow word parts: new words (studio-code/S-500)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Nothing new shows yet. Open Hydra Pools: one word works by tap and one on the mic.
+3. Do not sync yet. Run S-501.
+
+Claude tests after: Studio equals studio-code/S-500; `s500_502.test.mts` after S-502; the mic replay gives the same answer on all saved readings.
+
+---
+
+## S-501: Passage cards
+
+Status: ready
+Prewritten code: yes, [studio-code/S-501](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-501)
+Goes with: W8-L4 stage 3 (Build A, Words). Run after S-500. No sync.
+
+Why: The sentence cards of Hydra Pools grow into short passages of three sentences, and each passage is read three times. Reading the same text again is the best supported way to build fluency.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-501: passage cards. Do only this task. S-500 must already be built.
+
+This is prewritten code: copy studio-code/S-501 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/PassageCard.tsx, src/data/passages.ts, src/lib/passageCard.ts: new files, copy them whole.
+- src/components/RuneForgePanel.tsx, src/lib/phraseCard.ts: use the .edits.txt file with the same name.
+Do not copy S-501.patch.
+Leave alone: every other file. The phrase cards of Rift Edge and Null Field and the sentence cards of Hydra Pools must look and work as before. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- A passage card is three sentences, read three times in a battle with 2 to 4 words between reads. Each read counts as three words and pays for three. The second and third reads pay the same as the first, and pay never depends on speed. (Mr. Scott and Claude, Dec 27, S-501)
+- A passage is read one sentence at a time on the mic, and 9 words in 10 is a right read. By tap the student reads, taps Done, and one sentence comes back with a word missing. (Claude, Dec 27, S-501)
+- "See my pace" shows a student their own words a minute for the three reads, side by side, only when they tap it after the third read. No goal, no clock and no rank, and a tap read never gets a number. (Mr. Scott, Dec 27, S-501)
+- Nothing on a passage card plays by itself. The recorded passage is one tap away. (Mr. Scott and Claude, Dec 27, S-501)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-501: passage cards (studio-code/S-501)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Hydra Pools and forge words until a sentence card comes. It looks and works as before.
+3. Do not sync yet. Run S-502.
+
+Claude tests after: Studio equals studio-code/S-501; `w8l4_words_play.py` tap and mic parts after S-502; `w8l3_words_play.py` tap and mic.
+
+---
+
+## S-502: Blackout Hollow words, locks, battle orders and passages
+
+Status: ready
+Prewritten code: yes, [studio-code/S-502](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-502)
+Goes with: W8-L4 stage 3 (Build A, Words). Run after S-501. No sync.
+
+Why: The fourth World 8 level: its words, four mixed locks, scene captions, 48 battle orders and 8 passages.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-502: Blackout Hollow words, locks, battle orders and passages. Do only this task. S-501 must already be built.
+
+This is prewritten code: copy studio-code/S-502 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/battleOrders.ts, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/data/passages.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-502.patch or s500_502.test.mts.
+Leave alone: every other file. Do not change any picture. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 8 Level 4 is Blackout Hollow. Its new creature is the Gloom Moth (id gloommoth). The names Leech Hollow and Rift Leech are not used. (Mr. Scott, Dec 27, S-502)
+- Blackout Hollow has 64 real words and 12 made-up words from Claude's list only. Made-up words are tap only. No new word part: each of its four Rift Locks mixes one Latin pair of Rift Edge with one Greek pair of Null Field. (Claude, Dec 27, S-502)
+- Blackout Hollow cards say "the nova", "the moth" and "the glass drake", because bomb and prism can not be read yet. (Mr. Scott, Dec 27, S-502)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-502: Blackout Hollow words, locks, battle orders and passages (studio-code/S-502)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. World 8 on the title screen shows a fourth level, Blackout Hollow.
+3. Open it. It borrows the Hydra Pools map for now. The locks say con-, tele- and in-, photo- and ex-, bio- and inter-, -meter.
+4. Forge words until a passage card comes: three sentences, "read 1 of 3", and a line that says what this read is for. Read it aloud, one sentence at a time. A few words later the same passage comes back as read 2, and after a right read you see your own gain. It has no recorded voice yet.
+5. Do not sync yet. Run S-503.
+
+Claude tests after: Studio equals studio-code/S-502; `s500_502.test.mts` 17 of 17; `tools/studio-tests/w8l4/words_all.sh` at both sizes; `word_gate.mts`.
+
+---
+
+## S-503: Blackout Hollow clips 1: words, made-up words and word parts
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W8-L4 stage 3 (Build A, Words). Run after S-502. **Sync now.** Uses voice credits.
+
+Why: The new words and tiles need the recorded voice.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-503: record 39 new clips into words2. Audio only: change no code. Do only this task. S-502 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
 
 Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337; read it, never write it), every other clip, the "es" Spanish audio, UI sounds and rule clips.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
 
-1. Record nothing and call no voice model. Run this exact command from the project root:
-ffmpeg -y -i public/assets/audio/words/sprite.mp3 -filter_complex "[0]asplit[x][y];[x]atrim=start=3.2032:end=3.4432,asetpts=PTS-STARTPTS[a];[y]atrim=start=2654.5780:end=2654.9311,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.03:c1=hsin:c2=hsin,afade=t=out:st=0.533:d=0.03,volume=0.7dB,apad=pad_dur=0.12" -ar 24000 -ac 1 -c:a pcm_s16le /tmp/syl_bal.wav
-The result is 0.68 seconds long. Do not trim it, clean it or change its loudness.
-2. Append it to the end of public/assets/audio/words2/sprite.mp3 the same way S-494 appended its clips (24,000 Hz, mono, 64 kbps constant bit rate, the same quiet gap between clips) and point the "syl:bal" entry in manifest.json at it. The old take stays in the file, unused. Do not move any other clip.
-3. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must still show 1589 "en" clips. syl:bal may not appear on a FAIL line.
-4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-495: the bal sound tile made from bag and pal (words2)" with the check:audio summary.
+Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has (1589 is expected).
+Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w8l4-word-ipa.json in the rift-runners repo (39 keys). Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound; "say" is a hint for how to say it.
+   Watch these. Capital letters mark the loud part:
+   - tuh-LEP-uh-thee (the th of thin), al-TIM-uh-ter, kuh-MYOO-nuh-kate, top-uh-GRAFF-ik, by-oh-dih-GRAY-duh-bul, my-crow-PLASS-tik, jee-oh-SIGH-unss, trans-LOO-sunt, in-ter-SEK-shun, aw-toe-kum-PLEET.
+   - AW-toe-foe-kus, FOE-toe-shoot, FOE-toe-cop-eez, BY-oh-fyoo-ul, SUB-toe-tul, IM-uh-grate, IM-print, IN-ter-face are loud at the start.
+   - inhabit is in-HAB-it. graphed is one beat and ends in the sounds f and t: "graft".
+   - The 7 keys that start with syl: are word parts alone, short and clear. The "say" line shows the sound. No word before or after them. For syl:pa the vowel is very short. If one still fails after 5 tries, leave it out: Claude will cut it from a clip the game already has.
+   For the made-up words in this table skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction from the "Must sound like" column). Give the voice ONLY the "Say this" text, never the key spelling. The blind check may write one of these as two words; that is fine.
+   | Key name | Say this | Must sound like | Must NOT sound like |
+   | comzump | com-ZUMP | COM as in "compare" said clearly, then ZUMP: UMP as in "jump" /kɑmˈzʌmp/ | zump alone, inzump |
+   | teleclug | tell-uh-CLUG | TELL-uh as in "telephone", then CLUG: rhymes with "plug" /tɛləˈklʌg/ | clug alone, teleplug |
+   | autoflimp | aw-toe-FLIMP | AW-toe as in "auto", then FLIMP: IMP as in "limp" /ɔtoʊˈflɪmp/ | flimp alone, autoblimp |
+   | imvump | im-VUMP | IM as in "import", then a clear v: VUMP, UMP as in "jump" /ɪmˈvʌmp/ | vump alone, "in vump", "im bump" |
+   | photoclug | foe-toe-CLUG | FOE-toe as in "photo", then CLUG: rhymes with "plug" /foʊtoʊˈklʌg/ | clug alone, photoplug |
+   | microzump | my-crow-ZUMP | MY-crow as in "microchip", then ZUMP: UMP as in "jump" /maɪkɹoʊˈzʌmp/ | zump alone, microvump |
+   | exshog | eks-SHOG | EKS as in "export", then SHOG: rhymes with "dog" /ɛksˈʃɑg/ | shog alone, "egg shog" |
+   | subplish | sub-PLISH | SUB as in "subway", then PLISH: rhymes with "wish" /sʌbˈplɪʃ/ | plish alone, "publish" |
+   | geovump | jee-oh-VUMP | JEE-oh, two full beats, then a clear v: VUMP /dʒioʊˈvʌmp/ | vump alone, a hard g, "geo bump" |
+   | interclug | in-ter-CLUG | IN-ter as in "internet", then CLUG: rhymes with "plug" /ɪntɚˈklʌg/ | clug alone, interplug |
+   | transvump | trans-VUMP | TRANS as in "transport", then a clear v: VUMP /tɹænsˈvʌmp/ | vump alone, "trans bump" |
+   | plishmeter | PLISH-meeter | PLISH: rhymes with "wish", loud, then MEE-ter /ˈplɪʃmitɚ/ | meter alone, "publish meter" |
+2. The blind check must match the "ipa" part by part: the same vowels, the same loud part, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/, /ʌ/ or /ɪ/. trans- may end in an s or a z sound. Up to 5 tries per key (8 for a made-up word); if a key still fails, leave it out, finish the rest and name it in your reply.
+3. Length check, before packing: a clip must be shorter than 2.2 seconds after cleaning. Throw away a longer take, or a take with any extra words.
+4. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+5. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 39 more "en" clips than before you started (1628). None of the 39 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-504 records.
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-503: Blackout Hollow clips 1: words, made-up words and word parts (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
 
 Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
 ```
 
 Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only. Only "bal" shows. It should rhyme with pal and start with a clear b.
+1. Lint and build pass; AI Studio says words2 has 39 more clips (1628) and words/ is closed. If it left any clip out, tell Claude which ones.
+2. In Blackout Hollow, tap a new word such as telepathy: you hear the recorded voice.
+3. **Sync now.** Then run S-504.
 
-Claude tests after: `clip_scan.py` against 331c3d0 (only syl:bal changed); the speech checker on it.
+Claude tests after: `clip_scan.py --hear` against the build before; words2 gains exactly the 39 keys at its end; words/ unchanged; check:audio; `clip_hear.py`.
 
 ---
+
+## S-504: Blackout Hollow clips 2: tap choices, card words and the eight passages
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: W8-L4 stage 3 (Build A, Words). Run after S-503 is synced. **Sync now.** Uses voice credits.
+
+Why: Students hear each tap choice, each word on a card, and the whole passage when they ask for it. The eight passages matter most: each one is the model of a smooth read.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-504: record 48 new clips into words2 and 12 into ui. Audio only: change no code. Do only this task. S-503 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and older rule clips.
+
+Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has. Count the "en" clips in ui/manifest.json too (190 is expected).
+Voice Leda for every clip, American English, normal speed. Record with the process in docs/VOICE-RECORDING.md.
+1. Single words, 48, into words2. There are two lists in the rift-runners repo: docs/drafts/w8l4-choice-ipa.json (14 keys) and docs/drafts/w8l4-card-ipa.json (34 keys). Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound.
+   Watch these:
+   - DED-uh-kate, kuh-MYOO-nuh-tee, SIM-puh-thee, dih-GRAY-duh-bul, tuh-POG-ruh-fee, IM-uh-grunt, im-PLOR, REE-sunt.
+   - copies, beans, cools, crawls, hurts, intervals, jams, loads, numbers, pairs, trucks, waves and words each keep the s or z sound at the end. moths ends in the sounds th and s.
+   - laughed is "laft", zapped is "zapt", one beat each. loaded is LOAD-id, translated is trans-LAY-tid, transferred is trans-FURD.
+2. The blind check for a word must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/, /ʌ/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply. A one-word clip must be shorter than 2.2 seconds after cleaning.
+3. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
+4. The eight passages, one clip each, into the ui pack. The text is also in docs/drafts/w8l4-passage-ui.json. The clip id comes first; give the voice only the text after it, with its marks.
+   passage.w8h01.v1: A scout sent a plan by telegraph at dawn. Did the captain confirm it? Yes, and the crew will construct a nova by the road.
+   passage.w8h02.v1: The scouts have no telepathy. "Then communicate with a flag!" the captain said. Now each scout on the rim can connect with the camp.
+   passage.w8h03.v1: Moths inhabit the floor of the hollow, and they jam any tower close by. One jammed the microchip in my camera! Now my report is incomplete.
+   passage.w8h04.v1: The scout took up photography on the rim. "Did you include the drake?" the captain asked. The scout held up a print of one impolite drake.
+   passage.w8h05.v1: It is subzero in the hollow at night. "Expect moths at dusk," the biologist said. They wake when the floor cools, and they come in swarms.
+   passage.w8h06.v1: The camp trucks run on biofuel. Can the scouts explore the hollow and extend the map? A moth swarm is in the tank!
+   passage.w8h07.v1: A glass drake has translucent plates, so no beam can hurt it. Did the altimeter show how high it flies? Yes, the scout graphed each trip.
+   passage.w8h08.v1: The scout drew an infographic of the hollow. "Translate it for me!" the captain said. The graphics had no words at all.
+   Read each one the way a good reader reads aloud to a friend: smooth, clear, at an easy speed, the whole passage in one take. Follow the marks. A short pause at a comma. The voice drops at a period and goes up at the end of a question. A strong voice at an exclamation mark, with no shouting. Words in quotation marks sound the way that person would say them, and the tag after them ("the captain said") is plain. Leave about 0.4 seconds between two sentences. a is said "uh" and the is said "thuh" ("thee" before a vowel is fine).
+   The blind check must hear every word, in order, with none missing or changed. Each clip runs about 8 to 14 seconds. Do not cut a passage at a pause.
+5. Four card lines, into the ui pack like the other rule clips:
+   rule.passage_read1.v1: "First read. Get each word."
+   rule.passage_read2.v1: "Second read. Keep the words and follow the marks."
+   rule.passage_read3.v1: "Third read. Make it sound like speaking."
+   rule.read_again.v1: "Good readers go back. The first read is for the words. The next read is for the sense and the sound."
+6. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 48 more "en" clips than before you started (1676 when S-503 left none out) and must stay under 20 MB. ui/manifest.json must have 12 more "en" clips (202). None of the new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest", except a key S-503 left out.
+7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-504: Blackout Hollow clips 2: tap choices, card words (words2), eight passages and four card lines (ui)" with the check:audio summary, the sizes of words2/sprite.mp3 and ui/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words2 has 48 more clips and ui has 12 more. If it left any clip out, tell Claude which ones.
+2. In Blackout Hollow, tap the speaker on a passage card: the whole passage plays, read smoothly, the way its marks ask.
+3. Tap the line under the passage ("First read. Get each word."): a recorded voice reads it.
+4. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
+
+Claude tests after: `clip_scan.py --hear`; words2 gains exactly the 48 keys and ui the 12 ids, nothing else moved; the passages on the `/passage` checker; `s500_502.test.mts` with CLIPS=1; rebuild the listening page (with the eight passages), the mic test page and the learning card page (with Read it again and the three lines), stage 4.
+
+---
+
+# Batch B, World: Blackout Hollow
+
+Run S-505, S-506 and S-507, then sync. Run S-508, then sync. You can run this batch before or after you listen to the clips. Your three pictures are in the project already and match the art list.
+
+## S-505: Nova Bomb, Gloom Moth and Prism Drake
+
+Status: ready
+Prewritten code: yes, [studio-code/S-505](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-505)
+Goes with: W8-L4 stage 5 (Build B, World). First in the batch. S-502 must be built. No sync.
+
+Why: The new tower and the two new creatures, with your three pictures.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-505: Nova Bomb, Gloom Moth and Prism Drake. Do only this task. S-502 must already be built.
+
+This is prewritten code: copy studio-code/S-505 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/data/loadoutGroups.ts, src/game/sprites.ts, src/balance/testPlans.ts, src/balance/planned/plannedCreatures.ts, src/balance/planned/plannedLevels.ts: use the .edits.txt file with the same name.
+Do not copy S-505.patch.
+Leave alone: every other file. Do not change any picture. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Nova Bomb loads for about six seconds, then one blast hits a very wide patch of road, on the ground and in the air. No coat, shell or shield takes anything off it. It can not aim at a hidden creature. No limit on how many. Both of its specialties, Supernova and Nova Shell, are open from the start. (Mr. Scott and Claude, Dec 27, S-505)
+- The Gloom Moth crawls on the ground in swarms. Every 4 seconds it jams the closest tower within its reach (4.5) for 2 seconds. It can not jam a road trap or a Golem. (Mr. Scott and Claude, Dec 27, S-505)
+- The Prism Drake flies and has plates. No beam can hurt it, and a beam tower never aims at it. (Mr. Scott and Claude, Dec 27, S-505)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-505: Nova Bomb, Gloom Moth and Prism Drake, with their three pictures (studio-code/S-505)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Rift Edge and Hydra Pools: they look and play as before. The new tower shows after S-506.
+3. Do not sync yet. Run S-506.
+
+Claude tests after: Studio equals studio-code/S-505; `s505_507.test.mts` after S-507; `w8l4_world_play.py` parts m, n and r at both sizes.
+
+---
+
+## S-506: Blackout Hollow map, waves and health
+
+Status: ready
+Prewritten code: yes, [studio-code/S-506](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-506)
+Goes with: W8-L4 stage 5 (Build B, World). Run after S-505. No sync.
+
+Why: Your painted map with its tower ground, seven waves, and the health the smart plans set.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-506: Blackout Hollow map, waves and health. Do only this task. S-505 must already be built.
+
+This is prewritten code: copy studio-code/S-506 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts, src/data/buildGround.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-506.patch.
+Leave alone: every other file. The Blackout Hollow painting is already in src/assets/images; do not change it. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Blackout Hollow has one rift and one road that makes an S across the floor of a sunken hollow. Towers stand on the floor or up on the rim. No tower stands on the slope. There is no deep water and no Net Boat. (Mr. Scott and Claude, Dec 27, S-506)
+- Blackout Hollow health: Easy 0.3 with its own smaller waves, Normal 0.4, Hard 0.56, Expert 0.58 with 10% more creatures; 820 start crystals. The Chrono Tower does two fifths of its harm here, and the Gamma Ray's glow does half. (Claude, Dec 27, smart plans on the traced map, S-506)
+- The Rift label on Blackout Hollow sits on the rock beside the rift. (Claude, Dec 27, S-506)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-506: Blackout Hollow map, waves and health (studio-code/S-506)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Blackout Hollow: your own map, one purple rift, and one pale road in an S across the floor.
+3. Try to place a tower on the dark slope: the game says "No tower can stand on the slope".
+4. Place one tower on the floor beside the road and one up on the rim. When a moth comes by, the floor tower goes dim and says Jam. The rim tower keeps on.
+5. Do not sync yet. Run S-507.
+
+Claude tests after: Studio equals studio-code/S-506; `built_vs_draft.mts` 64 of 64; `engine_grid.py` 0 differ; `w8l4_world_play.py` parts a, e and v, also at 1366 x 650 and 1093 x 500.
+
+---
+
+## S-507: Blackout Hollow scout reports
+
+Status: ready
+Prewritten code: yes, [studio-code/S-507](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-507)
+Goes with: W8-L4 stage 5 (Build B, World). Run after S-506. **Sync now.**
+
+Why: Scout reports for Blackout Hollow. Each leaves one thing unsaid, and the question asks the student to work it out.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-507: Blackout Hollow scout reports. Do only this task. S-506 must already be built.
+
+This is prewritten code: copy studio-code/S-507 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/scoutReports.ts: use the .edits.txt file with the same name.
+Do not copy S-507.patch or s505_507.test.mts.
+Leave alone: every other file. Every older level's scout reports must stay as they are. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-507: Blackout Hollow scout reports (studio-code/S-507)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Blackout Hollow to Wave 2: a scout report opens about a tower that went dark and one on the rim that kept on.
+3. **Sync now.** Then run S-508.
+
+Claude tests after: Studio equals studio-code/S-507; `s505_507.test.mts` 8 of 8; `tools/studio-tests/w8l4/world_all.sh` at both sizes.
+
+---
+
+## S-508: Blackout Hollow looks
+
+Status: ready
+Prewritten code: no (look only)
+Goes with: W8-L4 stage 5 (Build B, World). Run after S-507 is synced. **Sync now.**
+
+Why: Claude's code draws a plain shell and ring and gives the two creatures the walks of older ones. The look is AI Studio's job.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-508: Blackout Hollow looks. Do only this task. S-507 must already be built and synced.
+
+All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-505 look".
+1. The Nova Bomb. While it loads, the pale core inside its glass shell grows slowly brighter, once, so a student can see when the next shot is near; it is dim again after the shot. The shell flies in a high, calm arc: dark smoky glass with a pale blue white core and a dark edge, and a soft shadow on the ground where it will land. Where it lands, one wide soft pale blue ring opens to the exact edge of the blast and fades once in 0.7 seconds, with a light wash inside. Keep the dark blue edge under the ring: without it students can not see pale blue on the pale road. Supernova (specialty A): a slightly larger shell. Nova Shell (specialty B): a smaller, denser shell and a tight ring. No flash, no white screen, no shaking screen.
+2. The Gloom Moth. It crawls with its wings folded: small quick steps of its legs, its body low, its feelers moving a little. It never flies and never opens its wings. The moths of a swarm do not step in time with each other. Keep it at its present size, and easy to see on the dusty floor and the pale road.
+3. The jam. When a moth jams a tower, one thin line runs from the moth to the tower and fades in 0.3 seconds, as the Hornet Drone's does. Keep the yellow line, the dim tower and the "Jam" badge exactly as the Hornet Drone has them, so students know them at once.
+4. The Prism Drake. A lean, steady glide with slow wing beats, and its shadow on the ground below. Thin pale lines may shine softly along its glass plates as it turns. When a beam tower is near, nothing special shows: no beam ever aims at it.
+5. The falls. A fallen moth folds its legs and fades to grey dust over about 0.5 seconds. A fallen drake glides down and its plates come apart into a few dull glass pieces that fade over about 0.6 seconds. No bright burst for either one.
+No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Follow the calm motion setting (this.isCalmMotion()): a still ring, no glow that grows, no sway and no shine. Keep it light enough for a school Chromebook: up to 10 moths can be on the road at once, so no new blur filters, no new shadowBlur on anything drawn every frame, and reuse offscreen pictures for tints and edges.
+Do not change any damage, range, timing, target, health, number, creature, wave, sound or word. Do not change how long a jam lasts. Do not move the Rift Anchor badge or the Rift label. Do not change the three pictures. Do not change src/components/PassageCard.tsx. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-508: Blackout Hollow looks."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Build a Nova Bomb: you can see it load, the ring is easy to see on the pale road, and nothing flashes.
+3. A moth swarm crawls and does not fly. A jammed tower goes dim with the Jam badge you know.
+4. You like how it looks. If one thing is off, tell AI Studio directly.
+5. **Sync now.** Then tell Claude for the test.
+
+Claude tests after: no number, target or timing changed (diff); flash measure on the loading glow, the ring, the jam and both falls; calm motion; the ring's contrast on the road (2.4 or more); drawing cost with a full Wave 7; both labels where S-506 put them.
+
+---
+
+# Batch C, Fixes and balance: Blackout Hollow
+
+Claude adds the fix prompts here after your listening list (stage 4) and the stage 6 test. One prompt is written now, because one doubt is already known: the Lab's robot almost never wins Hard, and a student who only follows the Intel cards loses it.
+
+## S-509: Blackout Hollow Hard health 0.56 to 0.54
+
+Status: ON HOLD. Do not run unless Mr. Scott plays Hard and finds it too hard
+Prewritten code: yes, [studio-code/S-509](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-509)
+Goes with: W8-L4 stage 7 (Build C). S-507 must be built.
+
+Why: 0.56 is the number the rule for strong players picks. 0.54 is the next step down and still inside that rule.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-509: Blackout Hollow Hard health 0.56 to 0.54. Do only this task. S-507 must already be built.
+
+This is prewritten code: copy studio-code/S-509 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: use the .edits.txt file with the same name.
+Do not copy S-509.patch.
+Leave alone: every other file and every other number.
+
+In "Mr. Scott's decisions" in BUILD.md, in the line that starts "Blackout Hollow health:", change "Hard 0.56" to "Hard 0.54".
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-509: Blackout Hollow Hard health 0.56 to 0.54 (studio-code/S-509)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Blackout Hollow on Hard feels hard and fair.
+
+Claude tests after: Studio equals studio-code/S-509; smart plans on Hard; no other level moved.
+
+---
+
+# Older prompts: optional or on hold
 
 ## S-185: Siren Reef's repainted map (optional, look only)
 

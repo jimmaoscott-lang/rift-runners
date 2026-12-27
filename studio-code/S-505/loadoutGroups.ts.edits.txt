@@ -1,0 +1,24 @@
+EDITS FOR src/data/loadoutGroups.ts  (1 edit)
+Written and tested by Claude on Studio commit 0f2983e plus the prompts before S-505. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 18; inside: export const LOADOUT_GROUPS: LoadoutGroup[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { id: 'light', name: 'Light', nameEs: 'Luz', hint: 'Beams and blasts of light.', hintEs: 'Rayos y destellos de luz.',
+    members: ['laser', 'prism', 'orbital', 'ion', 'photon', 'photonspire', 'starfall'] },
+  { id: 'blast', name: 'Blast', nameEs: 'Explosión', hint: 'Shells, rockets and fire that hit a pack.', hintEs: 'Proyectiles, cohetes y fuego que golpean a un grupo.',
+    members: ['ember', 'flak', 'flame', 'mortar', 'rocket', 'plasma', 'missile'] },
+  { id: 'zap', name: 'Zap', nameEs: 'Descarga', hint: 'Electric hits.', hintEs: 'Golpes eléctricos.',
+    members: ['tesla', 'drone', 'arclance'] },
+  { id: 'shots', name: 'Shots', nameEs: 'Disparos', hint: 'One target at a time.', hintEs: 'Un objetivo a la vez.',
+----- REPLACE it with this exact text -----
+  { id: 'light', name: 'Light', nameEs: 'Luz', hint: 'Beams and blasts of light.', hintEs: 'Rayos y destellos de luz.',
+    members: ['laser', 'prism', 'orbital', 'ion', 'photon', 'photonspire', 'starfall'] },
+  { id: 'blast', name: 'Blast', nameEs: 'Explosión', hint: 'Shells, rockets and fire that hit a pack.', hintEs: 'Proyectiles, cohetes y fuego que golpean a un grupo.',
+    members: ['ember', 'flak', 'flame', 'mortar', 'rocket', 'plasma', 'missile', 'nova'] },
+  { id: 'zap', name: 'Zap', nameEs: 'Descarga', hint: 'Electric hits.', hintEs: 'Golpes eléctricos.',
+    members: ['tesla', 'drone', 'arclance'] },
+  { id: 'shots', name: 'Shots', nameEs: 'Disparos', hint: 'One target at a time.', hintEs: 'Un objetivo a la vez.',
+----- END EDIT -----

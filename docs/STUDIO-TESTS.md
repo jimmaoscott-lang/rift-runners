@@ -4,6 +4,46 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 227: S-496 and S-497 pass; Blackout Hollow stage 2, the code and three prompt batches (Studio 0f2983e, December 27); prompts S-500 to S-509
+
+Two things: a check of what was synced, and new code tested on Claude's own copy. Nothing of Blackout Hollow is in the Studio yet except its map and three pictures.
+
+**Ranked**
+1. **(Rank 3, not sure) Two new words may be refused when they are read right: "telepathy" and "subtotal".** "telepathy" starts with a weak beat (tuh-LEP). Natural computer voices were refused 2 of 6 times. S-500 fixes that (now 0 of 6), but rough voices are still refused 2 of 5. "subtotal" was refused 2 of 6 by natural voices and 0 of 5 by rough ones; nothing was changed for it, because one of the two voices really slurred it. Real voices decide.
+2. **(Rank 3, sure of the Lab result, no change) Hard asks for a real plan** ([Test 226](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-509 (Hard 0.54) waits on hold for his play.
+3. **(Rank 4, sure) The second word clip file is nearly full.** It holds 18.7 MB of the 20 MB the project allows. This level adds about 1 MB, so the boss level needs a third file. It is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).
+4. **(Rank 4) A passage takes most of the Forge at the largest text size.** Everything fits at 1093 x 614. With the browser bars showing (1093 x 500) a student at the largest size scrolls a little to reach Done.
+
+**S-496 and S-497, the World 5 cutscene words and voice: both pass.** The file is the prewritten one, byte for byte. Unit check 1,876 of 1,876. Browser 62 of 62 at 1366 x 768 and at 1093 x 614. All 23 clips are there, the right length, loud enough and not cut off (measured; not heard by ear). S-498 and S-499, the pictures, are not run yet. The three Blackout Hollow pictures came with the sync and match the art list.
+
+**Blackout Hollow, on a scratch copy of 0f2983e**
+
+| Check | Result |
+|---|---|
+| Lint, build, edit files give exactly the tested files | pass |
+| Word rules, `s500_502.test.mts` | 17 of 17 |
+| World rules, `s505_507.test.mts` | 8 of 8 |
+| 32,046 saved mic readings of older words, before and after | 0 different |
+| Words in the browser, 1366 x 768 and 1093 x 614 | cards 38 of 38, passage by tap 24 of 24, passage by mic 21 of 21, at each size |
+| World in the browser, both sizes | map and waves 19 of 19, tower and creatures 13 of 13, reports 6 of 6 |
+| The built level against the Lab copy its health was set on | 64 of 64 battles the same |
+| Tower ground, the game against the traced map | 849 spots, 0 differ |
+| Hydra Pools sentence cards (they share code) | tap 16 of 16, mic 12 of 12 |
+
+**The passage card by mic, with computer voices sent to the real speech checker:** 63 of 64 right readings of a whole passage pass. One wrong word in a sentence is marked 48 of 48 times. The new words read right by natural voices: 137 of 144 pass or open a Sound check. About 1,400 clips, about $1.
+
+**Decided while building (Claude)**
+- The gain line stays on the card until the student taps "Next word". Crystals come at once, before that tap. Read 1 and every tap read go straight to the next word.
+- Hearing one or two words of a passage does not lower the pay. A third word, or the whole passage, counts as help, as on a sentence card.
+- The mic waits 6 seconds of quiet before it goes on by itself (a phrase card waits 4), because a sentence here can hold 14 words.
+- If one whole sentence was not heard, it is not a miss: the card says to tap the button after each sentence.
+- The question hides the passage. "Look back at the passage" brings it back at no cost.
+- A battle record holds one passage: the first one of the battle, with its first try. Missed words go on the practice list only when the student really missed them.
+
+**Not tested:** audio by ear, a real mic, a real student voice, a Chromebook. The looks (S-508) and the clips (S-503, S-504) do not exist yet. The new Spanish lines were not read by a Spanish speaker. The Sheet was not sent a passage record.
+
+---
+
 ## Test 226: the Blackout Hollow map is traced and its health set; World 5 cutscenes written (Studio d9b1085, December 27); prompts S-496 to S-499
 
 The sync was art only: one picture, `map_w8_l4_blackout_hollow_1798404605990.jpg` (1400 x 782, 190 KB). Lint and build pass. Full write-up: [Blackout Hollow brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md). Picture of the trace: [traced map](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-traced.jpg).

@@ -77,6 +77,19 @@ Four lighter versions of Waves 2 and 3 were tried for the student who only follo
 - **Final waves and health:** `tools/power-plan/step9w8l4/waves_traced.json`. Raw output: `results/traced/`.
 - **Not done:** the wall search was not repeated. Nova Shell, the weaker specialty, is still open: plan A never earns enough on Expert to buy either one, so its runs say nothing about it. The Easy robot has four seeds. Nothing was played in a browser: the picture is not wired into a level. Stage 2 runs `spot_check.py` and `engine_grid.py` (the Python rule counts 872 spots, the Lab 849).
 
+## 1c. Stage 2: the code and the prompts (Dec 27, Claude, Opus)
+
+Built and tested on a scratch copy of Studio 0f2983e. Prompts S-500 to S-509 are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); every check is in [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Health and waves did not change.** The built level gives the same answer as the level the health was set on in 64 of 64 battles.
+- **The game allows the same 849 tower spots as the trace.** The Python rule's 872 is gone: both now say 849.
+- **The Nova Bomb** is the Ember Cannon's shot in the Lab, and a high arc with one wide pale blue ring in the game.
+- **Report 4 is true on the map:** the plain blast is 260 px across, and the straight part of the top road between its two bends is about 255 px.
+- **The passage card** is built as section 10 says. The small points settled on the way are in Test 227.
+- **Clips: 99,** 9 more than section 10 said at most. New: 39 words and word parts, 14 tap choices and bases, 34 card words, 8 passages, 4 card lines. The brief had not counted the tap choices and card lines; some word parts share an older recording.
+- **Robot voices:** 63 of 64 right passages pass. The tile "mi" in immigrate plays "muh" and "to" in subtotal plays "toe". Watch subtotal and telepathy on a real mic (Test 227).
+- **Scout reports:** 1, 3 and 4 open before Waves 2, 4 and 6, as planned. Reports 2, 5 and 6 sit at Waves 3, 5 and 7 for a longer battle.
+
 ## 2. How the waves come in
 
 One rift, one road, one line. Each group starts 2.2 seconds after the one before it. Gloom Mothes come 0.6 seconds apart, Prism Drakes 1.3, Rift Hydras 2.2, Shade Lords 1.4, Null Swarm half a second.

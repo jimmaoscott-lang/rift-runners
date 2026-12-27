@@ -1,0 +1,178 @@
+{
+ "_note": "S-503: Blackout Hollow words, made-up words and word parts. ipa = how it sounds; say = the text to give the voice.",
+ "communicate": {
+  "ipa": "kəˈmjunəkeɪt",
+  "kind": "real word"
+ },
+ "inhabit": {
+  "ipa": "ɪnˈhæbət",
+  "kind": "real word"
+ },
+ "imprint": {
+  "ipa": "ˈɪmpɹɪnt",
+  "kind": "real word"
+ },
+ "immigrate": {
+  "ipa": "ˈɪməgɹeɪt",
+  "kind": "real word"
+ },
+ "subtotal": {
+  "ipa": "ˈsʌbtoʊtəl",
+  "kind": "real word"
+ },
+ "intersection": {
+  "ipa": "ɪntɚˈsɛkʃən",
+  "kind": "real word"
+ },
+ "interface": {
+  "ipa": "ˈɪntɚfeɪs",
+  "kind": "real word"
+ },
+ "translucent": {
+  "ipa": "tɹænsˈlusənt",
+  "kind": "real word"
+ },
+ "telepathy": {
+  "ipa": "təˈlɛpəθi",
+  "kind": "real word"
+ },
+ "autofocus": {
+  "ipa": "ˈɔtoʊfoʊkəs",
+  "kind": "real word"
+ },
+ "autocomplete": {
+  "ipa": "ɔtoʊkəmˈplit",
+  "kind": "real word"
+ },
+ "photoshoot": {
+  "ipa": "ˈfoʊtoʊʃut",
+  "kind": "real word"
+ },
+ "photocopies": {
+  "ipa": "ˈfoʊtoʊkɑpiz",
+  "kind": "real word"
+ },
+ "microplastic": {
+  "ipa": "maɪkɹoʊˈplæstɪk",
+  "kind": "real word"
+ },
+ "biofuel": {
+  "ipa": "ˈbaɪoʊfjuəl",
+  "kind": "real word"
+ },
+ "biodegradable": {
+  "ipa": "baɪoʊdɪˈgɹeɪdəbəl",
+  "kind": "real word"
+ },
+ "geoscience": {
+  "ipa": "dʒioʊˈsaɪəns",
+  "kind": "real word"
+ },
+ "topographic": {
+  "ipa": "tɑpəˈgɹæfɪk",
+  "kind": "real word"
+ },
+ "altimeter": {
+  "ipa": "ælˈtɪmətɚ",
+  "kind": "real word"
+ },
+ "graphed": {
+  "ipa": "gɹæft",
+  "kind": "real word"
+ },
+ "comzump": {
+  "ipa": "kɑmˈzʌmp",
+  "say": "com-ZUMP",
+  "kind": "made up"
+ },
+ "teleclug": {
+  "ipa": "tɛləˈklʌg",
+  "say": "tell-uh-CLUG",
+  "kind": "made up"
+ },
+ "autoflimp": {
+  "ipa": "ɔtoʊˈflɪmp",
+  "say": "aw-toe-FLIMP",
+  "kind": "made up"
+ },
+ "imvump": {
+  "ipa": "ɪmˈvʌmp",
+  "say": "im-VUMP",
+  "kind": "made up"
+ },
+ "photoclug": {
+  "ipa": "foʊtoʊˈklʌg",
+  "say": "foe-toe-CLUG",
+  "kind": "made up"
+ },
+ "microzump": {
+  "ipa": "maɪkɹoʊˈzʌmp",
+  "say": "my-crow-ZUMP",
+  "kind": "made up"
+ },
+ "exshog": {
+  "ipa": "ɛksˈʃɑg",
+  "say": "eks-SHOG",
+  "kind": "made up"
+ },
+ "subplish": {
+  "ipa": "sʌbˈplɪʃ",
+  "say": "sub-PLISH",
+  "kind": "made up"
+ },
+ "geovump": {
+  "ipa": "dʒioʊˈvʌmp",
+  "say": "jee-oh-VUMP",
+  "kind": "made up"
+ },
+ "interclug": {
+  "ipa": "ɪntɚˈklʌg",
+  "say": "in-ter-CLUG",
+  "kind": "made up"
+ },
+ "transvump": {
+  "ipa": "tɹænsˈvʌmp",
+  "say": "trans-VUMP",
+  "kind": "made up"
+ },
+ "plishmeter": {
+  "ipa": "ˈplɪʃmitɚ",
+  "say": "PLISH-meeter",
+  "kind": "made up"
+ },
+ "syl:cate": {
+  "ipa": "keɪt",
+  "say": "kate, like the name Kate, as at the end of communicate",
+  "kind": "word part"
+ },
+ "syl:pa": {
+  "ipa": "pə",
+  "say": "puh, very short, as in the middle of telepathy",
+  "kind": "word part"
+ },
+ "syl:thy": {
+  "ipa": "θi",
+  "say": "thee, with the th of thin, as at the end of telepathy",
+  "kind": "word part"
+ },
+ "syl:hab": {
+  "ipa": "hæb",
+  "say": "hab, rhymes with cab, as at the start of habit",
+  "kind": "word part"
+ },
+ "syl:grate": {
+  "ipa": "gɹeɪt",
+  "say": "great, as at the end of immigrate",
+  "kind": "word part"
+ },
+ "syl:lu": {
+  "ipa": "lu",
+  "say": "loo, like the start of lucid, as in the middle of translucent",
+  "kind": "word part"
+ },
+ "syl:ies": {
+  "ipa": "iz",
+  "say": "eez, rhymes with bees, as at the end of copies",
+  "kind": "word part"
+ }
+}

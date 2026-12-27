@@ -1,0 +1,121 @@
+diff -ru /tmp/claude-0/s/329072744581/scratchpad/w/base/src/data/greekWords.ts /tmp/claude-0/s/329072744581/scratchpad/w/c/s500/src/data/greekWords.ts
+--- a/src/data/greekWords.ts	2026-12-27 23:07:00.180027175 +0000
++++ b/src/data/greekWords.ts	2026-12-27 23:34:26.841059325 +0000
+@@ -121,6 +121,25 @@
+   geoshog: { part: 'geo', sounds: ['syl:geo', 'base:shog'] },
+   bioplish: { part: 'bio', sounds: ['syl:bio', 'base:plish'] },
+   flimpmeter: { part: 'meter', sounds: ['base:flimp', 'base:meter'] },
++  // S-500 (Claude, Dec 27): W8-L4 Blackout Hollow, new words
++  telepathy: { part: 'tele', card: 'strong_beat', shift: true, sounds: ['syl:tele', 'syl:pa', 'syl:thy'] },
++  autofocus: { part: 'auto', first: 3, base: 'focus', sounds: ['base:auto', 'syl:fo', 'syl:cus'] },
++  autocomplete: { part: 'auto', first: 3, base: 'complete', sounds: ['base:auto', 'syl:com', 'syl:plete'] },
++  photoshoot: { part: 'photo', first: 4, base: 'shoot', card: 'ph_f', sounds: ['base:photo', 'base:shoot'] },
++  photocopies: { part: 'photo', first: 4, base: 'copies', card: 'ph_f', sounds: ['base:photo', 'syl:cop', 'syl:ies'] },
++  microplastic: { part: 'micro', first: 5, base: 'plastic', sounds: ['syl:micro', 'syl:plas', 'syl:tic'] },
++  biofuel: { part: 'bio', first: 3, base: 'fuel', sounds: ['syl:bio', 'base:fuel'] },
++  biodegradable: { part: 'bio', first: 3, base: 'degradable', sounds: ['syl:bio', 'syl:de', 'base:grade', 'syl:able'] },
++  geoscience: { part: 'geo', first: 3, base: 'science', sounds: ['syl:geo', 'base:sigh', 'syl:ance'] },
++  topographic: { part: 'graph', card: 'ph_f', sounds: ['base:top', 'syl:o_soft', 'base:graph', 'syl:ic'] },
++  altimeter: { part: 'meter', card: 'strong_beat', shift: true, sounds: ['syl:al', 'syl:ti_soft', 'base:meter'] },
++  graphed: { part: 'graph', card: 'ph_f', sounds: ['base:graph', 't'] },
++  teleclug: { part: 'tele', sounds: ['syl:tele', 'base:clug'] },
++  autoflimp: { part: 'auto', sounds: ['base:auto', 'base:flimp'] },
++  photoclug: { part: 'photo', sounds: ['base:photo', 'base:clug'] },
++  microzump: { part: 'micro', sounds: ['syl:micro', 'base:zump'] },
++  geovump: { part: 'geo', sounds: ['syl:geo', 'base:vump'] },
++  plishmeter: { part: 'meter', sounds: ['base:plish', 'base:meter'] },
+ };
+ 
+ // The loud vowel of the word, as [its place among the checker's sounds, how many sounds the word has]. The mic uses it the way
+@@ -141,6 +160,9 @@
+   telescopic: [6, 10], telethon: [1, 7], automated: [0, 8], autonomy: [2, 7], photographer: [3, 9], photons: [1, 6],
+   microbes: [1, 7], microscopes: [1, 10], biome: [1, 4], biotech: [1, 6], geographic: [5, 9], geographer: [2, 8],
+   zoology: [2, 7], methodology: [5, 10], odometer: [2, 7], graphical: [2, 8],
++  // S-500
++  telepathy: [3, 8], autofocus: [0, 8], autocomplete: [8, 10], photoshoot: [1, 7], photocopies: [1, 9], microplastic: [7, 12],
++  biofuel: [1, 7], biodegradable: [7, 13], geoscience: [4, 8], topographic: [6, 10], altimeter: [3, 8], graphed: [2, 5],
+ };
+ export const GREEK_R_VOWEL: Record<string, [number, number][]> = {
+   biodiversity: [[6, 11]], geothermal: [[4, 8]],
+diff -ru /tmp/claude-0/s/329072744581/scratchpad/w/base/src/data/latinWords.ts /tmp/claude-0/s/329072744581/scratchpad/w/c/s500/src/data/latinWords.ts
+--- a/src/data/latinWords.ts	2026-12-27 23:07:00.180058051 +0000
++++ b/src/data/latinWords.ts	2026-12-27 23:34:26.840771040 +0000
+@@ -13,7 +13,7 @@
+ export interface LatinWord {
+   prefix: LatinPrefix;
+   base?: string;
+-  /** One sound belongs to the prefix and the base (connect, command, commit, transaction, transit). */
++  /** One sound belongs to the prefix and the base (connect, command, commit, transaction, transit, communicate, immigrate). */
+   shared?: boolean;
+   sounds: string[];
+ }
+@@ -119,6 +119,25 @@
+   exflimp: { prefix: 'ex', sounds: ['syl:ex', 'base:flimp'] },
+   subshog: { prefix: 'sub', sounds: ['base:sub', 'base:shog'] },
+   transclug: { prefix: 'trans', sounds: ['syl:trans', 'base:clug'] },
++  // S-500 (Claude, Dec 27): W8-L4 Blackout Hollow, new words
++  construct: { prefix: 'con', sounds: ['syl:con', 'syl:struct'] },
++  consider: { prefix: 'con', sounds: ['syl:con', 'syl:sid', 'syl:er'] },
++  communicate: { prefix: 'com', shared: true, sounds: ['syl:com', 'syl:mu', 'syl:ni', 'syl:cate'] },
++  inhabit: { prefix: 'in', base: 'habit', sounds: ['syl:in', 'syl:hab', 'syl:it'] },
++  imprint: { prefix: 'im', base: 'print', sounds: ['syl:im', 'base:print'] },
++  immigrate: { prefix: 'im', shared: true, sounds: ['syl:im', 'syl:ma', 'syl:grate'] },
++  explore: { prefix: 'ex', sounds: ['syl:ex', 'syl:plore'] },
++  expect: { prefix: 'ex', sounds: ['syl:ex', 'syl:pect'] },
++  subtotal: { prefix: 'sub', base: 'total', sounds: ['base:sub', 'base:toe', 'syl:tal'] },
++  intersection: { prefix: 'inter', base: 'section', sounds: ['syl:inter', 'syl:sec', 'syl:tion'] },
++  interface: { prefix: 'inter', base: 'face', sounds: ['syl:inter', 'base:face'] },
++  translucent: { prefix: 'trans', sounds: ['syl:trans', 'syl:lu', 'base:sent'] },
++  comzump: { prefix: 'com', sounds: ['syl:com', 'base:zump'] },
++  imvump: { prefix: 'im', sounds: ['syl:im', 'base:vump'] },
++  exshog: { prefix: 'ex', sounds: ['syl:ex', 'base:shog'] },
++  subplish: { prefix: 'sub', sounds: ['base:sub', 'base:plish'] },
++  interclug: { prefix: 'inter', sounds: ['syl:inter', 'base:clug'] },
++  transvump: { prefix: 'trans', sounds: ['syl:trans', 'base:vump'] },
+ };
+ 
+ /** in- and im- mean not in these words. */
+@@ -140,12 +159,17 @@
+   // S-478
+   confess: [4, 6], comment: [3, 6], compose: [4, 6], insist: [3, 6], incomplete: [7, 9], imbalance: [3, 8],
+   explain: [5, 7], extinct: [4, 8], subside: [4, 6], subplot: [5, 7], translation: [6, 10], transatlantic: [8, 13],
++  // S-500
++  construct: [6, 9], consider: [4, 7], communicate: [3, 9], inhabit: [3, 7], imprint: [4, 7], expect: [4, 7],
++  subtotal: [4, 8], intersection: [5, 10], interface: [5, 7], translucent: [6, 11],
+ };
+ export const LATIN_R_VOWEL: Record<string, [number, number][]> = {
+   import: [[3, 5]], imperfect: [[3, 8]], export: [[4, 6]], submerge: [[4, 6]], transport: [[6, 8]], transform: [[6, 8]],
+   transfer: [[6, 7]],
+   // S-478
+   confirm: [[4, 6]], inform: [[3, 5]],
++  // S-500
++  explore: [[5, 6]],
+ };
+ 
+ export function latinOf(word?: string): LatinWord | null {
+diff -ru /tmp/claude-0/s/329072744581/scratchpad/w/base/src/lib/speech.ts /tmp/claude-0/s/329072744581/scratchpad/w/c/s500/src/lib/speech.ts
+--- a/src/lib/speech.ts	2026-12-27 23:07:00.180889018 +0000
++++ b/src/lib/speech.ts	2026-12-27 23:34:26.841578805 +0000
+@@ -1630,6 +1630,10 @@
+     if (i === 0 && clipped) return ['θ', 'b', 'v', 'h'].includes(top) ? itself(q) : blur(q); // f: photo-, t: tele-
+     // S-492: the first beat of autonomy is weak, so people say it lightly (uh-TON-uh-mee). Any relaxed vowel there is right.
+     if (i === 0 && t === 'autonomy' && ['ə', 'ʌ', 'ɑ', 'ɝ', 'ɚ'].includes(top)) return itself(q);
++    // S-500: telepathy starts with a weak beat too (tuh-LEP-uh-thee), so its t can sound like d, and the light p before the next weak
++    // beat can sound like another stop: that one is a Sound check, not a miss.
++    if (t === 'telepathy' && i === 0 && top === 'd') return itself(q);
++    if (t === 'telepathy' && i === 4 && ['k', 't', 'b'].includes(top)) return blur(q);
+     // The checker expects "mahs" at the end of biomass; people say "mass", which also pulls its m down.
+     if (t === 'biomass' && i > 2 && raw.some((x) => x.p === 'ɑ' && ['æ', 'ɛ'].includes(topSound(x)) && topScore(x) >= 90)) return itself(q);
+     if (i === 0 && q.p === 'dʒ' && ['d', 'ð', 'tʃ'].includes(top)) return itself(q); // the start of geo-
+diff -ru /tmp/claude-0/s/329072744581/scratchpad/w/base/src/lib/tapCheck.ts /tmp/claude-0/s/329072744581/scratchpad/w/c/s500/src/lib/tapCheck.ts
+--- a/src/lib/tapCheck.ts	2026-12-27 23:07:00.180945641 +0000
++++ b/src/lib/tapCheck.ts	2026-12-27 23:34:26.841132167 +0000
+@@ -218,7 +218,7 @@
+ // S-465 (Claude, Dec 26): Null Field. The first Greek part was not heard (scope for telescope), or the strong beat was not moved yet
+ // (by-oh-LOH-jee for biology; heardAs is then empty). When the browser clearly wrote another word built on the same rest
+ // (microscope for telescope, geology for biology), that is a reading miss, so there is no Sound check.
+-const GREEK_LIST = ['tele', 'auto', 'photo', 'micro', 'bio', 'geo', 'peri', 'dia', 'centi', 'milli', 'kilo', 'thermo', 'speedo', 'phono', 'poly', 'zoo', 'odo']; // S-478: zoo (zoology), odo (odometer)
++const GREEK_LIST = ['tele', 'auto', 'photo', 'micro', 'bio', 'geo', 'peri', 'dia', 'centi', 'milli', 'kilo', 'thermo', 'speedo', 'phono', 'poly', 'zoo', 'odo', 'alti', 'topo']; // S-478: zoo (zoology), odo (odometer). S-500: alti (altimeter), topo (topographic)
+ export function decideGreekCheck(target: string, info: { part: string; base?: string }, heardAs: string, heard: string[]): TapCheck | null {
+   const t = String(target || '').toLowerCase();
+   if (!t) return null;

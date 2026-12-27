@@ -306,7 +306,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w8_l4_blackout_hollow_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W8-L4-B. Nova Bomb (tower sprite)
+### [x] W8-L4-B. Nova Bomb (tower sprite)
 
 - **Where used:** the new tower (code id `nova`, cost 300). Tower bar, Loadout, Level Report, Intel and the map.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a short, thick launch cradle of dark steel, tilted up, holding one large round shell of dark glass. Inside the shell a small core of pale blue white light, with a thin dark rim round the shell. Two short steel clamps hold the shell at its sides.
@@ -319,7 +319,7 @@ Save as src/assets/images/map_w8_l4_blackout_hollow_<number>.jpg, 1400 x 782 JPG
 Make a game sprite of a Nova Bomb defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg) and the Starfall Array sprite (the newest src/assets/images/sprite_starfall_array_ file). A wooden barrel base with iron bands and one small purple gem. On top, a short, thick launch cradle of dark steel, tilted up toward the right, with two short steel clamps. In the cradle sits one large round shell of dark smoky glass with a thin dark rim, and deep inside it a small core of pale blue white light. No barrel tube, no cannon mouth, no fuse, no cartoon bomb, no skull, no crown of prongs, no dish. Front view, turned a little to the right. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no glow outside the dark outline, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_nova_bomb_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W8-L4-C. Gloom Moth (creature sprite)
+### [x] W8-L4-C. Gloom Moth (creature sprite)
 
 - **Where used:** the new ground creature that comes in swarms (code id `gloommoth`, health 380, quick, drawn 1.2 times a normal creature). A moth that passes close to a tower shuts that tower off for a few seconds. Named by Mr. Scott's choice on Dec 27; it was the Rift Leech.
 - **Must show:** a large moth that crawls, with its wings folded back over its body like a cloak. Thick furred body in dark grey violet, six jointed legs, two feathered feelers. The wings are near black with dull violet bands and one pale blue white ring mark on each, and a faint pale glow along the wing edges, as if it had soaked up light. Crawling right, seen from the side and a little above.
@@ -332,7 +332,7 @@ Make a game sprite of a Nova Bomb defender for a teen fantasy tower defense game
 Make a game sprite of a Gloom Moth creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A large moth that crawls on the ground with its wings folded back over its body like a cloak. Thick furred body in dark grey violet, six jointed legs, two feathered feelers. The wings are near black with dull violet bands, one pale blue white ring mark on each wing, and a faint pale glow along the wing edges, as if it had soaked up light. Crawling to the right, seen from the side and a little above. Quiet and cold, not cute: no smile, no cartoon eyes, no big round eyes. Wings folded, never spread; not flying. No bright colors, no butterfly patterns, no skull mark, no fangs, no slime, no fire. Every part has a dark ink outline, so nothing fades into the background. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_gloom_moth_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W8-L4-D. Prism Drake (creature sprite)
+### [x] W8-L4-D. Prism Drake (creature sprite)
 
 - **Where used:** the new flying creature (code id `prismdrake`, health 560, fairly quick, drawn 1.2 times a normal creature). It has plates, and a beam does nothing to it.
 - **Must show:** a lean flying drake with a long neck and tail and two wide wings. Its body is dark violet, and its back, neck and the front edges of its wings are covered in flat, clear crystal plates with sharp facets, like cut glass, each with a dark outline. Thin lines of pale color (pale blue, pale gold, pale rose) run along the facet edges where light bends. Flying right, wings spread, seen from the side and a little above.
