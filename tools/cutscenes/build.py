@@ -1,4 +1,4 @@
-"""Builds studio-code/S-228/cutsceneScripts.ts, docs/CUTSCENE-SCRIPTS.md and studio-code/S-228/clips.json.
+"""Builds studio-code/S-496/cutsceneScripts.ts, docs/CUTSCENE-SCRIPTS.md and studio-code/S-496/clips.json.
 Run: python3 -I tools/cutscenes/build.py
 old_beats.json holds the Studio's old beats (voice, captions, Spanish) from 7dd3418, made by extract_old_beats.py; "keep" beats are copied from it.
 """
@@ -28,10 +28,10 @@ def resolve(level_id, kind, i, b):
             for a, c in VOICE_FIX.get(b["keep"], []):
                 v = v.replace(a, c)
         return dict(id=o["id"], motion=o["motion"], accent=o["accent"], durationMs=o["dur"], voiceStyle=o["style"],
-                    voiceText=v, captions=o["caps"], es=o["es"], status="kept", recorded=o["id"] in S.RECORDED)
+                    voiceText=v, captions=o["caps"], es=o["es"], status="kept", recorded=o["id"] in S.RECORDED_NOW)
     style = S.STYLE["boss"] if (kind == "opening" and level_id in S.BOSS_LEVELS) else S.STYLE[{"opening": "open", "victory": "vic", "defeat": "def"}[kind]]
     return dict(id=b["id"], motion=MOT[kind][i % len(MOT[kind])], accent=ACC[kind][i % len(ACC[kind])], durationMs=10000,
-                voiceStyle=style, voiceText=" ".join(b["v"]), captions=b["c"], es=b["es"], status="new", recorded=False)
+                voiceStyle=style, voiceText=" ".join(b["v"]), captions=b["c"], es=b["es"], status="new", recorded=b["id"] in S.RECORDED_NOW)
 
 out = {}
 for lid in S.ORDER:
@@ -60,7 +60,7 @@ def js(x): return json.dumps(x, ensure_ascii=False)
 ts = ["""// S-228 (Claude, Dec 13, 2026): every cutscene's words. Source: tools/cutscenes/scripts_source.py in the director's repo.
 // Do not edit the text here. The Studio keeps the pictures: each beat takes the picture of the beat at the same place in
 // the level's own cutscene in level1.ts (the last picture if there are more beats than pictures).
-// A level with no victory beats (the four boss levels) skips its victory cutscene: the animated scene comes later.
+// A level with no victory beats (the boss levels) has no victory cutscene: its video plays instead. S-496 added World 5.
 import type { CutsceneId, CutsceneScript, LevelConfig } from './level1';
 
 export interface ScriptBeat {
@@ -142,7 +142,7 @@ export function allScriptBeats(): ScriptBeat[] {
   return Object.values(CUTSCENE_SCRIPTS).flatMap((sc) => [...sc.opening, ...sc.victory, ...sc.defeat]);
 }
 """)
-d = os.path.join(ROOT, "studio-code", "S-228"); os.makedirs(d, exist_ok=True)
+d = os.path.join(ROOT, "studio-code", "S-496"); os.makedirs(d, exist_ok=True)
 open(os.path.join(d, "cutsceneScripts.ts"), "w").write("\n".join(ts) + "\n")
 
 # clips list by world
@@ -160,11 +160,11 @@ print("words to record", words)
 
 # ---- readable doc
 md = ["# Cutscene scripts", "",
- "Written December 13, 2026 (Claude, Sonnet). Source: `tools/cutscenes/scripts_source.py`; run `tools/cutscenes/build.py` to rebuild this page and `studio-code/S-228/cutsceneScripts.ts`. Mr. Scott reads and approves the words here; the Studio keeps the pictures.", "",
+ "Written December 13, 2026 (Claude, Sonnet). Source: `tools/cutscenes/scripts_source.py`; run `tools/cutscenes/build.py` to rebuild this page and `studio-code/S-496/cutsceneScripts.ts` (World 5 added Dec 27). Mr. Scott reads and approves the words here; the Studio keeps the pictures.", "",
  "## How these scenes work", "",
  "- The Rift Warden speaks every line (the Leda recording). Each beat has one voice line and two captions that follow the voice. The Spanish line under a caption comes from the same beat.",
- "- Every level has an opening (two beats), a victory (two beats) and a defeat (one beat). **The four boss levels (W1-L5, W2-L5, W3-L6, W4-L5) have no victory scene.** Winning a boss level will trigger a short animated scene, planned later. Until then the game goes straight from the Level Report to the results.",
- "- Each victory points to the next level's place and the one creature or tower to watch for. The opening of the next level opens with its own new tower and creatures. World openings (W2-L1, W3-L1, W4-L1) welcome the student to the world, because the boss victory before them is now the animated scene.",
+ "- Every level has an opening (two beats), a victory (two beats) and a defeat (one beat). **The five boss levels (W1-L5, W2-L5, W3-L6, W4-L5, W5-L5) have no victory scene.** A short video plays after a boss win.",
+ "- Each victory points to the next level's place and the one creature or tower to watch for. The opening of the next level opens with its own new tower and creatures. World openings (W2-L1, W3-L1, W4-L1, W5-L1) welcome the student to the world, because the boss victory before them is now the animated scene.",
  "- Defeat lines give one real fix for what likely beat the student. **A defeat never says the locks are saved:** the game clears a level's locks at the start of every attempt.",
  "- Letters a voice reads badly are spelled with spaces in the voice line (s h, c k, w r). The captions use plain letters.",
  "- Level 1's spotlight tutorial has its own voice. Its opening here plays before it.", "",

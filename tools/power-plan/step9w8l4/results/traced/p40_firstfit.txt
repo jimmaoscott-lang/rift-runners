@@ -1,0 +1,17 @@
+smart/C_traced.json expert 0.56 wins of 40: 0 Anchor left 0 leaks {'nullswarm': 3.8, 'riftleech': 3.6, 'prismdrake': 2.3, 'jettrooper': 0.8} dmg {'tesla': 28, 'plasma': 13, 'starfall': 11, 'sonic': 10, 'photonspire': 10}
+smart/C_traced.json expert 0.6 wins of 40: 0 Anchor left 0 leaks {'riftleech': 4.9, 'nullswarm': 3.1, 'prismdrake': 2.2, 'jettrooper': 0.3} dmg {'tesla': 29, 'plasma': 13, 'photonspire': 11, 'sonic': 10, 'starfall': 9}
+smart/E_traced.json expert 0.56 wins of 40: 36 Anchor left 15.3 leaks {'nullswarm': 1.6, 'riftleech': 0.7, 'jettrooper': 0.2, 'prismdrake': 0.1} dmg {'nova': 39, 'tesla': 26, 'mortar': 8, 'photonspire': 8, 'sonic': 6}
+smart/E_traced.json expert 0.6 wins of 40: 22 Anchor left 8.4 leaks {'nullswarm': 2.6, 'riftleech': 1.8, 'jettrooper': 0.6, 'prismdrake': 0.4} dmg {'nova': 39, 'tesla': 26, 'mortar': 8, 'photonspire': 7, 'sonic': 6}
+smart/A_traced.json expert 0.56 wins of 40: 38 Anchor left 15.4 leaks {'nullswarm': 1.4, 'riftleech': 0.6, 'jettrooper': 0.2, 'prismdrake': 0.1} dmg {'nova': 40, 'tesla': 26, 'mortar': 9, 'photonspire': 7, 'sonic': 6}
+smart/A_traced.json expert 0.6 wins of 40: 29 Anchor left 9.8 leaks {'nullswarm': 2.6, 'riftleech': 1.4, 'jettrooper': 0.4, 'prismdrake': 0.3} dmg {'nova': 40, 'tesla': 25, 'mortar': 8, 'photonspire': 7, 'sonic': 6}
+smart/floor_only_traced.json normal 0.4 wins of 40: 40 Anchor left 20 leaks {} dmg {'arclance': 31, 'mortar': 24, 'photon': 11, 'gammaray': 8, 'nova': 7}
+smart/floor_only_traced.json normal 0.6 wins of 40: 40 Anchor left 18.6 leaks {'prismdrake': 0.5, 'nullswarm': 0} dmg {'mortar': 27, 'arclance': 25, 'gammaray': 13, 'nova': 10, 'photon': 10}
+smart/B_traced.json easy 0.24 wins of 40: 40 Anchor left 20 leaks {} dmg {'tesla': 40, 'mortar': 30, 'flame': 26, 'meteor': 3, 'plasma': 1}
+smart/B_traced.json easy 0.3 wins of 40: 40 Anchor left 20 leaks {} dmg {'tesla': 37, 'mortar': 27, 'flame': 27, 'drone': 4, 'plasma': 3}
+smart/B_traced.json easy 0.36 wins of 40: 40 Anchor left 20 leaks {} dmg {'tesla': 37, 'flame': 27, 'mortar': 23, 'drone': 5, 'plasma': 4}
+smart/rim_only_traced.json normal 0.4 wins of 40: 40 Anchor left 19.4 leaks {'mirrorknight': 0.1, 'riftleech': 0.1, 'jettrooper': 0} dmg {'starfall': 54, 'missile': 22, 'nova': 9, 'fog': 5, 'harpoon': 4}
+smart/rim_only_traced.json normal 0.6 wins of 40: 39 Anchor left 14.2 leaks {'jettrooper': 0.6, 'mirrorknight': 0.5, 'riftleech': 0.4, 'shadelord': 0.3} dmg {'starfall': 50, 'missile': 22, 'nova': 15, 'fog': 4, 'harpoon': 3}
+smart/A_traced.json hard 0.58 wins of 40: 40 Anchor left 19.7 leaks {'nullswarm': 0.3} dmg {'nova': 37, 'tesla': 29, 'mortar': 10, 'photonspire': 8, 'chrono': 5}
+smart/E_traced.json hard 0.58 wins of 40: 40 Anchor left 19.6 leaks {'nullswarm': 0.3, 'voidhulk': 0} dmg {'nova': 37, 'tesla': 29, 'mortar': 9, 'photonspire': 8, 'sonic': 5}
+smart/C_traced.json hard 0.58 wins of 40: 34 Anchor left 13.2 leaks {'nullswarm': 1.4, 'jettrooper': 0.7, 'riftleech': 0.4, 'prismdrake': 0.4} dmg {'tesla': 29, 'starfall': 13, 'photonspire': 11, 'mortar': 10, 'plasma': 10}
+smart/A_hard_traced.json hard 0.58 wins of 40: 38 Anchor left 17.7 leaks {'nullswarm': 1.1, 'shadelord': 0.2, 'voidhulk': 0.1, 'jettrooper': 0.1} dmg {'nova': 39, 'tesla': 27, 'mortar': 12, 'photonspire': 8, 'chrono': 5}

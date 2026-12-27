@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 226: the Blackout Hollow map is traced and its health set; World 5 cutscenes written (Studio d9b1085, December 27); prompts S-496 to S-499
+
+The sync was art only: one picture, `map_w8_l4_blackout_hollow_1798404605990.jpg` (1400 x 782, 190 KB). Lint and build pass. Full write-up: [Blackout Hollow brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md). Picture of the trace: [traced map](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-traced.jpg).
+
+**What passed**
+- The painting follows the sketch; no redo. Coverage 0.99 (band 0.9 to 1.1). 849 tower spots, none on the slope or the road. No rim spot is in a moth's reach.
+- Health on the painting: Easy 0.30, Normal 0.40, Hard 0.56, Expert 0.58 with 10% more creatures. Waves unchanged.
+- The ground-hold check passes (38 of 38 walls lose). The best plan wins 38 of 40 on Expert and all 120 on Hard with an 80% reader.
+- Rule 3 passes for the eight towers that were run (limit 15 under the control). At Hard 0.56 the robot wins too seldom for a missing tower to show, so it ran at Hard 0.42 on three seeds (control 32.0%): Chrono Tower 5.7 under, Frost Totem 4.3, Nova Bomb 2.3, Gamma Ray 1.3; Tesla, Golem, Starfall Array and Mortar at the control or over it. The other towers were not run on the painting.
+
+**Ranked doubts**
+1. **(Rank 3, sure of the Lab result) Expert cannot be won without the Nova Bomb** (0 of 40; on the sketch 17). It is the level's new tower and Mr. Scott allows one key tower on Expert (Nov 30), so nothing changes. Hard can be won without it, 34 of 40.
+2. **(Rank 3, sure of the Lab result) Hard asks for a real plan.** The robot wins 2.5% (Hydra Pools 13.8%) and a student who only follows the Intel cards wins 0 of 8 (Normal 7 of 8). A good plan wins every time, so the number stands. His play of Hard decides; 0.54 is the next number down.
+3. **(Rank 4) The rim sees less road than planned,** because the painted slope is wider. A rim-only plan still wins Normal 40 of 40.
+
+**World 5 cutscenes (Mr. Scott's request).** 23 new beats for five levels ([scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md)), checked against the towers and creatures in the code at d9b1085. On a scratch copy: lint and build pass, `s496.test.mts` 1,875 of 1,875, `s496_w5_cutscenes.py` 62 of 62 at 1366 x 768 and 1093 x 614; Worlds 1 to 4 keep their words. Titan Forge still plays its Dec 18 video after a win.
+
+**Not tested:** Blackout Hollow was not played in a browser (the picture is not wired into a level). The World 5 voice lines and pictures do not exist yet. The new Spanish captions were not read by a Spanish speaker. No audio by ear, mic or Chromebook.
+
+---
+
 ## Test 225: S-495 passes (Studio 9f75816, December 27); the W8-L4 brief
 
 A check of the files only. Limits: nothing was heard by ear and nothing was played; the Studio was not built again, because no code changed.

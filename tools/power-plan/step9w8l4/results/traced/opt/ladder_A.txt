@@ -1,0 +1,3 @@
+A expert 0.60 best 817.6
+A expert 0.64 best 707.6
+A expert 0.68 best 504.1

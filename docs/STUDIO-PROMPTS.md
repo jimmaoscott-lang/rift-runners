@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**No prompt is ready.** S-495 is built and tested (Dec 27, Studio 9f75816, [Test 225](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Do not run it again. Next prompts come with World 8 Level 4, Blackout Hollow, after its map is painted ([Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md)).
+**Ready: S-496 to S-499, the World 5 cutscenes** (below, in order). S-495 is built and tested (Test 225); do not run it again. The prompts for World 8 Level 4, Blackout Hollow, come next: its map is traced ([Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md), section 1b).
 
 World 8 Level 3, Hydra Pools, is closed ([Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-478 to S-486 and S-488 to S-494 are built and tested. Do not run them again. S-487 is cancelled.
 
@@ -25,6 +25,170 @@ PASTE INTO AI STUDIO:
 CLAUDE TESTS AFTER:
 <what Claude checks in the next session>
 ```
+
+---
+
+## World 5 cutscenes: S-496 to S-499 (run in this order)
+
+Mr. Scott, Dec 27: make the World 5 cutscenes in the style of the other worlds. The words are in [the cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) (World 5 section). **The boss win scene is his:** he sends it later, and until then Titan Forge keeps the video it has now (S-283). No prompt here touches it.
+
+Sync after S-497, after S-498 and after S-499. If the daily voice limit stops S-497, go on with S-498 and finish the voice the next day.
+
+---
+
+## S-496: The World 5 cutscene words
+
+Status: ready
+Prewritten code: yes (`studio-code/S-496/`: `cutsceneScripts.ts`, `s496.test.mts`; tested on Studio d9b1085)
+Goes with: Mr. Scott's request, Dec 27.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-496: put the World 5 cutscene words in the game. Do only this task. Files: src/data/cutsceneScripts.ts, BUILD.md, docs/SESSION-LOG.md.
+
+This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-496/. Read its README.md first.
+1. Copy studio-code/S-496/cutsceneScripts.ts over src/data/cutsceneScripts.ts exactly. Do not retype, reorder or improve it. Worlds 1 to 4 keep the same words; World 5 is new.
+2. Do not change src/App.tsx, src/components/CutscenePlayer.tsx, src/data/level1.ts or src/data/ellSpanish.ts.
+3. In BUILD.md, under Mr. Scott's decisions, add: "World 5 cutscenes (Mr. Scott, Dec 27): World 5 gets openings, victories and defeats like Worlds 1 to 4: words (S-496), Leda voice lines (S-497) and pictures (S-498, S-499). This is an approved exception to the cutscene pause. Titan Forge (W5-L5) has no victory scene: it keeps its video (public/assets/video/w5-boss-victory.mp4) until Mr. Scott provides a new boss win scene."
+
+Leave alone: every recorded clip, every picture and video, speech checking, words and runes, the battle, the Balance Lab, save data.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-496: World 5 cutscene words added (studio-code/S-496)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Cinder Gate (World 5 Level 1) with its opening: scene 1 of 2 starts "Welcome to the Ashfall Caldera, Runner."
+3. The scenes say "Voice unavailable" and show World 3 pictures until S-497 to S-499 are run. That is expected.
+
+CLAUDE TESTS AFTER:
+The file equals studio-code/S-496; `s496.test.mts`; `tools/studio-tests/s496_w5_cutscenes.py` 62 of 62 at both sizes.
+
+---
+
+## S-497: Record the World 5 cutscene voice lines (23 clips). Sync now
+
+Status: ready (run after S-496)
+Prewritten code: no (audio only; the lines are in `studio-code/S-496/clips.json`)
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-497: record the Rift Warden's voice lines for the World 5 cutscenes. Do only this task. Files to add: public/assets/audio/tts-cache/Leda_<id>.mp3 (23 new files) and a docs/SESSION-LOG.md entry. Do not change any code.
+
+The lines are in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-496/clips.json. Record every entry of "w5". Use the "text" and "style" of each entry exactly. Use the Leda voice, mono MP3, 64 kbps, the same settings and loudness as the World 4 cutscene clips. The 23 ids:
+- w5-l01-open-v2-1, w5-l01-open-v2-2, w5-l01-vic-v2-1, w5-l01-vic-v2-2, w5-l01-def-v2-1
+- w5-l02-open-v2-1, w5-l02-open-v2-2, w5-l02-vic-v2-1, w5-l02-vic-v2-2, w5-l02-def-v2-1
+- w5-l03-open-v2-1, w5-l03-open-v2-2, w5-l03-vic-v2-1, w5-l03-vic-v2-2, w5-l03-def-v2-1
+- w5-l04-open-v2-1, w5-l04-open-v2-2, w5-l04-vic-v2-1, w5-l04-vic-v2-2, w5-l04-def-v2-1
+- w5-l05-open-v2-1, w5-l05-open-v2-2, w5-l05-def-v2-1
+
+Letters with spaces between them (a r, i r, o a r) are read as letter names, one at a time.
+
+Checks before you finish:
+- Listen to every file to the end. A line of 40 words runs about 13 to 18 seconds. If a clip is cut off, silent, or the voice changes, record it again.
+- Keep each file under 300 KB.
+- If the daily voice limit stops you, stop, name the ids still missing in the session log, and tell Mr. Scott. Do not use a different voice.
+
+Leave alone: every other audio file, every code file, the cutscene words, the pictures and the videos.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-497: 23 Leda cutscene clips recorded for World 5."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. Play the openings of Lava Steps and Titan Forge: Leda speaks each scene to the end. No "Voice unavailable".
+
+CLAUDE TESTS AFTER:
+`tools/studio-tests/cutscene_clip_check.py <studio> w5` (reads S-496's clips.json): 23 good; `s496.test.mts` with CLIPS and NEED_ALL.
+
+---
+
+## S-498: World 5 cutscene pictures, part 1 (5 pictures). Sync now
+
+Status: ready (run after S-496)
+Prewritten code: no (art and five picture lines)
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-498: paint five World 5 cutscene pictures and put them in their scenes. Do only this task. Files: five new pictures in src/assets/images/, the five "image" lines named below in src/data/level1.ts, docs/SESSION-LOG.md.
+
+STYLE, the same for all five. Match the World 4 cutscene pictures. Pass these two pictures as references every time: src/assets/images/cutscene_opening_warden_1795457392314.jpg (the Warden) and src/assets/images/cutscene_w4_l1_open_v3_1797356894334.jpg (the style, the two people and how they stand).
+- Semi-realistic dark fantasy digital painting, smooth brushwork, cinematic light, rich depth. No black ink outlines, no cel shading, no cartoon look.
+- The Rift Warden: a woman with red hair tied back and a scar over her left eyebrow, steel shoulder plates, a long dark teal coat with crossed brown leather straps, a twisted wooden staff with a glowing cyan crystal.
+- The Runner: a teenager seen only from behind, dark hood up, dark backpack, dark gloves, a glowing cyan rune band on each wrist. No face and no bare hands.
+- World 5 is the inside of a volcano, the Ashfall Caldera: black cracked rock, glowing orange lava, drifting grey ash, dark smoky sky. Orange light from the lava, cyan light from the staff and bands, purple light from the rifts.
+- Wide picture, 16:9, saved as JPG at 1280 pixels wide, under 250 KB. No words, letters, numbers or buttons in the picture. No blood. Keep faces and important things out of the outer tenth of the picture, because the scene slowly zooms.
+- Copy each creature and tower from its game picture, named below, painted in this style.
+
+THE FIVE PICTURES
+1. cutscene_w5_l1_opening: Cinder Gate. The Warden and the Runner stand in front at the left, looking at a tall dark stone arch with an amber glow inside. Two stone roads cross on a bridge over a pool of lava. A purple rift glows in the rock on each side. Two Magma Slugs crawl on the road (sprite_magma_slug_1797305456277.jpg), a small flock of Ash Imps flies above (sprite_ash_imp_1797305663455.jpg), and a Cryo Cannon stands ready on the rock (sprite_cryo_cannon_1797305271622.jpg).
+2. cutscene_w5_l1_victory: the same arch, calm now, glowing cyan and amber. The rifts are closed cracks. Frost covers part of the road and one slug is a still lump of cold rock. The Warden and the Runner look past it, up to a long stone stair beside a fall of lava.
+3. cutscene_w5_l2_opening: Lava Steps. A long stone stair road comes down a cliff in stages and passes over a fall of lava on a small stone bridge. A purple rift glows at the top. One Lava Drake flies over the stair (sprite_lava_drake_1797364416877.jpg), a pack of Spark Mites pours down it (sprite_spark_mite_1797365397994.jpg), and a Rocket Launcher aims up from the rock (sprite_rocket_launcher_1797364207663.jpg). The two people stand at the bottom.
+4. cutscene_w5_l2_victory: the stairs are quiet, with a few thin trails of smoke in the sky. The Warden and the Runner face a huge dark doorway in the volcano wall. Inside it, tall pillars of black glass shine in faint orange light.
+5. cutscene_w5_l3_opening: Obsidian Hall. A great hall of black glass pillars with an empty dark throne at the end that has a tall amber crystal in it. Two Obsidian Knights with shields march in (sprite_obsidian_knight_1797436005229.jpg), and a Smoke Shade drifts between the pillars (sprite_smoke_shade_1797436651442.jpg). A Prism Tower splits one beam of light into three (sprite_prism_tower_1797435515243.jpg). The two people stand in front.
+
+PUT THEM IN. In src/data/level1.ts change only the "image" value of these beats to the new file's path. Change nothing else in the file:
+- w5-l01-open-v1-1 gets picture 1; w5-l01-vic-v1-1 gets picture 2
+- w5-l02-open-v1-1 gets picture 3; w5-l02-vic-v1-1 gets picture 4
+- w5-l03-open-v1-1 gets picture 5
+
+Leave alone: every other picture, the battle maps, the videos, src/data/cutsceneScripts.ts, the voice clips, the battle and the numbers. Do not delete any old picture.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-498: World 5 cutscene pictures part 1 (Cinder Gate and Lava Steps opening and victory, Obsidian Hall opening) painted and wired in."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. The five pictures look like they belong with World 4's, and the Warden looks like herself.
+3. The Runner is always seen from behind with the hood up.
+4. No letters or extra people in any picture. If one is wrong, tell AI Studio which one to paint again.
+
+CLAUDE TESTS AFTER:
+Only the five image lines changed in level1.ts; sizes; Claude looks at each picture; `s496_w5_cutscenes.py` at both sizes.
+
+---
+
+## S-499: World 5 cutscene pictures, part 2 (5 pictures). Sync now
+
+Status: ready (run after S-498)
+Prewritten code: no (art and nine picture lines)
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-499: paint the last five World 5 cutscene pictures and put them in their scenes. Do only this task. S-498 must already be built. Files: five new pictures in src/assets/images/, the nine "image" lines named below in src/data/level1.ts, docs/SESSION-LOG.md.
+
+STYLE: exactly the style, people and rules of Task S-498 (read it in docs/STUDIO-PROMPTS.md in the director's repo, jimmaoscott-lang/rift-runners, main). Pass these references every time: src/assets/images/cutscene_opening_warden_1795457392314.jpg and the new cutscene_w5_l1_opening picture from S-498.
+
+THE FIVE PICTURES
+1. cutscene_w5_l3_victory: Obsidian Hall is quiet. A cracked black shield lies on the floor and the amber crystal on the throne glows bright. Through a broken wall the Warden and the Runner see two dark ridges with a deep gorge between them and one signal fire burning at the end.
+2. cutscene_w5_l4_opening: Charger Ridge. Two stone roads run down two ridges with a deep smoking gorge between them. Both end at a signal fire in an iron basket on a pile of stones. A purple rift glows at the top of each road. A Rock Charger with a big horn runs down one road (sprite_rock_charger_1797476193174.jpg), three Ember Hounds run down the other (sprite_ember_hound_1797513833295.jpg), and a Shock Trap sparks on the road (sprite_shock_trap_1797476106988.jpg). The two people stand by the fire.
+3. cutscene_w5_l4_victory: the signal fire burns tall and the ridges are empty. The Warden and the Runner look down to the floor of the caldera, where a giant forge glows orange and white and a huge dark shape of stone and ash begins to rise in the smoke.
+4. cutscene_w5_l5_opening: the Titan Forge. A giant anvil of black iron beside a pool of white-hot metal, with a purple rift open in front of it. One stone road coils out from it. The Ashfall Titan stands behind the forge, huge, stone and ash with lava in its cracks (sprite_ash_titan_1797526822645.jpg). Two Fire Elementals burn on the road (sprite_fire_elemental_1797526916910.jpg) and a Plasma Cannon stands ready (sprite_plasma_cannon_1797526724037.jpg). The two people look small in front. Serious and tense, with no gore.
+5. cutscene_w5_defeat: a loss that is not hopeless. A signal fire has gone out and only smoke rises from it. Purple rift light spreads over the black rock and a few far creature shapes move past. The Warden kneels on one knee with one hand on the Runner's shoulder and her staff still glows cyan.
+
+PUT THEM IN. In src/data/level1.ts change only the "image" value of these beats. Change nothing else in the file:
+- w5-l03-vic-v1-1 gets picture 1
+- w5-l04-open-v1-1 gets picture 2; w5-l04-vic-v1-1 gets picture 3
+- w5-l05-open-v1-1 gets picture 4
+- w5-l01-def-v1-1, w5-l02-def-v1-1, w5-l03-def-v1-1, w5-l04-def-v1-1 and w5-l05-def-v1-1 all get picture 5
+
+Do not touch w5-l05-vic-v1-1 or public/assets/video/w5-boss-victory.mp4. Mr. Scott will provide the boss win scene later. Do not delete any old picture. Leave everything else alone.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-499: World 5 cutscene pictures part 2 (Obsidian Hall victory, Charger Ridge opening and victory, Titan Forge opening, World 5 defeat) painted and wired in."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. The same picture checks as S-498.
+3. A loss on any World 5 level shows the new defeat picture.
+4. A win on Titan Forge still plays its video.
+
+CLAUDE TESTS AFTER:
+Only the nine image lines changed; `PICS=1 s496_w5_cutscenes.py` at both sizes (every scene uses a World 5 picture); the Titan Forge video still plays.
 
 ---
 

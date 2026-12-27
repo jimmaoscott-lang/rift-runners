@@ -8,7 +8,7 @@ Each beat is one voice line the Rift Warden speaks (recorded as Leda_<id>.mp3) w
          are spelled with spaces (s h, c k, w r).
      c = captions, when they must differ from the voice (plain letters). Default: same as v.
      es = the two Spanish captions, one per caption.
-Boss levels (W1-L5, W2-L5, W3-L6, W4-L5) have no victory beats: the animated scene comes later.
+Boss levels (W1-L5, W2-L5, W3-L6, W4-L5, W5-L5) have no victory beats: a video plays after the win.
 """
 
 KEEP = "keep"
@@ -481,11 +481,167 @@ LEVELS["w4-l5"] = dict(
          "Un Gólem no puede detenerlo. Golpéalo con fuego y Niebla Venenosa, y pon una Lente Centinela junto al camino del este para los espectros."])],
 )
 
-ORDER = ["w1-l1","w1-l2","w1-l3","w1-l4","w1-l5","w2-l1","w2-l2","w2-l3","w2-l4","w2-l5",
-         "w3-l1","w3-l2","w3-l3","w3-l4","w3-l5","w3-l6","w4-l1","w4-l2","w4-l3","w4-l4","w4-l5"]
+# ---------------------------------------------------------------- World 5 (Dec 27, 2026; checked against Studio d9b1085)
+LEVELS["w5-l1"] = dict(
+    name="Cinder Gate",
+    facts="World 5, The Ashfall Caldera. Two rifts, two roads that cross on bridges over lava. The Anchor stands in a dark stone arch. Magma Slugs (flame cannot harm them, they heal; frost or fog stops the heal). Ash Imps (fast flying flock, fireproof). New: Cryo Cannon (frost, ground only). Locks ar, or.",
+    audit="Only a caption-only stand-in before. All new. The opening also introduces World 5, because the boss victory before it is the video.",
+    opening=[new("w5-l01-open-v2-1",
+            ["Welcome to the Ashfall Caldera, Runner. This is Cinder Gate, on the side of a volcano. Two rifts are open, and their roads cross over the lava.",
+             "Magma Slugs are hot rock that heals, and Ash Imps fly in quick flocks. We must hold the dark arch."],
+            ["Bienvenido a la Caldera de Ceniza, Corredor. Esta es la Puerta de Brasas, en la ladera de un volcán. Hay dos grietas abiertas y sus caminos se cruzan sobre la lava.",
+             "Los Magma Slugs son roca caliente que se cura y los Ash Imps vuelan en bandadas veloces. Debemos defender el arco oscuro."]),
+        new("w5-l01-open-v2-2",
+            ["Flame cannot harm a slug or an imp. Your new Cryo Cannon shoots frost that slows a slug and stops it from healing. Use Flak or a Harpoon on the imps.",
+             "Read a r and o r to seal the gate."],
+            ["El fuego no daña a los Slugs ni a los Imps. Tu nuevo Cañón Criogénico lanza escarcha que frena a un Slug y no lo deja curarse. Usa el Cañón Antiaéreo o un Arpón contra los Imps.",
+             "Lee \"ar\" y \"or\" para sellar la puerta."],
+            c=["Flame cannot harm a slug or an imp. Your new Cryo Cannon shoots frost that slows a slug and stops it from healing. Use Flak or a Harpoon on the imps.",
+               "Read ar and or to seal the gate."])],
+    victory=[new("w5-l01-vic-v2-1",
+            ["Cinder Gate is sealed! Your frost stopped the slugs cold, and the arch still stands.",
+             "Your a r and o r words are locked in."],
+            ["¡Puerta de Brasas sellada! Tu escarcha detuvo a los Slugs y el arco sigue en pie.",
+             "Tus palabras con \"ar\" y \"or\" están aseguradas."],
+            c=["Cinder Gate is sealed! Your frost stopped the slugs cold, and the arch still stands.",
+               "Your ar and or words are locked in."]),
+        new("w5-l01-vic-v2-2",
+            ["The road climbs now. The Lava Steps are next, stone stairs beside a fall of lava.",
+             "Lava Drakes fly there in thick plates, and Spark Mites rush in by the dozen. Rest up, Runner."],
+            ["Ahora el camino sube. Siguen los Escalones de Lava, escaleras de piedra junto a una cascada de lava.",
+             "Allí vuelan los Lava Drakes con placas gruesas y los Spark Mites llegan por docenas. Descansa, Corredor."])],
+    defeat=[new("w5-l01-def-v2-1",
+        ["The slugs healed faster than we could hurt them, and the arch fell. Shake it off, Runner.",
+         "Put a Cryo Cannon or Poison Fog on their road to stop the healing, and keep Flak ready for the imps."],
+        ["Los Slugs se curaron más rápido de lo que podíamos dañarlos y el arco cayó. Ánimo, Corredor.",
+         "Pon un Cañón Criogénico o Niebla Venenosa en su camino para detener la curación, y ten listo un Cañón Antiaéreo para los Imps."])],
+)
+LEVELS["w5-l2"] = dict(
+    name="Lava Steps",
+    facts="One rift, one road down stone stairs, over a bridge across a lava fall. The Anchor stands in the arch at the bottom. Lava Drakes (fly, thick plates, flame does less). Spark Mites (fireproof packs). New: Rocket Launcher (chases ground or air, bursts). Locks er, ir, ur (one sound).",
+    audit="Only a caption-only stand-in before. All new.",
+    opening=[new("w5-l02-open-v2-1",
+            ["The Lava Steps, Runner. One long road comes down these stairs and over the lava, and we hold the arch at the bottom.",
+             "Lava Drakes fly in plates of cooled lava, and Spark Mites rush in by the dozen."],
+            ["Los Escalones de Lava, Corredor. Un camino largo baja por estas escaleras y pasa sobre la lava, y defendemos el arco de abajo.",
+             "Los Lava Drakes vuelan con placas de lava fría y los Spark Mites llegan por docenas."]),
+        new("w5-l02-open-v2-2",
+            ["Your new Rocket Launcher fires a rocket that chases its target, on the ground or in the air. Send rockets at the drakes, and hit the whole pack of mites at once.",
+             "E r, i r, and u r all make one sound. Read them to seal the steps."],
+            ["Tu nuevo Lanzacohetes dispara un cohete que persigue a su objetivo, en la tierra o en el aire. Lanza cohetes a los Drakes y golpea a todo el grupo de Mites a la vez.",
+             "\"er\", \"ir\" y \"ur\" tienen el mismo sonido. Léelos para sellar los escalones."],
+            c=["Your new Rocket Launcher fires a rocket that chases its target, on the ground or in the air. Send rockets at the drakes, and hit the whole pack of mites at once.",
+               "The teams er, ir, and ur all make one sound. Read them to seal the steps."])],
+    victory=[new("w5-l02-vic-v2-1",
+            ["The Lava Steps are held! Your rockets chased the drakes right out of the sky.",
+             "Three spellings, one sound, and you read them all."],
+            ["¡Escalones de Lava asegurados! Tus cohetes persiguieron a los Drakes hasta derribarlos.",
+             "Tres formas de escribirlo, un solo sonido, y las leíste todas."]),
+        new("w5-l02-vic-v2-2",
+            ["Obsidian Hall is next, an old throne room of black glass inside the volcano.",
+             "Its knights carry shields, and shades of smoke hide in the dark. Rest up, Runner."],
+            ["Sigue el Salón de Obsidiana, una vieja sala del trono de vidrio negro dentro del volcán.",
+             "Sus caballeros llevan escudos y unas sombras de humo se esconden en la oscuridad. Descansa, Corredor."])],
+    defeat=[new("w5-l02-def-v2-1",
+        ["The drakes flew over our line, and the mites swarmed the arch. Shake it off, Runner.",
+         "Use Rockets or a Harpoon on the drakes. Flame cannot harm the mites, so use blasts that hit the whole pack."],
+        ["Los Drakes volaron sobre nuestra defensa y los Mites invadieron el arco. Ánimo, Corredor.",
+         "Usa Cohetes o un Arpón contra los Drakes. El fuego no daña a los Mites, así que usa explosiones que golpeen a todo el grupo."])],
+)
+LEVELS["w5-l3"] = dict(
+    name="Obsidian Hall",
+    facts="Two rifts, two roads that join in a hall of black pillars and lead to a throne. Obsidian Knights (shield; arrows do nothing; zaps, blasts and light get through). Smoke Shades (hidden without a Sentinel Lens; visible on Easy). New: Prism Tower (beam splits to three creatures, passes a knight's shield). Locks ore, oar, the w rule (want, war, word).",
+    audit="Only a caption-only stand-in before. All new. The shade line names the Lens and does not say the shades are always hidden, because Easy shows them.",
+    opening=[new("w5-l03-open-v2-1",
+            ["Obsidian Hall, Runner. Two roads meet between these black pillars, and they lead straight to the throne we must hold.",
+             "Obsidian Knights carry shields, and arrows do nothing to them. Smoke Shades slip by like living smoke."],
+            ["El Salón de Obsidiana, Corredor. Dos caminos se unen entre estos pilares negros y llevan directo al trono que debemos defender.",
+             "Los Obsidian Knights llevan escudos y las flechas no les hacen nada. Los Smoke Shades pasan como humo vivo."]),
+        new("w5-l03-open-v2-2",
+            ["Your new Prism Tower splits its light to hit three creatures, and light goes through a knight's shield. A Sentinel Lens shows the shades.",
+             "Read o r e and o a r, and watch the w. It can change the vowel after it, as in want, war, and word."],
+            ["Tu nueva Torre de Prisma divide su luz para golpear a tres criaturas, y la luz atraviesa el escudo de un caballero. Una Lente Centinela muestra a los Shades.",
+             "Lee \"ore\" y \"oar\", y fíjate en la \"w\". Puede cambiar la vocal que sigue, como en want, war y word."],
+            c=["Your new Prism Tower splits its light to hit three creatures, and light goes through a knight's shield. A Sentinel Lens shows the shades.",
+               "Read ore and oar, and watch the w. It can change the vowel after it, as in want, war, and word."])],
+    victory=[new("w5-l03-vic-v2-1",
+            ["Obsidian Hall is ours! Your light broke past the shields, and the throne still stands.",
+             "You read the tricky w words too. That is sharp work."],
+            ["¡El Salón de Obsidiana es nuestro! Tu luz atravesó los escudos y el trono sigue en pie.",
+             "También leíste las palabras difíciles con \"w\". Muy buen trabajo."]),
+        new("w5-l03-vic-v2-2",
+            ["Charger Ridge is next. Two roads run down two ridges, with a deep gorge between them.",
+             "Rock Chargers run there, and each hit can set them off. Rest up, Runner."],
+            ["Sigue la Cresta de los Embestidores. Dos caminos bajan por dos crestas con un barranco profundo en medio.",
+             "Allí corren los Rock Chargers y cada golpe puede hacerlos embestir. Descansa, Corredor."])],
+    defeat=[new("w5-l03-def-v2-1",
+        ["The knights marched through our arrows and took the throne. Shake it off, Runner.",
+         "Arrows do nothing to them. Use a Prism Tower, a Tesla, or a blast, and add a Sentinel Lens to show the shades."],
+        ["Los caballeros marcharon entre nuestras flechas y tomaron el trono. Ánimo, Corredor.",
+         "Las flechas no les hacen nada. Usa una Torre de Prisma, una Tesla o una explosión, y agrega una Lente Centinela para mostrar a los Shades."])],
+)
+LEVELS["w5-l4"] = dict(
+    name="Charger Ridge",
+    facts="Two rifts, two roads down two ridges with a gorge between them; both end at a beacon fire, the flare. Rock Chargers (a hit starts a charge; a shock or stun stops it). Ember Hounds (fast packs; leap road traps and Golems; flame does little). New: Shock Trap (on the road, zaps and stuns, at most 2). Locks air, are (one sound), ear, eer (one sound).",
+    audit="Only a caption-only stand-in before. All new.",
+    opening=[new("w5-l04-open-v2-1",
+            ["Charger Ridge, Runner. Two roads run down two ridges with a gorge between them, and both end at our signal fire, the flare.",
+             "When you hit a Rock Charger, it charges. Ember Hounds run in packs and leap over traps."],
+            ["La Cresta de los Embestidores, Corredor. Dos caminos bajan por dos crestas con un barranco en medio, y los dos terminan en nuestra fogata de señal.",
+             "Cuando golpeas a un Rock Charger, embiste. Los Ember Hounds corren en jauría y saltan sobre las trampas."]),
+        new("w5-l04-open-v2-2",
+            ["Your new Shock Trap goes on the road. It zaps a Charger and stops it cold for a bit. You can set two at most, so pick each spot with care.",
+             "Read a i r and a r e, then e a r and e e r, to seal the ridge."],
+            ["Tu nueva Trampa de Descarga va en el camino. Le da una descarga a un Charger y lo detiene un rato. Solo puedes poner dos, así que elige bien cada lugar.",
+             "Lee \"air\" y \"are\", y luego \"ear\" y \"eer\", para sellar la cresta."],
+            c=["Your new Shock Trap goes on the road. It zaps a Charger and stops it cold for a bit. You can set two at most, so pick each spot with care.",
+               "Read air and are, then ear and eer, to seal the ridge."])],
+    victory=[new("w5-l04-vic-v2-1",
+            ["Charger Ridge is held! You stopped the Chargers in their tracks, and the flare still burns.",
+             "You held two roads and read four spellings. I am proud of you."],
+            ["¡Cresta de los Embestidores asegurada! Detuviste a los Chargers en seco y la fogata sigue encendida.",
+             "Defendiste dos caminos y leíste cuatro formas de escribir. Estoy orgullosa de ti."]),
+        new("w5-l04-vic-v2-2",
+            ["Do you feel the ground shake? That is the Titan Forge, on the floor of the caldera.",
+             "A lord of stone and ash is waking up there. Rest up, Runner, and bring everything you have."],
+            ["¿Sientes temblar el suelo? Es la Forja del Titán, en el fondo de la caldera.",
+             "Allí despierta un señor de piedra y ceniza. Descansa, Corredor, y trae todo lo que tienes."])],
+    defeat=[new("w5-l04-def-v2-1",
+        ["The Chargers ran down the ridge, and the flare went out. Shake it off, Runner.",
+         "Set a Shock Trap on each road to stop a charge. The hounds leap over traps, so let your towers handle the pack."],
+        ["Los Chargers bajaron corriendo por la cresta y la fogata se apagó. Ánimo, Corredor.",
+         "Pon una Trampa de Descarga en cada camino para detener la embestida. Los Hounds saltan las trampas, así que deja la jauría a tus torres."])],
+)
+LEVELS["w5-l5"] = dict(
+    name="Titan Forge (boss)",
+    facts="The rift opens in the middle, at the giant's forge, and one road coils out to the flare. Fire Elementals (fire does nothing; frost hurts them much more). The Ashfall Titan (Final Wave only; hard hide; cannot be held; at two points it slams the ground, two Fire Elementals climb out, and towers near it freeze for 2 seconds). New: Plasma Cannon. Locks: every r sound (ar, or, er, air). Rift Seal.",
+    audit="Only a caption-only stand-in before. Opening and defeat new. No victory scene: a boss win plays the video (the Dec 18 video until Mr. Scott's new scene comes).",
+    opening=[new("w5-l05-open-v2-1",
+            ["The Titan Forge, Runner. This time the rift is open in the middle, and the road coils out from the forge to our flare.",
+             "Fire Elementals burn there. The Ashfall Titan comes last, a huge lord of stone and ash."],
+            ["La Forja del Titán, Corredor. Esta vez la grieta está abierta en el centro y el camino sale en espiral desde la forja hasta nuestra fogata.",
+             "Allí arden los Fire Elementals. El Ashfall Titan llega al final, un señor enorme de piedra y ceniza."]),
+        new("w5-l05-open-v2-2",
+            ["Your new Plasma Cannon scorches a big part of the road. Frost hurts the Elementals most. When the Titan is hurt, it slams the ground and freezes the towers near it, so spread them out.",
+             "Read every r sound, fill the locks, read the Rift Seal, and bring the Final Wave."],
+            ["Tu nuevo Cañón de Plasma quema una gran parte del camino. La escarcha es lo que más daña a los Elementals. Cuando hieres al Titan, golpea el suelo y congela las torres cercanas, así que sepáralas.",
+             "Lee todos los sonidos con \"r\", llena los Sellos, lee el Sello de la Grieta y trae la Oleada Final."])],
+    victory=[],
+    defeat=[new("w5-l05-def-v2-1",
+        ["The Titan walked out of the forge, and the flare went dark. Shake it off, Runner.",
+         "No Golem can hold it, and fire will not hurt it much. Spread your towers along the road, and keep frost ready for the Elementals it calls."],
+        ["El Titan salió de la forja y la fogata se apagó. Ánimo, Corredor.",
+         "Ningún Gólem puede detenerlo y el fuego no le hace mucho daño. Reparte tus torres a lo largo del camino y ten lista la escarcha para los Elementals que llama."])],
+)
 
-# Beats that already have a recorded clip in public/assets/audio/tts-cache (Studio 7dd3418, Dec 13).
+ORDER = ["w1-l1","w1-l2","w1-l3","w1-l4","w1-l5","w2-l1","w2-l2","w2-l3","w2-l4","w2-l5",
+         "w3-l1","w3-l2","w3-l3","w3-l4","w3-l5","w3-l6","w4-l1","w4-l2","w4-l3","w4-l4","w4-l5",
+         "w5-l1","w5-l2","w5-l3","w5-l4","w5-l5"]
+
+# Beats that already have a recorded clip in public/assets/audio/tts-cache (Studio 7dd3418, Dec 13). Decides which kept voice lines keep their old spelling (build.py VOICE_FIX); do not add to it.
 RECORDED = {"l01-def-v2-1", "l01-open-v2-1", "l01-open-v2-2", "l01-open-v2-3", "l01-vic-v2-1", "l01-vic-v2-2", "l02-open-v1-1", "l02-vic-v1-1", "l05-def-v1-1", "l05-vic-v1-1", "l05-vic-v1-2", "w2-l01-def-v1-1", "w2-l01-open-v1-1", "w2-l01-open-v1-2", "w2-l01-vic-v1-1", "w2-l01-vic-v1-2", "w2-l03-open-v1-1", "w2-l04-def-v1-1", "w2-l04-open-v1-1", "w2-l04-open-v1-2", "w2-l04-vic-v1-1", "w2-l04-vic-v1-2", "w2-l05-def-v1-1", "w2-l05-open-v1-1", "w2-l05-open-v1-2", "w2-l05-vic-v1-1", "w2-l05-vic-v1-2"}
+# Beats that already have a recorded clip in public/assets/audio/tts-cache (Studio d9b1085, Dec 27: all of Worlds 1 to 4).
+RECORDED_NOW = {"l01-open-v2-1", "l01-open-v2-2", "l01-open-v2-3", "l01-vic-v2-1", "l01-vic-v2-2", "l01-def-v3-1", "l02-open-v1-1", "l02-open-v1-2", "l02-vic-v1-1", "l02-vic-v1-2", "l02-def-v3-1", "l03-open-v1-1", "l03-open-v2-2", "l03-vic-v1-1", "l03-vic-v1-2", "l03-def-v2-1", "l04-open-v1-1", "l04-open-v1-2", "l04-vic-v1-1", "l04-vic-v2-2", "l04-def-v2-1", "l05-open-v1-1", "l05-open-v1-2", "l05-def-v1-1", "w2-l01-open-v1-1", "w2-l01-open-v1-2", "w2-l01-vic-v1-1", "w2-l01-vic-v1-2", "w2-l01-def-v2-1", "w2-l02-open-v1-1", "w2-l02-open-v1-2", "w2-l02-vic-v1-1", "w2-l02-vic-v1-2", "w2-l02-def-v2-1", "w2-l03-open-v1-1", "w2-l03-open-v2-2", "w2-l03-vic-v1-1", "w2-l03-vic-v1-2", "w2-l03-def-v2-1", "w2-l04-open-v2-1", "w2-l04-open-v1-2", "w2-l04-vic-v1-1", "w2-l04-vic-v1-2", "w2-l04-def-v2-1", "w2-l05-open-v1-1", "w2-l05-open-v1-2", "w2-l05-def-v2-1", "w3-l01-open-v1-1", "w3-l01-open-v1-2", "w3-l01-vic-v2-1", "w3-l01-vic-v2-2", "w3-l01-def-v2-1", "w3-l02-open-v2-1", "w3-l02-open-v2-2", "w3-l02-vic-v2-1", "w3-l02-vic-v2-2", "w3-l02-def-v2-1", "w3-l03-open-v2-1", "w3-l03-open-v2-2", "w3-l03-vic-v2-1", "w3-l03-vic-v2-2", "w3-l03-def-v2-1", "w3-l04-open-v2-1", "w3-l04-open-v2-2", "w3-l04-vic-v2-1", "w3-l04-vic-v2-2", "w3-l04-def-v2-1", "w3-l05-open-v2-1", "w3-l05-open-v2-2", "w3-l05-vic-v2-1", "w3-l05-vic-v2-2", "w3-l05-def-v2-1", "w3-l06-open-v2-1", "w3-l06-open-v2-2", "w3-l06-def-v2-1", "w4-l01-open-v2-1", "w4-l01-open-v2-2", "w4-l01-vic-v2-1", "w4-l01-vic-v2-2", "w4-l01-def-v2-1", "w4-l02-open-v2-1", "w4-l02-open-v2-2", "w4-l02-vic-v2-1", "w4-l02-vic-v2-2", "w4-l02-def-v2-1", "w4-l03-open-v2-1", "w4-l03-open-v2-2", "w4-l03-vic-v2-1", "w4-l03-vic-v2-2", "w4-l03-def-v2-1", "w4-l04-open-v2-1", "w4-l04-open-v2-2", "w4-l04-vic-v2-1", "w4-l04-vic-v2-2", "w4-l04-def-v2-1", "w4-l05-open-v2-1", "w4-l05-open-v2-2", "w4-l05-def-v2-1"}
 
 
 STYLE = {
@@ -494,7 +650,7 @@ STYLE = {
  "vic": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
  "def": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
 }
-BOSS_LEVELS = {"w1-l5", "w2-l5", "w3-l6", "w4-l5"}
+BOSS_LEVELS = {"w1-l5", "w2-l5", "w3-l6", "w4-l5", "w5-l5"}
 
 OLD_BOSS_VICTORY = {
  "w1-l5": ["You did it, Runner! The Thornking shattered, the crown rift collapsed, and sunlight is breaking back over the entire Thornwood.",

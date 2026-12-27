@@ -73,3 +73,19 @@ A robot cell took one to three minutes for one seed here with three side by side
 ## Draft numbers (Dec 27)
 
 Jam: range 4.5, every 4 s, 2 s. Health: Easy 0.30, Normal 0.40, Hard 0.58, Expert 0.60 with 10% more creatures. Easy has its own list with half of every count. These are sketch numbers; stage 1b repeats the health runs on the painted map.
+
+
+## Stage 1b: the painted map (Dec 27)
+
+`source ./env_traced.sh`, run `patch_scratch.sh` and `ground.py SCRATCH` (the traced tower ground), and change the two Intel lines in the scratch `testPlans.ts` to the ones the brief decided: `riftleech: ['nova', 'chrono', 'mortar']`, `prismdrake: ['gammaray', 'sonic', 'arclance']`.
+
+| File | What it is |
+|---|---|
+| `map_traced.json`, `waves_traced.json`, `waves_traced.txt` | The painted map; the final waves (the draft mix L1) and health 0.30 / 0.40 / 0.56 / 0.58 |
+| `smart/*_traced.json`, `smart/tries_traced/` | The plans searched again on the painting (`chain_traced1.sh`): A is `A_0.60`, the Hard plan `H_0.72`, E `E_0.64`, C `C_0.48`; the floor-only and rim-only plans |
+| `mkwaves.py` mixes L2 to L5, `results/traced/mix/` | The lighter Wave 2 and 3 tries. `first.txt` is 8 rolls, `intel40.txt` is 40 rolls, which showed the 8-roll lead was luck. `intel.mts` now takes `SEEDS` and `ORDER` |
+| `chain_traced2.sh`, `results/traced/robot.txt` | Robot sweeps (Normal 0.38 to 0.42, Easy 0.28 and 0.30) |
+| `chain_traced3.sh`, `results/traced/r3_*` | The robot's Hard share at 0.56; Rule 3 at Hard 0.42 |
+| `results/traced/hr1/`, `hr2/` | Hard headroom: the searched plans on 40 rolls; plan A at 0.54 to 0.60 on 120 |
+| `results/traced/p40_*.txt`, `nova_trim.txt`, `nova_shell.txt` | Plans on 40 rolls; a weaker Nova; the Nova specialties (plan A never buys one on Expert) |
+| `mkwalls_traced.py`, `results/traced/gh.txt` | The ground-hold check |

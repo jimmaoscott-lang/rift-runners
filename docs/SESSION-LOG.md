@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (eleventh session, Opus): W8-L4 stage 1b, the traced map; the World 5 cutscenes
+
+Studio d9b1085, read only. [Test 226](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Map:** follows the sketch, no redo. Traced from its own colors (`tools/placement/w8l4/`). Coverage 0.99, 849 spots. The painted slope is wider than the sketch, so the rim sees less road and is still safe from moths.
+- **Health on the painting:** Easy 0.30, Normal 0.40, Hard 0.56 (draft 0.58, headroom 1.44), Expert 0.58 (draft 0.60, plan A 38 of 40). Waves unchanged: lighter Waves 2 and 3 looked better on 8 rolls and were no better on 40.
+- **Nova Bomb keeps its numbers.** Expert needs it (0 of 40 without). Trimming it 15% or 25% only lowers the best plan.
+- **Watch:** the robot wins Hard only 2.5% and the Intel cards plan loses it; headroom and the planned 80% reader (120 of 120) say 0.56 is fair. His Hard play decides; 0.54 is next. Rule 3 passes for eight towers (at Hard 0.42, control 32%). The ground-hold check passes.
+- **World 5 cutscenes (Mr. Scott, Dec 27):** "same style as the other worlds, I will provide the boss win scene later". 23 beats written and tested (`studio-code/S-496/`; the source and build tool now write there, S-228 is history). Prompts S-496 (words), S-497 (voice), S-498 and S-499 (ten pictures) in the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). The Dec 18 Titan Forge video stays until his new one comes.
+- **Not done:** the wall search on the painting; Nova Shell; a browser look at the new map (stage 2). Worlds 6 to 8 still have caption-only stand-in scenes.
+- **Next:** stage 2 of W8-L4 (Opus): the passage card, the Nova Bomb, three batches.
+
 ## Dec 27, 2026 (tenth session, later): W8-L4 is renamed Blackout Hollow; the Rift Leech is the Gloom Moth
 
 - **Mr. Scott's answers to the five questions:** yes to all. One change: no leeches ("gross"). Of four choices he picked Blackout Hollow, with the Gloom Moth.

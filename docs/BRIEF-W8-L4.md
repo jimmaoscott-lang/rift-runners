@@ -12,12 +12,12 @@ Blackout Hollow is the fourth level of World 8, The Rift Core, and the last one 
 |---|---|
 | Level | W8-L4 Blackout Hollow, World 8: The Rift Core |
 | Reading lesson | Passage cards: three sentences, read three times. No new word part: four locks, each mixing one Latin prefix pair of Rift Edge with one Greek pair of Null Field, 10 returning words and 6 new ones a lock |
-| Map | Own map, to be painted ([sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png); section 1). **One road in an S across the floor of a hollow. A ring of steep slope round the floor takes no tower** |
+| Map | Own map, painted and traced ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-traced.jpg), section 1b; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png); section 1). **One road in an S across the floor of a hollow. A ring of steep slope round the floor takes no tower** |
 | New tower | Nova Bomb (loads slowly, then one blast hits a very wide patch of road; goes through armor and shields) |
 | New creatures | Gloom Moth (ground, in swarms; shuts off the closest tower for 2 seconds), Prism Drake (flies, armored; a beam does nothing to it) |
 | Waves | 7 |
 | Start | 820 crystals |
-| Health (draft, on the sketch) | Easy 0.30 with half the creatures, Normal 0.40, Hard 0.58, Expert 0.60 with 10% more creatures |
+| Health (on the painted map, section 1b) | Easy 0.30 with half the creatures, Normal 0.40, Hard 0.56, Expert 0.58 with 10% more creatures |
 | Level-only settings | The Chrono Tower's harm is 0.4 of normal and the Gamma Ray's glow is 0.5 of normal, as on Null Field and Hydra Pools. Road traps at full power. No Net Boat (no deep water) |
 
 ## 1. The map (sketch)
@@ -38,6 +38,44 @@ Picture: [docs/W8-L4-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 - **The Lab can already run this.** No new rule is needed for the map: the slope is a no-build shape with its own message, as the pool was.
 - **For the painter:** the three kinds of ground must look different at a glance, and the slope must look too steep to stand on.
 - **Tries** (`results/m1.txt` to `m4.txt`): 15 hand sizes of four shapes, then 108 and 288 sizes of this one. A tight S let a Starfall see 64 to 73% of the road. A slanted middle road scored 1.28 to 1.42, too strong. The pick spreads the outer legs out, which is what holds the Starfall under 60%. The mirror image scores the same.
+
+## 1b. Stage 1b: the traced map (Dec 27, Claude)
+
+Mr. Scott painted the map and synced it (Studio d9b1085, art only: one picture, 1400 x 782, 190 KB; lint and build pass). **Where this section and the sketch numbers in sections 1 and 5 to 9 differ, this section is the one to build.**
+
+- **The painting follows the sketch; no redo.** One rift, one road in an S, the floor, one ring of steep slope and the rim. The three kinds of ground are easy to tell apart.
+- **849 tower spots by the Lab's count: 271 on the floor and 578 on the rim** ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-traced.jpg)). No tower on the slope, the open rift, the swirl, the three crystal clusters, the lamp or the two crates. Cracks and loose stones are ground. The slope is traced from its own color and checked by eye. Trace tools: `tools/placement/w8l4/`.
+- **Road (painting px):** down x 784 from the rift, east along y 201, the east hairpin at x 1162, west along y 348, the west hairpin at x 251, east along y 497 to the lamp at (666, 498). 1,987 px long (sketch 2,130). Worst turn 72 degrees in 20 px (limit 180). Rift (0.56, 0.09), Anchor (0.476, 0.637), Warden (0.534, 0.661).
+- **Coverage score 0.99** (band 0.9 to 1.1; sketch 1.02).
+- **The painted slope is wider than the sketch, so the rim sees less.** A Nova Bomb on the best rim spot sees 15% of the road (sketch 22%), a Starfall Array 34% (sketch 42%). The nearest rim spot is still 134 px from the road and a moth reaches 117, so **the rim is still safe from every moth.**
+- **The choice between floor and rim is still real, and it now leans to the floor.** With every tower on one kind of ground, both win Normal 40 of 40. At a much harder Normal (0.60) the floor plan wins 39 and the rim plan 18 (sketch: 23 each). The best plan still uses both: 10 pieces on the floor, 14 on the rim, 3 on the road.
+
+### No change to the waves
+
+Four lighter versions of Waves 2 and 3 were tried for the student who only follows the Intel cards. On 8 rolls one looked better; on 40 rolls none did (the drafted waves win 64 of 80 over two build orders, the others 62 to 69). With the test plan lines of section 6 and the drafted waves, that student wins Normal 37 of 40 in the better build order. The waves stay as drafted.
+
+### Health on the real map
+
+| | Health | What set it | Band |
+|---|---|---|---|
+| Easy | **0.30** (as drafted), half the creatures | Careless plan B wins 34 of 40. The robot was run at 0.28 (95.8%, 4 seeds) | 32 to 36 of 40 |
+| Normal | **0.40** (as drafted) | Robot 61.8% (8 seeds) | 60 to 70 |
+| Hard | **0.56** (draft 0.58) | Plan A with an 80% reader: 120 of 120, headroom 1.44 | 37 of 40; 1.35 to 1.55 |
+| Expert | **0.58** (draft 0.60), 10% more creatures | Plan A wins 38 of 40 with a 95% reader | best plan 36 to 38 |
+
+- **Hard neighbors** (headroom of plan A, 120 rolls each): 1.50 at 0.54, **1.44 at 0.56,** 1.38 at 0.58, 1.35 at 0.60. The robot wins only 2.5% at 0.56 (8 seeds; Hydra Pools 13.8%, Null Field 27%): **unplanned play almost never wins Hard here.** Headroom decides Hard, so 0.56 stands. If his play finds Hard too hard, 0.54 is the next number down (headroom 1.50).
+- **Normal neighbors:** 0.38 gives 64.8%, 0.42 gives 59.4%.
+- **Expert, 40 fresh rolls** (A, E): at 0.56, 38 and 37; **at 0.58, 38 and 31;** at 0.60, 34 and 22; at 0.62, 27 and 20. Plan E has no Starfall Array.
+- **Expert needs the Nova Bomb.** The best plan found without one wins 37 of 40 at 0.44, 25 at 0.48, 3 at 0.52 and none at 0.58. Two searches from different starts agree. On the sketch it won 17 of 40. The brief's fix (15% off the Nova) was tried and does not help: plan A drops to 32 of 40, and the plan without a Nova stays at none, because its towers are the same. **Decided (Claude): the Nova keeps its numbers.** Mr. Scott's rule of Nov 30 allows an Expert that hinges on one key tower, and this is the level that teaches it. Hard can be won without it (34 of 40).
+
+### The checks
+
+- **Ground-hold check (Expert 0.58): passes.** All 38 walls lose 10 of 10. Top road trap share 31% (Poison Fog; limit 35). Plan A wins 8 of 8 and its top tower, the Nova Bomb, deals 41% (limit 60).
+- **Rule 3:** passes for the eight towers that were run (limit 15 under the control). At Hard 0.56 the robot wins too seldom for a missing tower to show, so it ran at Hard 0.42 on three seeds (control 32.0%): Chrono Tower 5.7 under, Frost Totem 4.3, Nova Bomb 2.3, Gamma Ray 1.3; Tesla, Golem, Starfall Array and Mortar at the control or over it. The other towers were not run on the painting.
+- **Smart plans** (`smart/*_traced.json`): A, the Hard plan and E win 8 of 8 on Easy, Normal and Hard; C (no Nova) 8, 8 and 7. Careless plan B: Easy 8 of 8, Normal and Hard 0 of 8.
+- **Test Plans:** Intel cards: Easy 8 of 8, Normal 7 of 8, Hard 0 of 8. One of each: 8, 2 and 0. Kill box: 8, 6 and 0. Random plans: Easy 40 of 40, Normal 3 of 40, Hard 0 of 40. No Test Plan wins Hard, as on Hydra Pools, so Hard asks for a plan of the student's own.
+- **Final waves and health:** `tools/power-plan/step9w8l4/waves_traced.json`. Raw output: `results/traced/`.
+- **Not done:** the wall search was not repeated. Nova Shell, the weaker specialty, is still open: plan A never earns enough on Expert to buy either one, so its runs say nothing about it. The Easy robot has four seeds. Nothing was played in a browser: the picture is not wired into a level. Stage 2 runs `spot_check.py` and `engine_grid.py` (the Python rule counts 872 spots, the Lab 849).
 
 ## 2. How the waves come in
 

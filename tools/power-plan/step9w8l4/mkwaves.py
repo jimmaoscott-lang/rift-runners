@@ -19,6 +19,12 @@ MIXES = {'L1': [
  [('riftleech', 6), ('prismdrake', 3), ('rifthydra', 2), ('shadelord', 2), ('mirrorknight', 2), ('nullswarm', 8), ('gundrone', 4)],
  [('riftleech', 6), ('prismdrake', 4), ('rifthydra', 2), ('shadelord', 3), ('mirrorknight', 2), ('voidhulk', 1), ('riftleech', 4), ('nullswarm', 8), ('jettrooper', 4)],
 ]}
+# Stage 1b (Dec 27, painted map): lighter Wave 2 tries for the student who only follows the Intel cards.
+L1 = MIXES['L1']
+MIXES['L2'] = [L1[0], [('jettrooper', 3), ('riftleech', 3), ('nullswarm', 4), ('prismdrake', 1, 'alone')]] + L1[2:]
+MIXES['L3'] = [L1[0], [('jettrooper', 2), ('riftleech', 3), ('nullswarm', 4), ('prismdrake', 1, 'alone')]] + L1[2:]
+MIXES['L4'] = [L1[0], [('riftleech', 4), ('nullswarm', 6), ('prismdrake', 1, 'alone')]] + L1[2:]
+MIXES['L5'] = [L1[0], L1[1][:0] + [('jettrooper', 2), ('riftleech', 3), ('nullswarm', 4), ('prismdrake', 1, 'alone')], [('riftleech', 5), ('prismdrake', 1), ('rifthydra', 1), ('nullswarm', 6), ('gundrone', 2)]] + L1[3:]
 mix = MIXES[os.environ.get('MIX', 'L1')]
 def build(se=None, drop=()):
     out = []

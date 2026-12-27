@@ -1,10 +1,10 @@
-"""Checks the cutscene voice clips (S-228 to S-230). Usage: python3 -I cutscene_clip_check.py STUDIO_COPY [world-prefix ...]
-Reads studio-code/S-228/clips.json (every beat, its text, its recorded flag). For each beat that has a clip in
+"""Checks the cutscene voice clips (S-228 to S-230, World 5 S-497). Usage: python3 -I cutscene_clip_check.py STUDIO_COPY [world-prefix ...]
+Reads studio-code/S-496/clips.json (every beat, its text, its recorded flag). For each beat that has a clip in
 public/assets/audio/tts-cache: mono, bitrate 48 to 96 kbps, length matches the word count (1.8 to 3.8 words a second plus a
 little tail), peak not clipped, loud enough, no long silence at the start or the end. Prints missing clips and failures."""
 import json, subprocess, sys, os, re
 studio = sys.argv[1]; worlds = sys.argv[2:] or ["w1", "w2", "w3", "w4"]
-clips = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "studio-code", "S-228", "clips.json")))
+clips = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "studio-code", "S-496", "clips.json")))
 d = os.path.join(studio, "public", "assets", "audio", "tts-cache")
 missing, bad, good = [], [], 0
 def probe(path):
