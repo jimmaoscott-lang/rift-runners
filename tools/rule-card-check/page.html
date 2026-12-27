@@ -130,7 +130,7 @@ function loadWords(){
       bufs.push(await decode(ab));
       for(const k in m)if(!man[k])man[k]=[m[k][0],m[k][1],n];
     }
-    wMan=man;wBufs=bufs;wBuf=bufs[0];
+    wMan=man;wBufs=bufs;wBuf=bufs[0];syncCards();save();
     wsay('Word sounds ready ('+PACKS.length+' packs, '+Object.keys(man).length+' clips).','#9fffc8');
     render();
   })().catch(e=>{wBuf=null;wsay('Could not load the word sounds ('+e+'). \u25B6 plays only the rule line. Reload the page to try again.','#ff9a9a');});
@@ -185,10 +185,16 @@ async function playCard(ci,pi,ri,what){
 function sndKey(p,row){if(p.parts)return null;let k=String(row[3]).toLowerCase();k=k==='ll'?'l':k==='ss'?'s':k==='ff'?'f':k==='zz'?'z':k;return 'snd:'+k;}
 function sfp(k){const w=wMan[k];return w?w[2]+':'+w[0]+':'+w[1]:'none';}
 function smk(k){const m=marks['s|'+k];return m&&m.fp===sfp(k)?m.s:'';}
-function markSnd(k,v){marks['s|'+k]={s:smk(k)===v?'':v,fp:sfp(k)};save();render();}
+function markSnd(k,v){marks['s|'+k]={s:smk(k)===v?'':v,fp:sfp(k)};syncCards(k);save();render();}
+// Dec 27 (Mr. Scott): marking every sound on a card OK now marks the card OK too, and the card's OK marks its unmarked sounds OK.
+function cardSnds(c){return [...new Set(c.pats.flatMap(p=>p.rows.map(r=>sndKey(p,r))).filter(Boolean))];}
+function syncCards(k){for(const c of CARDS){const ks=cardSnds(c),m=mk(c),s=m?m.s:'';if(ks.length<2||(k&&!ks.includes(k)))continue;
+  const all=ks.every(x=>smk(x)==='ok');
+  if(all&&!s)marks[c.id]={s:'ok',note:m?m.note||'':'',fp:fp(c)};
+  else if(k&&s==='ok'&&smk(k)==='bad')marks[c.id]={s:'',note:m.note||'',fp:fp(c)};}}
 async function playSnd(ci,k){stopAll();const my=seq,c=CARDS[ci];if(!wBuf){wsay('Word sounds are still loading. Press the button again when this line turns green.','#ffd76a');await loadWords();if(my!==seq||!wBuf)return;}
   lit(c,true);await wseg(k,my);if(my===seq)lit(c,false);}
-function mark(ci,v){const c=CARDS[ci],m=mk(c);if(m&&m.s===v)marks[c.id]={s:'',note:m.note||'',fp:fp(c)};else marks[c.id]={s:v,note:(marks[c.id]||{}).note||'',fp:fp(c)};save();render();}
+function mark(ci,v){const c=CARDS[ci],m=mk(c);if(m&&m.s===v)marks[c.id]={s:'',note:m.note||'',fp:fp(c)};else{marks[c.id]={s:v,note:(marks[c.id]||{}).note||'',fp:fp(c)};if(v==='ok'&&wBuf&&cardSnds(c).length>1)for(const k of cardSnds(c))if(!smk(k))marks['s|'+k]={s:'ok',fp:sfp(k)};}save();render();}
 function noteIn(ci,el){const c=CARDS[ci],m=marks[c.id]&&marks[c.id].fp===fp(c)?marks[c.id]:{s:'',fp:fp(c)};m.note=el.value;marks[c.id]=m;save();}
 function clipText(c){
   const i=info[c.id];if(!i)return 'Loading...';
@@ -209,6 +215,8 @@ function cardHtml(c,ci){
     (wBuf&&sndKey(p,r)?(sk=>'<button class="play" onclick="playSnd('+ci+',\''+sk+'\')" title="Only the sound">Sound</button>'+(wMan[sk]?'':'<span class="flag f-bad">no sound clip</span>')+
       '<button class="m-ok'+(smk(sk)==='ok'?' on':'')+'" onclick="markSnd(\''+sk+'\',\'ok\')" title="This sound is right">OK</button><button class="m-redo'+(smk(sk)==='bad'?' on':'')+'" onclick="markSnd(\''+sk+'\',\'bad\')" title="This sound is cut off or wrong">Bad</button>')(sndKey(p,r)):'')+'</div>').join('')).join('')+'</div>'+
     (c.pats.some(p=>p.parts)?'<div class="where">Word-part card: in the game it plays the rule line, then the student\'s own word part by part. No "as in".</div>':'');
+  const sk=cardSnds(c);if(wBuf&&sk.length>1){const g=sk.filter(k=>smk(k)==='ok').length,b=sk.filter(k=>smk(k)==='bad').length;
+    h+='<div class="where soundcount">Sounds marked: '+g+' OK, '+b+' Bad, '+(sk.length-g-b)+' left of '+sk.length+'. The OK button below marks the card and every sound still left.</div>';}
   const where=c.pats.filter(p=>p.levels.length).map(p=>esc(p.label)+': '+p.levels.map(l=>l[0]).join(', '));
   const unused=c.pats.filter(p=>!p.levels.length).map(p=>esc(p.label));
   h+='<div class="where">'+(where.length?'Shown in '+where.join('; '):'')+(unused.length?(where.length?'. ':'')+'In the game data, not in a built level yet: '+unused.join(', '):'')+'</div>';

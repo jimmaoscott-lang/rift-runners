@@ -4,12 +4,12 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting (Dec 26): World 8 Level 2, Null Field, in three batches.** Run S-474 first, then S-469 to S-472, then S-473.
+**Waiting (Dec 26): World 8 Level 2, Null Field, in three batches.** Run S-474 and S-475 first, then S-469 to S-472, then S-473.
 
 | Batch | Prompts | Sync |
 |---|---|---|
-| A, Words | S-465 to S-468 are done. **S-474** is left (six missing clips) | after S-474 |
-| B, World (after you have listened) | S-469, S-470, S-471, S-472 | after S-471 and after S-472 |
+| A, Words | S-465 to S-468 are done. **S-474** (six missing clips) and **S-475** (biovump again) are left | once, after S-475 |
+| B, World (he has listened, Dec 27) | S-469, S-470, S-471, S-472 | after S-471 and after S-472 |
 | C, Fixes | S-473, plus whatever Claude's test of batch B finds | once, at the end |
 
 S-447 to S-468 are built and tested. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
@@ -36,7 +36,7 @@ CLAUDE TESTS AFTER:
 
 Status: ready
 Prewritten code: no (audio only; four samples to hear are in [studio-code/S-474](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-474))
-Goes with: Test 211, problem 1. Run it before you listen, so you hear everything in one sitting. **Sync now.** Uses a few voice credits.
+Goes with: Test 211, problem 1. Run S-475 right after it. Sync once, after S-475. Uses a few voice credits.
 
 Why: AI Studio left out six clips after five tries each. Until they are in, the computer's own voice says them. Four are short word parts, and the game already has those sounds inside other words, so they are cut out. Two made-up words are recorded again with an easier check.
 
@@ -70,9 +70,44 @@ Must keep working: tapping any word, choice, sound tile and rune; slow blend; ru
 
 Done when (Mr. Scott checks):
 1. Lint and build pass; AI Studio says words2 has 1441 clips. If it left one out, tell Claude which.
-2. **Sync now.** Then listen on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html). The six show up there by themselves.
+2. Go straight on to S-475, then sync.
 
 Claude tests after: `clip_scan.py` against a6ea232 (six new clips, none changed); `s465_466.test.mts` with CLIPS=1 passes 14 of 14.
+
+---
+
+## S-475: Record "biovump" again
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: Test 212, problem 1. Run it right after S-474. **Sync now** (one sync for S-474 and S-475). Uses a few voice credits.
+
+Why: Mr. Scott listened to the new Null Field clips and only this one is wrong.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-475: record the clip biovump in words2 again. Audio only: change no code. Do only this task. S-474 must already be built.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+1. Voice Leda, American English, normal speed, no pause in the middle. Skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction). Give the voice ONLY the "Say this" text, never the key spelling.
+| Key name | Say this | Must sound like | Also fine | Must NOT sound like |
+| biovump | by-oh-VUMP | BY-oh as in "biomass", two full beats, then VUMP: a clear v, then UMP as in "jump" /baɪoʊˈvʌmp/ | the check writes it as two words, "bio vump" | televump, vump alone, "by a vump", "bio bump", "bio pump", "bio vamp" |
+2. Up to 8 tries. The clip must be shorter than 2.2 seconds after cleaning, with no extra words. If it still fails, change nothing and tell Mr. Scott.
+3. Clean it the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Append it to the end of public/assets/audio/words2/sprite.mp3 (24,000 Hz, mono, 64 kbps constant bit rate, the same quiet gap between clips) and point the biovump entry in manifest.json at the new take. The old take stays in the file, unused. Do not move any other clip.
+4. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show the same number of "en" clips as after S-474. biovump must not appear on a FAIL line.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-475: biovump recorded again (words2)" with the check:audio summary, the length in seconds and the number of tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), find "biovump" and the six clips from S-474 (microplish, clugmeter, and the parts gra, ki, ther and li) and listen.
+
+Claude tests after: `clip_scan.py` against a6ea232: six new clips, only biovump changed.
 
 ---
 

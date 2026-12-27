@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 26, 2026 (Studio a6ea232).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio a6ea232).
 
 **Where the game is:** 36 of 41 levels are built. Rift Edge is closed. 5 levels are left, all in World 8. The next one, Null Field, has its words and voice clips. Six clips are missing, and its map and creatures come next.
 
@@ -10,9 +10,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] N2. (Done Dec 26; traced, no redo needed, [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-map-traced.jpg)) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L2-A), sync, and tell Claude.
 - [x] N3. (Done Dec 26, all three match the art list) The three pictures: Photon Spire, Null Swarm, Mirror Knight.
 - [x] N4. (Done Dec 26, all pass, [Test 211](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The Words batch, S-465 to S-468.
-- [ ] N4a. S-474 on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), then sync. It adds six clips AI Studio had to leave out.
-- [ ] N5. Listen on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): tick Changed only, press Play changed, mark the wrong ones, press Copy my list, and paste it to Claude (or say "all good").
-- [ ] N5a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the eight new Null Field lines.
+- [x] N5, N5a. (Done Dec 27, [Test 212](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Listened: only "biovump" is wrong. The learning cards are good.
+- [ ] N4a. S-474, then S-475, on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Sync once, after S-475. They add six missing clips and record "biovump" again.
+- [ ] N5b. On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), listen to those seven: biovump, microplish, clugmeter, and the parts gra, ki, ther and li.
 - [ ] N6. **The World batch,** in order: S-469, S-470, S-471 (sync), S-472 (sync). Then come back to Claude for the test.
 - [ ] N7. S-473, the "Start fresh on this device" button, with the last batch. It erases all the game's saves on that computer, so press it only when you are ready to start over.
 
@@ -33,7 +33,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] R5h. Set the Hard dial back to 100 (Settings, Difficulty dials), if you have not yet.
 - [x] R5i. (Done Dec 26: waiting for the prompt fixed the amber first word; [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 5 confirmed.) The fix is in (S-463): you can start reading at the press.
 - [x] R5j. (Done Dec 26, all pass, [Test 208](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-462, S-463 and S-464: scout report hearing help, phrase mic fixes, no silent words.
-- [ ] R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
+- [x] (Done Dec 27: cards all good) R6a. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the seven new World 8 lines.
 - [x] R7. (Done Dec 26: Normal won, Anchor 20 of 20, 3 stars, 81% first try, mic words and phrases read; [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).)
 - [ ] R9. Playtest on the [published site](https://jimmaoscott-lang.github.io/rift-runners-studio/) in Chrome from now on. Tell Claude only if the music stops or weapon sounds go wrong there.
 - [ ] R8. Optional: play one World 7 level on Hard with no reading during waves. Tell Claude only if it is easy.
@@ -67,12 +67,12 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] 1m. With a headset in Shifting Sands, if you have not yet: export read as "expert" does not forge straight away; action read as "auction" lights the ac tile, and the tile goes dark when you press SAY IT; miss a word near the end of a wave and no Battle Order covers it. Tell Claude only what is wrong.
 - [x] 1n. (Done Dec 24) The mic stays as it is. Shifting Sands is closed ([Test 191](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 - [ ] 1k. Optional now: play Shifting Sands on Normal and Expert and read 10 of its words on the mic. Tell Claude only what is wrong.
-- [ ] 1l. The page is rebuilt. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the two-letter blend card again.
+- [x] (Closed Dec 27: blend sounds accepted as they are) 1l. The page is rebuilt. On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), listen to the two-letter blend card again.
 
 ## Learning cards and mic checks
 
 - [x] M5. (Done Dec 24) 81 cards OK; the two-letter blend card needs new sounds (M7).
-- [ ] M8. Optional: each sound on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) now has its own OK and Bad button. If any other blend sounds cut off (bl, cl, fr, gr, sp, st, br, gl, cr, pr, pl, sw, tw), press Bad on it, then Copy my list.
+- [x] (Closed Dec 27: blend sounds accepted as they are) M8. Optional: each sound on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) now has its own OK and Bad button. If any other blend sounds cut off (bl, cl, fr, gr, sp, st, br, gl, cr, pr, pl, sw, tw), press Bad on it, then Copy my list.
 - [x] M2. (Done Dec 24, passes) S-406 and S-411 with a headset.
 - [x] M6. (Done Dec 24, passes) "lock" for unlock opens a Sound check.
 

@@ -119,7 +119,7 @@ try:
             check("only the marked blends change color", card.locator(".chip.sbad").count() == 1 and card.locator(".chip.sok").count() == 1)
             pg.click("button:has-text('Copy my list')")
             snd_out = pg.input_value("#out")
-            check("the copied list names single sounds", "Bad sounds (1): snd:dr" in snd_out and "OK sounds (1): snd:bl" in snd_out)
+            check("the copied list names single sounds", "Bad sounds (1): snd:dr" in snd_out and "OK sounds (6): snd:a, snd:i, snd:o, snd:u, snd:e, snd:bl" in snd_out)  # Dec 27: the OK on the rule.cvc card also marks its five sounds
             check("a re-recorded sound clears its mark", pg.evaluate("(()=>{const o=wMan['snd:dr'];wMan['snd:dr']=[1,1,0];const r=smk('snd:dr');wMan['snd:dr']=o;return r===''&&smk('snd:dr')==='bad'})()"))
             out = pg.input_value("#out")
             check("copied list has both fix marks and the note", "Redo audio:" in out and "rule.sh.v2" in out and "voice sounds different" in out and "Fix timing:" in out and "rule.ch.v2" in out, "")

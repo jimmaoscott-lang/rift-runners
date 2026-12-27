@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (Opus): his Null Field listening and mic sample; the learning card page fixed
+
+[Test 212](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Studio a6ea232, nothing new synced.
+
+- **Mr. Scott:** only "biovump" is wrong; the cards are good; the blend sounds stay as they are (decided). His mic sample: 12 of 14 right readings accepted, 5 of 5 wrong ones caught.
+- **Written:** S-475 (biovump again), to run with S-474 under one sync.
+- **Fixed:** `tools/rule-card-check/page.html`: marking all the sounds on a card marks the card.
+
+**Start here next (Sonnet):** W8-L2 stage 6, after S-474, S-475 and S-469 to S-472 are synced.
+
+---
+
 ## Dec 26, 2026 (fifth session, Opus): Null Field Words batch passes; three sound pages rebuilt (W8-L2 stages 3 and 4)
 
 Studio a6ea232, read only. [Test 211](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

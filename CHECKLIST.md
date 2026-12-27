@@ -204,7 +204,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 26, [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md)) Claude (Opus): W8-L2 stage 1b, the trace and health on the real map: 0.16 / 0.40 / 0.52 / 0.56
   - [x] (Done Dec 26, Studio a6ea232, [Test 211](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): 174 of 180 clips in) Mr. Scott: the Null Field Words batch, S-465 to S-468 ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)); sync after S-467 and after S-468
   - [x] (Done Dec 26, [Test 211](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude, stage 4: check the new clips, rebuild the listening page, the mic test page and the learning card page
-  - [ ] Mr. Scott: S-474, the six missing Null Field clips ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), sync, then listen to the new clips
+  - [x] (Done Dec 27, [Test 212](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): only "biovump" is wrong) Mr. Scott: listen to the new Null Field clips and cards
+  - [ ] Mr. Scott: S-474 (six missing clips) and S-475 (biovump again), one sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then listen to those seven
+  - [x] (Decided Dec 27, Mr. Scott) The two-letter blend sounds are accepted as they are. Do not re-record or raise them again
   - [ ] Watch, rank 4 ([Test 211](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 2): about 1 word clip in 7 has a quarter second of near silence before the word. Fix by numbers only if a tap ever feels slow
   - [ ] Mr. Scott: the Null Field World batch, S-469 to S-472; sync after S-471 and after S-472. Then Claude tests (stage 6)
   - [ ] Mr. Scott: S-473, the "Start fresh on this device" button, with batch C

@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 212: Mr. Scott's listening and mic sample for Null Field (Studio a6ea232, December 27)
+
+S-474 is not synced yet, so the game is the one from Test 211.
+
+**Ranked**
+1. **(Rank 3, fix is S-475) The clip for the made-up word "biovump" is wrong.** The other 173 new clips are good by his ear.
+2. **(Rank 4, watch) Two of 14 right readings on the mic were not accepted**, one "telegram" and one "telepathic". Both words passed on his other tries. No rule change on two readings.
+
+**His mic sample** (19 readings of nine tele- and auto- words, mic test page):
+
+| Reading | Result |
+|---|---|
+| Said right (14; two telegram passes he did not mark) | 12 accepted, 2 not |
+| Said wrong on purpose (telepone, telebrath, telenope, "eto", "itomatic") | 5 of 5 caught |
+
+Saved in `tools/studio-tests/mic-fixtures/2026-12-27.json`. The other three locks were not in the sample.
+
+**Learning cards:** the eight new lines are good. **The two-letter blend sounds are accepted as they are** (Mr. Scott, Dec 27: a little short, fixed several times already). Do not raise them again.
+
+**Learning card page fixed.** The blend card has 21 sounds with their own OK buttons, and marking them never marked the card, so it stayed on "not marked". Now the card turns OK when every sound is OK, the card's own OK marks every sound that is left, and a line counts them. Marks already made are kept. Tested at 1366 x 768 and 1093 x 614.
+
+---
+
 ## Test 211: the Null Field Words batch passes; six clips are missing; three sound pages rebuilt (Studio a6ea232, December 26)
 
 S-465 to S-468 are synced. All of `src/` is the same, byte for byte, as the prewritten code. Limits: no audio by ear, no real mic, no Chromebook.
