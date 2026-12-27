@@ -4,6 +4,47 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 224: S-491 to S-494 pass; Hydra Pools is closed (Studio 331c3d0, December 27); prompt S-495
+
+All four prompts are in and work. Hydra Pools (World 8 Level 3) is **closed**. Limits: no audio by ear, no real mic, no Chromebook, no student; the mic was tested with stand-in answers.
+
+**Ranked**
+1. **(Rank 3, sure) One of the six sounds was not recorded: "bal", the middle tile of imbalance.** AI Studio stopped after 8 tries and kept the old clip, the one Mr. Scott marked wrong. The speech checker still hears a v more clearly than a b in it. **S-495** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)) makes a new one from two good clips, the start of "bag" and the end of "pal". The checker scores it 100 on all three sounds. It does not hold the level open: one tile of one word, and the whole word plays right.
+2. **(Rank 4, sure, no change) Three old Keeper Throne plans moved in the Lab.** They move the same way on the build before S-491, so today's prompts did not do it. That set was saved before the Lab's Mega Forge pay was fixed (S-460). New sets for Worlds 4 to 7 are already on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).
+
+**The six sounds,** scored by the game's speech checker
+
+| Clip | Before | Now |
+|---|---|---|
+| syl:pret | 84 | 98 |
+| syl:val | 76 | 100 |
+| syl:ted | 94 | 100 |
+| syl:ance (as "unss") | 78 | 92 |
+| The thermometer just fell! | "The" not heard, 0 | "The" heard, 94; all four words 94 or better |
+| syl:bal | 89, v clearer than b | the same clip |
+
+Mr. Scott listened to the six and named no problem. Claude counts the five new ones as passed and asks him about "bal".
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| Studio against studio-code/S-491, S-492 and S-493 | `src/` the same, byte for byte |
+| `s478_480.test.mts`, `s483_485.test.mts` | 13 of 13, 8 of 8 |
+| Clips (`clip_scan.py` against a655d2b) | only the five changed; the same 199 old warnings before and after |
+| Words in the browser, 1366 x 768 | cards 45 of 45, tap 16 of 16, mic 12 of 12 |
+| Words in the browser, 1093 x 614 | cards 45 of 45, mic 12 of 12 |
+| World in the browser, both sizes | map and waves 19 of 19, tower and beasts 17 of 17 |
+| Hydra pictures and split | 10 of 10; three beasts in a line, no white between the necks |
+| A battle order near an open mic, four timings | waits until the word is forged each time |
+| A battle order when nobody reads | opens after about 12 seconds |
+| A sentence clip that loads slowly | never plays after the card is gone |
+
+**Golden plans saved** (wins of 20). Hydra Pools, `tools/studio-tests/golden_331c3d0_w8l3.json`: robot's best plan Easy 20, Normal 19, Hard 17, Expert 0. The robot is weak on Expert here, so the set also holds the smart plans: A on Normal 20, Hard 20 and Expert 19; C on Expert 10. Null Field had no set, so one is saved too, `golden_331c3d0_w8l2.json`: Easy 19, Normal 20, Hard 20, Expert 0; smart plan A on Hard 20 and Expert 19, C on Expert 13. The Rift Edge set: 0 moved. Mr. Scott's own Hard plan is not known, so the Lab keeps plan A as the saved best plan.
+
+**Pages rebuilt:** the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) (new autonomy rule; right answers at both sizes) and the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) (every checked clip cleared, so after S-495 only "bal" shows under Changed only).
+
+---
+
 ## Test 223: Mr. Scott's listening list and his Hard play of Hydra Pools (Studio a655d2b, December 27); prompts S-493 and S-494
 
 **His play:** Hard felt right. **Hard 0.56 is locked and S-487 is cancelled.** He did not name Normal or Expert.

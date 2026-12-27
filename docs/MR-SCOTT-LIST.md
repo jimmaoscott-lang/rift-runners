@@ -1,15 +1,15 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio a655d2b).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 331c3d0).
 
-**Where the game is:** 38 of 41 levels are built. World 8 Level 3, Hydra Pools, passed Claude's test. Next are four small prompts, S-491 to S-494, then it closes.
+**Where the game is:** 39 of 41 levels are built. World 8 Level 3, Hydra Pools, is closed. Next is the World 8 Level 4 brief (Claude).
 
 ## The mic fix is in (about 5 minutes)
 
 - [x] M1. (Done Dec 27, passes, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-488.
 - [ ] M2. In World 2 Level 5 with the mic on, read blast and blend a few times in a normal voice. Each should be accepted or show the Sound check. Tell Claude only if one is refused.
 
-## World 8 Level 3, Hydra Pools (do these next, in order)
+## World 8 Level 3, Hydra Pools (closed Dec 27)
 
 - [x] H1. (Done Dec 27: yes to all) Answer Claude's five questions at the end of the [Hydra Pools brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md). "Yes to all" works.
 - [x] H2. (Done Dec 27, synced; it follows the sketch) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L3-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-sketch.png)), sync, and tell Claude.
@@ -21,9 +21,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] H8. (Done Dec 27, synced) **Batch B, World** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): run S-483, S-484 and S-485, then sync. Run S-486, then sync. You can do this before or after listening.
 - [x] H8a. (Done Dec 27, passes, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Run **S-490**, the Net Boat ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt), place a boat on the pool, then sync. If you already pasted S-NET, skip this: it is the same change.
 - [x] H9. (Done Dec 27: everything passes, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's test.
-- [ ] H9a. Run **S-491** and then **S-492** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first two prompts), then sync. Read autonomy on the mic again.
-- [ ] H9b. Run **S-493** and then **S-494** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. S-494 uses voice credits.
-- [ ] H9c. Hear the six new sounds on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): pret, val, ted, bal, ance and "The thermometer just fell!"
+- [x] H9a, H9b. (Done Dec 27, all four pass, [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-491 to S-494.
+- [x] H9c. (Done Dec 27) Hear the six new sounds. Five are new and good. "bal" was not recorded; see H11.
+- [ ] H11. Run **S-495** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt), then sync. No voice credits. Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only and hear "bal". Any time.
 - [x] H9d. (Done Dec 27: all five are good) Hear the five mark lines on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
 - [x] H10. (Done Dec 27: Hard feels right and is locked, [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Play Hydra Pools on Hard.
 - [ ] H10a. Optional: play it once on Expert. Tell Claude only if it feels wrong.

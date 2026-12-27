@@ -4,11 +4,11 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready (Dec 27): S-491**, the hydra's three small beasts, its card and its picture, then **S-492**, three Forge fixes from Mr. Scott's play. Then **S-493** (no read back after a right sentence) and **S-494** (six sounds again). They are the first four prompts below. Run them in order. Sync after S-492 and after S-494.
+**Ready (Dec 27): S-495**, one sound tile ("bal"), the first prompt below. It is small and holds nothing up. Sync after it.
 
-World 8 Level 3, Hydra Pools ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md)): S-483 to S-486, S-489 and S-490 are built and tested (Studio a655d2b, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Do not run them again. S-487 is cancelled: Mr. Scott played Hard and 0.56 feels right.
+World 8 Level 3, Hydra Pools, is closed ([Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-478 to S-486 and S-488 to S-494 are built and tested. Do not run them again. S-487 is cancelled.
 
-S-447 to S-482 and S-488 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
+S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
 ---
 
@@ -28,149 +28,37 @@ CLAUDE TESTS AFTER:
 
 ---
 
-# Build C: Hydra Pools
-
-## S-491: The hydra's three small beasts, its card and its picture
+## S-495: The "bal" sound tile in Hydra Pools
 
 Status: ready
-Prewritten code: yes, [studio-code/S-491](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-491)
-Goes with: [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problems 1, 2 and 3. S-490 must be built (it is). **Sync now.**
+Prewritten code: no (audio only; a sample to hear is in [studio-code/S-495](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-495))
+Goes with: [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. **Sync now.** No voice credits.
 
-Why: When a hydra falls, its three small beasts stand on top of each other and look like one. The lesson of the hydra is that there are three. Its card also never says to slow them, and slowing is what wins this level. White background shows between its necks.
+Why: S-494 could not record "bal" in 8 tries, so the clip Mr. Scott marked wrong is still in the game. This one is made from two good clips in the same voice.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-491: the hydra's three small beasts, its card and its picture. Do only this task. S-490 must already be built.
-
-This is prewritten code: copy studio-code/S-491 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/data/intel.ts, src/balance/sim.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
-Do not copy S-491.patch.
-Leave alone: every other file, every picture, every other creature, and every health and wave number. Speech checking, voice fits, Spanish supports, tap mode and save data must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- When a Rift Hydra falls, its three small beasts come out one behind the other along the road, so a student can count three. The game and the Balance Lab use the same spacing. (Claude, Dec 27, S-491)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-491: the hydra's three small beasts, its card and its picture (studio-code/S-491)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Hydra Pools. The first hydra comes at the end of Wave 1. When it falls, you can count three small beasts in a line on the road.
-3. No white shows between the hydra's necks.
-4. The Rift Hydra card in Intel ends with "Then slow the three down and blast them."
-5. **Sync now.** Then play the level (H10 on [your list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md)).
-
-Claude tests after: Studio equals studio-code/S-491; `s483_485.test.mts` 8 of 8; `s486_looks.py` part h; `w8l3_world_play.py` parts a and b at both sizes.
-
----
-
-## S-492: autonomy on the mic, late sentences, and cards that cover a word
-
-Status: ready
-Prewritten code: yes, [studio-code/S-492](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-492)
-Goes with: [Test 222](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Run after S-491. **Sync now.**
-
-Why: Mr. Scott's play found all three. The mic refused "autonomy" said the normal way. A sentence that loaded slowly played over a later word. A battle order covered a word, and the word was gone after it.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-492: autonomy on the mic, late sentences, and cards that cover a word. Do only this task.
-
-This is prewritten code: copy studio-code/S-492 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/lib/speech.ts, src/components/PhraseCard.tsx, src/components/RuneForgePanel.tsx: use the .edits.txt file with the same name.
-Do not copy S-492.patch.
-Leave alone: every other file and every other word's speech rule. Speech checking, voice fits, Spanish supports, tap mode, Sound checks, battle orders, scout reports and save data must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- A battle order or a scout report waits until the word on screen is forged, at most 12 seconds, and never opens over an open mic. (Claude, Dec 27, S-492, from Mr. Scott's play)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-492: autonomy on the mic, late sentences, and cards that cover a word (studio-code/S-492)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Read autonomy on the mic in your normal voice. It passes.
-3. Between waves, a battle order opens right after you forge a word, not while you are reading one.
-4. **Sync now.**
-
-Claude tests after: Studio equals studio-code/S-492; `s492_play.py` race, wait and late; `w8l3_words_play.py` at both sizes.
-
----
-
-## S-493: No read back after a right sentence
-
-Status: ready
-Prewritten code: yes, [studio-code/S-493](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-493)
-Goes with: [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). S-492 must be built. No sync; S-494 comes next.
-
-Why: Mr. Scott's play: the read back sounds good and is annoying in practice.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-493: no read back after a right sentence. Do only this task. S-492 must already be built.
-
-This is prewritten code: copy studio-code/S-493 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/PhraseCard.tsx: use the .edits.txt file with the same name.
-Do not copy S-493.patch.
-Leave alone: every other file. The Hear button, the three sound choices, the mark lines, speech checking, voice fits, Spanish supports, tap mode and save data must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- After a right read on the mic, a sentence card goes straight to the next word. The recorded sentence plays only when a student taps Hear or a sound choice, or after a second miss. (Mr. Scott, Dec 27, S-493)
-- Hydra Pools Hard health 0.56 is locked. (Mr. Scott's play, Dec 27)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-493: no read back after a right sentence (studio-code/S-493)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Read a sentence right on the mic: the next word shows at once.
-3. Do not sync yet. Run S-494.
-
-Claude tests after: Studio equals studio-code/S-493; `w8l3_words_play.py` parts mic and tap at both sizes.
-
----
-
-## S-494: Six Hydra Pools sounds again
-
-Status: ready
-Prewritten code: no (audio only)
-Goes with: [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Run after S-493. **Sync now.** Uses a few voice credits.
-
-Why: Mr. Scott's listening list. The sentence lost its first word. The word parts were too weak or were cut from other words with a bit of the next sound left on.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-494: record six clips in words2 again. Audio only: change no code. Do only this task.
+Task S-495: replace one clip, syl:bal, in words2. Audio only: change no code. Do only this task.
 
 Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337; read it, never write it), every other clip, the "es" Spanish audio, UI sounds and rule clips.
 
-1. Voice Leda, American English. Skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction). Give the voice ONLY the "Say this" text, never the key name.
-| Key name | Say this | Must sound like | Must NOT sound like |
-| syl:pret | pret | the first part of "pretzel", rhymes with "bet" /pɹɛt/ | prit, print, pretty, "pre" with no t |
-| syl:val | Val | the name Val, rhymes with "pal", with a clear buzzing v /væl/ | vull, vowel, valve, a long drawn out l |
-| syl:ted | Ted | the name Ted, rhymes with "bed" /tɛd/ | tid, tad, "teh" with no d |
-| syl:bal | bal | "pal" with a b in front: starts like "bat", ends with a full l /bæl/ | val, ball, bale, "ba" with the l cut off |
-| syl:ance | unss | "dunce" with no d: a short quick vowel, then n, then s /əns/ | lence, once, ants, "ounce", anything before the vowel |
-| the thermometer just fell | The thermometer just fell! | all four words, with a clear "The" at the start, read like a surprise | the sentence with "The" missing or swallowed, a flat voice |
-2. The five word parts are one beat each, said alone, clear and at normal speed, never stretched. Each is shorter than 0.8 seconds after cleaning. The sentence is shorter than 3 seconds. No extra words. In the listening check, a take passes when it has the right first sound, vowel and last sound, however the check spells it.
-3. Up to 8 tries per key. Record these fresh; do not cut them out of other words. If a key still fails, leave its old clip in place, finish the rest and name it in your reply.
-4. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. For the sentence, check that the start of "The" was not trimmed off. Append the new takes to the end of public/assets/audio/words2/sprite.mp3 (24,000 Hz, mono, 64 kbps constant bit rate, the same quiet gap between clips) and point their entries in manifest.json at them. The old takes stay in the file, unused. Do not move any other clip.
-5. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must still show 1589 "en" clips. None of the six keys may appear on a FAIL line.
-6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-494: six Hydra Pools clips recorded again (words2)" with the check:audio summary, each length in seconds and the number of tries.
+1. Record nothing and call no voice model. Run this exact command from the project root:
+ffmpeg -y -i public/assets/audio/words/sprite.mp3 -filter_complex "[0]asplit[x][y];[x]atrim=start=3.2032:end=3.4432,asetpts=PTS-STARTPTS[a];[y]atrim=start=2654.5780:end=2654.9311,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.03:c1=hsin:c2=hsin,afade=t=out:st=0.533:d=0.03,volume=0.7dB,apad=pad_dur=0.12" -ar 24000 -ac 1 -c:a pcm_s16le /tmp/syl_bal.wav
+The result is 0.68 seconds long. Do not trim it, clean it or change its loudness.
+2. Append it to the end of public/assets/audio/words2/sprite.mp3 the same way S-494 appended its clips (24,000 Hz, mono, 64 kbps constant bit rate, the same quiet gap between clips) and point the "syl:bal" entry in manifest.json at it. The old take stays in the file, unused. Do not move any other clip.
+3. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must still show 1589 "en" clips. syl:bal may not appear on a FAIL line.
+4. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-495: the bal sound tile made from bag and pal (words2)" with the check:audio summary.
 
 Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
 ```
 
 Done when (Mr. Scott checks):
-1. Lint and build pass. If AI Studio left a clip out, tell Claude which.
-2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), listen to these six again.
+1. Lint and build pass.
+2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only. Only "bal" shows. It should rhyme with pal and start with a clear b.
 
-Claude tests after: `clip_scan.py` against a655d2b (0 new clips, only these six changed); the speech checker on each.
+Claude tests after: `clip_scan.py` against 331c3d0 (only syl:bal changed); the speech checker on it.
 
 ---
 

@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (ninth session): S-491 to S-494 pass; Hydra Pools (W8-L3) is closed
+
+Studio 331c3d0, read only. [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **Pass:** S-491, S-492 and S-493 are the prewritten code exactly. S-494: five of six clips are new and right.
+- **Open, rank 3:** syl:bal was not recorded (8 tries). **S-495** makes it from bag and pal with one command. Ask Mr. Scott if he has not said how "bal" sounds.
+- **Golden sets saved:** `golden_331c3d0_w8l3` and `golden_331c3d0_w8l2` (Null Field had none), both with smart plans.
+- **Pages rebuilt:** mic test page and listening page. S-491 to S-494 moved to the prompt archive.
+- **Decided (Claude):** when the voice can not say a word part in 8 tries, build it from two clips, joined inside the vowel where their pitch meets, and score it with the speech checker (own word 90 or better).
+- Not tested: audio by ear, a real mic, a Chromebook, a student.
+
+**Start here next (Opus):** the W8-L4 brief. Read the two W8-L4 notes on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md) first (no Net Boat without deep water; "method" is never split meth | od). If S-495 is synced, check that one clip.
+
+---
+
 ## Dec 27, 2026 (eighth session): Hydra Pools stage 6 passes (W8-L3); one fix prompt, S-491
 
 Studio a655d2b, read only. [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
