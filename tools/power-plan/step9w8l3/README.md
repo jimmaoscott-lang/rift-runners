@@ -95,3 +95,14 @@ A robot cell takes about 45 seconds for one seed and uses more than one core; ru
 | `tp_traced.txt`, `tp_plan.txt` | Test Plans |
 | `robot_h7_normal.txt`, `robot_h7_normal/` | Normal on mix h7 (dropped) |
 | `opt/` | Plan search logs |
+
+## Stage 6 (Dec 27): the built level
+
+Set `ROOT` to a copy of the built Studio. No setup step: these fight the level as the game file has it.
+
+| File | What it is |
+|---|---|
+| `intel_built.mts` | `intel.mts` for the built level: `tsx intel_built.mts x hard 0.56` |
+| `slows.mts` | The Intel cards plan with other towers and with Net Boats, 40 battles: `tsx slows.mts hard slowsfew` (or `cards`, `waveorder`, `fewer`, `slows`) |
+| `plan.mts`, `tp.mts` with `BUILT=1` | Saved plans and Test Plans on the built level. `tp.mts` takes about 8 minutes beside other work |
+| `results/stage6/` | Robot, plans on 40 battles (before and after S-491), Intel cards, slows, ground-hold, Test Plans |

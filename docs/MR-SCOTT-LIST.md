@@ -1,8 +1,8 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 174e909).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio a655d2b).
 
-**Where the game is:** 38 of 41 levels are built. World 8 Level 3, Hydra Pools, is built. Next is S-490, the Net Boat, then Claude's test.
+**Where the game is:** 38 of 41 levels are built. World 8 Level 3, Hydra Pools, passed Claude's test. Next is S-491, a small fix, then your play.
 
 ## The mic fix is in (about 5 minutes)
 
@@ -19,9 +19,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] H6. Listen on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): tick Changed only, mark any bad one Wrong, press Copy my list, paste it to Claude. Listen closely to "That plan is impossible!" and "Did you write a telegram?" (does the voice go up?). Then hear the five new mark lines at the end of the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
 - [x] H7. (Done Dec 27, all three match the art list, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The three pictures: Starfall Array, Rift Hydra, Shade Lord.
 - [x] H8. (Done Dec 27, synced) **Batch B, World** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): run S-483, S-484 and S-485, then sync. Run S-486, then sync. You can do this before or after listening.
-- [ ] H8a. Run **S-490**, the Net Boat ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt), place a boat on the pool, then sync. If you already pasted S-NET, skip this: it is the same change.
-- [ ] H9. Tell Claude for the test. **Batch C** (fixes) comes after it. Leave S-487 alone for now.
-- [ ] H10. Play Hydra Pools on Normal, Hard and Expert, and read 10 words and a few sentences on the mic. Hard is the one Claude is least sure of.
+- [x] H8a. (Done Dec 27, passes, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Run **S-490**, the Net Boat ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt), place a boat on the pool, then sync. If you already pasted S-NET, skip this: it is the same change.
+- [x] H9. (Done Dec 27: everything passes, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's test.
+- [ ] H9a. Run **S-491** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt), then sync. Leave S-487 alone for now.
+- [ ] H10. Play Hydra Pools on Normal, Hard and Expert, and read 10 words and a few sentences on the mic. Hard is the one to judge: build something that slows them early (Frost Totem, Stone Golem or a Net Boat). Tell Claude only what felt wrong, and your Anchor on Hard and Expert.
 
 ## Done: World 8 Level 2, Null Field (closed Dec 27)
 

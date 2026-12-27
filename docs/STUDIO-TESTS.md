@@ -4,6 +4,89 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 221: Hydra Pools stage 6, with the Net Boat, and the S-489 clips (Studio a655d2b, December 27); Build C is S-491
+
+S-483 to S-486, S-489 and S-490 are synced, and all six pass. Health does not change. No rank 1 or 2 problem is open. Three small problems are fixed by one prompt, **S-491** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Limits: no audio by ear, no real mic, no Chromebook, no student.
+
+**Ranked**
+1. **(Rank 3, sure, fixed by S-491) A fallen hydra's three small beasts look like one.** They stood 18 steps apart across the road, and each is drawn about 52 tall, so they covered each other the whole way. Only three health bars showed. The lesson of the hydra is that there are three. With S-491 they walk one behind the other, and all three can be counted on a flat and a steep road.
+2. **(Rank 3, sure, fixed by S-491) The Hydra card leaves out the thing that wins.** This is the answer to the open doubt about Hard, below. The card now ends: "Then slow the three down and blast them."
+3. **(Rank 3, sure, fixed by S-491) White background shows between the hydra's necks and behind its front leg.** Three closed-in gaps the background cutter could not reach.
+4. **(Rank 4, sure, no change) Plan A wins 7 of the 8 set battles on Expert, not 8,** so one line of the ground-hold check reads FAIL. It wins 36 of 40 fresh battles, the same as when the health was set, and gives the same 7 of 8 without the boat. The line is a small sample, and all 30 trap walls lose.
+5. **(Rank 4, sure, for a quiet session) The Radar Tower's dish has white in its gaps too.** Old picture, every level since it opened. Look only.
+
+**The open doubt: can a careful student win Hard?** Yes, with two cheap towers the cards never named. A student who builds only what the Intel cards name has no slow tower, and loses Hard in Wave 3. The same kind of plan (towers set along the road with no clever spots, 80% reader) with a Frost Totem and a Stone Golem and fewer kinds of tower wins.
+
+| Plan, 40 battles | Easy | Normal | Hard |
+|---|---|---|---|
+| Intel cards only | 40 | 28 | 0 |
+| Intel cards and two Net Boats | 40 | 40 | 0 (falls in Wave 6, not Wave 3) |
+| Eight towers with a Frost Totem and a Stone Golem | not run | 16 of 16 | 33 |
+
+**Hard stays 0.56** and S-487 stays on hold for Mr. Scott's play. With S-491 the cards plan is a little better on Normal (8 of 8, was 7) and lasts to Wave 6 on Hard (8 battles); it still loses Hard, where a student has to plan.
+
+**The Net Boat** helps a weaker plan most: Normal goes from 28 to 40 of 40. A strong plan does not need it (Expert plan A 36 without, 32 with two). The robot never picks it, so the Lab lists it as unused.
+
+**The clips (S-489)**
+
+| Check | Result |
+|---|---|
+| `clip_scan.py` against 337aab9 | four new clips, no older one changed; words2 has 1589 |
+| check:audio | none of the four on a FAIL line; no other line changed |
+| The game's own speech checker | imflotch and transclug heard right |
+| syl:bal, syl:ance, imflotch against the samples in studio-code/S-489 | the same sounds (match 0.99, 0.998 below the hiss, 0.97) |
+| `s478_480.test.mts` with clips | 13 of 13, the clip check among them |
+| Hydra Pools words in the browser | cards 45 of 45, tap 16 of 16, mic 13 of 13, at 1366 x 768 and 1093 x 614 |
+
+transclug is 1.74 seconds long, which is long for one word; the checker heard no extra talking. Mr. Scott's ear decides.
+
+**The code**
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| S-483, S-484, S-485 and S-490 against studio-code | the same, byte for byte, but for the three picture names (as asked) and the engine, which S-486 restyled |
+| S-486, the whole change read | drawing only; no damage, range, timing, target or number moved |
+| `s483_485.test.mts`; `word_gate.mts` | 8 of 8; both limits pass (1,965 words) |
+| Older levels, saved plans on 337aab9 and this build | 37 levels, 1,196 battles, 0 different |
+
+**Played in the browser**
+
+| Check | 1366 x 768 | 1093 x 614 | 1366 x 650 | 1093 x 500 |
+|---|---|---|---|---|
+| Map, placement, waves (a) | 19 of 19 | 19 of 19 | 19 of 19 | 19 of 19 |
+| Starfall Array, Rift Hydra, Shade Lord (b) | 17 of 17 | 17 of 17 | not run | not run |
+| Scout report and Intel cards (c) | 6 of 6 | 6 of 6 | not run | not run |
+| Net Boat (`s490_boat_play.py`) | 6 of 6 | 6 of 6 | not run | not run |
+
+**The looks (S-486)**, 1366 x 768, `s486_looks.py`
+
+| Check | Result |
+|---|---|
+| Starfall bolts and ring, three versions, normal and calm | 14 of 14: no flash, no shake, one ring for half a second |
+| Shade Lord: faint, fades in smoothly under a Radar, walk, hits, fall | 10 of 10: the fall takes 0.63 seconds, no flash |
+| Rift Hydra walk and fall | no flash, 0.53 seconds |
+| How well the bolts stand out | 5.1 to 7.3 on the road, 2.9 to 5.2 on the rock, 5.9 to 9.2 on the pool (2.4 is the goal) |
+| Drawing time against 16 older creatures | no slower (0.3 ms a frame here, older 0.5) |
+
+**Balance on the built level**
+
+| Check | Result |
+|---|---|
+| Expert, 95% reader, 40 battles | A 36, C 25, E 19, careless B 0 |
+| Easy, Normal, Hard, 8 battles | A, the Hard plan, C and E 8 of 8 each; B wins Easy only (37 of 40) |
+| Ground-hold check | all 30 walls lose; plan A 7 of 8 (problem 4) |
+| Robot, floor alarm only | Easy 98.2% (4 seeds), Normal 62.2% (8), Hard 12.1% (8); 98.5, 65.9 and 13.8 at stage 1b |
+| Test Plan alarms | no tower is too strong and none is required; nine unused towers (Archer, Rift Crystal Launcher, Shock Trap, Drone Bay, Sonic Cannon, Missile Silo, Orbital Laser, Ion Beam, Net Boat) |
+
+**S-491 on a scratch copy:** type check and build pass; browser 42 of 42 at 1366 x 768, 36 of 36 (parts a and b) at 1093 x 614; the split 10 of 10; older levels 598 battles, 0 different; Expert A 36, C 23, E 17 of 40 (36, 25, 19 before), Hard the same.
+
+**Mr. Scott checks by hand:** the 148 new clips on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), then S-491, then his play ([his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md), H10).
+
+**New tools:** `tools/studio-tests/w8l3/s486_looks.py`, `s491_patch.py`; `tools/power-plan/step9w8l3/slows.mts`, `intel_built.mts`; raw numbers in `results/stage6/`.
+
+---
+
 ## Test 220: the Net Boat in Hydra Pools, prewritten as S-490 (scratch copy of Studio 174e909, December 27)
 
 Mr. Scott asked why the Net Boat shows in only one level. It stands only on deep water, and The Leviathan Deep was the only map with any. World 5 left it off its tower list and every later level copied that list. **It is the only tower dropped this way** in the 38 built levels (the Nanite Hive was replaced by the Gamma Ray on purpose).

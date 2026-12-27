@@ -20461,3 +20461,230 @@ Done when (Mr. Scott checks):
 4. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
 
 Claude tests after: `clip_scan.py --hear`; words2 gains exactly the 93 keys, nothing else moved; s478_480.test.mts with CLIPS=1; rebuild the listening page, the mic test page and the learning card page (stage 4).
+
+<!-- Moved December 27, 2026 (Test 221): S-483 to S-486, S-489 and S-490, the Hydra Pools World batch, four clips and the Net Boat, all tested. -->
+
+# Build C, first fix: the Net Boat
+
+## S-490: The Net Boat comes back in Hydra Pools
+
+Status: tested (Dec 27, Studio a655d2b, Test 221)
+Prewritten code: yes, [studio-code/S-490](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-490)
+Goes with: [Test 220](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). S-486 and S-489 must be built (they are). **Sync now.** This is the same change as the pasted "S-NET" prompt; run only one of the two.
+
+Why: The Net Boat was only in The Leviathan Deep, because no later map had deep water. Mr. Scott asked for it here. It is the one tower that can use the middle of this map.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-490: The Net Boat comes back in Hydra Pools. Do only this task. S-486 must already be built.
+
+If src/data/level1.ts already has the text "S-NET", this change is in. Stop and tell Mr. Scott.
+
+This is prewritten code: copy studio-code/S-490 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts and src/data/battleOrders.ts: use the .edits.txt file with the same name.
+Do not copy S-490.patch.
+Leave alone: every other file, every other level, and every health and wave number. Speech checking, voice fits, Spanish supports, tap mode and save data must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Net Boat comes back in Hydra Pools (W8-L3), on the pool, at most 2. Other levels get it only when they have deep water. (Mr. Scott, Dec 27, S-490)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-490: the Net Boat comes back in Hydra Pools; the pool is deep water (studio-code/S-490)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Hydra Pools the Net Boat is in the Loadout under Slow. It can be placed on the pool, and a third one is refused.
+3. A Net Boat on the rock says "Boats go on deep water". An Archer Tower on the water says "Deep water".
+4. **Sync now.** Then tell Claude for the stage 6 test.
+
+Claude tests after: Studio equals studio-code/S-490; `s483_485.test.mts` 8 of 8; `s490_boat_play.py` 6 of 6 at both sizes; the stage 6 test with the boat in.
+
+---
+
+# Batch A follow-up: four clips
+
+## S-489: The four Hydra Pools clips that are missing
+
+Status: tested (Dec 27, Studio a655d2b, Test 221)
+Prewritten code: no (audio only; three samples to hear are in [studio-code/S-489](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-489))
+Goes with: [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Run it any time, best before S-483. **Sync now.** Uses a few voice credits.
+
+Why: AI Studio left out four clips after all its tries. Until they are in, the computer's own voice says them. Three can be made from clips the game already has. The fourth, transclug, failed only because the voice said "tranz". Many people say trans- that way, so it is now allowed.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-489: add the four missing Hydra Pools clips to words2. Audio only: change no code. Do only this task.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337; read it, never write it), every other clip, the "es" Spanish audio, UI sounds and rule clips.
+
+Part 1. Make three clips. Record nothing for these and call no voice model. Run these exact commands from the project root:
+ffmpeg -y -i public/assets/audio/words2/sprite.mp3 -af "atrim=start=2141.3734:end=2141.7734,asetpts=PTS-STARTPTS,afade=t=out:st=0.33:d=0.07,apad=pad_dur=0.16" -ar 24000 -ac 1 /tmp/syl_bal.wav
+ffmpeg -y -i public/assets/audio/words2/sprite.mp3 -af "atrim=start=2141.7884:end=2142.2134,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.015,volume=2.5dB,apad=pad_dur=0.14" -ar 24000 -ac 1 /tmp/syl_ance.wav
+ffmpeg -y -i public/assets/audio/words/sprite.mp3 -i public/assets/audio/words2/sprite.mp3 -filter_complex "[0]atrim=start=3038.4974:end=3038.8974,asetpts=PTS-STARTPTS,afade=t=out:st=0.30:d=0.10,volume=-3dB[a];[1]atrim=start=675.4888:end=676.3211,asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1" -ar 24000 -ac 1 /tmp/imflotch.wav
+The results are 0.56, 0.57 and 1.23 seconds long. Do not trim them, clean them or change their loudness. Their keys are syl:bal, syl:ance and imflotch.
+
+Part 2. Record one made-up word. Voice Leda, American English, normal speed, no pause in the middle. Skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction). Give the voice ONLY the "Say this" text, never the key spelling.
+| Key name | Say this | Must sound like | Also fine | Must NOT sound like |
+| transclug | trans-CLUG | TRANS as in "transport", then CLUG: rhymes with "plug" /tɹænsˈklʌg/ | a z sound at the end of trans: /tɹænzˈklʌg/; the check writes it as two words, "trans clug" | clug alone, transplug |
+Up to 8 tries. If it still fails, leave it out, finish the rest and say so in your reply. The clip must be shorter than 2.2 seconds after cleaning. Throw away a take with any extra words. Clean it the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB.
+
+Part 3. Append all four to the end of public/assets/audio/words2/sprite.mp3 the same way S-482 appended its clips (24,000 Hz, mono, 64 kbps constant bit rate, the same quiet gap of about 0.3 seconds between clips). Add their entries to "en" in its manifest.json. Do not move any other clip.
+Then run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 1589 "en" clips (1585 before). None of the four keys may appear on a FAIL line.
+Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-489: four Hydra Pools clips, three made from older clips and one recorded (words2)" with the check:audio summary and the number of tries for transclug.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words2 has 1589 clips. If it left transclug out, tell Claude.
+2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), find imflotch, transclug, syl:bal and syl:ance and listen. Imflotch is two older clips joined, so listen for a gap.
+
+Claude tests after: `clip_scan.py` against 337aab9 (four new clips, none changed); `s478_480.test.mts` with CLIPS=1 passes 14 of 14.
+
+---
+
+# Batch B: World
+
+## S-483: Starfall Array, Rift Hydra and Shade Lord
+
+Status: tested (Dec 27, Studio a655d2b, Test 221)
+Prewritten code: yes, [studio-code/S-483](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-483)
+Goes with: W8-L3 stage 5 (Build B, World). First in the batch. S-480 must be built. No sync.
+
+Why: The new tower and the two new creatures, the same in the game and in the Balance Lab.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-483: Starfall Array, Rift Hydra and Shade Lord. Do only this task. S-480 must already be built.
+
+First look in src/assets/images for three pictures whose names start with sprite_starfall_array_, sprite_rift_hydra_ and sprite_shade_lord_. If one is missing, stop, change nothing and tell Mr. Scott which one.
+
+This is prewritten code: copy studio-code/S-483 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/data/loadoutGroups.ts, src/balance/planned/plannedLevels.ts, src/balance/sim.ts, src/game/sprites.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
+Do not copy S-483.patch.
+Then make one change of your own in src/game/sprites.ts: the three lines marked "S-483 stand-in" (starfall, rifthydra, shadelord) point at older pictures. Point each one at the newest picture with the name in its comment, and change each comment to "// S-483". Change no other line.
+Leave alone: every other file. Do not change any picture. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Starfall Array rains bolts on a wide patch of road from very far away, on the ground and in the air. No coat, shell or shield takes anything off it. It can not aim at a hidden creature. No limit on how many. Both of its specialties, Meteor Rain and Star Spear, are open from the start. (Mr. Scott and Claude, Dec 27, S-483)
+- The Rift Hydra is big and slow. When it falls, three Null Swarm come out side by side. (Mr. Scott and Claude, Dec 27, S-483)
+- The Shade Lord is hidden until a Radar Tower or a Sentinel Lens shows it, and it has a shield. The Phase Sniper can hit it with no help. On Easy it is plainly visible. (Mr. Scott and Claude, Dec 27, S-483)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-483: Starfall Array, Rift Hydra and Shade Lord (studio-code/S-483), with their three pictures."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and AI Studio names the three pictures it used.
+2. Play any older level for one wave: it works as before.
+3. Do not sync yet. Run S-484.
+
+Claude tests after: Studio equals studio-code/S-483 except the three picture lines; s483_485.test.mts with ART=1 after S-485; saved plans of the older levels 0 moved.
+
+---
+
+## S-484: Hydra Pools map, waves and health
+
+Status: tested (Dec 27, Studio a655d2b, Test 221)
+Prewritten code: yes, [studio-code/S-484](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-484)
+Goes with: W8-L3 stage 5 (Build B, World). Run after S-483. No sync.
+
+Why: The traced map, its tower ground, seven waves, and the health the smart plans set.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-484: Hydra Pools map, waves and health. Do only this task. S-483 must already be built.
+
+This is prewritten code: copy studio-code/S-484 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts, src/data/buildGround.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-484.patch.
+Leave alone: every other file. The Hydra Pools painting is already in src/assets/images; do not change it. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Hydra Pools has one rift and one road that runs most of the way round a long pool and then hooks round to the camp. No tower stands in the pool. (Mr. Scott and Claude, Dec 27, S-484)
+- Hydra Pools health: Easy 0.28 with its own smaller waves, Normal 0.42, Hard 0.56, Expert 0.56 with 10% more creatures; 820 start crystals. The Chrono Tower does two fifths of its harm here, and the Gamma Ray's glow does half. (Claude, Dec 27, smart plans on the traced map, S-484)
+- On Hydra Pools the Rift label sits on the rock beside the rift. (Claude, Dec 27, S-484)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-484: Hydra Pools map, waves and health (studio-code/S-484)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Hydra Pools: your own map, one purple rift, the long pool, and one pale road round it.
+3. Try to place a tower in the water: the game says "No tower can stand in the pool".
+4. Place a Starfall Array on the rock north of the pool: it can be built there, and its ring reaches the road on the far side.
+5. Do not sync yet. Run S-485.
+
+Claude tests after: Studio equals studio-code/S-484; `built_vs_draft.mts`; `w8l3_world_play.py` parts a and b; both labels at 1366 x 650 and 1093 x 500.
+
+---
+
+## S-485: Hydra Pools scout reports
+
+Status: tested (Dec 27, Studio a655d2b, Test 221)
+Prewritten code: yes, [studio-code/S-485](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-485)
+Goes with: W8-L3 stage 5 (Build B, World). Run after S-484. **Sync now.**
+
+Why: Scout reports for Hydra Pools. Each holds a spoken line, and the question asks what it means or how the speaker feels.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-485: Hydra Pools scout reports. Do only this task. S-484 must already be built.
+
+This is prewritten code: copy studio-code/S-485 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/scoutReports.ts: use the .edits.txt file with the same name.
+Do not copy S-485.patch or s483_485.test.mts.
+Leave alone: every other file. Every older level's scout reports must stay as they are. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-485: Hydra Pools scout reports (studio-code/S-485)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Hydra Pools to Wave 2: a scout report opens and asks about a radar that beeps when no beast is in sight.
+3. **Sync now.** Then run S-486.
+
+Claude tests after: Studio equals studio-code/S-485; s483_485.test.mts 8 of 8; `w8l3_world_play.py` a, b and c at both sizes.
+
+---
+
+## S-486: Hydra Pools looks
+
+Status: tested (Dec 27, Studio a655d2b, Test 221)
+Prewritten code: no (look only)
+Goes with: W8-L3 stage 5 (Build B, World). Run after S-485 is synced. **Sync now.**
+
+Why: Claude's code draws plain streaks and gives the two creatures the walks of older ones. The look is AI Studio's job.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-486: Hydra Pools looks. Do only this task. S-485 must already be built and synced.
+
+All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-483 look".
+1. The Starfall Array's bolts. Thin pale gold streaks that fall straight down from the sky and land together, with one soft gold ring where they land that opens to the exact edge of the blast and fades once over half a second. Keep the dark brown edge on every streak: without it students can not see pale gold on the pale road. Meteor Rain (specialty A): five thinner streaks spread over the wider blast. Star Spear (specialty B): one long, thicker streak and a small tight ring. When the tower fires, its five prongs may glow softly once. No flash, no white screen, no shaking screen.
+2. The Rift Hydra. A heavy, slow walk with weight in each step. Its three necks may sway a little. Keep it at its present size, and easy to see on the grey brown rock, the pale road and beside the dark water.
+3. The hydra splits. When it falls, the pale seams part, the body sinks and fades over about 0.5 seconds, and the three Null Swarm are plain to see at once, side by side. Keep the word SPLIT! No bright burst.
+4. The Shade Lord. A tall, steady, upright walk with its round shield held in front and its cape trailing. Outside a Radar or Lens ring it stays faint, as now; it fades in smoothly when a ring shows it. When its shield cuts a hit, use the Obsidian Knight's shield shimmer, no brighter. When it falls, the cape folds and it fades to dark smoke over about 0.6 seconds.
+No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Follow the calm motion setting (this.isCalmMotion()): still streaks, one thin still ring, no sway and no shimmer. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, and reuse offscreen pictures for tints and edges.
+Do not change any damage, range, timing, target, health, number, creature, wave, sound or word. Do not change where the three Null Swarm come out. Do not change how faint a hidden Shade Lord is. Do not move the Rift Anchor badge or the Rift label. Do not change the three pictures. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-486: Hydra Pools looks."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Build a Starfall Array on Hydra Pools: the bolts are easy to see on the pale road, and nothing flashes.
+3. Beat a hydra: you can count three small beasts at once.
+4. A Shade Lord is faint until a Radar shows it.
+5. You like how it looks. If one thing is off, tell AI Studio directly.
+6. **Sync now.** Then tell Claude for the test.
+
+Claude tests after: no number, target or timing changed (diff); flash measure on the bolts, the split and both falls; calm motion; the streaks' contrast on the road (2.4 or more, as in Test 215); drawing cost with a full Wave 7; both labels where S-484 put them.
+
+---

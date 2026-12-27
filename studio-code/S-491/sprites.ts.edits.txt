@@ -1,0 +1,24 @@
+EDITS FOR src/game/sprites.ts  (1 edit)
+Written and tested by Claude on Studio commit a655d2b plus the prompts before S-491. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 320; inside: const SPRITE_HOLES: Partial<Record<SpriteKey, [number, number][]>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  phasesniper: [[0.469, 0.44]],
+  vaultkeeper: [[0.29, 0.46], [0.896, 0.619], [0.887, 0.766]],
+  vaultdrake: [[0.678, 0.699]],
+};
+
+function cutoutWhiteBackground(img: HTMLImageElement, maxDim = 320, holes: [number, number][] = []): SpriteAsset {
+----- REPLACE it with this exact text -----
+  phasesniper: [[0.469, 0.44]],
+  vaultkeeper: [[0.29, 0.46], [0.896, 0.619], [0.887, 0.766]],
+  vaultdrake: [[0.678, 0.699]],
+  // S-491: between the Rift Hydra's necks, and behind its front leg.
+  rifthydra: [[0.678, 0.222], [0.513, 0.316], [0.451, 0.775]],
+};
+
+function cutoutWhiteBackground(img: HTMLImageElement, maxDim = 320, holes: [number, number][] = []): SpriteAsset {
+----- END EDIT -----

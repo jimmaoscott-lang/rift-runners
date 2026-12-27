@@ -1,0 +1,28 @@
+EDITS FOR src/data/intel.ts  (1 edit)
+Written and tested by Claude on Studio commit a655d2b plus the prompts before S-491. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 381; inside: export const CREATURE_INTEL: Record<CreatureType, CreatureIntelEntry> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  rifthydra: {
+    id: 'rifthydra',
+    does: 'A big, slow beast of the rift. When it drops, it splits into three tiny beasts, and those three are a null swarm.',
+    beats: 'Zap can not hurt a null swarm. So a hydra is two jobs: drop the big beast, then stop the three.',
+    esDoes: 'Una bestia grande y lenta de la grieta. Cuando cae, se divide en tres bestias diminutas, y esas tres son un enjambre nulo.',
+    esBeats: 'La descarga eléctrica no le hace daño a un enjambre nulo. Así que una hidra son dos trabajos: tumbar a la bestia grande y luego parar a las tres.',
+  },
+  shadelord: {
+    id: 'shadelord',
+----- REPLACE it with this exact text -----
+  rifthydra: {
+    id: 'rifthydra',
+    does: 'A big, slow beast of the rift. When it drops, it splits into three tiny beasts, and those three are a null swarm.',
+    beats: 'Zap can not hurt a null swarm. So a hydra is two jobs. Drop the big beast. Then slow the three down and blast them.',
+    esDoes: 'Una bestia grande y lenta de la grieta. Cuando cae, se divide en tres bestias diminutas, y esas tres son un enjambre nulo.',
+    esBeats: 'La descarga eléctrica no le hace daño a un enjambre nulo. Así que una hidra son dos trabajos. Tumba a la bestia grande. Luego haz ir más lento a las tres y usa una explosión.',
+  },
+  shadelord: {
+    id: 'shadelord',
+----- END EDIT -----

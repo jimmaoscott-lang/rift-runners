@@ -87,6 +87,12 @@ The waves stay as drafted (mix h5). Four lighter versions of Waves 2 and 3 were 
 
 The pool is deep water and takes the Net Boat, at most 2 (S-490, [Test 220](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Where this brief says no tower can stand in the pool, read: no tower except a Net Boat. The brief left the boat out by mistake. Health does not change.
 
+## 1e. Stage 6: what changed (Dec 27, Claude, Opus)
+
+The built level passes ([Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Health and waves do not change. S-491 fixes three things: the hydra's three small ones come out one behind the other (side by side, they covered each other), the Hydra card says to slow them, and its picture loses the white gaps.
+
+**The Hard doubt is answered.** The Intel cards plan loses because no card names a slow tower. An ordinary plan with a Frost Totem and a Stone Golem wins Hard 33 of 40 with the 80% reader. For World 8 Level 4: when a level needs slowing, one creature card must say so.
+
 ## 1c. Stage 2: the code and the prompts (Dec 27, Claude, Opus)
 
 Built and tested on a scratch copy of Studio 7ba812d. Prompts S-478 to S-487 are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); every check is in [Test 217](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (eighth session): Hydra Pools stage 6 passes (W8-L3); one fix prompt, S-491
+
+Studio a655d2b, read only. [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **Pass:** S-483 to S-486, S-489 (four clips) and S-490 (the Net Boat). Health and waves unchanged. No rank 1 or 2 problem.
+- **Written and tested: S-491** (prewritten, 5 blocks in 5 files). A fallen hydra's three small beasts covered each other and read as one; they now walk one behind the other. The Hydra card says to slow them. White gaps in the hydra's picture are cut out.
+- **The Hard doubt is answered.** The Intel cards plan has no slow tower. With a Frost Totem and a Stone Golem an ordinary plan wins 33 of 40. Hard stays 0.56; S-487 stays on hold for his play.
+- **The Net Boat** helps weaker plans (Normal 28 to 40 of 40) and strong plans do not need it.
+- **Decided (Claude):** when a level needs slowing, one creature card must say so.
+- Not tested: audio by ear, a real mic, a Chromebook, a student.
+
+**Start here next (Sonnet):** after S-491 is synced and he has played: check S-491, take his listening list and play report, save the golden plans, close the level. Then Opus for the W8-L4 brief.
+
+---
+
 ## Dec 27, 2026 (seventh session): the Net Boat comes back in Hydra Pools (S-490)
 
 Studio 174e909, read only. [Test 220](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).

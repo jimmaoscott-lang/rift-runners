@@ -172,7 +172,7 @@ World 8 rule (DESIGN.md section 38): each report leaves one thing unsaid, and it
 ## Intel and tower cards (no audio, as in World 7; the teacher read-aloud setting still works)
 
 <!-- check: w8-l3 -->
-> Hydra: A big, slow beast of the rift. When it drops, it splits into three tiny beasts, and those three are a null swarm. Zap can not hurt a null swarm. So a hydra is two jobs: drop the big beast, then stop the three.
+> Hydra: A big, slow beast of the rift. When it drops, it splits into three tiny beasts, and those three are a null swarm. Zap can not hurt a null swarm. So a hydra is two jobs. Drop the big beast. Then slow the three down and blast them.
 > Shade lord: A hidden beast that is fairly quick. You can not see it or aim at it until the radar or the lens shows it. The sniper can hit it with no help. The shell makes plain shots and darts weak. Blasts, zap, beams and photons go right past the shell.
 > Star tower: It rains photon bolts from the sky on a wide patch of road. It has a very long reach, so it can hit the far side of the map. Plates and shells do not make it weak. It can not hit what it can not see.
 > Rain: A wider rain of bolts.
