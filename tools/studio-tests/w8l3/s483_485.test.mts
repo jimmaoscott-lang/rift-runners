@@ -33,13 +33,13 @@ ok('Rift Hydra and Shade Lord: planned numbers, cards with Spanish, pictures, pl
 });
 ok('map, ground, waves, health, crystals, towers as the Lab files', () => {
   assert.equal(SP.MAP_URLS[ID], lv.backdropImage); assert.ok(lv.backdropImage.includes('hydra_pools') && fs.existsSync(path.join(here, lv.backdropImage)));
-  for (const k of ['backdropImage', 'pathUv', 'extraPathsUv', 'riftUv', 'extraRiftsUv', 'campUv', 'wardenUv', 'riverUv', 'noBuildZones', 'noBuildPolys', 'bridgePolys', 'waterPolys']) assert.deepEqual(J(lv[k] ?? []), map[k] ?? [], k);
+  for (const k of ['backdropImage', 'pathUv', 'extraPathsUv', 'riftUv', 'extraRiftsUv', 'campUv', 'wardenUv', 'riverUv', 'noBuildZones', 'noBuildPolys', 'bridgePolys']) assert.deepEqual(J(lv[k] ?? []), map[k] ?? [], k);
   const rows = rd('tools/placement/w8l3/buildGround_w8l3.ts'); assert.deepEqual(J(BG.BUILD_GROUND[ID]), J(new Function('return {' + rows.slice(rows.indexOf("'w8-l3':")) + '}')()[ID]));
   const clean = (x: any) => J(x).map((v: any) => ({ hp: v.hp, groups: v.groups }));
   assert.deepEqual(clean(lists[0]), clean(wv.waves)); assert.deepEqual(clean(lists[1]), clean(wv.wavesEasy)); assert.deepEqual(Object.keys(lv.wavesByDifficulty), ['easy']);
   assert.deepEqual(lv.balance, { easy: 0.28, normal: 0.42, hard: 0.56, expert: 0.56 }); assert.deepEqual(lv.balance, wv.balance); assert.deepEqual(lv.trapPower, wv.trapPower); assert.deepEqual(lv.countScale, wv.countScale); assert.equal(lv.startCrystals, 820);
-  assert.deepEqual(lv.lockedSpecs, {}); assert.deepEqual(lv.defenders, [...L.LEVELS['w8-l2'].defenders, 'starfall']); assert.equal(lv.waves.length, 7); assert.equal(lv.minWaves ?? 7, 7);
-  for (const k of ['boss', 'seal', 'finalBoost', 'waterPolys', 'sharesFirstRift']) assert.ok(!lv[k] || !lv[k].length, k); assert.equal(Boolean(lv.separateRoads), false);
+  assert.deepEqual(lv.lockedSpecs, {}); assert.deepEqual(lv.defenders, [...L.LEVELS['w8-l2'].defenders, 'net', 'starfall']); assert.equal(lv.waves.length, 7); assert.equal(lv.minWaves ?? 7, 7);
+  for (const k of ['boss', 'seal', 'finalBoost', 'sharesFirstRift']) assert.ok(!lv[k] || !lv[k].length, k); assert.equal(lv.waterPolys.length, 1); assert.equal(lv.waterPolys[0].points.length, 32); /* S-490 */ assert.equal(Boolean(lv.separateRoads), false);
 });
 const order = (groups: any[]) => [...new Set([...groups].sort((a, b) => (a.delay || 0) - (b.delay || 0)).map((g) => g.type))];
 ok('scout reports: Waves 2 to 7, pictures match the waves on both lists, 2, 4 and 6 are the ones that open, the creature named is in the wave on Easy too', () => {

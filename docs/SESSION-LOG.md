@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (seventh session): the Net Boat comes back in Hydra Pools (S-490)
+
+Studio 174e909, read only. [Test 220](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **Asked by Mr. Scott:** what happened to the Net Boat, and were other towers dropped? Only the boat was. World 5 left it off and later levels copied that list.
+- **Written and tested: S-490** (prewritten, 3 blocks in 2 files). The pool is deep water, the boat joins this level only, and two lines of text change. Health unchanged.
+- **S-NET** is the same change as one pasted prompt, given to him in chat before this was pushed. If the Studio has "S-NET" in `level1.ts`, S-490 is done; only the tag in two comments differs.
+- Synced and not yet tested: the World batch (S-483 to S-486) and S-489.
+
+**Start here next (Opus):** W8-L3 stage 6 with the boat in, and the S-489 clip checks.
+
+---
+
 ## Dec 27, 2026 (sixth session): S-488 and the Hydra Pools Words batch pass; three sound pages rebuilt (W8-L3 stage 4)
 
 Studio 337aab9, read only. [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).

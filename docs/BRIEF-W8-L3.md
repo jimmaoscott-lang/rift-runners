@@ -83,6 +83,10 @@ The waves stay as drafted (mix h5). Four lighter versions of Waves 2 and 3 were 
 - **Final waves and health:** `tools/power-plan/step9w8l3/waves_traced.json`. Raw output: `results/traced/`.
 - **Not done:** Rule 3 for the 25 other towers has two seeds each. The Easy robot has four seeds. The search for the Hard plan was still gaining a little when it stopped, so a longer search could read 0.58. The stage 1 side questions (Gamma Ray and Chrono at full power, zap towers alone, the camo and split checks) were not repeated on the painting. The Test Plans alarms list waits for the built level (stage 6). Nothing was played in a browser: the picture is not wired into a level. The tower ground was checked by eye; stage 2 runs `spot_check.py` and `engine_grid.py`, and looks at why the Python rule counts 1,405 spots and the Lab 1,348.
 
+## 1d. The Net Boat on the pool (Mr. Scott, Dec 27)
+
+The pool is deep water and takes the Net Boat, at most 2 (S-490, [Test 220](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Where this brief says no tower can stand in the pool, read: no tower except a Net Boat. The brief left the boat out by mistake. Health does not change.
+
 ## 1c. Stage 2: the code and the prompts (Dec 27, Claude, Opus)
 
 Built and tested on a scratch copy of Studio 7ba812d. Prompts S-478 to S-487 are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); every check is in [Test 217](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

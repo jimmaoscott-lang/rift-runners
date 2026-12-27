@@ -25,7 +25,7 @@ async def part_a(b):
       const at = (k, s, t) => { const p = e.paths[k].pointAt(s); return f(p.x / 1600, p.y / 900, t); };
       return { r0: at(0, .1, 'archer'), r1: at(0, .5, 'archer'), rift: [.07, .08, .09, .1].map(v => f(.55, v, 'archer')).find(r => r.reason !== 'Outside map') || {}, pool: [f(.45, .5, 'archer'), f(.3, .5, 'archer'), f(.62, .5, 'archer')], north: f(.52, .3, 'starfall'), trap: [at(0, .5, 'spike'), at(0, .5, 'shocktrap')], plan: plan.map(t => ({ type: t.type, ...f(t.position.u, t.position.v, t.type) })) }; }""", PLAN)
     ck("no tower on the road", not pl['r0']['valid'] and not pl['r1']['valid'], [pl['r0'], pl['r1']])
-    ck("no tower over the rift or in the pool, each with its message; a Starfall Array fits on the north shore", 'over the rift' in pl['rift'].get('reason', '') and all('in the pool' in x['reason'] for x in pl['pool']) and pl['north']['valid'], [pl['rift'], pl['pool'], pl['north']])
+    ck("no tower over the rift or in the pool, each with its message; a Starfall Array fits on the north shore", 'over the rift' in pl['rift'].get('reason', '') and all(x['reason'] == 'Deep water' for x in pl['pool']) and pl['north']['valid'], [pl['rift'], pl['pool'], pl['north']])
     ck("road traps are fine on the road", all(t['valid'] for t in pl['trap']), pl['trap']); bad = [t for t in pl['plan'] if not t['valid']]; ck("every spot of the smart plan is legal in the game", not bad, bad)
     for w in range(7):
       live = await pg.evaluate(LIVE, [w, True]); ck(f"Wave {w + 1} on Normal is the Lab's list, on the one road", live['t'] == counts(WAVES['waves'])[w] and len(live['p']) == 1, live)

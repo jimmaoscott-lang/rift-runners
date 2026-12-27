@@ -1,0 +1,24 @@
+EDITS FOR src/data/battleOrders.ts  (1 edit)
+Written and tested by Claude on Studio commit 174e909 plus the prompts before S-490. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1032; inside: export const W8_L3_BATTLE_ORDERS: BattleOrder[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { id: 'w8c04', text: "Do not conclude that the job is over when a hydra drops.", key: 'conclude', others: ['complain', 'transmit'] },
+  { id: 'w8c05', text: "Inspect the road round the pool before you build.", key: 'inspect', others: ['submerge', 'explode'] },
+  { id: 'w8c06', text: "A shade lord is invisible until a radar finds it.", key: 'invisible', others: ['impossible', 'incomplete'] },
+  { id: 'w8c07', text: "\"It is impossible to build in the pool,\" the scout said.", key: 'impossible', others: ['invisible', 'automatic'] },
+  { id: 'w8c08', text: "The impact of a star bolt can reach a wide patch of road.", key: 'impact', others: ['imbalance', 'autograph'] },
+  { id: 'w8c09', text: "\"Can you confirm that the hydra split?\" the captain asked.", key: 'confirm', others: ['command', 'compose'] },
+  { id: 'w8c10', text: "\"I confess, I did not see the shade lord,\" the scout said.", key: 'confess', others: ['inspect', 'subtract'] },
+----- REPLACE it with this exact text -----
+  { id: 'w8c04', text: "Do not conclude that the job is over when a hydra drops.", key: 'conclude', others: ['complain', 'transmit'] },
+  { id: 'w8c05', text: "Inspect the road round the pool before you build.", key: 'inspect', others: ['submerge', 'explode'] },
+  { id: 'w8c06', text: "A shade lord is invisible until a radar finds it.", key: 'invisible', others: ['impossible', 'incomplete'] },
+  { id: 'w8c07', text: "\"It is impossible to build a road in the pool,\" the scout said.", key: 'impossible', others: ['invisible', 'automatic'] },
+  { id: 'w8c08', text: "The impact of a star bolt can reach a wide patch of road.", key: 'impact', others: ['imbalance', 'autograph'] },
+  { id: 'w8c09', text: "\"Can you confirm that the hydra split?\" the captain asked.", key: 'confirm', others: ['command', 'compose'] },
+  { id: 'w8c10', text: "\"I confess, I did not see the shade lord,\" the scout said.", key: 'confess', others: ['inspect', 'subtract'] },
+----- END EDIT -----

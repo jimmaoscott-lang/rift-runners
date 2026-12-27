@@ -262,6 +262,7 @@ Settled. Do not change them unless Mr. Scott says so.
 - S-488 is built and tested (Dec 27): do not run it again. A word that starts with an l or r blend (blast, clock, grin) is not refused for a short first sound when the rest of the word is clear. It passes and the Forge asks one Sound check. (Claude, from Mr. Scott's mic tries, Dec 27, S-488)
 - Hydra Pools (Mr. Scott, Dec 27): the phrase cards become sentence cards, whole sentences of 4 or 5 words with their marks. After a right read on the mic the card plays the recorded sentence once. The reading cards call the Starfall Array "the star tower". The Rift Hydra is a three-necked serpent and the Shade Lord a tall armored figure with a crest, a cape and a round shield; no skulls, no bones.
 - The Photon Spire's light has a dark brown edge so students can see it on a pale road. Keep the edge if the light is restyled (Claude, Dec 27, S-476).
+- The Net Boat comes back in Hydra Pools (W8-L3), on the pool, at most 2. Other levels get it only when they have deep water. (Mr. Scott, Dec 27, S-490)
 - The two-letter blend sounds (bl, cl, st and the rest) are accepted as they are (Mr. Scott, Dec 27). Do not re-record them.
 - A sound tile of a Greek word part plays its clear form (bio is BY-oh) and the whole word plays as it is said (Claude, Dec 26, S-465).
 - S-456 to S-464 are built and tested (Dec 26). Do not run them again.

@@ -221,12 +221,14 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27, [Test 217](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L3 stage 2, the code and three batches, S-478 to S-487
   - [x] (Done Dec 27, Studio 337aab9, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: the W8-L3 Words batch, S-478 to S-482 ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); sync after S-481 and after S-482)
   - [x] (Done Dec 27, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): all pass, four clips missing) Claude: W8-L3 stage 4: test the Words batch, rebuild the three sound pages
-  - [ ] Mr. Scott: S-489, the four missing clips, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [x] (Done Dec 27, Studio 174e909) Mr. Scott: S-489, the four missing clips, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [ ] Mr. Scott: listen to the 144 new clips ([listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), Changed only) and the five mark lines ([learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html)). Closely: "That plan is impossible!" and "Did you write a telegram?"
   - [ ] Claude, after S-489 is synced: `clip_scan.py` against 337aab9 and `s478_480.test.mts` with CLIPS=1 (14 of 14)
   - [x] (Done Dec 27, all three match, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: the three W8-L3 sprites (art list W8-L3-B to D), any time before the World batch
-  - [ ] Mr. Scott: the W8-L3 World batch, S-483 to S-486 (sync after S-485 and after S-486); S-487 stays on hold
-  - [ ] Claude (Opus): W8-L3 stage 6 test, then the rest of Build C
+  - [x] (Done Dec 27, synced; Claude's stage 6 test is next) Mr. Scott: the W8-L3 World batch, S-483 to S-486 (sync after S-485 and after S-486); S-487 stays on hold
+  - [ ] Mr. Scott: S-490, the Net Boat in Hydra Pools, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [Test 220](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
+  - [ ] Claude (Opus): W8-L3 stage 6 test, with the Net Boat, then the rest of Build C
+  - [ ] Claude, in W8-L4: do not copy the Net Boat or the pool's `waterPolys` from W8-L3 unless the map has deep water
   - [ ] Claude, in the W8-L4 brief: the draft pool splits "method" as meth | od; the word check now blocks that tile
   - [x] (Done Dec 26, [Test 210](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L2 stage 2, the code and the three batches. Includes the "ch says k" checker key, the Photon Spire chain rule, the Gamma Ray glow setting, a road trap at the crossing (does it count creatures on both passes), and how the game takes an Easy wave list of its own
   - [x] (Done Dec 26, Studio 9656c90; all three match the art list) Mr. Scott: the three W8-L2 sprites ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L2-B to D), any time before the World batch

@@ -4,6 +4,36 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 220: the Net Boat in Hydra Pools, prewritten as S-490 (scratch copy of Studio 174e909, December 27)
+
+Mr. Scott asked why the Net Boat shows in only one level. It stands only on deep water, and The Leviathan Deep was the only map with any. World 5 left it off its tower list and every later level copied that list. **It is the only tower dropped this way** in the 38 built levels (the Nanite Hive was replaced by the Gamma Ray on purpose).
+
+Limits: a scratch copy, headless Chrome, no Chromebook. This is not the stage 6 test. S-489 is synced with 1589 clips; its clip checks still have to be run.
+
+**Ranked**
+1. **(Rank 4, watch) The boat is a weak buy for a strong plan.** Searched plans with a boat win a little less than the same plans without it. It helps a careless plan on Easy. No change now; Mr. Scott's play decides.
+
+| Check | Result |
+|---|---|
+| Lint, build, edit files against the tested files | pass, identical |
+| Browser, 1366 x 768 and 1093 x 614 | 6 of 6 at both |
+| Road reached by nets | best single boat 34%, best pair 57% (in The Leviathan Deep about 13% of one road) |
+| Smart plans with no boat, before and after, Expert, 40 rolls | the same: A 36, C 25 |
+| `s483_485.test.mts` on Studio 174e909 before S-490 | 8 of 8 (the test now expects S-490) |
+| Battle order 7, new text | 0 flags |
+
+Plans searched for eight minutes each with a boat required (`smart/*_boat.json`), 40 fresh rolls:
+
+| Plan | With its boats | Boats taken out |
+|---|---|---|
+| A, Expert (95% reader) | 32 | 35 |
+| C, Expert (95% reader) | 31 | 34 |
+| Hard plan, Hard (80% reader) | 38 | 40 |
+
+First look, boats added to finished plans on a pool drawn by eye: careless plan B on Easy 37 with none, 40 with one or two. **Health stays 0.28 / 0.42 / 0.56 / 0.56.**
+
+---
+
 ## Test 219: S-488 and the Hydra Pools Words batch pass; four clips are missing; three sound pages rebuilt (Studio 337aab9, December 27)
 
 S-488, S-478 to S-482 and the three Hydra Pools pictures are synced. All of `src/` is the same, byte for byte, as the prewritten code. Limits: no audio by ear, no real mic, no Chromebook.

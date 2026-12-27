@@ -1,5 +1,7 @@
 # W8-L3 Hydra Pools: stage 2 tools (Dec 27, 2026)
 
+S-490 (the Net Boat on the pool): `s490_trace.py`, `s490_patch.py`, `s490_boat_play.py`. The World tests expect S-490 to be in.
+
 Every patch script changes a scratch copy, never the Studio. Chain them in number order: s478, s479, s480, s483, s484 (it runs `s484_badges.py`), s485, s487 (on hold). The word list is `../w8l3_list.py`.
 
 - `s###_patch.py STUDIO_COPY`: writes one prompt's code. `mkcopies.sh STUDIO OUT 478 479 480 483 484 485` makes the copies; `pack.sh PREV THIS ### [COMMIT]` makes `studio-code/S-###` and runs `apply_edits_check.py`.

@@ -4,17 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready (Dec 27): S-489**, four missing Hydra Pools clips. It is the first prompt below. It stands alone: run it before S-483 if you can, and sync right after it.
+**Ready (Dec 27): S-490**, the Net Boat in Hydra Pools. It is the first prompt below, and the only one to run now. Sync right after it.
 
-**Ready (Dec 27): World 8 Level 3, Hydra Pools** ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md)). The Words batch is built and tested ([Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). What is left, in this order:
-
-| Batch | Prompts, in order | Sync |
-|---|---|---|
-| **A follow-up** | S-489 | right after it |
-| **B. World** (the three pictures it needs are in) | S-483, S-484, S-485, S-486 | after S-485 and after S-486 |
-| **C. Fixes and balance** | S-487 is on hold. Claude adds the fixes after your listening list and the stage 6 test | with the batch |
-
-Batch B can start now; it does not need the four clips.
+World 8 Level 3, Hydra Pools ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md)): S-483 to S-486 and S-489 are built and synced (Studio 174e909). Do not run them again; they wait for Claude's stage 6 test. S-487 is on hold.
 
 S-447 to S-482 and S-488 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -36,11 +28,49 @@ CLAUDE TESTS AFTER:
 
 ---
 
+# Build C, first fix: the Net Boat
+
+## S-490: The Net Boat comes back in Hydra Pools
+
+Status: ready
+Prewritten code: yes, [studio-code/S-490](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-490)
+Goes with: [Test 220](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). S-486 and S-489 must be built (they are). **Sync now.** This is the same change as the pasted "S-NET" prompt; run only one of the two.
+
+Why: The Net Boat was only in The Leviathan Deep, because no later map had deep water. Mr. Scott asked for it here. It is the one tower that can use the middle of this map.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-490: The Net Boat comes back in Hydra Pools. Do only this task. S-486 must already be built.
+
+If src/data/level1.ts already has the text "S-NET", this change is in. Stop and tell Mr. Scott.
+
+This is prewritten code: copy studio-code/S-490 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts and src/data/battleOrders.ts: use the .edits.txt file with the same name.
+Do not copy S-490.patch.
+Leave alone: every other file, every other level, and every health and wave number. Speech checking, voice fits, Spanish supports, tap mode and save data must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Net Boat comes back in Hydra Pools (W8-L3), on the pool, at most 2. Other levels get it only when they have deep water. (Mr. Scott, Dec 27, S-490)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-490: the Net Boat comes back in Hydra Pools; the pool is deep water (studio-code/S-490)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Hydra Pools the Net Boat is in the Loadout under Slow. It can be placed on the pool, and a third one is refused.
+3. A Net Boat on the rock says "Boats go on deep water". An Archer Tower on the water says "Deep water".
+4. **Sync now.** Then tell Claude for the stage 6 test.
+
+Claude tests after: Studio equals studio-code/S-490; `s483_485.test.mts` 8 of 8; `s490_boat_play.py` 6 of 6 at both sizes; the stage 6 test with the boat in.
+
+---
+
 # Batch A follow-up: four clips
 
 ## S-489: The four Hydra Pools clips that are missing
 
-Status: ready
+Status: built (Dec 27, Studio 174e909); Claude tests it at stage 6
 Prewritten code: no (audio only; three samples to hear are in [studio-code/S-489](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-489))
 Goes with: [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Run it any time, best before S-483. **Sync now.** Uses a few voice credits.
 
@@ -84,7 +114,7 @@ Claude tests after: `clip_scan.py` against 337aab9 (four new clips, none changed
 
 ## S-483: Starfall Array, Rift Hydra and Shade Lord
 
-Status: ready (needs the three pictures W8-L3-B, C and D from the [art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md))
+Status: built (Dec 27, Studio 174e909); Claude tests it at stage 6
 Prewritten code: yes, [studio-code/S-483](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-483)
 Goes with: W8-L3 stage 5 (Build B, World). First in the batch. S-480 must be built. No sync.
 
@@ -122,7 +152,7 @@ Claude tests after: Studio equals studio-code/S-483 except the three picture lin
 
 ## S-484: Hydra Pools map, waves and health
 
-Status: ready
+Status: built (Dec 27, Studio 174e909); Claude tests it at stage 6
 Prewritten code: yes, [studio-code/S-484](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-484)
 Goes with: W8-L3 stage 5 (Build B, World). Run after S-483. No sync.
 
@@ -159,7 +189,7 @@ Claude tests after: Studio equals studio-code/S-484; `built_vs_draft.mts`; `w8l3
 
 ## S-485: Hydra Pools scout reports
 
-Status: ready
+Status: built (Dec 27, Studio 174e909); Claude tests it at stage 6
 Prewritten code: yes, [studio-code/S-485](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-485)
 Goes with: W8-L3 stage 5 (Build B, World). Run after S-484. **Sync now.**
 
@@ -189,7 +219,7 @@ Claude tests after: Studio equals studio-code/S-485; s483_485.test.mts 8 of 8; `
 
 ## S-486: Hydra Pools looks
 
-Status: ready
+Status: built (Dec 27, Studio 174e909); Claude tests it at stage 6
 Prewritten code: no (look only)
 Goes with: W8-L3 stage 5 (Build B, World). Run after S-485 is synced. **Sync now.**
 

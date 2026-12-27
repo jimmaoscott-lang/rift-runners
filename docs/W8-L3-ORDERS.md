@@ -15,7 +15,7 @@ About a third of the orders are dialogue (15 of 48: a quoted line and a tag), 4 
 4. Do not conclude that the job is over when a hydra drops.
 5. Inspect the road round the pool before you build.
 6. A shade lord is invisible until a radar finds it.
-7. "It is impossible to build in the pool," the scout said.
+7. "It is impossible to build a road in the pool," the scout said.
 8. The impact of a star bolt can reach a wide patch of road.
 9. "Can you confirm that the hydra split?" the captain asked.
 10. "I confess, I did not see the shade lord," the scout said.
