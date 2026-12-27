@@ -1,0 +1,67 @@
+diff -ru /tmp/claude-0/s/960515333344/scratchpad/new/src/components/PhraseCard.tsx /tmp/claude-0/s/960515333344/scratchpad/s492/src/components/PhraseCard.tsx
+--- a/src/components/PhraseCard.tsx	2026-12-27 15:54:04.000000000 +0000
++++ b/src/components/PhraseCard.tsx	2026-12-27 16:38:45.748105128 +0000
+@@ -106,6 +106,11 @@
+     // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, [phrase.id, canMic]);
+ 
++  // S-492: the recorded sentence is fetched while the student reads, so it starts at once after a right read.
++  useEffect(() => {
++    if (phrase.mark) void sound.preloadWords([phraseClip(phrase.text)]);
++  }, [phrase]);
++
+   // Leaving the card (or the battle) lets go of the mic and gives the game its sound back.
+   useEffect(
+     () => () => {
+@@ -126,6 +131,7 @@
+     (mode: 'speak' | 'tap') => {
+       if (doneRef.current) return;
+       doneRef.current = true;
++      sound.stopSpeaking(); // S-492: a slow clip of this card never plays over the next word
+       onDone({ mode, tries, usedHelp, revealed });
+     },
+     [onDone, revealed, tries, usedHelp]
+diff -ru /tmp/claude-0/s/960515333344/scratchpad/new/src/components/RuneForgePanel.tsx /tmp/claude-0/s/960515333344/scratchpad/s492/src/components/RuneForgePanel.tsx
+--- a/src/components/RuneForgePanel.tsx	2026-12-27 15:54:04.000000000 +0000
++++ b/src/components/RuneForgePanel.tsx	2026-12-27 16:38:45.749249754 +0000
+@@ -231,7 +231,19 @@
+   const [tapCheck, setTapCheck] = useState<TapCheck | null>(null);
+   // S-433: the mic is open, a Sound check is up, or this word has been missed and is not forged yet. A Battle Order or a
+   // scout report waits for this to end, so it never covers a word in the middle of a try.
+-  const wordBusy = listening || tapCheck !== null || tries > 0 || phraseBusy; // S-449
++  // S-492: a word that has been up for 0.7 seconds is being read, so a card waits for it too (at most 12 seconds). Right after a
++  // word is forged the next one is brand new, and that is when a waiting card opens.
++  const [reading, setReading] = useState(false);
++  useEffect(() => {
++    setReading(false);
++    const on = window.setTimeout(() => setReading(true), 700);
++    const off = window.setTimeout(() => setReading(false), 12000);
++    return () => {
++      window.clearTimeout(on);
++      window.clearTimeout(off);
++    };
++  }, [cur, phrase]);
++  const wordBusy = listening || tapCheck !== null || tries > 0 || phraseBusy || reading; // S-449, S-492
+   useEffect(() => {
+     onWordBusy?.(wordBusy);
+   }, [wordBusy, onWordBusy]);
+@@ -835,6 +847,7 @@
+     sound.duck(2);
+     setCheckTileIdx(null); // S-432: the lit tile is for the try before; a Sound check on this try must not keep it
+     setListening(true);
++    onWordBusy?.(true); // S-492: told at once, so a card that is due in this same moment waits and never covers an open mic
+     setMicReady(false);
+     setMicLevel(0);
+     setFeedbackTone('default');
+diff -ru /tmp/claude-0/s/960515333344/scratchpad/new/src/lib/speech.ts /tmp/claude-0/s/960515333344/scratchpad/s492/src/lib/speech.ts
+--- a/src/lib/speech.ts	2026-12-27 15:54:04.000000000 +0000
++++ b/src/lib/speech.ts	2026-12-27 16:38:45.747122248 +0000
+@@ -1628,6 +1628,8 @@
+     // tele- with an open or a long e names the same part. A word that starts with a vowel (auto) can lose its start to the mic.
+     if (i === 1 && info.part === 'tele' && ['æ', 'eɪ'].includes(top)) return itself(q);
+     if (i === 0 && clipped) return ['θ', 'b', 'v', 'h'].includes(top) ? itself(q) : blur(q); // f: photo-, t: tele-
++    // S-492: the first beat of autonomy is weak, so people say it lightly (uh-TON-uh-mee). Any relaxed vowel there is right.
++    if (i === 0 && t === 'autonomy' && ['ə', 'ʌ', 'ɑ', 'ɝ', 'ɚ'].includes(top)) return itself(q);
+     // The checker expects "mahs" at the end of biomass; people say "mass", which also pulls its m down.
+     if (t === 'biomass' && i > 2 && raw.some((x) => x.p === 'ɑ' && ['æ', 'ɛ'].includes(topSound(x)) && topScore(x) >= 90)) return itself(q);
+     if (i === 0 && q.p === 'dʒ' && ['d', 'ð', 'tʃ'].includes(top)) return itself(q); // the start of geo-

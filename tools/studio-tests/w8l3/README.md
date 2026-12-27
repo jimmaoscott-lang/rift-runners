@@ -2,7 +2,7 @@
 
 S-490 (the Net Boat on the pool): `s490_trace.py`, `s490_patch.py`, `s490_boat_play.py`. The World tests expect S-490 to be in.
 
-Stage 6 (Test 221): `s486_looks.py W H PORT PARTS` (s = Starfall bolts, h = hydra and split, l = Shade Lord, g = contrast, c = drawing cost, run alone). Two parts can go side by side. `s491_patch.py STUDIO_COPY` writes S-491. `s483_485.test.mts` compares the Hydra card with docs/W8-L3-ORDERS.md, so 1 of 8 fails on a Studio without S-491.
+Stage 6 (Test 221): `s486_looks.py W H PORT PARTS` (s = Starfall bolts, h = hydra and split, l = Shade Lord, g = contrast, c = drawing cost, run alone). Two parts can go side by side. `s491_patch.py STUDIO_COPY` writes S-491. `s492_patch.py STUDIO_COPY` writes S-492 (Test 222) and `s492_play.py MODE PORT` tests it. `s483_485.test.mts` compares the Hydra card with docs/W8-L3-ORDERS.md, so 1 of 8 fails on a Studio without S-491.
 
 Every patch script changes a scratch copy, never the Studio. Chain them in number order: s478, s479, s480, s483, s484 (it runs `s484_badges.py`), s485, s487 (on hold). The word list is `../w8l3_list.py`.
 

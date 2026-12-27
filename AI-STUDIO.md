@@ -256,7 +256,7 @@ Settled. Do not change them unless Mr. Scott says so.
 - Rift Edge Expert 0.38 is played and locked (Mr. Scott, Dec 26: won with the Anchor at 2 of 20, tough and about right).
 - The Loadout window shows its defenders in groups by what they do: Light, Blast, Zap, Shots, Slow, Acid, On the road, See hidden (Mr. Scott, Dec 26, S-461). The groups live in src/data/loadoutGroups.ts; Claude adds a new defender to a group.
 - Null Field (World 8 Level 2): S-465 to S-475 are built and tested (Dec 27). Do not run any of them again. S-476 and S-477 are built and tested too (Dec 27, Test 215). Nothing is waiting. Its Expert health, 0.56, is played and locked (Mr. Scott, Dec 27). All its words, orders, phrases, reports, waves and health come from studio-code; never write your own.
-- World 8 Level 3 is Hydra Pools (docs/BRIEF-W8-L3.md). S-478 to S-486, S-489 and S-490 are built and tested (Dec 27): do not run them again. Ready: S-491 (sync right after it). S-487 is on hold: do not run it unless Mr. Scott types "Run S-487". All its words, orders, sentences, reports, waves and health come from studio-code; never write your own.
+- World 8 Level 3 is Hydra Pools (docs/BRIEF-W8-L3.md). S-478 to S-486, S-489 and S-490 are built and tested (Dec 27): do not run them again. Ready: S-491, then S-492 (sync after S-492). S-487 is on hold: do not run it unless Mr. Scott types "Run S-487". All its words, orders, sentences, reports, waves and health come from studio-code; never write your own.
 - Sentence cards (Claude, Dec 27, S-479): the marks are taught and never scored; the mic checks the words only. The clip of a sentence is named by its words in small letters with no marks. Copy the code exactly.
 - A tile never reads "meth": methodology splits method | ology (Claude, Dec 27, S-478).
 - S-488 is built and tested (Dec 27): do not run it again. A word that starts with an l or r blend (blast, clock, grin) is not refused for a short first sound when the rest of the word is clear. It passes and the Forge asks one Sound check. (Claude, from Mr. Scott's mic tries, Dec 27, S-488)
@@ -264,6 +264,7 @@ Settled. Do not change them unless Mr. Scott says so.
 - The Photon Spire's light has a dark brown edge so students can see it on a pale road. Keep the edge if the light is restyled (Claude, Dec 27, S-476).
 - The Net Boat comes back in Hydra Pools (W8-L3), on the pool, at most 2. Other levels get it only when they have deep water. (Mr. Scott, Dec 27, S-490)
 - When a Rift Hydra falls, its three small beasts come out one behind the other along the road, so a student can count three. (Claude, Dec 27, S-491)
+- A battle order or a scout report waits until the word on screen is forged, at most 12 seconds, and never opens over an open mic. (Claude, Dec 27, S-492)
 - The two-letter blend sounds (bl, cl, st and the rest) are accepted as they are (Mr. Scott, Dec 27). Do not re-record them.
 - A sound tile of a Greek word part plays its clear form (bio is BY-oh) and the whole word plays as it is said (Claude, Dec 26, S-465).
 - S-456 to S-464 are built and tested (Dec 26). Do not run them again.

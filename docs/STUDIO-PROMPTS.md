@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready (Dec 27): S-491**, the hydra's three small beasts, its card and its picture. It is the first prompt below, and the only one to run now. Sync right after it.
+**Ready (Dec 27): S-491**, the hydra's three small beasts, its card and its picture, then **S-492**, three Forge fixes from Mr. Scott's play. They are the first two prompts below. Run them in order and sync after S-492.
 
 World 8 Level 3, Hydra Pools ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md)): S-483 to S-486, S-489 and S-490 are built and tested (Studio a655d2b, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Do not run them again. S-487 is on hold.
 
@@ -62,6 +62,40 @@ Done when (Mr. Scott checks):
 5. **Sync now.** Then play the level (H10 on [your list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md)).
 
 Claude tests after: Studio equals studio-code/S-491; `s483_485.test.mts` 8 of 8; `s486_looks.py` part h; `w8l3_world_play.py` parts a and b at both sizes.
+
+---
+
+## S-492: autonomy on the mic, late sentences, and cards that cover a word
+
+Status: ready
+Prewritten code: yes, [studio-code/S-492](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-492)
+Goes with: [Test 222](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Run after S-491. **Sync now.**
+
+Why: Mr. Scott's play found all three. The mic refused "autonomy" said the normal way. A sentence that loaded slowly played over a later word. A battle order covered a word, and the word was gone after it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-492: autonomy on the mic, late sentences, and cards that cover a word. Do only this task.
+
+This is prewritten code: copy studio-code/S-492 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/speech.ts, src/components/PhraseCard.tsx, src/components/RuneForgePanel.tsx: use the .edits.txt file with the same name.
+Do not copy S-492.patch.
+Leave alone: every other file and every other word's speech rule. Speech checking, voice fits, Spanish supports, tap mode, Sound checks, battle orders, scout reports and save data must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- A battle order or a scout report waits until the word on screen is forged, at most 12 seconds, and never opens over an open mic. (Claude, Dec 27, S-492, from Mr. Scott's play)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-492: autonomy on the mic, late sentences, and cards that cover a word (studio-code/S-492)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Read autonomy on the mic in your normal voice. It passes.
+3. Between waves, a battle order opens right after you forge a word, not while you are reading one.
+4. **Sync now.**
+
+Claude tests after: Studio equals studio-code/S-492; `s492_play.py` race, wait and late; `w8l3_words_play.py` at both sizes.
 
 ---
 

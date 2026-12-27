@@ -4,6 +4,28 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 222: four things from Mr. Scott's play of Hydra Pools (Studio a655d2b, December 27); prompt S-492
+
+He sent a picture and four notes. Three are bugs, all fixed by **S-492** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). One is a feature he approved. Limits: robot voices and a pretend mic; his own reading of autonomy was not recorded.
+
+**Ranked**
+1. **(Rank 2, cause fairly sure) The mic refuses "autonomy" said the normal way.** The checker expects a full "aw" at the start. That beat is weak, so people say uh-TON-uh-mee. On the live checker with robot voices, that reading was refused 3 of 3; with S-492 it passes 3 of 3, and 12 of 12 wrong readings (economy, automatic and two others) are still refused. If his reading still fails, the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) will show why.
+2. **(Rank 2, sure it happens; fairly sure it is what he saw) A battle order can take a word away.** When SAY IT is pressed at the moment an order opens, the mic stays on behind the card, scores the word and puts a new one in its place. Reproduced. An order could also cover a word a student was still reading. With S-492 an order waits until the word is forged, at most 12 seconds.
+3. **(Rank 3, sure) A recorded sentence can play over a later word.** If the clip takes more than 6 seconds to load, the card closes and the clip plays when it arrives. Reproduced: card gone at 6 seconds, sentence at 9. With S-492 the clip is fetched while the student reads, and it stops when the card closes.
+4. **(Not a bug) The game reads the sentence back after a right read.** Mr. Scott said yes to this in the brief (question 3). It lets students hear what the mark sounds like. He is asked again whether to keep it.
+
+| Check of S-492 on a scratch copy | Result |
+|---|---|
+| Lint, build; edit files with and without S-491 | pass, identical |
+| Older words on the mic, 32,046 scored readings | 0 different |
+| SAY IT pressed 0, 40, 900 and 3,500 thousandths of a second around an order | the order waits all four times |
+| An order when nobody reads | opens after about 12 seconds, same word under it |
+| Hydra Pools words in the browser, 1366 x 768 | cards 45 of 45, tap 16 of 16, mic 13 of 13; mic 13 of 13 at 1093 x 614 |
+
+**New tool:** `tools/studio-tests/w8l3/s492_play.py`.
+
+---
+
 ## Test 221: Hydra Pools stage 6, with the Net Boat, and the S-489 clips (Studio a655d2b, December 27); Build C is S-491
 
 S-483 to S-486, S-489 and S-490 are synced, and all six pass. Health does not change. No rank 1 or 2 problem is open. Three small problems are fixed by one prompt, **S-491** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Limits: no audio by ear, no real mic, no Chromebook, no student.

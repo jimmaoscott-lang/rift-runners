@@ -229,6 +229,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27, Studio a655d2b) Mr. Scott: S-490, the Net Boat in Hydra Pools, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [Test 220](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
   - [x] (Done Dec 27, passes, health unchanged, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude (Opus): W8-L3 stage 6 test, with the Net Boat
   - [ ] Mr. Scott: S-491, the hydra's three small beasts, its card and its picture, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [ ] Mr. Scott: S-492, three Forge fixes from his play, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [Test 222](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
   - [ ] Mr. Scott: listen to the new Hydra Pools clips ([listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html)), then play the level (H10 on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md))
   - [ ] Claude (Sonnet), after S-491 and his play: check S-491, save the golden plans, close W8-L3
   - [ ] Claude, a quiet session: cut the white gaps out of the Radar Tower's dish (SPRITE_HOLES, look only, Test 221)
