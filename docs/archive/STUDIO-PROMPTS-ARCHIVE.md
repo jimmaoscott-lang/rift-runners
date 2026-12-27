@@ -29,6 +29,44 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 <!-- Moved December 26, 2026 (Test 208): S-462, S-463 and S-464, all tested. -->
 
+<!-- Moved December 27, 2026 (Test 214): S-473. -->
+
+## S-473: Start fresh on this device (Builder Mode)
+
+Status: tested (Dec 27, Studio 770787c, Test 214)
+Prewritten code: yes, [studio-code/S-473](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-473)
+Goes with: W8-L2 stage 7 (Build C), first in the batch. Mr. Scott's decision, Dec 26 (his play-through as a new student). Tested again on the newest build, Dec 27. No sync yet.
+
+Why: You want to play the whole game as a new student with a code. A web page can not clear your browser history, so this clears everything the game saved.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-473: Start fresh on this device (Builder Mode). Do only this task.
+
+This is prewritten code: copy studio-code/S-473 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/startFresh.ts: a new file. Copy it whole.
+- src/components/StartFreshPanel.tsx: a new file. Copy it whole.
+- src/components/SettingsModal.tsx: use the .edits.txt file with the same name.
+Do not copy S-473.patch.
+Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Builder Mode has a "Start fresh on this device" button. After a confirm step it erases everything the game saved in this browser and opens the title screen the way a new student sees it. Never in Teacher Mode or on a student screen. (Mr. Scott, Dec 26, S-473)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-473: Start fresh on this device (Builder Mode) (studio-code/S-473)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Settings, Teacher Tools, Builder Mode: a "Start fresh on this device" box sits above the difficulty dials. Teacher Mode does not show it.
+3. Press Start fresh, then Keep everything: nothing changes.
+4. Only when you are ready to lose the saves on that computer: press Start fresh, then Erase and start fresh. The game opens as if it had never been played.
+
+Claude tests after: Studio equals studio-code/S-473; `s473_play.py` at both sizes.
+
+---
+
 <!-- Moved December 27, 2026 (Test 213): S-474, S-475 and S-469 to S-472, the last Null Field clips and the World batch. -->
 
 ## S-474: The six Null Field clips that are missing

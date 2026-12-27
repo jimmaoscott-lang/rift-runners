@@ -1,10 +1,10 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 2cacff6).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 770787c).
 
-**Where the game is:** 36 of 41 levels are built. Rift Edge is closed. 5 levels are left, all in World 8. Null Field is built and passes Claude's test. Three short jobs are left on it.
+**Where the game is:** 38 of 41 levels are built. Null Field is closed. The next level is World 8 Level 3; Claude writes its brief.
 
-## Now: World 8 Level 2, Null Field
+## World 8 Level 2, Null Field (closed Dec 27; one small batch left)
 
 - [x] N1. (Done Dec 26) Answer Claude's six questions at the end of the [Null Field brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md). "Yes to all" works.
 - [x] N2. (Done Dec 26; traced, no redo needed, [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-map-traced.jpg)) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L2-A), sync, and tell Claude.
@@ -13,9 +13,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] N5, N5a. (Done Dec 27, [Test 212](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Listened: only "biovump" is wrong. The learning cards are good.
 - [x] N4a. (Done Dec 26, both pass, [Test 213](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-474 and S-475, the clips.
 - [x] N6. (Done Dec 26, all four pass, [Test 213](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The World batch, S-469 to S-472.
-- [ ] N5b. On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick "Changed only" and press "Play changed". It plays seven clips: biovump, microplish, clugmeter, and the parts gra, ki, ther and li. If one is wrong, press Wrong, then Copy my list, and paste it to Claude.
-- [ ] N7. **The last batch,** in order: S-473 (the "Start fresh on this device" button), then S-476 (the Photon Spire's light shows on the road). Both are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Sync once, after S-476. The Start fresh button erases all the game's saves on that computer, so press it only when you are ready to start over.
-- [ ] N8. **Play Null Field** on the [published site](https://jimmaoscott-lang.github.io/rift-runners-studio/) in Chrome: once on Normal and once on Expert, and read 10 words on the mic. Tell Claude only what went wrong, and the Anchor left on Expert.
+- [x] N5b. (Done Dec 27: no wrong sounds) The seven clips.
+- [x] N7a. (Done Dec 26, passes, [Test 214](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-473, the "Start fresh on this device" button. It erases all the game's saves on that computer, so press it only when you are ready to start over.
+- [x] N8. (Done Dec 27: his son won Expert with 19 on the Anchor; Expert is locked, [Test 214](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Play Null Field.
+- [ ] N7b. S-476 (the Photon Spire's light shows on the road; it was not in the last sync), then S-477 (long words on the mic in the AI Studio preview). Both are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Sync once, after S-477.
 
 ## Done: World 8 Level 1, Rift Edge (closed Dec 26)
 

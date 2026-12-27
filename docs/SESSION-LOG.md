@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (Opus, second session, later): Null Field closed; long words in the preview (S-477)
+
+[Test 214](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Studio 770787c (S-473 in, S-476 not).
+
+- **Mr. Scott:** no wrong sounds; his son won Expert with 19 on the Anchor. Expert 0.56 locked. Null Field closed.
+- **"photoelectric", nine tries, "worker 400":** the preview's `server.ts` still had the 12 letter limit Test 194 raised in the live checker. S-477 raises it to 20.
+- **New check, run it after every Words batch:** `tools/studio-tests/word_gate.mts` (every game word against both limits).
+
+**Start here next (Opus):** check S-476 and S-477, then write the W8-L3 brief.
+
+---
+
 ## Dec 27, 2026 (Opus, second session): Null Field stage 6 passes; Build C written
 
 [Test 213](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Studio 2cacff6, everything through S-472, S-474 and S-475.

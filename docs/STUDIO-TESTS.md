@@ -4,6 +4,26 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 214: "photoelectric" on the mic, his play of Null Field, and S-473 (Studio 770787c, December 27); Null Field is closed
+
+**Ranked**
+1. **(Rank 2 for playtests in AI Studio, no effect on the published site; sure, fixed by S-477) The AI Studio preview refuses every word over 12 letters before it listens.** Mr. Scott read "photoelectric" nine times and got "azure: worker 400" each time. It has 13 letters. The three game words this long are photoelectric, autobiography and misunderstand. Test 194 raised the live checker's limit to 20 and Claude missed the same rule in the preview's own server (`server.ts`). His voice was fine.
+2. **(Rank 3, sure) S-476 is not in the sync.** The newest Studio commit holds S-473 only, and there is no log entry for S-476. It still waits on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+| Check | Result |
+|---|---|
+| The preview server run for real, with a sound clip | photoelectric, autobiography and misunderstand: 400 "bad-word". microbiology (12 letters): scored |
+| The same with S-477 | all four scored |
+| Live checker (the published site) | takes all three; robot readings on Dec 26 got answers for photoelectric 52 of 52 and autobiography 44 of 44 |
+| `word_gate.mts` (new): every game word against both rules | live checker passes; preview refuses only those three, and none with S-477 |
+| S-473 against studio-code | the same, byte for byte; lint and build pass |
+
+**His listening:** no wrong sounds among the seven clips. **His play:** he did not beat Expert himself; his son won it with 19 on the Anchor. He calls it good: beatable with the right plan. **Expert 0.56 is locked.** The screenshot does not show which site he was on. The 400 on a 13 letter word points to the preview, because the live checker takes the word.
+
+**Null Field is closed.** S-476 and S-477 are small leftovers and hold nothing up.
+
+---
+
 ## Test 213: Null Field stage 6, the seven clips and the World batch (Studio 2cacff6, December 27); Build C is S-473 and S-476
 
 S-474, S-475 and S-469 to S-472 are synced, and all six pass. Health does not change. No rank 1 or 2 problem is open. The World code came in with commit 353e7e6, whose message only mentions audio. Limits: no audio by ear, no real mic, no Chromebook. Gemini still refuses Claude's sessions, so nothing could write down what the new clips say.

@@ -1,14 +1,15 @@
 # Where We Are Now
 
-Updated December 27, 2026. Newest Studio commit: 2cacff6 (Dec 26: everything through S-472, S-474 and S-475). Two prompts are waiting: S-473 and S-476. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 27, 2026. Newest Studio commit: 770787c (Dec 26: everything through S-475). Two small prompts are waiting: S-476 and S-477. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
 - Test links page (bookmark): https://jimmaoscott-lang.github.io/rift-runners/test-links.html
-- Built: 36 of 41 levels. Worlds 1 to 7 are closed. Five are left, all in World 8. The first, Rift Edge, is closed. The second, Null Field, is built and passes Claude's test; one small batch and Mr. Scott's play are left.
+- Built: 38 of 41 levels. Worlds 1 to 7 are closed, and so are Rift Edge and Null Field in World 8. Three are left. The next is World 8 Level 3.
 
 ## Latest news
-- Dec 27 (latest), **Null Field passes its stage 6 test** ([Test 213](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The World batch is the same as the prewritten code, older levels did not move, and health stays 0.16 / 0.40 / 0.52 / 0.56. The seven clips are in and wait for Mr. Scott's ear. One finding: the Photon Spire's light is hard to see on the pale road, fixed by S-476.
+- Dec 27 (latest), **Null Field is closed** ([Test 214](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The seven clips are good. His son won Expert with 19 on the Anchor, and Expert 0.56 is locked. "photoelectric" failed on the mic because the AI Studio preview refuses words over 12 letters; S-477 fixes it. The published site takes them.
+- Dec 27, **Null Field passes its stage 6 test** ([Test 213](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The World batch is the same as the prewritten code, older levels did not move, and health stays 0.16 / 0.40 / 0.52 / 0.56. One finding: the Photon Spire's light is hard to see on the pale road, fixed by S-476.
 - Dec 27, Mr. Scott listened to Null Field ([Test 212](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): only "biovump" is wrong (S-475). His mic sample looks good. The two-letter blend sounds are accepted as they are.
 - Dec 26, **the Null Field Words batch passes** ([Test 211](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): S-465 to S-468 match the prewritten code, and 174 of 180 clips are in. Six clips are missing; S-474 adds them. The [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) and [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) are rebuilt.
 - Dec 26, **Null Field stage 2 is done** ([Test 210](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): the code and nine prompts, S-465 to S-473 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). The built level plays the same as the one its health was set on (64 of 64 battles). ch says k is in. A road trap on the crossing hits creatures both times they pass. A seven-wave level only opens scout reports before Waves 2, 4 and 6, so the most useful three sit there. The Rift Scan's World 8 group and fourth story are written ([docs/RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)), not built. S-473 is the "Start fresh on this device" button.
@@ -19,9 +20,8 @@ Updated December 27, 2026. Newest Studio commit: 2cacff6 (Dec 26: everything thr
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott:** listen to the seven clips ([listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), Changed only). Then S-473 and S-476 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), one sync. Then play Null Field on Normal and Expert, with 10 words on the mic.
-- **Claude (Sonnet), after that:** check S-473 and S-476, read his notes, and close Null Field.
-- **Claude (Opus), then:** the brief for World 8 Level 3.
+- **Mr. Scott:** S-476, then S-477 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), one sync.
+- **Claude (Opus):** the brief for World 8 Level 3 (check S-476 and S-477 first, a few minutes).
 - **Claude (Opus), a quiet session:** the Rift Scan's World 5, 6 and 7 groups and the unpracticed words for groups 1 to 12, then its prompts. It must be in before the first tracked student.
 - **Claude, a quiet session:** golden plans for Worlds 4 to 7 with robot v3.3.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).
