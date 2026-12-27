@@ -19,7 +19,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.normpath(os.path.join(here, "..", ".."))
 dump = json.load(open(sys.argv[1], encoding="utf-8"))
 studio = sys.argv[2]
-# The cards Mr. Scott still has to hear (env NEED=id,id). The page opens on these only (Dec 27). Without NEED it opens on every card.
+# The cards Mr. Scott still has to hear (env NEED=id,id). The page opens on these only (Dec 27). Without NEED it says that nothing needs a check.
 NEED = [x for x in os.environ.get('NEED', '').split(',') if x]
 ui = json.load(open(os.path.join(studio, "public/assets/audio/ui/manifest.json"), encoding="utf-8"))["en"]
 cache = set(os.listdir(os.path.join(studio, "public/assets/audio/tts-cache")))
@@ -116,9 +116,12 @@ for (aid, line), keys in entries.items():
             if tip and tip not in tl:
                 tl.append(tip)
         rows = EXTRA_ROWS.get(k) or [(r.get("shortLabel") or k, r["show"], r["word"], r.get("sound") or r.get("shortLabel") or k)]
+        line_only = k == "phrase" or k.startswith("mark_")  # Dec 27: the game plays only the line on a phrase or sentence card, so no example word
+        if line_only:
+            rows = []
         pats.append({"key": k, "label": r["label"], "rows": [list(x) for x in rows],
                      "levels": [[s["id"].upper(), s["name"]] for s in seen_in.get(k, [])],
-                     "tips": tl, "noRule": k in missing_rule, "parts": k in dump.get("syllable", [])})
+                     "tips": tl, "noRule": k in missing_rule, "parts": k in dump.get("syllable", []) and not line_only})
     first = min((order_pos.get(k, 10**6) for k in keys))
     world = None
     for k in keys:

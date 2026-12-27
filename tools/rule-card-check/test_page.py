@@ -35,7 +35,7 @@ try:
             pg.goto(url)
             pg.wait_for_function("document.getElementById('status').textContent.startsWith('Ready')", timeout=60000)
             need = pg.evaluate("NEED")
-            check("opens on only the cards to check, none marked", pg.locator(".card").count() == (len(need) or pg.evaluate("CARDS.length")), need)
+            check("opens on only the cards to check, none marked", pg.locator(".card").count() == len(need), need)
             if need:
                 for _ in need: pg.locator(".card:not(.ok) .marks .m-ok").first.click()
                 pg.reload(); pg.wait_for_function("document.getElementById('status').textContent.startsWith('Ready')", timeout=60000)
@@ -43,6 +43,8 @@ try:
                 check("the marks stay after a reload: All done, and the list asks for no older card", pg.locator(".card.ok").count() == len(need) and pg.inner_text("#need").startswith("All done") and "Not checked yet" not in o, o[:200])
                 pg.screenshot(path=f"{shots}/lcc_need_{w}.png"); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_function("document.getElementById('status').textContent.startsWith('Ready')", timeout=60000)
             pg.select_option("#show", "all")
+            lone = pg.evaluate("CARDS.filter(c=>/^rule\\.(mark_|phrase)/.test(c.id)).map(c=>c.pats.flatMap(p=>p.rows).length)")
+            check("phrase and sentence cards have no example word", len(lone) == 6 and not any(lone), lone)
             n = pg.locator(".card").count()
             N = pg.evaluate("CARDS.length")
             check(f"all {N} boxes show", n == N and N >= 26, n)

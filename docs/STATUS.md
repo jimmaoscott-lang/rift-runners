@@ -23,7 +23,7 @@ Updated December 27, 2026. Newest Studio commit: a655d2b (S-478 to S-486 and S-4
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
 - **Mr. Scott:** S-491 and S-492, sync, then S-493 and S-494, sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Listen to the new clips ([listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), Changed only) and the five mark lines ([learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html)). Play Hydra Pools (H10 on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md)). Read blast and blend in W2-L5 in a normal voice.
-- **Claude (Sonnet), after S-494 is synced:** check S-491 to S-494, take his word on the six sounds and the five mark lines, save the golden plans, close Hydra Pools. Then Opus for the World 8 Level 4 brief.
+- **Claude (Sonnet), after S-494 is synced:** check S-491 to S-494, take his word on the six sounds (the five mark lines are good), save the golden plans, close Hydra Pools. Then Opus for the World 8 Level 4 brief.
 - **Claude (Opus), a quiet session:** the Rift Scan's World 5, 6 and 7 groups and the unpracticed words for groups 1 to 12, then its prompts. It must be in before the first tracked student.
 - **Claude, a quiet session:** golden plans for Worlds 4 to 7 with robot v3.3.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

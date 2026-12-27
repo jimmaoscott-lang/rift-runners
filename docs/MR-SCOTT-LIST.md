@@ -24,7 +24,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] H9a. Run **S-491** and then **S-492** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first two prompts), then sync. Read autonomy on the mic again.
 - [ ] H9b. Run **S-493** and then **S-494** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. S-494 uses voice credits.
 - [ ] H9c. Hear the six new sounds on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): pret, val, ted, bal, ance and "The thermometer just fell!"
-- [ ] H9d. Hear the five mark lines on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html). It now shows only those five.
+- [x] H9d. (Done Dec 27: all five are good) Hear the five mark lines on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
 - [x] H10. (Done Dec 27: Hard feels right and is locked, [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Play Hydra Pools on Hard.
 - [ ] H10a. Optional: play it once on Expert. Tell Claude only if it feels wrong.
 

@@ -21,7 +21,7 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 **The sentence read back** after a right read is turned off (Mr. Scott): **S-493**, prewritten. Hear, the sound choices and the second miss still play it. Scratch copy: build passes, mic part 12 of 12 at 1366 x 768 and 1093 x 614, tap part 16 of 16; the next word shows 0.2 seconds after the check, with no sound.
 
-**The [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) kept asking for cards he had finished.** He did nothing wrong. The page listed all 102 cards, and the 97 older ones he accepted in chat had no mark, so they always showed as not checked. It now opens on only the five new mark lines, says how many are left, and says "All done" at the end. Page test: 0 fails at both sizes, marks stay after a reload.
+**The [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) kept asking for cards he had finished.** He did nothing wrong. The page listed all 102 cards, and the 97 older ones he accepted in chat had no mark, so they always showed as not checked. It now opens on only the five new mark lines, says how many are left, and says "All done" at the end. Page test: 0 fails at both sizes, marks stay after a reload. **Later that day he marked all five lines OK.** The word "connect" he heard after each one was a filler on the page and never plays in the game; it is gone from those five and from the phrase card, the only other one with it.
 
 ---
 

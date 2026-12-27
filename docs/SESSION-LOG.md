@@ -14,7 +14,7 @@ Studio a655d2b, read only. [Test 221](https://github.com/jimmaoscott-lang/rift-r
 - **The Net Boat** helps weaker plans (Normal 28 to 40 of 40) and strong plans do not need it.
 - **Decided (Claude):** when a level needs slowing, one creature card must say so.
 - **Then his play notes** ([Test 222](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): S-492 written and tested. autonomy with a light first sound passes on the mic; a slow sentence clip can not play over a later word; a battle order waits for the word on screen. 
-- **Then his listening list and play** ([Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): Hard 0.56 locked, S-487 cancelled. S-493 (no read back, prewritten and tested) and S-494 (six clips recorded again) written. The learning card page opens on only the cards in NEED (`build.py`); always set NEED to the new or re-recorded cards.
+- **Then his listening list and play** ([Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): Hard 0.56 locked, S-487 cancelled. S-493 (no read back, prewritten and tested) and S-494 (six clips recorded again) written. The learning card page opens on only the cards in NEED (`build.py`); always set NEED to the new or re-recorded cards. He marked the five mark lines OK; the filler example word is gone from the phrase and sentence cards on that page.
 - Not tested: audio by ear, a real mic, a Chromebook, a student.
 
 **Start here next (Sonnet):** after S-491 to S-494 are synced and he has played: check S-491, take his listening list and play report, save the golden plans, close the level. Then Opus for the W8-L4 brief.

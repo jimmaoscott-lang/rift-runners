@@ -231,7 +231,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mr. Scott: S-491, the hydra's three small beasts, its card and its picture, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [ ] Mr. Scott: S-492, three Forge fixes from his play, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [Test 222](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
   - [x] (Done Dec 27, [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): six wrong sounds; Hard feels right) Mr. Scott: listen to the new Hydra Pools clips and play the level
-  - [ ] Mr. Scott: S-493 (no read back) and S-494 (six sounds), then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)); then hear the six sounds and the five mark lines
+  - [ ] Mr. Scott: S-493 (no read back) and S-494 (six sounds), then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)); then hear the six sounds (the five mark lines are good, Dec 27)
   - [ ] Claude (Sonnet), after S-494 is synced: check S-491 to S-494, save the golden plans, close W8-L3
   - [ ] Claude, a quiet session: cut the white gaps out of the Radar Tower's dish (SPRITE_HOLES, look only, Test 221)
   - [ ] Claude, in W8-L4: do not copy the Net Boat or the pool's `waterPolys` from W8-L3 unless the map has deep water

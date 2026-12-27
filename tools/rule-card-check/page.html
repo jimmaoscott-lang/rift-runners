@@ -65,7 +65,6 @@ details{margin-top:8px}summary{cursor:pointer;color:#7fe3ff;font-size:15px}
 </main>
 <script>
 /*DATA*/
-if(!NEED.length)document.getElementById('show').value='all';
 const q=new URLSearchParams(location.search);
 const BASE=q.get('base')||'https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/';
 let ctx,uiBuf,uiMan={},wBuf=null,wBufs=[],wMan={},wLoading=null,seq=0,src=null,info={},marks={};
@@ -219,6 +218,7 @@ function cardHtml(c,ci){
     (wBuf&&sndKey(p,r)?(sk=>'<button class="play" onclick="playSnd('+ci+',\''+sk+'\')" title="Only the sound">Sound</button>'+(wMan[sk]?'':'<span class="flag f-bad">no sound clip</span>')+
       '<button class="m-ok'+(smk(sk)==='ok'?' on':'')+'" onclick="markSnd(\''+sk+'\',\'ok\')" title="This sound is right">OK</button><button class="m-redo'+(smk(sk)==='bad'?' on':'')+'" onclick="markSnd(\''+sk+'\',\'bad\')" title="This sound is cut off or wrong">Bad</button>')(sndKey(p,r)):'')+'</div>').join('')).join('')+'</div>'+
     (c.pats.some(p=>p.parts)?'<div class="where">Word-part card: in the game it plays the rule line, then the student\'s own word part by part. No "as in".</div>':'');
+  if(c.pats.every(p=>!p.rows.length))h+='<div class="where">In the game only this line plays. Press Play line.</div>';
   const sk=cardSnds(c);if(wBuf&&sk.length>1){const g=sk.filter(k=>smk(k)==='ok').length,b=sk.filter(k=>smk(k)==='bad').length;
     h+='<div class="where soundcount">Sounds marked: '+g+' OK, '+b+' Bad, '+(sk.length-g-b)+' left of '+sk.length+'. The OK button below marks the card and every sound still left.</div>';}
   const where=c.pats.filter(p=>p.levels.length).map(p=>esc(p.label)+': '+p.levels.map(l=>l[0]).join(', '));
@@ -248,7 +248,7 @@ function render(){
     if(wk!==lastW){lastW=wk;h+='<h2>'+(c.world?esc(c.world[1]):'Not in any built level yet')+'</h2>';}
     h+=cardHtml(c,ci);shown++;
   });
-  document.getElementById('list').innerHTML=h||'<p>No cards match.</p>';
+  document.getElementById('list').innerHTML=h||(show==='need'?'':'<p>No cards match.</p>');
   const n=s=>CARDS.filter(c=>{const m=mk(c);return m&&m.s===s}).length;
   const left=NEED.filter(id=>{const c=CARDS.find(x=>x.id===id);return c&&!(mk(c)||{}).s}).length;document.getElementById('need').textContent=!NEED.length?'Nothing needs a check right now.':left?left+' of '+NEED.length+' left to check.':'All done. Press Copy my list.';
   document.getElementById('count').textContent=shown+' shown · '+n('ok')+' OK, '+n('redo')+' Redo audio, '+n('timing')+' Fix timing'+(show==='need'?'':', '+CARDS.filter(c=>!(mk(c)||{}).s).length+' not marked');
