@@ -4,6 +4,23 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (fourth session, Opus): Hydra Pools stage 2, the code and three prompt batches
+
+Studio 7ba812d, read only. [Test 217](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [brief section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md).
+
+- **Written and tested:** S-478 (word parts, lock names), S-479 (sentence cards), S-480 (words, orders, sentences), S-483 (tower and creatures), S-484 (map, waves, health), S-485 (scout reports), S-487 (Hard 0.52, on hold). Prompts only: S-481 and S-482 (148 clips, 5 mark lines), S-486 (looks).
+- **Batch C** holds one prompt on hold. The rest of it can only be written after his listening list and the stage 6 test.
+- **Decided (Claude):** locks by lockGroups with their own names; question sentences are yes or no questions; no "read" in a sentence; the comma card shows two lines; method | ology; the hydra's small ones side by side ([DESIGN section 40](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md)).
+- **Word check:** "meth" is blocked. The W8-L4 draft pool splits "method" as meth | od: fix it in that brief.
+- **Robot voices:** 1,272 word readings and 160 sentence readings, about $0.80.
+- **S-483 needs the three pictures.** The code stands in three older ones, and the prompt stops if one is missing.
+- Tools: `tools/studio-tests/w8l3/` and `tools/robot-voice-test/w8l3/`, each with a README. Four older news lines moved from STATUS to its archive.
+- Not tested: audio by ear, a real mic, a Chromebook, the new pictures.
+
+**Start here next (Sonnet):** W8-L3 stage 4, after Mr. Scott syncs S-482: test the Words batch with CLIPS=1 and rebuild the three sound pages.
+
+---
+
 ## Dec 27, 2026 (third session, later): Hydra Pools stage 1b, the traced map
 
 - Mr. Scott answered the brief's five questions (yes to all) and synced the painted map (Studio 7ba812d). It follows the sketch; no redo.

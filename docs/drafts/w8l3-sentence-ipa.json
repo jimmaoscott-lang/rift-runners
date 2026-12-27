@@ -1,0 +1,243 @@
+{
+ "_note": "S-482: whole sentences, one clip each. The key is the clip name (small letters, no marks). say = the sentence with its marks: give the voice this text. mark = what the marks ask of the voice.",
+ "inspect the road then build": {
+  "ipa": "ɪnˈspɛkt ðə ɹoʊd ðɛn bɪld",
+  "say": "Inspect the road, then build.",
+  "kind": "sentence, comma"
+ },
+ "cross the road then build": {
+  "ipa": "kɹɔs ðə ɹoʊd ðɛn bɪld",
+  "say": "Cross the road, then build.",
+  "kind": "sentence, comma"
+ },
+ "inspect the road then rest": {
+  "ipa": "ɪnˈspɛkt ðə ɹoʊd ðɛn ɹɛst",
+  "say": "Inspect the road, then rest.",
+  "kind": "sentence, comma"
+ },
+ "will you confirm the report": {
+  "ipa": "wɪl ju kənˈfɝm ðə ɹɪˈpɔɹt",
+  "say": "Will you confirm the report?",
+  "kind": "sentence, question"
+ },
+ "can you confirm the report": {
+  "ipa": "kæn ju kənˈfɝm ðə ɹɪˈpɔɹt",
+  "say": "Can you confirm the report?",
+  "kind": "sentence, question"
+ },
+ "will you confirm the impact": {
+  "ipa": "wɪl ju kənˈfɝm ðə ˈɪmpækt",
+  "say": "Will you confirm the impact?",
+  "kind": "sentence, question"
+ },
+ "that jump is impossible": {
+  "ipa": "ðæt dʒʌmp ɪz ɪmˈpɑsəbəl",
+  "say": "That jump is impossible!",
+  "kind": "sentence, exclamation"
+ },
+ "that plan is impossible": {
+  "ipa": "ðæt plæn ɪz ɪmˈpɑsəbəl",
+  "say": "That plan is impossible!",
+  "kind": "sentence, exclamation"
+ },
+ "that jump is invisible": {
+  "ipa": "ðæt dʒʌmp ɪz ɪnˈvɪzəbəl",
+  "say": "That jump is invisible!",
+  "kind": "sentence, exclamation"
+ },
+ "do not complain she said": {
+  "ipa": "du nɑt kəmˈpleɪn ʃi sɛd",
+  "say": "\"Do not complain,\" she said.",
+  "kind": "sentence, quote"
+ },
+ "can not complain she said": {
+  "ipa": "kæn nɑt kəmˈpleɪn ʃi sɛd",
+  "say": "\"Can not complain,\" she said.",
+  "kind": "sentence, quote"
+ },
+ "do not complain she joked": {
+  "ipa": "du nɑt kəmˈpleɪn ʃi dʒoʊkt",
+  "say": "\"Do not complain,\" she joked.",
+  "kind": "sentence, quote"
+ },
+ "transmit the report then wait": {
+  "ipa": "tɹænzˈmɪt ðə ɹɪˈpɔɹt ðɛn weɪt",
+  "say": "Transmit the report, then wait.",
+  "kind": "sentence, comma"
+ },
+ "translate the report then wait": {
+  "ipa": "tɹænzˈleɪt ðə ɹɪˈpɔɹt ðɛn weɪt",
+  "say": "Translate the report, then wait.",
+  "kind": "sentence, comma"
+ },
+ "transmit the report then sleep": {
+  "ipa": "tɹænzˈmɪt ðə ɹɪˈpɔɹt ðɛn sliːp",
+  "say": "Transmit the report, then sleep.",
+  "kind": "sentence, comma"
+ },
+ "can we intercept the swarm": {
+  "ipa": "kæn wi ˌɪntɚˈsɛpt ðə swɔɹm",
+  "say": "Can we intercept the swarm?",
+  "kind": "sentence, question"
+ },
+ "did we intercept the swarm": {
+  "ipa": "dɪd wi ˌɪntɚˈsɛpt ðə swɔɹm",
+  "say": "Did we intercept the swarm?",
+  "kind": "sentence, question"
+ },
+ "can we intercept the hydra": {
+  "ipa": "kæn wi ˌɪntɚˈsɛpt ðə ˈhaɪdɹə",
+  "say": "Can we intercept the hydra?",
+  "kind": "sentence, question"
+ },
+ "subtract the cost first": {
+  "ipa": "səbˈtɹækt ðə kɑst fɝst",
+  "say": "Subtract the cost first!",
+  "kind": "sentence, exclamation"
+ },
+ "check the cost first": {
+  "ipa": "tʃɛk ðə kɑst fɝst",
+  "say": "Check the cost first!",
+  "kind": "sentence, exclamation"
+ },
+ "subtract the cost now": {
+  "ipa": "səbˈtɹækt ðə kɑst naʊ",
+  "say": "Subtract the cost now!",
+  "kind": "sentence, exclamation"
+ },
+ "explain it the captain said": {
+  "ipa": "ɪkˈspleɪn ɪt ðə ˈkæptən sɛd",
+  "say": "\"Explain it,\" the captain said.",
+  "kind": "sentence, quote"
+ },
+ "transmit it the captain said": {
+  "ipa": "tɹænzˈmɪt ɪt ðə ˈkæptən sɛd",
+  "say": "\"Transmit it,\" the captain said.",
+  "kind": "sentence, quote"
+ },
+ "explain it the captain groaned": {
+  "ipa": "ɪkˈspleɪn ɪt ðə ˈkæptən ɡɹoʊnd",
+  "say": "\"Explain it,\" the captain groaned.",
+  "kind": "sentence, quote"
+ },
+ "telephone the camp then hide": {
+  "ipa": "ˈtɛləfoʊn ðə kæmp ðɛn haɪd",
+  "say": "Telephone the camp, then hide.",
+  "kind": "sentence, comma"
+ },
+ "photograph the camp then hide": {
+  "ipa": "ˈfoʊtəgɹæf ðə kæmp ðɛn haɪd",
+  "say": "Photograph the camp, then hide.",
+  "kind": "sentence, comma"
+ },
+ "telephone the camp then run": {
+  "ipa": "ˈtɛləfoʊn ðə kæmp ðɛn ɹʌn",
+  "say": "Telephone the camp, then run.",
+  "kind": "sentence, comma"
+ },
+ "did you take that photograph": {
+  "ipa": "dɪd ju teɪk ðæt ˈfoʊtəgɹæf",
+  "say": "Did you take that photograph?",
+  "kind": "sentence, question"
+ },
+ "can you take that photograph": {
+  "ipa": "kæn ju teɪk ðæt ˈfoʊtəgɹæf",
+  "say": "Can you take that photograph?",
+  "kind": "sentence, question"
+ },
+ "did you take that telescope": {
+  "ipa": "dɪd ju teɪk ðæt ˈtɛləskoʊp",
+  "say": "Did you take that telescope?",
+  "kind": "sentence, question"
+ },
+ "my microscope is wet": {
+  "ipa": "maɪ ˈmaɪkɹəskoʊp ɪz wɛt",
+  "say": "My microscope is wet!",
+  "kind": "sentence, exclamation"
+ },
+ "my telescope is wet": {
+  "ipa": "maɪ ˈtɛləskoʊp ɪz wɛt",
+  "say": "My telescope is wet!",
+  "kind": "sentence, exclamation"
+ },
+ "my microscope is safe": {
+  "ipa": "maɪ ˈmaɪkɹəskoʊp ɪz seɪf",
+  "say": "My microscope is safe!",
+  "kind": "sentence, exclamation"
+ },
+ "autograph this the scout joked": {
+  "ipa": "ˈɔtəgɹæf ðɪs ðə skaʊt dʒoʊkt",
+  "say": "\"Autograph this,\" the scout joked.",
+  "kind": "sentence, quote"
+ },
+ "photograph this the scout joked": {
+  "ipa": "ˈfoʊtəgɹæf ðɪs ðə skaʊt dʒoʊkt",
+  "say": "\"Photograph this,\" the scout joked.",
+  "kind": "sentence, quote"
+ },
+ "autograph this the scout said": {
+  "ipa": "ˈɔtəgɹæf ðɪs ðə skaʊt sɛd",
+  "say": "\"Autograph this,\" the scout said.",
+  "kind": "sentence, quote"
+ },
+ "graph the wave then plan": {
+  "ipa": "gɹæf ðə weɪv ðɛn plæn",
+  "say": "Graph the wave, then plan.",
+  "kind": "sentence, comma"
+ },
+ "check the wave then plan": {
+  "ipa": "tʃɛk ðə weɪv ðɛn plæn",
+  "say": "Check the wave, then plan.",
+  "kind": "sentence, comma"
+ },
+ "graph the wave then eat": {
+  "ipa": "gɹæf ðə weɪv ðɛn iːt",
+  "say": "Graph the wave, then eat.",
+  "kind": "sentence, comma"
+ },
+ "did you write a biography": {
+  "ipa": "dɪd ju ɹaɪt ə baɪˈɑgɹəfi",
+  "say": "Did you write a biography?",
+  "kind": "sentence, question"
+ },
+ "can you write a biography": {
+  "ipa": "kæn ju ɹaɪt ə baɪˈɑgɹəfi",
+  "say": "Can you write a biography?",
+  "kind": "sentence, question"
+ },
+ "did you write a telegram": {
+  "ipa": "dɪd ju ɹaɪt ə ˈtɛləgɹæm",
+  "say": "Did you write a telegram?",
+  "kind": "sentence, question"
+ },
+ "the thermometer just broke": {
+  "ipa": "ðə θɚˈmɑmətɚ dʒʌst bɹoʊk",
+  "say": "The thermometer just broke!",
+  "kind": "sentence, exclamation"
+ },
+ "the odometer just broke": {
+  "ipa": "ðə oʊˈdɑmətɚ dʒʌst bɹoʊk",
+  "say": "The odometer just broke!",
+  "kind": "sentence, exclamation"
+ },
+ "the thermometer just fell": {
+  "ipa": "ðə θɚˈmɑmətɚ dʒʌst fɛl",
+  "say": "The thermometer just fell!",
+  "kind": "sentence, exclamation"
+ },
+ "i like biology he said": {
+  "ipa": "aɪ laɪk baɪˈɑlədʒi hi sɛd",
+  "say": "\"I like biology,\" he said.",
+  "kind": "sentence, quote"
+ },
+ "we like biology he said": {
+  "ipa": "wi laɪk baɪˈɑlədʒi hi sɛd",
+  "say": "\"We like biology,\" he said.",
+  "kind": "sentence, quote"
+ },
+ "i like biology he whispered": {
+  "ipa": "aɪ laɪk baɪˈɑlədʒi hi ˈwɪspɚd",
+  "say": "\"I like biology,\" he whispered.",
+  "kind": "sentence, quote"
+ }
+}

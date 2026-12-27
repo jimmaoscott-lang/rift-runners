@@ -74,11 +74,11 @@ Every card is one whole sentence of 4 to 6 words with its capital letter and its
 | ex-, sub-, inter-, trans- | exclamation mark | Subtract the cost first! | Check the cost first! | Subtract the cost now! |
 | ex-, sub-, inter-, trans- | quotation marks | "Explain it," the captain said. | "Transmit it," the captain said. | "Explain it," the captain groaned. |
 | tele-, auto-, photo-, micro- | comma and period | Telephone the camp, then hide. | Photograph the camp, then hide. | Telephone the camp, then run. |
-| tele-, auto-, photo-, micro- | question mark | Who took that photograph? | Who sent that photograph? | Who took that telescope? |
+| tele-, auto-, photo-, micro- | question mark | Did you take that photograph? | Can you take that photograph? | Did you take that telescope? |
 | tele-, auto-, photo-, micro- | exclamation mark | My microscope is wet! | My telescope is wet! | My microscope is safe! |
 | tele-, auto-, photo-, micro- | quotation marks | "Autograph this," the scout joked. | "Photograph this," the scout joked. | "Autograph this," the scout said. |
 | bio-, geo-, -ology, graph, -meter | comma and period | Graph the wave, then plan. | Check the wave, then plan. | Graph the wave, then eat. |
-| bio-, geo-, -ology, graph, -meter | question mark | How long is a kilometer? | How wide is a kilometer? | How long is a biography? |
+| bio-, geo-, -ology, graph, -meter | question mark | Did you write a biography? | Can you write a biography? | Did you write a telegram? |
 | bio-, geo-, -ology, graph, -meter | exclamation mark | The thermometer just broke! | The odometer just broke! | The thermometer just fell! |
 | bio-, geo-, -ology, graph, -meter | quotation marks | "I like biology," he said. | "We like biology," he said. | "I like biology," he whispered. |
 
@@ -110,9 +110,9 @@ Every card is one whole sentence of 4 to 6 words with its capital letter and its
 > Telephone the camp, then hide.
 > Photograph the camp, then hide.
 > Telephone the camp, then run.
-> Who took that photograph?
-> Who sent that photograph?
-> Who took that telescope?
+> Did you take that photograph?
+> Can you take that photograph?
+> Did you take that telescope?
 > My microscope is wet!
 > My telescope is wet!
 > My microscope is safe!
@@ -122,9 +122,9 @@ Every card is one whole sentence of 4 to 6 words with its capital letter and its
 > Graph the wave, then plan.
 > Check the wave, then plan.
 > Graph the wave, then eat.
-> How long is a kilometer?
-> How wide is a kilometer?
-> How long is a biography?
+> Did you write a biography?
+> Can you write a biography?
+> Did you write a telegram?
 > The thermometer just broke!
 > The odometer just broke!
 > The thermometer just fell!
@@ -132,6 +132,8 @@ Every card is one whole sentence of 4 to 6 words with its capital letter and its
 > "We like biology," he said.
 > "I like biology," he whispered.
 <!-- end check -->
+
+Changed at stage 2 (Dec 27): all four questions are now ones that a yes or a no can answer. The question card says the voice goes up at the end. A question with who or how goes down in natural speech, so two of the first four questions would have been recorded against their own card.
 
 ## Scout reports (say only what is certain about the level; placed again at stage 2)
 
@@ -171,11 +173,13 @@ World 8 rule (DESIGN.md section 38): each report leaves one thing unsaid, and it
 
 <!-- check: w8-l3 -->
 > Hydra: A big, slow beast of the rift. When it drops, it splits into three tiny beasts, and those three are a null swarm. Zap can not hurt a null swarm. So a hydra is two jobs: drop the big beast, then stop the three.
-> Shade lord: A hidden beast that is fairly quick. You can not see it or aim at it until the radar, the lens or the sniper shows it. The shell makes plain shots and darts weak. Blasts, zap, beams and photons go right past the shell.
-> Star tower: It rains photon bolts from the sky on a wide patch of road. It has the longest reach of the photon set, so it can hit the far side of the pool. Plates and shells do not make it weak. It is slow to load and it costs a lot. It can not hit what it can not see, so a hidden shade lord needs a radar first.
+> Shade lord: A hidden beast that is fairly quick. You can not see it or aim at it until the radar or the lens shows it. The sniper can hit it with no help. The shell makes plain shots and darts weak. Blasts, zap, beams and photons go right past the shell.
+> Star tower: It rains photon bolts from the sky on a wide patch of road. It has a very long reach, so it can hit the far side of the map. Plates and shells do not make it weak. It can not hit what it can not see.
 > Rain: A wider rain of bolts.
 > Spear: One much harder bolt on a tiny spot.
 <!-- end check -->
+
+Changed at stage 2 (Dec 27): the Phase Sniper hits a hidden creature and shows it to no other tower, so the Shade Lord card now says that. The tower card is shorter, names no pool (the tower comes along to later levels), and no longer says it is slow to load, because it fires faster than the Photon Cannon.
 
 The last two lines are the Meteor Rain and Star Spear cards. The card titles (Rift Hydra, Shade Lord, Starfall Array, Meteor Rain, Star Spear) are names, as every tower and creature title is; starfall, array and meteor fail the checker, so the checked lines above use the card names.
 

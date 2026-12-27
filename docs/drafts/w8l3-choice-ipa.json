@@ -1,0 +1,79 @@
+{
+ "_note": "S-482: Hydra Pools tap choices and bases. All real words. ipa = how it sounds.",
+ "profess": {
+  "ipa": "pɹəˈfɛs",
+  "kind": "tap choice"
+ },
+ "consist": {
+  "ipa": "kənˈsɪst",
+  "kind": "tap choice"
+ },
+ "pose": {
+  "ipa": "poʊz",
+  "kind": "tap choice"
+ },
+ "balance": {
+  "ipa": "ˈbæləns",
+  "kind": "tap choice"
+ },
+ "instinct": {
+  "ipa": "ˈɪnstɪŋkt",
+  "kind": "tap choice"
+ },
+ "plot": {
+  "ipa": "plɑt",
+  "kind": "tap choice"
+ },
+ "internal": {
+  "ipa": "ɪnˈtɝnəl",
+  "kind": "tap choice"
+ },
+ "relation": {
+  "ipa": "ɹɪˈleɪʃən",
+  "kind": "tap choice"
+ },
+ "atlantic": {
+  "ipa": "ətˈlæntɪk",
+  "kind": "tap choice"
+ },
+ "marathon": {
+  "ipa": "ˈmæɹəθɑn",
+  "kind": "tap choice"
+ },
+ "economy": {
+  "ipa": "ɪˈkɑnəmi",
+  "kind": "tap choice"
+ },
+ "protons": {
+  "ipa": "ˈpɹoʊtɑnz",
+  "kind": "tap choice"
+ },
+ "probes": {
+  "ipa": "pɹoʊbz",
+  "kind": "tap choice"
+ },
+ "telescopes": {
+  "ipa": "ˈtɛləskoʊps",
+  "kind": "tap choice"
+ },
+ "scopes": {
+  "ipa": "skoʊps",
+  "kind": "tap choice"
+ },
+ "genome": {
+  "ipa": "ˈdʒinoʊm",
+  "kind": "tap choice"
+ },
+ "tech": {
+  "ipa": "tɛk",
+  "kind": "tap choice"
+ },
+ "method": {
+  "ipa": "ˈmɛθəd",
+  "kind": "tap choice"
+ },
+ "magical": {
+  "ipa": "ˈmædʒɪkəl",
+  "kind": "tap choice"
+ }
+}

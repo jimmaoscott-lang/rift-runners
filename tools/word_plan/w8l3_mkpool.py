@@ -29,7 +29,7 @@ NEW_GREEK = {
              'auto|auto-no-my=au-ton-o-my photo|photo-gra-pher=pho-tog-ra-pher photo|pho-tons=pho-tons=photon+s '
              'micro|mi-crobes=mi-crobes=microbe+s micro|micro-scopes=mi-cro-scopes=microscope+s'),
  'greek_b': ('bio|bi-ome=bi-ome bio|bio-tech=bi-o-tech geo|geo-graph-ic=ge-o-graph-ic geo|geo-gra-pher=ge-og-ra-pher '
-             'ology|zo-ology=zo-ol-o-gy ology|meth-od-ology=meth-od-ol-o-gy meter|o-do-meter=o-dom-e-ter '
+             'ology|zo-ology=zo-ol-o-gy ology|method-ology=meth-od-ol-o-gy meter|o-do-meter=o-dom-e-ter '
              'graph|graph-i-cal=graph-i-cal')}
 RUNES_LATIN = {'latin_a': 'con-shog im-flotch in-zump', 'latin_b': 'ex-flimp sub-shog trans-clug'}
 RUNES_GREEK = {'greek_a': 'tele|tele-zump=tel-e-zump auto|auto-clug=au-to-clug micro|micro-vump=mi-cro-vump',

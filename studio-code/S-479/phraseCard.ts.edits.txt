@@ -1,0 +1,32 @@
+EDITS FOR src/lib/phraseCard.ts  (1 edit)
+Written and tested by Claude on Studio commit 7ba812d plus the prompts before S-479. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 75; inside: export function phraseWords(text: string): string[] {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  return (String(text || '').toLowerCase().match(/[a-z]+/g) || []) as string[];
+}
+
+/** Which words the mic missed (their places). None: the phrase was read right. */
+export function phraseMisses(marks: SealWordMark[]): number[] {
+  return marks.map((m, i) => (m.ok || (!m.skipped && PHRASE_SMALL_WORDS.includes(m.w)) ? -1 : i)).filter((i) => i >= 0);
+----- REPLACE it with this exact text -----
+  return (String(text || '').toLowerCase().match(/[a-z]+/g) || []) as string[];
+}
+
+/** S-479: the words as the card shows them, with the capital letter and the marks: "Explain it," the captain said. One for each word. */
+export function phraseTokens(text: string): string[] {
+  return String(text || '').split(/\s+/).filter((t) => /[a-z]/i.test(t));
+}
+
+/** S-479: the name of a phrase's or a sentence's recorded clip: its words in small letters, no marks (explain it the captain said). */
+export function phraseClip(text: string): string {
+  return phraseWords(text).join(' ');
+}
+
+/** Which words the mic missed (their places). None: the phrase was read right. */
+export function phraseMisses(marks: SealWordMark[]): number[] {
+  return marks.map((m, i) => (m.ok || (!m.skipped && PHRASE_SMALL_WORDS.includes(m.w)) ? -1 : i)).filter((i) => i >= 0);
+----- END EDIT -----

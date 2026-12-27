@@ -1,0 +1,158 @@
+diff -ru /home/user/rift-runners-studio/src/components/BattleHUD.tsx /tmp/claude-0/s/376177914987/scratchpad/s478/src/components/BattleHUD.tsx
+--- a/src/components/BattleHUD.tsx	2026-12-27 07:08:40.546241507 +0000
++++ b/src/components/BattleHUD.tsx	2026-12-27 07:27:13.115730703 +0000
+@@ -921,7 +921,7 @@
+             {locks.map((lk, idx) => {
+               const st = getLockStyle(lk.vowel, idx);
+               const fillCount = lk.done ? lk.need : Math.min(lk.need, lk.recentCorrect);
+-              const shortTag = getPatternRule(lk.vowel).shortLabel || lk.vowel;
++              const shortTag = level.lockNames?.[lk.vowel]?.shortLabel || getPatternRule(lk.vowel).shortLabel || lk.vowel; // S-478
+               const justSealed = Boolean(lockBonusFlash?.patterns.includes(lk.vowel));
+               const statusContent = (
+                 <>
+diff -ru /home/user/rift-runners-studio/src/components/TitleScreen.tsx /tmp/claude-0/s/376177914987/scratchpad/s478/src/components/TitleScreen.tsx
+--- a/src/components/TitleScreen.tsx	2026-12-27 07:08:40.546241507 +0000
++++ b/src/components/TitleScreen.tsx	2026-12-27 07:27:13.115817513 +0000
+@@ -343,7 +343,7 @@
+                   ? `Boss · ${lv.vowels.length > 3 ? `All ${lv.vowels.length}` : lv.vowels.join(' · ')}`
+                   : lv.vowels.length >= 5
+                   ? `All ${lv.vowels.length}`
+-                  : lv.vowels.map((k) => getPatternRule(k).shortLabel || k).join(' · ');
++                  : lv.vowels.map((k) => lv.lockNames?.[k]?.shortLabel || getPatternRule(k).shortLabel || k).join(' · '); // S-478
+ 
+                 return (
+                   <button
+diff -ru /home/user/rift-runners-studio/src/data/greekWords.ts /tmp/claude-0/s/376177914987/scratchpad/s478/src/data/greekWords.ts
+--- a/src/data/greekWords.ts	2026-12-27 07:08:40.548632714 +0000
++++ b/src/data/greekWords.ts	2026-12-27 07:27:13.111559983 +0000
+@@ -98,6 +98,29 @@
+   blapgraph: { part: 'graph', sounds: ['base:blap', 'base:graph'] },
+   clugmeter: { part: 'meter', sounds: ['base:clug', 'base:meter'] },
+   zumpgraph: { part: 'graph', sounds: ['base:zump', 'base:graph'] },
++  // S-478 (Claude, Dec 27): W8-L3 Hydra Pools, new words
++  telescopic: { part: 'tele', sounds: ['syl:tele', 'syl:scop', 'syl:ic'] },
++  telethon: { part: 'tele', sounds: ['syl:tele', 'syl:thon'] },
++  automated: { part: 'auto', sounds: ['base:auto', 'base:may', 'syl:ted'] },
++  autonomy: { part: 'auto', card: 'strong_beat', shift: true, sounds: ['base:auto', 'syl:no', 'syl:my'] },
++  photographer: { part: 'photo', card: 'strong_beat', shift: true, sounds: ['base:photo', 'syl:gra', 'syl:fer'] },
++  photons: { part: 'photo', card: 'ph_f', sounds: ['syl:fo', 'syl:tons'] },
++  microbes: { part: 'micro', sounds: ['base:my', 'syl:crobes'] },
++  microscopes: { part: 'micro', first: 5, base: 'scopes', sounds: ['syl:micro', 'base:scopes'] },
++  biome: { part: 'bio', sounds: ['base:by', 'syl:ome'] },
++  biotech: { part: 'bio', first: 3, base: 'tech', card: 'ch_k', sounds: ['syl:bio', 'syl:tech'] },
++  geographic: { part: 'geo', first: 3, base: 'graphic', card: 'ph_f', sounds: ['syl:geo', 'base:graph', 'syl:ic'] },
++  geographer: { part: 'geo', card: 'strong_beat', shift: true, sounds: ['syl:geo', 'syl:gra', 'syl:fer'] },
++  zoology: { part: 'ology', card: 'ology', sounds: ['syl:zo', 'syl:ology'] },
++  methodology: { part: 'ology', card: 'ology', sounds: ['base:method', 'syl:ology'] },
++  odometer: { part: 'meter', card: 'strong_beat', shift: true, sounds: ['syl:o', 'syl:do', 'base:meter'] },
++  graphical: { part: 'graph', card: 'ph_f', sounds: ['base:graph', 'syl:i_soft', 'syl:cal'] },
++  telezump: { part: 'tele', sounds: ['syl:tele', 'base:zump'] },
++  autoclug: { part: 'auto', sounds: ['base:auto', 'base:clug'] },
++  microvump: { part: 'micro', sounds: ['syl:micro', 'base:vump'] },
++  geoshog: { part: 'geo', sounds: ['syl:geo', 'base:shog'] },
++  bioplish: { part: 'bio', sounds: ['syl:bio', 'base:plish'] },
++  flimpmeter: { part: 'meter', sounds: ['base:flimp', 'base:meter'] },
+ };
+ 
+ // The loud vowel of the word, as [its place among the checker's sounds, how many sounds the word has]. The mic uses it the way
+@@ -114,6 +137,10 @@
+   graphics: [2, 7], graphite: [2, 6], graphing: [2, 6], phonograph: [1, 8], polygraph: [1, 8], infographic: [6, 10],
+   meter: [1, 4], thermometer: [3, 8], speedometer: [4, 9], kilometer: [3, 8], centimeter: [1, 9], millimeter: [1, 8],
+   diameter: [2, 7], perimeter: [3, 8],
++  // S-478
++  telescopic: [6, 10], telethon: [1, 7], automated: [0, 8], autonomy: [2, 7], photographer: [3, 9], photons: [1, 6],
++  microbes: [1, 7], microscopes: [1, 10], biome: [1, 4], biotech: [1, 6], geographic: [5, 9], geographer: [2, 8],
++  zoology: [2, 7], methodology: [5, 10], odometer: [2, 7], graphical: [2, 8],
+ };
+ export const GREEK_R_VOWEL: Record<string, [number, number][]> = {
+   biodiversity: [[6, 11]], geothermal: [[4, 8]],
+diff -ru /home/user/rift-runners-studio/src/data/latinWords.ts /tmp/claude-0/s/376177914987/scratchpad/s478/src/data/latinWords.ts
+--- a/src/data/latinWords.ts	2026-12-27 07:08:40.548632714 +0000
++++ b/src/data/latinWords.ts	2026-12-27 07:27:13.111307664 +0000
+@@ -96,10 +96,33 @@
+   interzump: { prefix: 'inter', sounds: ['syl:inter', 'base:zump'] },
+   transblap: { prefix: 'trans', sounds: ['syl:trans', 'base:blap'] },
+   interflimp: { prefix: 'inter', sounds: ['syl:inter', 'base:flimp'] },
++  // S-478 (Claude, Dec 27): W8-L3 Hydra Pools, new words
++  confirm: { prefix: 'con', base: 'firm', sounds: ['syl:con', 'base:firm'] },
++  confess: { prefix: 'con', sounds: ['syl:con', 'syl:fess'] },
++  comment: { prefix: 'com', shared: true, sounds: ['syl:com', 'syl:ment'] },
++  compose: { prefix: 'com', base: 'pose', sounds: ['syl:com', 'syl:pose'] },
++  insist: { prefix: 'in', sounds: ['syl:in', 'syl:sist'] },
++  inform: { prefix: 'in', base: 'form', sounds: ['syl:in', 'base:form'] },
++  incomplete: { prefix: 'in', base: 'complete', sounds: ['syl:in', 'syl:com', 'syl:plete'] },
++  imbalance: { prefix: 'im', base: 'balance', sounds: ['syl:im', 'syl:bal', 'syl:ance'] },
++  explain: { prefix: 'ex', base: 'plain', sounds: ['syl:ex', 'syl:plain'] },
++  extinct: { prefix: 'ex', sounds: ['syl:ex', 'syl:tinct'] },
++  subside: { prefix: 'sub', base: 'side', sounds: ['base:sub', 'base:side'] },
++  subplot: { prefix: 'sub', base: 'plot', sounds: ['base:sub', 'base:plot'] },
++  interpret: { prefix: 'inter', sounds: ['syl:inter', 'syl:pret'] },
++  interval: { prefix: 'inter', sounds: ['syl:inter', 'syl:val'] },
++  translation: { prefix: 'trans', sounds: ['syl:trans', 'base:lay', 'syl:tion'] },
++  transatlantic: { prefix: 'trans', base: 'atlantic', sounds: ['syl:trans', 'syl:at', 'syl:lan', 'syl:tic'] },
++  conshog: { prefix: 'con', sounds: ['syl:con', 'base:shog'] },
++  imflotch: { prefix: 'im', sounds: ['syl:im', 'base:flotch'] },
++  inzump: { prefix: 'in', sounds: ['syl:in', 'base:zump'] },
++  exflimp: { prefix: 'ex', sounds: ['syl:ex', 'base:flimp'] },
++  subshog: { prefix: 'sub', sounds: ['base:sub', 'base:shog'] },
++  transclug: { prefix: 'trans', sounds: ['syl:trans', 'base:clug'] },
+ };
+ 
+ /** in- and im- mean not in these words. */
+-export const LATIN_NOT_WORDS = ['inactive', 'indirect', 'invisible', 'impossible', 'imperfect', 'impolite'];
++export const LATIN_NOT_WORDS = ['inactive', 'indirect', 'invisible', 'impossible', 'imperfect', 'impolite', 'incomplete', 'imbalance']; // S-478: the last two
+ 
+ // The loud vowel of the base, as [its place among the checker's sounds, how many sounds the word has]. The mic uses it the way
+ // Shifting Sands does (S-425, S-431): a clear other vowel there is a miss or a Sound check.
+@@ -114,10 +137,15 @@
+   subtitle: [4, 8], interact: [5, 8], intersect: [5, 8], interlock: [5, 7], internet: [5, 7], intercept: [5, 8],
+   interstate: [6, 8], interrupt: [5, 8], interject: [5, 8], transmit: [6, 8], translate: [6, 8], transplant: [7, 10],
+   transaction: [5, 10], transit: [5, 7],
++  // S-478
++  confess: [4, 6], comment: [3, 6], compose: [4, 6], insist: [3, 6], incomplete: [7, 9], imbalance: [3, 8],
++  explain: [5, 7], extinct: [4, 8], subside: [4, 6], subplot: [5, 7], translation: [6, 10], transatlantic: [8, 13],
+ };
+ export const LATIN_R_VOWEL: Record<string, [number, number][]> = {
+   import: [[3, 5]], imperfect: [[3, 8]], export: [[4, 6]], submerge: [[4, 6]], transport: [[6, 8]], transform: [[6, 8]],
+   transfer: [[6, 7]],
++  // S-478
++  confirm: [[4, 6]], inform: [[3, 5]],
+ };
+ 
+ export function latinOf(word?: string): LatinWord | null {
+diff -ru /home/user/rift-runners-studio/src/data/level1.ts /tmp/claude-0/s/376177914987/scratchpad/s478/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-27 07:08:40.548632714 +0000
++++ b/src/data/level1.ts	2026-12-27 07:27:13.112595071 +0000
+@@ -394,6 +394,8 @@
+   vowels: PatternKey[];
+   /** S-276: locks by sound. A word of the pattern on the left counts toward the lock on the right. */
+   lockGroups?: Partial<Record<PatternKey, PatternKey>>;
++  /** S-478: names for locks that hold more than one word part (con-, com-, in- and im-). Without one, a lock shows its own card's name. */
++  lockNames?: Partial<Record<PatternKey, { label: string; shortLabel: string }>>;
+   defenders: DefenderType[];
+   runeRate: number;
+   startCrystals: number;
+diff -ru /home/user/rift-runners-studio/src/lib/metrics.ts /tmp/claude-0/s/376177914987/scratchpad/s478/src/lib/metrics.ts
+--- a/src/lib/metrics.ts	2026-12-27 07:08:40.555261869 +0000
++++ b/src/lib/metrics.ts	2026-12-27 07:27:13.115608413 +0000
+@@ -981,7 +981,7 @@
+     const done = Boolean(entry?.locked) || (slice.length >= windowSize && correct >= need);
+     return {
+       vowel: p,
+-      label: getPatternRule(p).label,
++      label: (levelId && LEVELS[levelId]?.lockNames?.[p]?.label) || getPatternRule(p).label, // S-478
+       recentCount: done ? windowSize : slice.length,
+       recentCorrect: done ? need : correct,
+       need,
+diff -ru /home/user/rift-runners-studio/src/lib/tapCheck.ts /tmp/claude-0/s/376177914987/scratchpad/s478/src/lib/tapCheck.ts
+--- a/src/lib/tapCheck.ts	2026-12-27 07:08:40.555261869 +0000
++++ b/src/lib/tapCheck.ts	2026-12-27 07:27:13.111652124 +0000
+@@ -218,7 +218,7 @@
+ // S-465 (Claude, Dec 26): Null Field. The first Greek part was not heard (scope for telescope), or the strong beat was not moved yet
+ // (by-oh-LOH-jee for biology; heardAs is then empty). When the browser clearly wrote another word built on the same rest
+ // (microscope for telescope, geology for biology), that is a reading miss, so there is no Sound check.
+-const GREEK_LIST = ['tele', 'auto', 'photo', 'micro', 'bio', 'geo', 'peri', 'dia', 'centi', 'milli', 'kilo', 'thermo', 'speedo', 'phono', 'poly'];
++const GREEK_LIST = ['tele', 'auto', 'photo', 'micro', 'bio', 'geo', 'peri', 'dia', 'centi', 'milli', 'kilo', 'thermo', 'speedo', 'phono', 'poly', 'zoo', 'odo']; // S-478: zoo (zoology), odo (odometer)
+ export function decideGreekCheck(target: string, info: { part: string; base?: string }, heardAs: string, heard: string[]): TapCheck | null {
+   const t = String(target || '').toLowerCase();
+   if (!t) return null;

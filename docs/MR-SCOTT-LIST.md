@@ -1,15 +1,20 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 7abc826).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 7ba812d).
 
-**Where the game is:** 38 of 41 levels are built. Null Field is closed. The next level is World 8 Level 3, Hydra Pools; its brief is written.
+**Where the game is:** 38 of 41 levels are built. Null Field is closed. The next level is World 8 Level 3, Hydra Pools; its prompts are ready.
 
 ## World 8 Level 3, Hydra Pools (do these next, in order)
 
 - [x] H1. (Done Dec 27: yes to all) Answer Claude's five questions at the end of the [Hydra Pools brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md). "Yes to all" works.
 - [x] H2. (Done Dec 27, synced; it follows the sketch) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L3-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-sketch.png)), sync, and tell Claude.
-- [ ] H3. Any spare AI Studio time: the three pictures (W8-L3-B to D): Starfall Array, Rift Hydra, Shade Lord.
-- [ ] H4. Wait for Claude's Words batch (it comes after the map is traced).
+- [x] H4. (Done Dec 27) Claude's three batches are written.
+- [ ] H5. **Batch A, Words** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): run S-478, S-479, S-480 and S-481, then sync. Run S-482, then sync. Uses voice credits. Check each prompt's "Done when" list.
+- [ ] H6. Tell Claude, so the listening page can be rebuilt. Then listen: Changed only, mark Wrong, Copy my list, paste it to Claude.
+- [ ] H7. Make the three pictures ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L3-B to D): Starfall Array, Rift Hydra, Shade Lord. Any spare AI Studio time, but before H8.
+- [ ] H8. **Batch B, World** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): run S-483, S-484 and S-485, then sync. Run S-486, then sync. You can do this before or after listening.
+- [ ] H9. Tell Claude for the test. **Batch C** (fixes) comes after it. Leave S-487 alone for now.
+- [ ] H10. Play Hydra Pools on Normal, Hard and Expert, and read 10 words and a few sentences on the mic. Hard is the one Claude is least sure of.
 
 ## Done: World 8 Level 2, Null Field (closed Dec 27)
 

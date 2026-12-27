@@ -1,0 +1,391 @@
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s479/src/data/battleOrders.ts /tmp/claude-0/s/376177914987/scratchpad/s480/src/data/battleOrders.ts
+--- a/src/data/battleOrders.ts	2026-12-27 07:08:40.000000000 +0000
++++ b/src/data/battleOrders.ts	2026-12-27 07:27:13.505918718 +0000
+@@ -1022,6 +1022,60 @@
+   { id: 'w7b48', text: "The line of golems seems endless.", key: 'endless', others: ['helpless', 'harmless'] },
+ ];
+ 
++// S-480 (Claude, Dec 27): Hydra Pools battle orders, from docs/W8-L3-ORDERS.md (48, checked decodable for W8-L3 with
++// tools/word_plan/check_passages.py; keys from tools/battle-orders/w8l3_orders.py). 15 are dialogue. The Starfall Array is "the star
++// tower", the Rift Hydra "the hydra", the Rift Anchor "the camp". Do not change an order, key or choice without Claude.
++export const W8_L3_BATTLE_ORDERS: BattleOrder[] = [
++  { id: 'w8c01', text: "\"Do not complain about the cost,\" the captain said. \"The star tower is worth it.\"", key: 'complain', others: ['compose', 'subtract'] },
++  { id: 'w8c02', text: "Wait for the command to start the wave.", key: 'command', others: ['impact', 'photon'] },
++  { id: 'w8c03', text: "\"You can not convince a hydra to turn back,\" the scout said.", key: 'convince', others: ['inspect', 'compose'] },
++  { id: 'w8c04', text: "Do not conclude that the job is over when a hydra drops.", key: 'conclude', others: ['complain', 'transmit'] },
++  { id: 'w8c05', text: "Inspect the road round the pool before you build.", key: 'inspect', others: ['submerge', 'explode'] },
++  { id: 'w8c06', text: "A shade lord is invisible until a radar finds it.", key: 'invisible', others: ['impossible', 'incomplete'] },
++  { id: 'w8c07', text: "\"It is impossible to build in the pool,\" the scout said.", key: 'impossible', others: ['invisible', 'automatic'] },
++  { id: 'w8c08', text: "The impact of a star bolt can reach a wide patch of road.", key: 'impact', others: ['imbalance', 'autograph'] },
++  { id: 'w8c09', text: "\"Can you confirm that the hydra split?\" the captain asked.", key: 'confirm', others: ['command', 'compose'] },
++  { id: 'w8c10', text: "\"I confess, I did not see the shade lord,\" the scout said.", key: 'confess', others: ['inspect', 'subtract'] },
++  { id: 'w8c11', text: "The captain had one comment on the plan: \"Radar first.\"", key: 'comment', others: ['imbalance', 'photon'] },
++  { id: 'w8c12', text: "Insist on a radar before the first shade lord comes.", key: 'insist', others: ['comment', 'confess'] },
++  { id: 'w8c13', text: "\"Three more!\" the scouts exclaim each time a hydra drops.", key: 'exclaim', others: ['subtract', 'submerge'] },
++  { id: 'w8c14', text: "Each bolt will explode when it hits the road.", key: 'explode', others: ['exclaim', 'interpret'] },
++  { id: 'w8c15', text: "The pool would submerge a photon mast, so build on dry ground.", key: 'submerge', others: ['exclaim', 'subtract'] },
++  { id: 'w8c16', text: "Subtract the cost of a radar before you save for the star tower.", key: 'subtract', others: ['submerge', 'intercept'] },
++  { id: 'w8c17', text: "\"Do not interrupt a scout in the middle of a report,\" the captain said.", key: 'interrupt', others: ['submerge', 'explode'] },
++  { id: 'w8c18', text: "Intercept the three tiny beasts before they reach the camp.", key: 'intercept', others: ['interpret', 'subtract'] },
++  { id: 'w8c19', text: "\"Transmit the report now!\" the captain yelled. \"A shade lord is on the road!\"", key: 'transmit', others: ['explode', 'submerge'] },
++  { id: 'w8c20', text: "A truck can transport one star tower at a time.", key: 'transport', others: ['transmit', 'interpret'] },
++  { id: 'w8c21', text: "Can a scout explain why zap did not hurt the three tiny beasts?", key: 'explain', others: ['intercept', 'subtract'] },
++  { id: 'w8c22', text: "The scouts wish that the hydra was extinct.", key: 'extinct', others: ['invisible', 'incomplete'] },
++  { id: 'w8c23', text: "Wait for the splash to subside, then count the beasts.", key: 'subside', others: ['exclaim', 'transmit'] },
++  { id: 'w8c24', text: "The interval between star bolts is long, so make each one count.", key: 'interval', others: ['translation', 'imbalance'] },
++  { id: 'w8c25', text: "\"Hand me the telescope,\" the captain said. \"I think the hydra just split.\"", key: 'telescope', others: ['microscope', 'thermometer'] },
++  { id: 'w8c26', text: "Telephone the camp when the first hydra drops.", key: 'telephone', others: ['photograph', 'autograph'] },
++  { id: 'w8c27', text: "The star tower is automatic, but it can not hit what it can not see.", key: 'automatic', others: ['extinct', 'invisible'] },
++  { id: 'w8c28', text: "\"Will the shade lord autograph my report?\" a scout joked.", key: 'autograph', others: ['photograph', 'submerge'] },
++  { id: 'w8c29', text: "You can not photograph a shade lord without a radar.", key: 'photograph', others: ['telephone', 'autograph'] },
++  { id: 'w8c30', text: "The shell of a shade lord can not stop a photon.", key: 'photon', others: ['microbe', 'telescope'] },
++  { id: 'w8c31', text: "A microscope will not help you find a shade lord.", key: 'microscope', others: ['radar', 'sniper'] },
++  { id: 'w8c32', text: "\"Speak into the microphone!\" the captain yelled. \"The star tower is too loud!\"", key: 'microphone', others: ['telescope', 'microscope'] },
++  { id: 'w8c33', text: "The scout has a telescopic lens to watch the far side of the pool.", key: 'telescopic', others: ['microscopic', 'geographic'] },
++  { id: 'w8c34', text: "The camp held a telethon to pay for one star tower.", key: 'telethon', others: ['telephone', 'telescope'] },
++  { id: 'w8c35', text: "The radar is automated, so it scans the road with no help.", key: 'automated', others: ['impossible', 'incomplete'] },
++  { id: 'w8c36', text: "The star tower has no autonomy. It needs a radar to see a shade lord.", key: 'autonomy', others: ['microphone', 'autograph'] },
++  { id: 'w8c37', text: "Biology tells us that a beast can not split into three. The hydra did not read that book.", key: 'biology', others: ['geology', 'geography'] },
++  { id: 'w8c38', text: "\"My biography will have a whole page on this hydra,\" the captain said.", key: 'biography', others: ['geometry', 'thermometer'] },
++  { id: 'w8c39', text: "The geology of the pool is strange: no rock, just rift water.", key: 'geology', others: ['zoology', 'geometry'] },
++  { id: 'w8c40', text: "Use geometry to aim the star tower at the far side of the pool.", key: 'geometry', others: ['biology', 'zoology'] },
++  { id: 'w8c41', text: "The graph of each wave has a spike when a hydra splits.", key: 'graph', others: ['biography', 'thermometer'] },
++  { id: 'w8c42', text: "The scout card has a graphic of the pool and the road round it.", key: 'graphic', others: ['kilometer', 'biography'] },
++  { id: 'w8c43', text: "\"Check the thermometer,\" the scout said. \"The rift water is close to ice.\"", key: 'thermometer', others: ['odometer', 'telescope'] },
++  { id: 'w8c44', text: "\"I ran a kilometer to bring you this report,\" the scout said.", key: 'kilometer', others: ['graph', 'geographer'] },
++  { id: 'w8c45', text: "The hydra pool is a cold, wet biome.", key: 'biome', others: ['graph', 'kilometer'] },
++  { id: 'w8c46', text: "Who drew the pool and the road? Ask the camp geographer.", key: 'geographer', others: ['thermometer', 'telescope'] },
++  { id: 'w8c47', text: "A zoology book has no page on the rift hydra.", key: 'zoology', others: ['geometry', 'geology'] },
++  { id: 'w8c48', text: "The odometer on the scout truck shows a lot of laps round the pool.", key: 'odometer', others: ['thermometer', 'autograph'] },
++];
++
+ // S-466 (Claude, Dec 26): Null Field battle orders, from docs/W8-L2-ORDERS.md (48, checked decodable for W8-L2 with
+ // tools/word_plan/check_passages.py; keys from tools/battle-orders/w8l2_orders.py). The Photon Spire is "the photon mast", the Mirror
+ // Knight "the glass knight", the Rift Anchor "the camp". Do not change an order, key or choice without Claude.
+@@ -1322,6 +1376,7 @@
+   'w7-l5': W7_L5_BATTLE_ORDERS,
+   'w8-l1': W8_L1_BATTLE_ORDERS,
+   'w8-l2': W8_L2_BATTLE_ORDERS,
++  'w8-l3': W8_L3_BATTLE_ORDERS,
+ });
+ 
+ /**
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s479/src/data/buildGround.ts /tmp/claude-0/s/376177914987/scratchpad/s480/src/data/buildGround.ts
+--- a/src/data/buildGround.ts	2026-12-27 07:08:40.000000000 +0000
++++ b/src/data/buildGround.ts	2026-12-27 07:27:13.473495469 +0000
+@@ -3643,6 +3643,9 @@
+     [53, 147],
+   ];
+ 
++// S-480: Hydra Pools (W8-L3) stands in on Null Field's map until the World batch, so it shares that ground.
++BUILD_GROUND['w8-l3'] = BUILD_GROUND['w8-l2'];
++
+ // Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
+ export const BUILD_PADS: Record<string, Array<[number, number]>> = {
+   'w2-l5': [
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s479/src/data/ellSpanish.ts /tmp/claude-0/s/376177914987/scratchpad/s480/src/data/ellSpanish.ts
+--- a/src/data/ellSpanish.ts	2026-12-27 07:08:40.000000000 +0000
++++ b/src/data/ellSpanish.ts	2026-12-27 07:27:13.474811632 +0000
+@@ -1426,6 +1426,38 @@
+   collect: { es: 'coleccionar o recoger', enDef: 'To pick up and keep things.' },
+   connect: { es: 'conectar', enDef: 'To join or link things.' },
+   follow: { es: 'seguir', enDef: 'To go after someone.' },
++  // S-480: World 8 Level 3, Hydra Pools (Claude, Dec 27). New lines for the Spanish teacher review.
++  confirm: { es: 'confirmar', enDef: 'To make sure, or say for sure, that something is true.' },
++  confess: { es: 'confesar', enDef: 'To admit that you did something wrong.' },
++  comment: { es: 'comentario', enDef: 'Something you say or write about a topic.' },
++  compose: { es: 'componer', enDef: 'To write or make something, like a song or a letter.' },
++  insist: { es: 'insistir', enDef: 'To say something firmly and not give in.' },
++  incomplete: { es: 'incompleto', enDef: 'Not finished; a part is missing.' },
++  imbalance: { es: 'desequilibrio', enDef: 'When two sides are not equal.' },
++  extinct: { es: 'extinto', enDef: 'Gone forever, with none left alive.' },
++  subside: { es: 'disminuir', enDef: 'To calm down or get less strong.' },
++  subplot: { es: 'trama secundaria', enDef: 'A smaller story inside a bigger story.' },
++  interpret: { es: 'interpretar', enDef: 'To work out or tell what something means.' },
++  interval: { es: 'intervalo', enDef: 'The time or space between two things.' },
++  translation: { es: 'traducción', enDef: 'Words changed from one language into another.' },
++  transatlantic: { es: 'transatlántico', enDef: 'Going across the Atlantic Ocean.' },
++  telescopic: { es: 'telescópico', enDef: 'Able to make far things look near, like a telescope.' },
++  telethon: { es: 'teletón', enDef: 'A long TV show that raises money.' },
++  automated: { es: 'automatizado', enDef: 'Run by machines, with little help from people.' },
++  autonomy: { es: 'autonomía', enDef: 'The freedom to make your own choices.' },
++  photographer: { es: 'fotógrafo', enDef: 'A person who takes pictures with a camera.' },
++  photons: { es: 'fotones', enDef: 'Tiny bits of light.' },
++  microbes: { es: 'microbios', enDef: 'Living things too tiny to see without a microscope.' },
++  microscopes: { es: 'microscopios', enDef: 'Tools that make tiny things look big.' },
++  biome: { es: 'bioma', enDef: 'A big area with its own weather, plants and animals, like a desert.' },
++  biotech: { es: 'biotecnología', enDef: 'The use of living things to make products.' },
++  geographic: { es: 'geográfico', enDef: 'About places on the earth.' },
++  geographer: { es: 'geógrafo', enDef: 'A person who studies the earth and its places.' },
++  zoology: { es: 'zoología', enDef: 'The study of animals.' },
++  methodology: { es: 'metodología', enDef: 'The set of steps used to study or do something.' },
++  odometer: { es: 'odómetro', enDef: 'The tool in a car that shows how far it has gone.' },
++  graphical: { es: 'gráfico', enDef: 'Shown with pictures or graphs.' },
++
+   // S-466: World 8 Level 2, Null Field (Claude, Dec 26). New lines for the Spanish teacher review.
+   telephone: { es: 'teléfono', enDef: 'A tool for talking to someone who is far away.' },
+   telegraph: { es: 'telégrafo', enDef: 'An old machine that sent messages far away by wire.' },
+@@ -3103,6 +3135,16 @@
+   'w7-l02-def-v1-1': [
+     'Las criaturas del rift tomaron el campamento. Reagrúpate e inténtalo de nuevo.',
+   ],
++  // S-480 (Claude). New lines for the Spanish teacher review.
++  'w8-l03-open-v1-1': [
++    'Estas son las Pozas de la Hidra. Un camino rodea una poza larga hasta nuestro campamento, y ninguna torre puede estar en el agua. Ya conoces estas partes de palabras, así que puedes leer palabras que no has visto antes. También leerás oraciones completas. Deja que los signos le digan a tu voz qué hacer. Defiende el campamento.',
++  ],
++  'w8-l03-vic-v1-1': [
++    'El agua está quieta y el campamento está a salvo. El corazón del rift ya está cerca.',
++  ],
++  'w8-l03-def-v1-1': [
++    'Las criaturas del rift tomaron el campamento. Reagrúpate e inténtalo de nuevo.',
++  ],
+   // S-466 (Claude). New lines for the Spanish teacher review.
+   'w8-l02-open-v1-1': [
+     'Este es el Campo Nulo. Un camino pasa sobre sí mismo hasta nuestro campamento, y ninguna torre puede estar sobre el vidrio nulo negro. Aquí las palabras se forman con partes antiguas del griego: tele-, auto-, photo-, micro-, bio-, geo-, graph y -meter. Aprende la parte y podrás leer cien palabras. Defiende el campamento.',
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s479/src/data/level1.ts /tmp/claude-0/s/376177914987/scratchpad/s480/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-27 07:27:13.000000000 +0000
++++ b/src/data/level1.ts	2026-12-27 07:27:13.472983363 +0000
+@@ -1,7 +1,7 @@
+ export type WorldId = 'training' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6' | 'w7' | 'w8';
+ export type VowelKey = 'a' | 'e' | 'i' | 'o' | 'u';
+ export type PatternKey = VowelKey | (string & {});
+-export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | 'w5-l5' | 'w6-l1' | 'w6-l2' | 'w6-l3' | 'w6-l4' | 'w6-l5' | 'w7-l1' | 'w7-l2' | 'w7-l3' | 'w7-l4' | 'w7-l5' | 'w8-l1' | 'w8-l2' | (string & {});
++export type LevelId = 'placement' | 'w1-l1' | 'w1-l2' | 'w1-l3' | 'w1-l4' | 'w1-l5' | 'w2-l1' | 'w2-l2' | 'w2-l3' | 'w2-l4' | 'w2-l5' | 'w3-l1' | 'w3-l2' | 'w3-l3' | 'w3-l4' | 'w3-l5' | 'w3-l6' | 'w4-l1' | 'w4-l2' | 'w4-l3' | 'w4-l4' | 'w4-l5' | 'w5-l1' | 'w5-l2' | 'w5-l3' | 'w5-l4' | 'w5-l5' | 'w6-l1' | 'w6-l2' | 'w6-l3' | 'w6-l4' | 'w6-l5' | 'w7-l1' | 'w7-l2' | 'w7-l3' | 'w7-l4' | 'w7-l5' | 'w8-l1' | 'w8-l2' | 'w8-l3' | (string & {});
+ export type DifficultyId = 'easy' | 'normal' | 'hard' | 'expert';
+ 
+ export interface DifficultyConfig {
+@@ -16750,7 +16750,7 @@
+     'One road that crosses over itself, and black null glass where no tower can stand. Hold the camp while you read words built from Greek parts.',
+   wordsSummary: 'words built from Greek parts: tele|scope, photo|graph, bio|lo|gy, cen|ti|meter, plus runes',
+   rewardSummary: 'Null Field held',
+-  nextLevelId: undefined,
++  nextLevelId: 'w8-l3', // S-480
+   vowels: ['tele_auto', 'photo_micro', 'bio_geo', 'graph_meter'],
+   runeRate: 0.15,
+   realWords: W8_L2_REAL_WORDS,
+@@ -16816,6 +16816,155 @@
+   enemiesSummary: 'Fast, zap-proof Null Swarms and slow, light-proof Mirror Knights',
+ };
+ 
++// ---------------------------------------------------------------------------
++// S-480 (Claude, Dec 27): World 8 · Level 3, Hydra Pools. No new word part. Four locks, each made of two older locks (lockGroups,
++// lockNames): con-, com-, in-, im-; ex-, sub-, inter-, trans-; tele-, auto-, photo-, micro-; bio-, geo-, -ology, graph, -meter. 32 words
++// come back from Rift Edge and Null Field, picked by name with their tiles, choices, cards and clips. 32 are new words made of the
++// same parts. Every word keeps the pattern of its own older lock, so its rule card and mic rule are the built ones (S-447, S-465,
++// S-478). Runes are tap only (noSpeak). Rows written by tools/studio-tests/w8l3_list.py in the director's repo: do not add, drop or
++// change a row without Claude. Until the World batch it borrows Null Field's map, towers, waves and health (stand-in).
++// ---------------------------------------------------------------------------
++export const W8_L3_REAL_WORDS: WordEntry[] = [
++  ...pickWords([...W8_L1_REAL_WORDS, ...W8_L2_REAL_WORDS], [
++    'complain', 'command', 'convince', 'conclude', 'inspect', 'invisible', 'impossible', 'impact',
++    'exclaim', 'explode', 'submerge', 'subtract', 'interrupt', 'intercept', 'transmit', 'transport',
++    'telescope', 'telephone', 'automatic', 'autograph', 'photograph', 'photon', 'microscope', 'microphone',
++    'biology', 'biography', 'geology', 'geometry', 'graph', 'graphic', 'thermometer', 'kilometer',
++  ]),
++  { w: 'confirm', kind: 'real', pattern: 'con_com', tiles: ['con', 'firm'], targetTileIdx: 1, options: ['firm', 'confess'], es: 'confirmar', cognate: true },
++  { w: 'confess', kind: 'real', pattern: 'con_com', tiles: ['con', 'fess'], targetTileIdx: 1, options: ['profess', 'confirm'], es: 'confesar', cognate: true },
++  { w: 'comment', kind: 'real', pattern: 'con_com', tiles: ['com', 'ment'], targetTileIdx: 1, options: ['moment', 'commit'], es: 'comentario', cognate: true },
++  { w: 'compose', kind: 'real', pattern: 'con_com', tiles: ['com', 'pose'], targetTileIdx: 1, options: ['expose', 'compete'], es: 'componer', cognate: true },
++  { w: 'insist', kind: 'real', pattern: 'in_im', tiles: ['in', 'sist'], targetTileIdx: 1, options: ['consist', 'inspect'], es: 'insistir', cognate: true },
++  { w: 'inform', kind: 'real', pattern: 'in_im', tiles: ['in', 'form'], targetTileIdx: 1, options: ['perform', 'invent'], es: 'informar', cognate: true },
++  { w: 'incomplete', kind: 'real', pattern: 'in_im', tiles: ['in', 'com', 'plete'], targetTileIdx: 1, options: ['complete', 'indirect'], es: 'incompleto', cognate: true },
++  { w: 'imbalance', kind: 'real', pattern: 'in_im', tiles: ['im', 'bal', 'ance'], targetTileIdx: 1, options: ['balance', 'impact'], es: 'desequilibrio' },
++  { w: 'explain', kind: 'real', pattern: 'ex_sub', tiles: ['ex', 'plain'], targetTileIdx: 1, options: ['complain', 'explode'], es: 'explicar', cognate: true },
++  { w: 'extinct', kind: 'real', pattern: 'ex_sub', tiles: ['ex', 'tinct'], targetTileIdx: 1, options: ['instinct', 'extend'], es: 'extinto', cognate: true },
++  { w: 'subside', kind: 'real', pattern: 'ex_sub', tiles: ['sub', 'side'], targetTileIdx: 1, options: ['inside', 'submerge'], es: 'disminuir' },
++  { w: 'subplot', kind: 'real', pattern: 'ex_sub', tiles: ['sub', 'plot'], targetTileIdx: 1, options: ['plot', 'subset'], es: 'trama secundaria' },
++  { w: 'interpret', kind: 'real', pattern: 'inter_trans', tiles: ['inter', 'pret'], targetTileIdx: 1, options: ['intercept', 'internet'], es: 'interpretar', cognate: true },
++  { w: 'interval', kind: 'real', pattern: 'inter_trans', tiles: ['inter', 'val'], targetTileIdx: 1, options: ['internal', 'interact'], es: 'intervalo', cognate: true },
++  { w: 'translation', kind: 'real', pattern: 'inter_trans', tiles: ['trans', 'la', 'tion'], targetTileIdx: 1, options: ['relation', 'transaction'], es: 'traducción', cognate: true },
++  { w: 'transatlantic', kind: 'real', pattern: 'inter_trans', tiles: ['trans', 'at', 'lan', 'tic'], targetTileIdx: 1, options: ['atlantic', 'transaction'], es: 'transatlántico', cognate: true },
++  { w: 'telescopic', kind: 'real', pattern: 'tele_auto', tiles: ['tele', 'scop', 'ic'], targetTileIdx: 0, options: ['microscopic', 'telepathic'], es: 'telescópico', cognate: true },
++  { w: 'telethon', kind: 'real', pattern: 'tele_auto', tiles: ['tele', 'thon'], targetTileIdx: 0, options: ['marathon', 'telephone'], es: 'teletón', cognate: true },
++  { w: 'automated', kind: 'real', pattern: 'tele_auto', tiles: ['auto', 'ma', 'ted'], targetTileIdx: 0, options: ['automotive', 'automate'], es: 'automatizado', cognate: true },
++  { w: 'autonomy', kind: 'real', pattern: 'tele_auto', tiles: ['auto', 'no', 'my'], targetTileIdx: 0, options: ['economy', 'automatic'], es: 'autonomía', cognate: true },
++  { w: 'photographer', kind: 'real', pattern: 'photo_micro', tiles: ['photo', 'gra', 'pher'], targetTileIdx: 0, options: ['geographer', 'photography'], es: 'fotógrafo', cognate: true },
++  { w: 'photons', kind: 'real', pattern: 'photo_micro', tiles: ['pho', 'tons'], targetTileIdx: 0, options: ['protons', 'photon'], es: 'fotones', cognate: true },
++  { w: 'microbes', kind: 'real', pattern: 'photo_micro', tiles: ['mi', 'crobes'], targetTileIdx: 0, options: ['probes', 'microbe'], es: 'microbios', cognate: true },
++  { w: 'microscopes', kind: 'real', pattern: 'photo_micro', tiles: ['micro', 'scopes'], targetTileIdx: 0, options: ['telescopes', 'microscope'], es: 'microscopios', cognate: true },
++  { w: 'biome', kind: 'real', pattern: 'bio_geo', tiles: ['bi', 'ome'], targetTileIdx: 0, options: ['genome', 'biomass'], es: 'bioma', cognate: true },
++  { w: 'biotech', kind: 'real', pattern: 'bio_geo', tiles: ['bio', 'tech'], targetTileIdx: 0, options: ['tech', 'biomass'], es: 'biotecnología', cognate: true },
++  { w: 'geographic', kind: 'real', pattern: 'bio_geo', tiles: ['geo', 'graph', 'ic'], targetTileIdx: 0, options: ['photographic', 'geometric'], es: 'geográfico', cognate: true },
++  { w: 'geographer', kind: 'real', pattern: 'bio_geo', tiles: ['geo', 'gra', 'pher'], targetTileIdx: 0, options: ['photographer', 'geography'], es: 'geógrafo', cognate: true },
++  { w: 'zoology', kind: 'real', pattern: 'bio_geo', tiles: ['zo', 'ology'], targetTileIdx: 1, options: ['biology', 'geology'], es: 'zoología', cognate: true },
++  { w: 'methodology', kind: 'real', pattern: 'bio_geo', tiles: ['method', 'ology'], targetTileIdx: 1, options: ['technology', 'method'], es: 'metodología', cognate: true },
++  { w: 'odometer', kind: 'real', pattern: 'graph_meter', tiles: ['o', 'do', 'meter'], targetTileIdx: 2, options: ['thermometer', 'perimeter'], es: 'odómetro', cognate: true },
++  { w: 'graphical', kind: 'real', pattern: 'graph_meter', tiles: ['graph', 'i', 'cal'], targetTileIdx: 0, options: ['magical', 'graphic'], es: 'gráfico', cognate: true },
++];
++
++export const W8_L3_RUNES: WordEntry[] = [
++  { w: 'conshog', kind: 'rune', pattern: 'con_com', tiles: ['con', 'shog'], targetTileIdx: 1, options: ['unshog', 'conflimp'], azureRef: 'conshog', noSpeak: true },
++  { w: 'imflotch', kind: 'rune', pattern: 'in_im', tiles: ['im', 'flotch'], targetTileIdx: 1, options: ['misflotch', 'implish'], azureRef: 'imflotch', noSpeak: true },
++  { w: 'inzump', kind: 'rune', pattern: 'in_im', tiles: ['in', 'zump'], targetTileIdx: 1, options: ['unzump', 'inshog'], azureRef: 'inzump', noSpeak: true },
++  { w: 'exflimp', kind: 'rune', pattern: 'ex_sub', tiles: ['ex', 'flimp'], targetTileIdx: 1, options: ['reflimp', 'exclug'], azureRef: 'exflimp', noSpeak: true },
++  { w: 'subshog', kind: 'rune', pattern: 'ex_sub', tiles: ['sub', 'shog'], targetTileIdx: 1, options: ['reshog', 'subflotch'], azureRef: 'subshog', noSpeak: true },
++  { w: 'transclug', kind: 'rune', pattern: 'inter_trans', tiles: ['trans', 'clug'], targetTileIdx: 1, options: ['disclug', 'transblap'], azureRef: 'transclug', noSpeak: true },
++  { w: 'telezump', kind: 'rune', pattern: 'tele_auto', tiles: ['tele', 'zump'], targetTileIdx: 0, options: ['photozump', 'televump'], azureRef: 'telezump', noSpeak: true },
++  { w: 'autoclug', kind: 'rune', pattern: 'tele_auto', tiles: ['auto', 'clug'], targetTileIdx: 0, options: ['bioclug', 'autoblap'], azureRef: 'autoclug', noSpeak: true },
++  { w: 'microvump', kind: 'rune', pattern: 'photo_micro', tiles: ['micro', 'vump'], targetTileIdx: 0, options: ['biovump', 'microplish'], azureRef: 'microvump', noSpeak: true },
++  { w: 'geoshog', kind: 'rune', pattern: 'bio_geo', tiles: ['geo', 'shog'], targetTileIdx: 0, options: ['photoshog', 'geoflimp'], azureRef: 'geoshog', noSpeak: true },
++  { w: 'bioplish', kind: 'rune', pattern: 'bio_geo', tiles: ['bio', 'plish'], targetTileIdx: 0, options: ['microplish', 'bioclug'], azureRef: 'bioplish', noSpeak: true },
++  { w: 'flimpmeter', kind: 'rune', pattern: 'graph_meter', tiles: ['flimp', 'meter'], targetTileIdx: 1, options: ['clugmeter', 'blapgraph'], azureRef: 'flimpmeter', noSpeak: true },
++];
++
++export const W8_L3_CUTSCENES: Record<CutsceneId, CutsceneScript> = {
++  opening: {
++    id: 'opening',
++    title: 'Hydra Pools',
++    subtitle: 'World 8 · Level 3 Opening',
++    beats: [
++      {
++        id: 'w8-l03-open-v1-1',
++        image: '/src/assets/images/cutscene_w3_l3_opening_1797259813941.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'These are the Hydra Pools. One road runs round a long pool to our camp, and no tower can stand in the water. You know the word parts here, so you can read words you have not seen before. You will read whole sentences too. Let the marks tell your voice what to do. Hold the camp.',
++        ],
++        accent: 'violet',
++      },
++    ],
++  },
++  victory: {
++    id: 'victory',
++    title: 'Hydra Pools Held',
++    subtitle: 'World 8 · Level 3 Victory',
++    beats: [
++      {
++        id: 'w8-l03-vic-v1-1',
++        image: '/src/assets/images/cutscene_w3_l3_victory_1797259816588.jpg',
++        motion: 'lift',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'The water is still, and the camp is safe. The heart of the rift is close now.',
++        ],
++        accent: 'cyan',
++      },
++    ],
++  },
++  defeat: {
++    id: 'defeat',
++    title: 'The Camp Fell',
++    subtitle: 'World 8 · Level 3 Defeat',
++    beats: [
++      {
++        id: 'w8-l03-def-v1-1',
++        image: '/src/assets/images/cutscene_defeat_breach_1795457392970.jpg',
++        motion: 'zoom',
++        durationMs: 8000,
++        speaker: 'The Rift Warden',
++        voiceText: '',
++        captions: [
++          'Rift creatures took the camp. Regroup and try again.',
++        ],
++        accent: 'crimson',
++      },
++    ],
++  },
++};
++
++export const W8_LEVEL3: LevelConfig = {
++  ...W8_LEVEL2,
++  id: 'w8-l3',
++  num: 3,
++  name: 'Hydra Pools',
++  headline: 'Hold the Hydra Pools',
++  description:
++    'One road that runs round a long pool, where no tower can stand. Hold the camp while you read whole sentences and words built from parts you know.',
++  wordsSummary: 'words built from parts you know: con|firm, trans|la|tion, tele|scop|ic, bio|tech, plus runes and whole sentences',
++  rewardSummary: 'Hydra Pools held',
++  nextLevelId: undefined,
++  vowels: ['con_com', 'ex_sub', 'tele_auto', 'bio_geo'],
++  lockGroups: { in_im: 'con_com', inter_trans: 'ex_sub', photo_micro: 'tele_auto', graph_meter: 'bio_geo' },
++  lockNames: {
++    con_com: { label: 'con-, com-, in- and im-', shortLabel: 'con-, in-' },
++    ex_sub: { label: 'ex-, sub-, inter- and trans-', shortLabel: 'ex-, inter-' },
++    tele_auto: { label: 'tele-, auto-, photo- and micro-', shortLabel: 'tele-, photo-' },
++    bio_geo: { label: 'bio-, geo-, -ology, graph and -meter', shortLabel: 'bio-, -meter' },
++  },
++  runeRate: 0.15,
++  realWords: W8_L3_REAL_WORDS,
++  runes: W8_L3_RUNES,
++  cutscenes: W8_L3_CUTSCENES,
++};
++
+ // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
+ W2_LEVEL2.wavesByDifficulty = { ...W2_LEVEL2.wavesByDifficulty, expert: [
+   { hp: 1.0, groups: [
+@@ -16888,6 +17037,7 @@
+   'w7-l5': W7_LEVEL5,
+   'w8-l1': W8_LEVEL1,
+   'w8-l2': W8_LEVEL2,
++  'w8-l3': W8_LEVEL3,
+ };
+ 
+ export const LEVEL_ORDER: LevelId[] = [
+@@ -16929,6 +17079,7 @@
+   'w7-l5',
+   'w8-l1',
+   'w8-l2',
++  'w8-l3',
+ ];
+ 
+ export interface WorldDef {
+@@ -16996,8 +17147,8 @@
+     id: 'w8',
+     num: 8,
+     name: 'World 8: The Rift Core',
+-    subtitle: 'Word Parts and Phrases (sub-, trans-, tele-, bio- and more) · The Last Rift',
+-    levelIds: ['w8-l1', 'w8-l2'],
++    subtitle: 'Word Parts, Phrases and Sentences (sub-, tele-, bio- and more) · The Last Rift',
++    levelIds: ['w8-l1', 'w8-l2', 'w8-l3'],
+   },
+ };
+ export const WORLD_ORDER: WorldId[] = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8'];
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s479/src/data/phrases.ts /tmp/claude-0/s/376177914987/scratchpad/s480/src/data/phrases.ts
+--- a/src/data/phrases.ts	2026-12-27 07:27:13.249580369 +0000
++++ b/src/data/phrases.ts	2026-12-27 07:27:13.506309838 +0000
+@@ -100,7 +100,28 @@
+   { id: 'w8q16', word: 'diameter', text: 'diameter of the blast ring', others: ['perimeter of the blast ring', 'diameter of the blast zone'] },
+ ];
+ 
++// S-480 (Claude, Dec 27): Hydra Pools sentence cards (docs/W8-L3-ORDERS.md in the director's repo). Four for each lock, one of each mark.
++export const W8_L3_SENTENCES: PhraseEntry[] = [
++  { id: 'w8s01', word: 'inspect', mark: 'comma', text: "Inspect the road, then build.", others: ["Cross the road, then build.", "Inspect the road, then rest."] },
++  { id: 'w8s02', word: 'confirm', mark: 'question', text: "Will you confirm the report?", others: ["Can you confirm the report?", "Will you confirm the impact?"] },
++  { id: 'w8s03', word: 'impossible', mark: 'exclamation', text: "That jump is impossible!", others: ["That plan is impossible!", "That jump is invisible!"] },
++  { id: 'w8s04', word: 'complain', mark: 'quote', text: "\"Do not complain,\" she said.", others: ["\"Can not complain,\" she said.", "\"Do not complain,\" she joked."] },
++  { id: 'w8s05', word: 'transmit', mark: 'comma', text: "Transmit the report, then wait.", others: ["Translate the report, then wait.", "Transmit the report, then sleep."] },
++  { id: 'w8s06', word: 'intercept', mark: 'question', text: "Can we intercept the swarm?", others: ["Did we intercept the swarm?", "Can we intercept the hydra?"] },
++  { id: 'w8s07', word: 'subtract', mark: 'exclamation', text: "Subtract the cost first!", others: ["Check the cost first!", "Subtract the cost now!"] },
++  { id: 'w8s08', word: 'explain', mark: 'quote', text: "\"Explain it,\" the captain said.", others: ["\"Transmit it,\" the captain said.", "\"Explain it,\" the captain groaned."] },
++  { id: 'w8s09', word: 'telephone', mark: 'comma', text: "Telephone the camp, then hide.", others: ["Photograph the camp, then hide.", "Telephone the camp, then run."] },
++  { id: 'w8s10', word: 'photograph', mark: 'question', text: "Did you take that photograph?", others: ["Can you take that photograph?", "Did you take that telescope?"] },
++  { id: 'w8s11', word: 'microscope', mark: 'exclamation', text: "My microscope is wet!", others: ["My telescope is wet!", "My microscope is safe!"] },
++  { id: 'w8s12', word: 'autograph', mark: 'quote', text: "\"Autograph this,\" the scout joked.", others: ["\"Photograph this,\" the scout joked.", "\"Autograph this,\" the scout said."] },
++  { id: 'w8s13', word: 'graph', mark: 'comma', text: "Graph the wave, then plan.", others: ["Check the wave, then plan.", "Graph the wave, then eat."] },
++  { id: 'w8s14', word: 'biography', mark: 'question', text: "Did you write a biography?", others: ["Can you write a biography?", "Did you write a telegram?"] },
++  { id: 'w8s15', word: 'thermometer', mark: 'exclamation', text: "The thermometer just broke!", others: ["The odometer just broke!", "The thermometer just fell!"] },
++  { id: 'w8s16', word: 'biology', mark: 'quote', text: "\"I like biology,\" he said.", others: ["\"We like biology,\" he said.", "\"I like biology,\" he whispered."] },
++];
++
+ export const PHRASE_BANKS: Record<string, PhraseEntry[]> = {
+   'w8-l1': W8_L1_PHRASES,
+   'w8-l2': W8_L2_PHRASES,
++  'w8-l3': W8_L3_SENTENCES,
+ };
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s479/src/game/sprites.ts /tmp/claude-0/s/376177914987/scratchpad/s480/src/game/sprites.ts
+--- a/src/game/sprites.ts	2026-12-27 07:08:40.000000000 +0000
++++ b/src/game/sprites.ts	2026-12-27 07:27:13.473813394 +0000
+@@ -163,6 +163,7 @@
+   'w7-l5': '/src/assets/images/map_w7_l5_keeper_throne_1798154550000.jpg', // S-438
+   'w8-l1': '/src/assets/images/map_w8_l1_rift_edge_1798226082343.jpg', // S-453
+   'w8-l2': '/src/assets/images/map_w8_l2_null_field_1798314298586.jpg', // S-470
++  'w8-l3': '/src/assets/images/map_w8_l2_null_field_1798314298586.jpg', // S-480: stand-in until the World batch
+ };
+ 
+ export const SPRITE_URLS: Record<SpriteKey, string> = {

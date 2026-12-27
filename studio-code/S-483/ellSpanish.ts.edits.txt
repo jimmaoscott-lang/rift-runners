@@ -1,0 +1,37 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit 7ba812d plus the prompts before S-483. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2632; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+  // S-469 (Claude). New lines for the Spanish teacher review.
+  photonspire: {
+    nameEs: 'Torre de Fotones',
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-483 (Claude). New lines for the Spanish teacher review.
+  starfall: {
+    nameEs: 'Lluvia de Estrellas',
+    descEs: 'Hace llover rayos de fotones del cielo sobre un tramo ancho del camino. Tiene un alcance muy largo, así que puede darle al otro lado del mapa. Las placas y los escudos no la debilitan. No puede darle a lo que no puede ver.',
+    spec: {
+      a: {
+        nameEs: 'Lluvia de Meteoros',
+        descEs: 'Una lluvia de rayos más ancha.',
+      },
+      b: {
+        nameEs: 'Lanza Estelar',
+        descEs: 'Un solo rayo mucho más fuerte en un punto pequeño.',
+      },
+    },
+  },
+  // S-469 (Claude). New lines for the Spanish teacher review.
+  photonspire: {
+    nameEs: 'Torre de Fotones',
+----- END EDIT -----

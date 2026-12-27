@@ -4,6 +4,43 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 217: Hydra Pools stage 2, the code and three prompt batches (scratch copy of Studio 7ba812d, December 27)
+
+Nothing new was synced. Claude wrote and tested the code for World 8 Level 3 on its own copy. Prompts S-478 to S-487 are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); the write-up is [brief section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md).
+
+**What passed**
+
+| Check | Result |
+|---|---|
+| Lint and build, every step; edit files against the tested files | pass; the same, byte for byte |
+| Rule tests: words, locks, orders, sentences (`s478_480.test.mts`) and tower, creatures, map, waves, reports (`s483_485.test.mts`) | 13 of 13; 8 of 8 |
+| Older words on the mic, 31,434 saved readings | 0 different |
+| Older levels: 37 levels, 1,196 battles; Null Field, 64 battles | 0 different |
+| Built level against the level the health was set on | 64 of 64 the same before the hydra change below; the same wins after it |
+| Tower ground, game against map | 1,348 spots each, 0 different |
+| Ground-hold check on the built level | passes; all 30 walls lose 10 of 10; plan A wins 8 of 8 |
+| Robot on Normal, 8 seeds | 61.9% (band 60 to 70; stage 1b read 65.9) |
+| Headless Chrome at 1366 x 768 and 1093 x 614 | words: cards 44 of 44, tap 16 of 16, mic 13 of 13; world: 42 of 42 |
+| Robot voices, 32 new words | right readings: 182 of 217 pass, 30 open the Sound check, 5 miss |
+| Robot voices, 16 sentences | 60 of 64 right pass; 64 of 64 wrong caught |
+| `word_gate.mts` | every game word passes both limits |
+
+**Found and fixed before any prompt was written**
+1. **A tile read "meth"** (methodology as meth | od | ology). It is method | ology now, and the word check blocks it. The World 8 Level 4 draft pool splits "method" the same way; its brief must not.
+2. **Two question cards would have taught against themselves.** Who and how questions go down in natural speech, and the card says the voice goes up. All four are yes or no questions now.
+3. **The mic failed every right reading of a sentence with "read".** It is not used.
+4. **A fallen hydra showed two small beasts, not three.** The third stood exactly on the second.
+5. **The Shade Lord card said the sniper shows it to other towers.** It does not. Fixed.
+6. A tap on a sentence in the "Recent forged words" list would have looked for a clip that does not exist.
+7. The Rift label covered creatures as they came out. It sits on the rock now.
+
+**Ranked doubts**
+1. **The Intel cards plan loses Hard** (Test 216). Not changed. S-487 (Hard 0.52) waits on hold for Mr. Scott's play.
+2. **The sentence clips carry the lesson, and a computer voice may read a mark flat.** Mr. Scott's listening (stage 4) decides. Not sure.
+3. telethon is the weakest new word on the mic: the th was heard as f or s in 3 of 5 right readings (two Sound checks, one miss). Computer voices make a poor th, so it is not changed.
+
+**Not tested:** audio by ear, a real mic, a student voice, a Chromebook. The three new pictures are not made yet, so every look was judged with older pictures standing in. Rule 3, Easy and Hard were not run again with the robot, because the built level plays the same.
+
 ## Test 216: the Hydra Pools map is traced; health set on it (Studio 7ba812d, December 27)
 
 The sync was art only: one picture, `map_w8_l3_hydra_pools_1798349751704.jpg` (1400 x 782, 142 KB). Lint and build pass. Full write-up: [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md). Picture of the trace: [docs/W8-L3-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-traced.jpg).

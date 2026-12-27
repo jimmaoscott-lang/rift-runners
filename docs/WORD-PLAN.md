@@ -682,7 +682,7 @@ Runes: tele-flimp, auto-blap, tele-vump, photo-shog, micro-plish, photo-zump, bi
 | con- and com-, in- and im- | com-plain*, com-mand*, con-vince*, con-clude*, in-spect*, in-vis-ible*, im-poss-ible*, im-pact*, con-firm, con-fess, com-ment, com-pose, in-sist, in-form, in-com-plete, im-bal-ance |
 | ex- and sub-, inter- and trans- | ex-claim*, ex-plode*, sub-merge*, sub-tract*, inter-rupt*, inter-cept*, trans-mit*, trans-port*, ex-plain, ex-tinct, sub-side, sub-plot, inter-pret, inter-val, trans-la-tion, trans-at-lan-tic |
 | tele- and auto-, photo- and micro- | tele-scope*, tele-phone*, auto-mat-ic*, auto-graph*, photo-graph*, pho-ton*, micro-scope*, micro-phone*, tele-scop-ic, tele-thon, auto-ma-ted, auto-no-my^, photo-gra-pher^, pho-tons, mi-crobes, micro-scopes |
-| bio- and geo- (with -ology), graph and -meter | bio-lo-gy*^, bio-gra-phy*^, geo-lo-gy*^, geo-me-try*^, graph*, graph-ic*, ther-mo-meter*^, ki-lo-meter*^, bi-ome, bio-tech, geo-graph-ic, geo-gra-pher^, zo-ology, meth-od-ology, o-do-meter^, graph-i-cal |
+| bio- and geo- (with -ology), graph and -meter | bio-lo-gy*^, bio-gra-phy*^, geo-lo-gy*^, geo-me-try*^, graph*, graph-ic*, ther-mo-meter*^, ki-lo-meter*^, bi-ome, bio-tech, geo-graph-ic, geo-gra-pher^, zo-ology, method-ology, o-do-meter^, graph-i-cal |
 
 Runes: con-shog, im-flotch, in-zump, ex-flimp, sub-shog, trans-clug, tele-zump, auto-clug, micro-vump, geo-shog, bio-plish, flimp-meter
 

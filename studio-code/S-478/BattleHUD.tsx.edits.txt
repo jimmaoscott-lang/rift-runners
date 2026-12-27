@@ -1,0 +1,24 @@
+EDITS FOR src/components/BattleHUD.tsx  (1 edit)
+Written and tested by Claude on Studio commit 7ba812d plus the prompts before S-478. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 921; inside: export const BattleHUD: React.FC<BattleHUDProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            {locks.map((lk, idx) => {
+              const st = getLockStyle(lk.vowel, idx);
+              const fillCount = lk.done ? lk.need : Math.min(lk.need, lk.recentCorrect);
+              const shortTag = getPatternRule(lk.vowel).shortLabel || lk.vowel;
+              const justSealed = Boolean(lockBonusFlash?.patterns.includes(lk.vowel));
+              const statusContent = (
+                <>
+----- REPLACE it with this exact text -----
+            {locks.map((lk, idx) => {
+              const st = getLockStyle(lk.vowel, idx);
+              const fillCount = lk.done ? lk.need : Math.min(lk.need, lk.recentCorrect);
+              const shortTag = level.lockNames?.[lk.vowel]?.shortLabel || getPatternRule(lk.vowel).shortLabel || lk.vowel; // S-478
+              const justSealed = Boolean(lockBonusFlash?.patterns.includes(lk.vowel));
+              const statusContent = (
+                <>
+----- END EDIT -----

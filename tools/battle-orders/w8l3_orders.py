@@ -43,11 +43,11 @@ SENTENCES = [
     ('latin_b', 'exclamation', 'subtract', 'Subtract the cost first!', ['Check the cost first!', 'Subtract the cost now!']),
     ('latin_b', 'quote', 'explain', '"Explain it," the captain said.', ['"Transmit it," the captain said.', '"Explain it," the captain groaned.']),
     ('greek_a', 'comma', 'telephone', 'Telephone the camp, then hide.', ['Photograph the camp, then hide.', 'Telephone the camp, then run.']),
-    ('greek_a', 'question', 'photograph', 'Who took that photograph?', ['Who sent that photograph?', 'Who took that telescope?']),
+    ('greek_a', 'question', 'photograph', 'Did you take that photograph?', ['Can you take that photograph?', 'Did you take that telescope?']),
     ('greek_a', 'exclamation', 'microscope', 'My microscope is wet!', ['My telescope is wet!', 'My microscope is safe!']),
     ('greek_a', 'quote', 'autograph', '"Autograph this," the scout joked.', ['"Photograph this," the scout joked.', '"Autograph this," the scout said.']),
     ('greek_b', 'comma', 'graph', 'Graph the wave, then plan.', ['Check the wave, then plan.', 'Graph the wave, then eat.']),
-    ('greek_b', 'question', 'kilometer', 'How long is a kilometer?', ['How wide is a kilometer?', 'How long is a biography?']),
+    ('greek_b', 'question', 'biography', 'Did you write a biography?', ['Can you write a biography?', 'Did you write a telegram?']),
     ('greek_b', 'exclamation', 'thermometer', 'The thermometer just broke!', ['The odometer just broke!', 'The thermometer just fell!']),
     ('greek_b', 'quote', 'biology', '"I like biology," he said.', ['"We like biology," he said.', '"I like biology," he whispered.']),
 ]

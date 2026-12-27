@@ -1,0 +1,13 @@
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s485/src/data/level1.ts /tmp/claude-0/s/376177914987/scratchpad/s487/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-27 07:29:38.000000000 +0000
++++ b/src/data/level1.ts	2026-12-27 07:33:24.925776618 +0000
+@@ -17229,7 +17229,8 @@
+   wavesByDifficulty: { easy: W8_L3_WAVES_EASY },
+   // S-484: health from the smart plans on the traced map (Dec 27; Expert judged with a 95% reader), and 10% more creatures on
+   // Expert. Do not change without Claude.
+-  balance: { easy: 0.28, normal: 0.42, hard: 0.56, expert: 0.56 },
++  // S-487: Hard 0.56 to 0.52 after Mr. Scott's play.
++  balance: { easy: 0.28, normal: 0.42, hard: 0.52, expert: 0.56 },
+   countScale: { expert: 1.1 },
+   enemiesSummary: 'Rift Hydras that split into three Null Swarm, and hidden Shade Lords',
+ };

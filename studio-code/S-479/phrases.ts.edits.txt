@@ -1,0 +1,72 @@
+EDITS FOR src/data/phrases.ts  (1 edit)
+Written and tested by Claude on Studio commit 7ba812d plus the prompts before S-479. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 8; inside: export interface PhraseEntry {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  word: string;
+  text: string;
+  others: [string, string];
+}
+
+export const PHRASE_LINE = 'Read the words in one group, the way you would say them.';
+export const PHRASE_LINE_ES = 'Lee las palabras juntas, en un solo grupo, como las dices al hablar.';
+----- REPLACE it with this exact text -----
+  word: string;
+  text: string;
+  others: [string, string];
+  /** S-479: a sentence card. text and others are whole sentences with a capital letter and their marks. */
+  mark?: SentenceMark;
+}
+
+// S-479 (Claude, Dec 27): sentence cards, from World 8 Level 3 (docs/W8-L3-ORDERS.md in the director's repo). The marks are taught and
+// never scored. A sentence card shows the line for its own mark in place of the phrase line; a comma card also ends with a period, so
+// it shows both. New Spanish lines for the Spanish teacher review. Do not change a line without Claude.
+export type SentenceMark = 'comma' | 'question' | 'exclamation' | 'quote';
+export interface MarkLine {
+  id: string;
+  line: string;
+  es: string;
+}
+const PERIOD_LINE: MarkLine = {
+  id: 'rule.mark_period.v1',
+  line: 'A period ends a sentence. Stop, and let your voice drop.',
+  es: 'Igual que el punto en español.',
+};
+export const MARK_LINES: Record<SentenceMark, MarkLine[]> = {
+  comma: [
+    {
+      id: 'rule.mark_comma.v1',
+      line: 'A comma is a short pause. Do not stop.',
+      es: 'Igual que la coma en español.',
+    },
+    PERIOD_LINE,
+  ],
+  question: [
+    {
+      id: 'rule.mark_question.v1',
+      line: 'A question mark ends a question. Let your voice go up at the end.',
+      es: 'En español la pregunta empieza con ¿. En inglés la marca va solo al final, así que mira el final antes de leer.',
+    },
+  ],
+  exclamation: [
+    {
+      id: 'rule.mark_exclamation.v1',
+      line: 'An exclamation mark shows a strong feeling. Read it with a strong voice.',
+      es: 'En español empieza con ¡. En inglés va solo al final.',
+    },
+  ],
+  quote: [
+    {
+      id: 'rule.mark_quote.v1',
+      line: 'Quotation marks hold the exact words that a person said. Read them the way that person would say them.',
+      es: 'En español el diálogo se escribe muchas veces con raya. En inglés se usan comillas.',
+    },
+  ],
+};
+
+export const PHRASE_LINE = 'Read the words in one group, the way you would say them.';
+export const PHRASE_LINE_ES = 'Lee las palabras juntas, en un solo grupo, como las dices al hablar.';
+----- END EDIT -----

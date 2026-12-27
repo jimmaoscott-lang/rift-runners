@@ -1281,6 +1281,7 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **Battle orders and scout reports carry the lesson too.** About a third of the orders are dialogue. Every scout report holds one spoken line, and at least three of the six inference questions ask what the speaker means or feels.
 - **Words keep their older cards and mic rules.** A Latin word shows its Rift Edge card and follows the Rift Edge mic rule; a Greek word its Null Field card and rule. The strong beat moves in four of the new words (autonomy, photographer, geographer, odometer).
 - **Kept out:** geomagnetic and autoshog, the Rift Scan's unpracticed words.
+- **Stage 2 decisions (Dec 27, Claude).** Words keep the pattern of their older lock and the level groups two older locks into one (lockGroups), with its own lock names. Every question sentence can be answered yes or no, because the question card teaches a voice that goes up and a who or how question goes down. No sentence uses "read" (the checker expects "red"). A comma card shows the comma line and the period line. methodology splits method | ology. With no recorded clip the card is done at once after a right read, so the computer's voice never stands in as the model.
 - **W8-L4 takes "short passages read again".** This level stops at one sentence. Its brief decides how.
 - No new heart words and no Rift Seal.
 

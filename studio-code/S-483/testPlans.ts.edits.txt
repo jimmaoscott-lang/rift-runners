@@ -1,0 +1,43 @@
+EDITS FOR src/balance/testPlans.ts  (2 edits)
+Written and tested by Claude on Studio commit 7ba812d plus the prompts before S-483. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 90; inside: const SPEC: Record<DefenderType, 'a' | 'b'> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  phasesniper: 'b',
+  photon: 'a',
+  photonspire: 'a',
+  shocktrap: 'a',
+};
+
+----- REPLACE it with this exact text -----
+  phasesniper: 'b',
+  photon: 'a',
+  photonspire: 'a',
+  starfall: 'a',
+  shocktrap: 'a',
+};
+
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 181; inside: const INTEL: Partial<Record<CreatureType, DefenderType[]>> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  // S-469: the Swarm's card says a photon chain; the Knight's says a photon. The rest are the ones that work in the Lab.
+  nullswarm: ['photonspire', 'prism', 'chrono'],
+  mirrorknight: ['photonspire', 'arclance', 'phasesniper'],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- REPLACE it with this exact text -----
+  // S-469: the Swarm's card says a photon chain; the Knight's says a photon. The rest are the ones that work in the Lab.
+  nullswarm: ['photonspire', 'prism', 'chrono'],
+  mirrorknight: ['photonspire', 'arclance', 'phasesniper'],
+  // S-483: a blast or a chain for the Hydra's three small ones; a way to see the Shade Lord first, then a zap that passes its shield.
+  rifthydra: ['starfall', 'mortar', 'photonspire'],
+  shadelord: ['radar', 'phasesniper', 'tesla'],
+};
+
+/** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+----- END EDIT -----

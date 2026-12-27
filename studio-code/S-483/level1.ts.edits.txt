@@ -1,0 +1,161 @@
+EDITS FOR src/data/level1.ts  (5 edits)
+Written and tested by Claude on Studio commit 7ba812d plus the prompts before S-483. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 5 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 153; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'ion'
+  | 'phasesniper'
+  | 'photon'
+  | 'photonspire';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'ion'
+  | 'phasesniper'
+  | 'photon'
+  | 'photonspire'
+  | 'starfall';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 257; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'riftwraith'
+  | 'voidhulk'
+  | 'nullswarm'
+  | 'mirrorknight';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'riftwraith'
+  | 'voidhulk'
+  | 'nullswarm'
+  | 'mirrorknight'
+  | 'rifthydra'
+  | 'shadelord';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 2934; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-483: Starfall Array (World 8 Level 3). Photon bolts fall from the sky on a wide patch of road, ground and air, from very far
+  // away. Its damage is true damage: no coat, shell, glass or sand takes anything off it. Its blast hurts a hidden creature that
+  // stands near one it can see; it can not aim at a hidden creature. Both specialties open with the tower. The planned numbers (Power
+  // Plan, locked Dec 9). The Balance Lab fights it as behavior 'ember' with true damage. Do not change without Claude.
+  starfall: {
+    id: 'starfall',
+    name: 'Starfall Array',
+    shortName: 'Starfall',
+    desc: 'It rains photon bolts from the sky on a wide patch of road. It has a very long reach, so it can hit the far side of the map. Plates and shells do not make it weak. It can not hit what it can not see.',
+    kind: 'tower',
+    cost: 290,
+    up: [195, 290],
+    behavior: 'ember',
+    damageType: 'true',
+    levels: [
+      { dmg: 30.6, range: 13, rate: 0.7, splash: 3.6 },
+      { dmg: 44, range: 13, rate: 0.7, splash: 3.6 },
+      { dmg: 61.1, range: 13, rate: 0.7, splash: 3.6 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Meteor Rain',
+        desc: 'A wider rain of bolts.',
+        cost: 370,
+        stats: { dmg: 64.5, range: 14, rate: 0.72, splash: 4.6 },
+      },
+      b: {
+        id: 'b',
+        name: 'Star Spear',
+        desc: 'One much harder bolt on a tiny spot.',
+        cost: 370,
+        stats: { dmg: 129, range: 14, rate: 0.6, splash: 2.4 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 3161; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'phasesniper',
+  'photon',
+  'photonspire',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'phasesniper',
+  'photon',
+  'photonspire',
+  'starfall',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 4075; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    size: 1.2,
+    armor: 0.4,
+    laserResist: 1,
+    shielded: true,
+  },
+};
+----- REPLACE it with this exact text -----
+    size: 1.2,
+    armor: 0.4,
+    laserResist: 1,
+    shielded: true,
+  },
+  // S-483: World 8 Level 3 creatures, the planned numbers (Power Plan, locked Dec 9). When a Rift Hydra falls, three Null Swarm come out
+  // where it was (the Airship rule). The Shade Lord is hidden until a Radar Tower or a Sentinel Lens shows it (the Phase Sniper sees it
+  // alone), wears a shield (the Obsidian Knight rule) and is plainly visible on Easy. Do not change without Claude.
+  rifthydra: {
+    id: 'rifthydra',
+    name: 'Rift Hydra',
+    hp: 900,
+    speed: 0.9,
+    anchor: 4,
+    shards: 18,
+    hit: 18,
+    size: 1.2,
+    splitsInto: { type: 'nullswarm', count: 3 },
+  },
+  shadelord: {
+    id: 'shadelord',
+    name: 'Shade Lord',
+    hp: 600,
+    speed: 1.2,
+    anchor: 4,
+    shards: 14,
+    hit: 18,
+    size: 1.2,
+    camo: true,
+    camoEasyVisible: true,
+    shielded: true,
+  },
+};
+----- END EDIT -----

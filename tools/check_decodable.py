@@ -64,6 +64,8 @@ BLOCKED = {
     "c8645c4a30", "3e83b13d99", "9ee1a1f1f1", "d7eb2aa54e", "8c4947e96c", "55d3893c8c",
     "327c4c086e", "dbdd6c9277", "44aca67f93", "63aef6ff8e", "4dbc8c31da", "05f7a21ed6",
     "c976720ffb", "266f83d202", "b1ce540f48", "f1358a0772", "1f956b5138", "5c9b0c9577",
+    # Added Dec 27 (W8-L3 stage 2): a drug name that showed as a tile of a long word.
+    "6da3cf38f4",
 }
 
 

@@ -39198,11 +39198,10 @@
       "y_e"
      ],
      "tiles": [
-      "meth",
-      "od",
+      "method",
       "ology"
      ],
-     "targetTileIdx": 2,
+     "targetTileIdx": 1,
      "part": "ology"
     },
     {

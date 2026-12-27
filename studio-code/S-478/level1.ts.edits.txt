@@ -1,0 +1,24 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit 7ba812d plus the prompts before S-478. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 394; inside: export interface LevelConfig {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  vowels: PatternKey[];
+  /** S-276: locks by sound. A word of the pattern on the left counts toward the lock on the right. */
+  lockGroups?: Partial<Record<PatternKey, PatternKey>>;
+  defenders: DefenderType[];
+  runeRate: number;
+  startCrystals: number;
+----- REPLACE it with this exact text -----
+  vowels: PatternKey[];
+  /** S-276: locks by sound. A word of the pattern on the left counts toward the lock on the right. */
+  lockGroups?: Partial<Record<PatternKey, PatternKey>>;
+  /** S-478: names for locks that hold more than one word part (con-, com-, in- and im-). Without one, a lock shows its own card's name. */
+  lockNames?: Partial<Record<PatternKey, { label: string; shortLabel: string }>>;
+  defenders: DefenderType[];
+  runeRate: number;
+  startCrystals: number;
+----- END EDIT -----

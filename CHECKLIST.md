@@ -218,8 +218,13 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27: yes to all five) Mr. Scott: answer the five questions in the Hydra Pools brief (section 13)
   - [x] (Done Dec 27, Studio 7ba812d; follows the sketch) Mr. Scott: paint the Hydra Pools map ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L3-A), sync, tell Claude
   - [x] (Done Dec 27, [Test 216](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md); health 0.28 / 0.42 / 0.56 / 0.56, waves unchanged; open doubt: the Intel cards plan loses Hard) Claude: W8-L3 stage 1b on the painted map
-  - [ ] Claude (Sonnet): W8-L3 stage 2, the code and the three batches (sentence cards, the Starfall Array, `camoEasyVisible` on the Shade Lord, robot voice test of the new words)
+  - [x] (Done Dec 27, [Test 217](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L3 stage 2, the code and three batches, S-478 to S-487
+  - [ ] Mr. Scott: the W8-L3 Words batch, S-478 to S-482 ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); sync after S-481 and after S-482)
+  - [ ] Claude (Sonnet): W8-L3 stage 4: test the Words batch (`CLIPS=1`), rebuild the listening, mic test and learning card pages
   - [ ] Mr. Scott: the three W8-L3 sprites (art list W8-L3-B to D), any time before the World batch
+  - [ ] Mr. Scott: the W8-L3 World batch, S-483 to S-486 (sync after S-485 and after S-486); S-487 stays on hold
+  - [ ] Claude (Opus): W8-L3 stage 6 test, then the rest of Build C
+  - [ ] Claude, in the W8-L4 brief: the draft pool splits "method" as meth | od; the word check now blocks that tile
   - [x] (Done Dec 26, [Test 210](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L2 stage 2, the code and the three batches. Includes the "ch says k" checker key, the Photon Spire chain rule, the Gamma Ray glow setting, a road trap at the crossing (does it count creatures on both passes), and how the game takes an Easy wave list of its own
   - [x] (Done Dec 26, Studio 9656c90; all three match the art list) Mr. Scott: the three W8-L2 sprites ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L2-B to D), any time before the World batch
   - [x] (Dec 26: his headset is wired, so the wireless guess is out; the mic slow to open once and the silent first tap on "Jets" stay unexplained, [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. Reopen if either happens again)

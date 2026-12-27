@@ -1,0 +1,249 @@
+{
+ "_note": "S-481: Hydra Pools words, made-up words and word parts. ipa = how it sounds; say = the text to give the voice.",
+ "confirm": {
+  "ipa": "kənˈfɝm",
+  "kind": "real word"
+ },
+ "confess": {
+  "ipa": "kənˈfɛs",
+  "kind": "real word"
+ },
+ "comment": {
+  "ipa": "ˈkɑmɛnt",
+  "kind": "real word"
+ },
+ "compose": {
+  "ipa": "kəmˈpoʊz",
+  "kind": "real word"
+ },
+ "insist": {
+  "ipa": "ɪnˈsɪst",
+  "kind": "real word"
+ },
+ "incomplete": {
+  "ipa": "ɪnkəmˈplit",
+  "kind": "real word"
+ },
+ "imbalance": {
+  "ipa": "ɪmˈbæləns",
+  "kind": "real word"
+ },
+ "extinct": {
+  "ipa": "ɪkˈstɪŋkt",
+  "kind": "real word"
+ },
+ "subside": {
+  "ipa": "səbˈsaɪd",
+  "kind": "real word"
+ },
+ "subplot": {
+  "ipa": "ˈsʌbplɑt",
+  "kind": "real word"
+ },
+ "interpret": {
+  "ipa": "ɪnˈtɝpɹɪt",
+  "kind": "real word"
+ },
+ "interval": {
+  "ipa": "ˈɪntɚvəl",
+  "kind": "real word"
+ },
+ "translation": {
+  "ipa": "tɹænzˈleɪʃən",
+  "kind": "real word"
+ },
+ "transatlantic": {
+  "ipa": "tɹænzətˈlæntɪk",
+  "kind": "real word"
+ },
+ "telescopic": {
+  "ipa": "tɛləˈskɑpɪk",
+  "kind": "real word"
+ },
+ "telethon": {
+  "ipa": "ˈtɛləθɑn",
+  "kind": "real word"
+ },
+ "automated": {
+  "ipa": "ˈɔtəmeɪtɪd",
+  "kind": "real word"
+ },
+ "autonomy": {
+  "ipa": "ɔˈtɑnəmi",
+  "kind": "real word"
+ },
+ "photographer": {
+  "ipa": "fəˈtɑgɹəfɚ",
+  "kind": "real word"
+ },
+ "microbes": {
+  "ipa": "ˈmaɪkɹoʊbz",
+  "kind": "real word"
+ },
+ "microscopes": {
+  "ipa": "ˈmaɪkɹəskoʊps",
+  "kind": "real word"
+ },
+ "biome": {
+  "ipa": "ˈbaɪoʊm",
+  "kind": "real word"
+ },
+ "biotech": {
+  "ipa": "ˈbaɪoʊtɛk",
+  "kind": "real word"
+ },
+ "geographic": {
+  "ipa": "dʒiəˈgɹæfɪk",
+  "kind": "real word"
+ },
+ "geographer": {
+  "ipa": "dʒiˈɑgɹəfɚ",
+  "kind": "real word"
+ },
+ "zoology": {
+  "ipa": "zoʊˈɑlədʒi",
+  "kind": "real word"
+ },
+ "methodology": {
+  "ipa": "mɛθəˈdɑlədʒi",
+  "kind": "real word"
+ },
+ "odometer": {
+  "ipa": "oʊˈdɑmətɚ",
+  "kind": "real word"
+ },
+ "graphical": {
+  "ipa": "ˈgɹæfɪkəl",
+  "kind": "real word"
+ },
+ "conshog": {
+  "ipa": "kɑnˈʃɑg",
+  "say": "con-SHOG",
+  "kind": "made up"
+ },
+ "imflotch": {
+  "ipa": "ɪmˈflɑtʃ",
+  "say": "im-FLOTCH",
+  "kind": "made up"
+ },
+ "inzump": {
+  "ipa": "ɪnˈzʌmp",
+  "say": "in-ZUMP",
+  "kind": "made up"
+ },
+ "exflimp": {
+  "ipa": "ɛksˈflɪmp",
+  "say": "eks-FLIMP",
+  "kind": "made up"
+ },
+ "subshog": {
+  "ipa": "sʌbˈʃɑg",
+  "say": "sub-SHOG",
+  "kind": "made up"
+ },
+ "transclug": {
+  "ipa": "tɹænsˈklʌg",
+  "say": "trans-CLUG",
+  "kind": "made up"
+ },
+ "telezump": {
+  "ipa": "tɛləˈzʌmp",
+  "say": "tell-uh-ZUMP",
+  "kind": "made up"
+ },
+ "autoclug": {
+  "ipa": "ɔtoʊˈklʌg",
+  "say": "aw-toe-CLUG",
+  "kind": "made up"
+ },
+ "microvump": {
+  "ipa": "maɪkɹoʊˈvʌmp",
+  "say": "my-crow-VUMP",
+  "kind": "made up"
+ },
+ "geoshog": {
+  "ipa": "dʒioʊˈʃɑg",
+  "say": "jee-oh-SHOG",
+  "kind": "made up"
+ },
+ "bioplish": {
+  "ipa": "baɪoʊˈplɪʃ",
+  "say": "by-oh-PLISH",
+  "kind": "made up"
+ },
+ "flimpmeter": {
+  "ipa": "ˈflɪmpmitɚ",
+  "say": "FLIMP-meeter",
+  "kind": "made up"
+ },
+ "syl:fess": {
+  "ipa": "fɛs",
+  "say": "fess, rhymes with less, as at the end of confess",
+  "kind": "word part"
+ },
+ "syl:sist": {
+  "ipa": "sɪst",
+  "say": "sist, as at the end of insist",
+  "kind": "word part"
+ },
+ "syl:bal": {
+  "ipa": "bæl",
+  "say": "bal, rhymes with pal, as at the start of balance",
+  "kind": "word part"
+ },
+ "syl:ance": {
+  "ipa": "əns",
+  "say": "unss, as at the end of balance",
+  "kind": "word part"
+ },
+ "syl:tinct": {
+  "ipa": "tɪŋkt",
+  "say": "tinkt, as at the end of extinct",
+  "kind": "word part"
+ },
+ "syl:pret": {
+  "ipa": "pɹɪt",
+  "say": "prit, as at the end of interpret",
+  "kind": "word part"
+ },
+ "syl:val": {
+  "ipa": "vəl",
+  "say": "vull, as at the end of interval",
+  "kind": "word part"
+ },
+ "syl:lan": {
+  "ipa": "læn",
+  "say": "lan, rhymes with plan, as in the middle of atlantic",
+  "kind": "word part"
+ },
+ "syl:thon": {
+  "ipa": "θɑn",
+  "say": "thon, rhymes with on, with the th of thin, as at the end of marathon",
+  "kind": "word part"
+ },
+ "syl:ted": {
+  "ipa": "tɪd",
+  "say": "tid, as at the end of waited",
+  "kind": "word part"
+ },
+ "syl:tons": {
+  "ipa": "tɑnz",
+  "say": "tahnz, rhymes with the name Ron with a z, as at the end of photons",
+  "kind": "word part"
+ },
+ "syl:crobes": {
+  "ipa": "kɹoʊbz",
+  "say": "crobes, rhymes with robes, as at the end of microbes",
+  "kind": "word part"
+ },
+ "syl:ome": {
+  "ipa": "oʊm",
+  "say": "ohm, rhymes with home, as at the end of biome",
+  "kind": "word part"
+ },
+ "syl:zo": {
+  "ipa": "zoʊ",
+  "say": "zoh, rhymes with go, as at the start of zoology",
+  "kind": "word part"
+ }
+}

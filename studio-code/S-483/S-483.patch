@@ -1,0 +1,532 @@
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s480/src/balance/planned/plannedLevels.ts /tmp/claude-0/s/376177914987/scratchpad/s483/src/balance/planned/plannedLevels.ts
+--- a/src/balance/planned/plannedLevels.ts	2026-12-27 07:08:40.000000000 +0000
++++ b/src/balance/planned/plannedLevels.ts	2026-12-27 07:27:13.663975871 +0000
+@@ -194,7 +194,7 @@
+ // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
+ // Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198), the Cryo Cannon the eighth (S-235; the Net Boat was the seventh), the Rocket Launcher the ninth (S-248), the Prism Tower the tenth (S-255).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile' && t !== 'orbital' && t !== 'chrono' && t !== 'arclance' && t !== 'gammaray' && t !== 'ion' && t !== 'phasesniper' && t !== 'photon' && t !== 'photonspire'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile' && t !== 'orbital' && t !== 'chrono' && t !== 'arclance' && t !== 'gammaray' && t !== 'ion' && t !== 'phasesniper' && t !== 'photon' && t !== 'photonspire' && t !== 'starfall'
+ );
+ 
+ /**
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s480/src/balance/sim.ts /tmp/claude-0/s/376177914987/scratchpad/s483/src/balance/sim.ts
+--- a/src/balance/sim.ts	2026-12-27 07:08:40.000000000 +0000
++++ b/src/balance/sim.ts	2026-12-27 07:27:13.664278596 +0000
+@@ -2118,7 +2118,7 @@
+         const childHpMult = Math.max(1, cr.maxHp / Math.max(1, cfg.hp));
+         const count = cfg.splitsInto.count;
+         for (let i = 0; i < count; i++) {
+-          const offset = cr.type === 'crystalspider' ? (i - 1) * 18 : count === 1 ? 0 : i === 0 ? -18 : 18; // S-400, as in the game
++          const offset = cr.type === 'crystalspider' || cr.type === 'rifthydra' ? (i - 1) * 18 : count === 1 ? 0 : i === 0 ? -18 : 18; // S-400, as in the game
+           this.spawnCreature(
+             cfg.splitsInto.type as CreatureType,
+             childHpMult,
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s480/src/balance/testPlans.ts /tmp/claude-0/s/376177914987/scratchpad/s483/src/balance/testPlans.ts
+--- a/src/balance/testPlans.ts	2026-12-27 07:08:40.000000000 +0000
++++ b/src/balance/testPlans.ts	2026-12-27 07:27:13.663861286 +0000
+@@ -90,6 +90,7 @@
+   phasesniper: 'b',
+   photon: 'a',
+   photonspire: 'a',
++  starfall: 'a',
+   shocktrap: 'a',
+ };
+ 
+@@ -181,6 +182,9 @@
+   // S-469: the Swarm's card says a photon chain; the Knight's says a photon. The rest are the ones that work in the Lab.
+   nullswarm: ['photonspire', 'prism', 'chrono'],
+   mirrorknight: ['photonspire', 'arclance', 'phasesniper'],
++  // S-483: a blast or a chain for the Hydra's three small ones; a way to see the Shade Lord first, then a zap that passes its shield.
++  rifthydra: ['starfall', 'mortar', 'photonspire'],
++  shadelord: ['radar', 'phasesniper', 'tesla'],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s480/src/components/BattleHUD.tsx /tmp/claude-0/s/376177914987/scratchpad/s483/src/components/BattleHUD.tsx
+--- a/src/components/BattleHUD.tsx	2026-12-27 07:27:13.000000000 +0000
++++ b/src/components/BattleHUD.tsx	2026-12-27 07:27:13.663417707 +0000
+@@ -1113,7 +1113,7 @@
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'radar', 'missile', 'orbital', 'arclance', 'gammaray', 'ion', 'phasesniper', 'photon', 'photonspire'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'radar', 'missile', 'orbital', 'arclance', 'gammaray', 'ion', 'phasesniper', 'photon', 'photonspire', 'starfall'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s480/src/data/ellSpanish.ts /tmp/claude-0/s/376177914987/scratchpad/s483/src/data/ellSpanish.ts
+--- a/src/data/ellSpanish.ts	2026-12-27 07:27:13.474811632 +0000
++++ b/src/data/ellSpanish.ts	2026-12-27 07:27:13.666671679 +0000
+@@ -2632,6 +2632,21 @@
+       },
+     },
+   },
++  // S-483 (Claude). New lines for the Spanish teacher review.
++  starfall: {
++    nameEs: 'Lluvia de Estrellas',
++    descEs: 'Hace llover rayos de fotones del cielo sobre un tramo ancho del camino. Tiene un alcance muy largo, así que puede darle al otro lado del mapa. Las placas y los escudos no la debilitan. No puede darle a lo que no puede ver.',
++    spec: {
++      a: {
++        nameEs: 'Lluvia de Meteoros',
++        descEs: 'Una lluvia de rayos más ancha.',
++      },
++      b: {
++        nameEs: 'Lanza Estelar',
++        descEs: 'Un solo rayo mucho más fuerte en un punto pequeño.',
++      },
++    },
++  },
+   // S-469 (Claude). New lines for the Spanish teacher review.
+   photonspire: {
+     nameEs: 'Torre de Fotones',
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s480/src/data/intel.ts /tmp/claude-0/s/376177914987/scratchpad/s483/src/data/intel.ts
+--- a/src/data/intel.ts	2026-12-27 07:08:40.000000000 +0000
++++ b/src/data/intel.ts	2026-12-27 07:27:13.666367644 +0000
+@@ -377,6 +377,21 @@
+     esDoes: 'El robot que manda en la fortaleza. Es enorme y lento, con una capa de metal y un escudo. Si lo hieres, envía una escolta que vuela a su lado.',
+     esBeats: 'Un rayo puede atravesar el escudo. Nadie puede sujetarlo.',
+   },
++  // S-483 (Claude, W8-L3 brief). New Spanish lines for the Spanish teacher review.
++  rifthydra: {
++    id: 'rifthydra',
++    does: 'A big, slow beast of the rift. When it drops, it splits into three tiny beasts, and those three are a null swarm.',
++    beats: 'Zap can not hurt a null swarm. So a hydra is two jobs: drop the big beast, then stop the three.',
++    esDoes: 'Una bestia grande y lenta de la grieta. Cuando cae, se divide en tres bestias diminutas, y esas tres son un enjambre nulo.',
++    esBeats: 'La descarga eléctrica no le hace daño a un enjambre nulo. Así que una hidra son dos trabajos: tumbar a la bestia grande y luego parar a las tres.',
++  },
++  shadelord: {
++    id: 'shadelord',
++    does: 'A hidden beast that is fairly quick. You can not see it or aim at it until the radar or the lens shows it. The sniper can hit it with no help.',
++    beats: 'The shell makes plain shots and darts weak. Blasts, zap, beams and photons go right past the shell.',
++    esDoes: 'Una bestia oculta bastante rápida. No puedes verla ni apuntarle hasta que el radar o la lente la muestre. El francotirador puede darle sin ayuda.',
++    esBeats: 'El escudo debilita los disparos simples y los dardos. Las explosiones, las descargas, los rayos y los fotones pasan el escudo.',
++  },
+   // S-469 (Claude, W8-L2 brief). New Spanish lines for the Spanish teacher review.
+   nullswarm: {
+     id: 'nullswarm',
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s480/src/data/level1.ts /tmp/claude-0/s/376177914987/scratchpad/s483/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-27 07:27:13.472983363 +0000
++++ b/src/data/level1.ts	2026-12-27 07:27:13.662966682 +0000
+@@ -153,7 +153,8 @@
+   | 'ion'
+   | 'phasesniper'
+   | 'photon'
+-  | 'photonspire';
++  | 'photonspire'
++  | 'starfall';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -257,7 +258,9 @@
+   | 'riftwraith'
+   | 'voidhulk'
+   | 'nullswarm'
+-  | 'mirrorknight';
++  | 'mirrorknight'
++  | 'rifthydra'
++  | 'shadelord';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -2934,6 +2937,42 @@
+       },
+     },
+   },
++  // S-483: Starfall Array (World 8 Level 3). Photon bolts fall from the sky on a wide patch of road, ground and air, from very far
++  // away. Its damage is true damage: no coat, shell, glass or sand takes anything off it. Its blast hurts a hidden creature that
++  // stands near one it can see; it can not aim at a hidden creature. Both specialties open with the tower. The planned numbers (Power
++  // Plan, locked Dec 9). The Balance Lab fights it as behavior 'ember' with true damage. Do not change without Claude.
++  starfall: {
++    id: 'starfall',
++    name: 'Starfall Array',
++    shortName: 'Starfall',
++    desc: 'It rains photon bolts from the sky on a wide patch of road. It has a very long reach, so it can hit the far side of the map. Plates and shells do not make it weak. It can not hit what it can not see.',
++    kind: 'tower',
++    cost: 290,
++    up: [195, 290],
++    behavior: 'ember',
++    damageType: 'true',
++    levels: [
++      { dmg: 30.6, range: 13, rate: 0.7, splash: 3.6 },
++      { dmg: 44, range: 13, rate: 0.7, splash: 3.6 },
++      { dmg: 61.1, range: 13, rate: 0.7, splash: 3.6 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Meteor Rain',
++        desc: 'A wider rain of bolts.',
++        cost: 370,
++        stats: { dmg: 64.5, range: 14, rate: 0.72, splash: 4.6 },
++      },
++      b: {
++        id: 'b',
++        name: 'Star Spear',
++        desc: 'One much harder bolt on a tiny spot.',
++        cost: 370,
++        stats: { dmg: 129, range: 14, rate: 0.6, splash: 2.4 },
++      },
++    },
++  },
+ };
+ 
+ // S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+@@ -3161,6 +3200,7 @@
+   'phasesniper',
+   'photon',
+   'photonspire',
++  'starfall',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -4077,6 +4117,33 @@
+     laserResist: 1,
+     shielded: true,
+   },
++  // S-483: World 8 Level 3 creatures, the planned numbers (Power Plan, locked Dec 9). When a Rift Hydra falls, three Null Swarm come out
++  // where it was (the Airship rule). The Shade Lord is hidden until a Radar Tower or a Sentinel Lens shows it (the Phase Sniper sees it
++  // alone), wears a shield (the Obsidian Knight rule) and is plainly visible on Easy. Do not change without Claude.
++  rifthydra: {
++    id: 'rifthydra',
++    name: 'Rift Hydra',
++    hp: 900,
++    speed: 0.9,
++    anchor: 4,
++    shards: 18,
++    hit: 18,
++    size: 1.2,
++    splitsInto: { type: 'nullswarm', count: 3 },
++  },
++  shadelord: {
++    id: 'shadelord',
++    name: 'Shade Lord',
++    hp: 600,
++    speed: 1.2,
++    anchor: 4,
++    shards: 14,
++    hit: 18,
++    size: 1.2,
++    camo: true,
++    camoEasyVisible: true,
++    shielded: true,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s480/src/data/loadoutGroups.ts /tmp/claude-0/s/376177914987/scratchpad/s483/src/data/loadoutGroups.ts
+--- a/src/data/loadoutGroups.ts	2026-12-27 07:08:40.000000000 +0000
++++ b/src/data/loadoutGroups.ts	2026-12-27 07:27:13.663474195 +0000
+@@ -16,7 +16,7 @@
+ 
+ export const LOADOUT_GROUPS: LoadoutGroup[] = [
+   { id: 'light', name: 'Light', nameEs: 'Luz', hint: 'Beams and blasts of light.', hintEs: 'Rayos y destellos de luz.',
+-    members: ['laser', 'prism', 'orbital', 'ion', 'photon', 'photonspire'] },
++    members: ['laser', 'prism', 'orbital', 'ion', 'photon', 'photonspire', 'starfall'] },
+   { id: 'blast', name: 'Blast', nameEs: 'Explosión', hint: 'Shells, rockets and fire that hit a pack.', hintEs: 'Proyectiles, cohetes y fuego que golpean a un grupo.',
+     members: ['ember', 'flak', 'flame', 'mortar', 'rocket', 'plasma', 'missile'] },
+   { id: 'zap', name: 'Zap', nameEs: 'Descarga', hint: 'Electric hits.', hintEs: 'Golpes eléctricos.',
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s480/src/game/CanvasBattleEngine.ts /tmp/claude-0/s/376177914987/scratchpad/s483/src/game/CanvasBattleEngine.ts
+--- a/src/game/CanvasBattleEngine.ts	2026-12-27 07:08:40.000000000 +0000
++++ b/src/game/CanvasBattleEngine.ts	2026-12-27 07:27:13.696338142 +0000
+@@ -366,7 +366,7 @@
+ }
+ 
+ interface ProjectileRuntime {
+-  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo' | 'rocket' | 'plasma' | 'photon';
++  kind: 'arrow' | 'ember' | 'acid' | 'foam' | 'flak' | 'flame' | 'mortar' | 'cryo' | 'rocket' | 'plasma' | 'photon' | 'starfall';
+   // S-235: a Cryo Cannon shell slows the ground creatures in its blast by this share.
+   chill?: number;
+   sourceDef?: DefenderRuntime;
+@@ -2880,7 +2880,7 @@
+           ? '#e4c38c'
+           : cr.type === 'vaultkeeper'
+           ? '#fcd34d'
+-          : cr.type === 'riftwraith' || cr.type === 'voidhulk' || cr.type === 'nullswarm' || cr.type === 'mirrorknight'
++          : cr.type === 'riftwraith' || cr.type === 'voidhulk' || cr.type === 'nullswarm' || cr.type === 'mirrorknight' || cr.type === 'rifthydra' || cr.type === 'shadelord'
+           ? '#a78bfa'
+           : '#a3e635';
+       if (cr.type !== 'crystalspider' && cr.type !== 'shadowtwin' && cr.type !== 'vaultkeeper' && cr.type !== 'riftwraith' && cr.type !== 'voidhulk' && cr.type !== 'nullswarm' && cr.type !== 'mirrorknight') {
+@@ -2893,7 +2893,7 @@
+         const count = cfg.splitsInto.count;
+         const isAirshipSplit = cr.type === 'airship';
+         for (let i = 0; i < count; i++) {
+-          const offset = cr.type === 'crystalspider' ? (i - 1) * 18 : count === 1 ? 0 : (i === 0 ? -18 : 18); // S-400: left, middle, right
++          const offset = cr.type === 'crystalspider' || cr.type === 'rifthydra' ? (i - 1) * 18 : count === 1 ? 0 : (i === 0 ? -18 : 18); // S-400: left, middle, right
+           this.spawnCreature(
+             cfg.splitsInto.type,
+             childHpMult,
+@@ -2957,6 +2957,12 @@
+             }
+           }
+           this.spawnFloatingText(cr.x, cr.y - 76, 'SPLIT!', '#38e0ff', 1.1);
++        } else if (cr.type === 'rifthydra') {
++          // S-483 look: AI Studio may restyle. One soft violet ring where the hydra splits; no ring in calm motion. Keep SPLIT!
++          if (!this.isCalmMotion()) {
++            this.rings.push({ x: cr.x, y: cr.y, r0: 14, r1: 64, color: '#a78bfa', lineWidth: 3, age: 0, life: 0.5 });
++          }
++          this.spawnFloatingText(cr.x, cr.y - 90, 'SPLIT!', '#38e0ff', 1.1);
+         } else if (cr.type === 'shadowtwin') {
+           // S-423 look: soft puff of dark smoke that fades in 0.5s (no smoke in calm motion); keep SPLIT!
+           if (!this.isCalmMotion()) {
+@@ -3790,7 +3796,7 @@
+       }
+       // S-320 / S-389 look-only: Cloud Ray and Glyph Wisp fade in smoothly over ~0.3s; Glyph Wisp keeps a short soft teal
+       // trail only while visible (no trail when hidden or in calm motion).
+-      if (cr.type === 'cloudray' || cr.type === 'glyphwisp' || cr.type === 'shadowtwin') {
++      if (cr.type === 'cloudray' || cr.type === 'glyphwisp' || cr.type === 'shadowtwin' || cr.type === 'shadelord') {
+         const canSee = this.canTarget(cr);
+         const targetAlpha = canSee ? 1 : 0.35;
+         if (cr.camoVisAlpha === undefined) {
+@@ -4807,6 +4813,43 @@
+             sound.sfx('cannonFire', 60);
+           }
+         }
++      } else if (def.type === 'starfall') {
++        // S-483 Starfall Array: ground and air. Bolts of light fall on the creature it picks and burst over the splash where they land.
++        // True damage, so no coat, shell or sand cuts it. Target and timing match the Balance Lab (an Ember Cannon shot). Change no
++        // number here without Claude.
++        def.cd -= dt * rateBoost;
++        if (def.cd <= 0) {
++          const rangePx = (st.range || 13) * this.RANGE_UNIT_PX;
++          const target =
++            this.sortTargetsByPriority(
++              this.creatures.filter(
++                (cr) => cr.alive && this.canTarget(cr) && Math.hypot(cr.x - def.pad.x, cr.y - def.pad.y) <= rangePx
++              ),
++              def.targetMode
++            )[0] || null;
++          if (target) {
++            def.cd = 1 / (st.rate || 0.7);
++            def.recoil = 0.3;
++            this.projectiles.push({
++              kind: 'starfall',
++              sourceDef: def,
++              sx: target.x,
++              sy: target.y - 16,
++              x: target.x,
++              y: target.y - 16,
++              tx: target.x,
++              ty: target.y - 16,
++              target,
++              progress: 0,
++              duration: Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
++              arcHeight: 0,
++              dmg: st.dmg || 30.6,
++              splashRadius: (st.splash || 3.6) * this.RANGE_UNIT_PX,
++              color: '#fde68a',
++            });
++            sound.sfx('cannonFire', 60);
++          }
++        }
+       } else if (def.type === 'photonspire') {
+         // S-469 Photon Spire: ground and air. One photon hits the first creature, then jumps to the closest one within chainRange, up
+         // to chain creatures, each jump 86% of the one before (never under 55%). True damage, so no creature is skipped and no coat,
+@@ -7431,7 +7474,7 @@
+       const p = this.projectiles[i];
+       if (p.target.alive) {
+         p.tx = p.target.x;
+-        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' || p.kind === 'cryo' || p.kind === 'plasma' || p.kind === 'photon' ? 14 : p.kind === 'flak' ? 34 : 22);
++        p.ty = p.target.y - (p.kind === 'ember' || p.kind === 'acid' || p.kind === 'foam' || p.kind === 'flame' || p.kind === 'mortar' || p.kind === 'cryo' || p.kind === 'plasma' || p.kind === 'photon' || p.kind === 'starfall' ? 14 : p.kind === 'flak' ? 34 : 22);
+       }
+       p.progress += dt / p.duration;
+       if (p.progress >= 1) {
+@@ -7549,6 +7592,32 @@
+             }
+           }
+           sound.sfx('explosion', 55);
++        } else if (p.kind === 'starfall') {
++          // S-483: the bolts land. Every creature within the splash, ground or air, takes true damage.
++          const r = p.splashRadius || 0;
++          // S-483 look: AI Studio may restyle. One soft gold ring opens to the exact edge of the blast and fades in half a second (the
++          // Photon Cannon's ring). No flash, no shake. Calm motion: a plain thin ring that does not move.
++          const calm = this.isCalmMotion();
++          this.rings.push({
++            x: p.tx,
++            y: p.ty,
++            r0: calm ? r : Math.min(18, r * 0.16),
++            r1: r,
++            color: '#fde68a',
++            lineWidth: calm ? 1.8 : 3,
++            age: 0,
++            life: 0.5,
++            fillAlpha: calm ? 0 : 0.1,
++            still: calm,
++            photonStyle: true,
++          });
++          for (const cr of this.creatures) {
++            if (!cr.alive) continue;
++            if (Math.hypot(cr.x - p.tx, cr.y - p.ty) <= r) {
++              this.damageCreature(cr, p.dmg, { damageType: 'true', source: 'starfall', sourceDef: p.sourceDef });
++            }
++          }
++          sound.sfx('explosion', 40);
+         } else if (p.kind === 'photon') {
+           // S-452: the light bursts. Every creature within the splash, ground or air, takes true damage.
+           const r = p.splashRadius || 0;
+@@ -9397,7 +9466,7 @@
+         const targetH =
+           this.buildSel === 'archer' || this.buildSel === 'lens' || this.buildSel === 'radar' || this.buildSel === 'orbital' || this.buildSel === 'chrono'
+             ? 106
+-            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray' || this.buildSel === 'ion' || this.buildSel === 'phasesniper' || this.buildSel === 'photon'
++            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray' || this.buildSel === 'ion' || this.buildSel === 'phasesniper' || this.buildSel === 'photon' || this.buildSel === 'starfall'
+             ? 104
+             : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'photonspire' || this.buildSel === 'drone'
+             ? 108
+@@ -10569,7 +10638,7 @@
+     const targetH =
+       def.type === 'archer' || def.type === 'lens' || def.type === 'radar' || def.type === 'orbital' || def.type === 'chrono'
+         ? 106
+-        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion' || def.type === 'phasesniper' || def.type === 'photon'
++        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion' || def.type === 'phasesniper' || def.type === 'photon' || def.type === 'starfall'
+         ? 104
+         : def.type === 'tesla' || def.type === 'prism' || def.type === 'photonspire'
+         ? 108
+@@ -12327,7 +12396,7 @@
+       // S-455 look (was S-452 look): the Rift Wraith is dark, so it stays clearly visible on both grey volcanic rock and pale stone roads.
+       const seeThrough = cr.type === 'riftwraith' ? 0.86 : 0.64;
+       ctx.globalAlpha = seeThrough + (1 - seeThrough) * sv;
+-    } else if (cr.type === 'cloudray' || cr.type === 'glyphwisp' || cr.type === 'shadowtwin') {
++    } else if (cr.type === 'cloudray' || cr.type === 'glyphwisp' || cr.type === 'shadowtwin' || cr.type === 'shadelord') {
+       if (!(CREATURES[cr.type].camoEasyVisible && this.difficulty === 'easy')) {
+         ctx.globalAlpha = cr.camoVisAlpha ?? (this.canTarget(cr) ? 1 : 0.35);
+       }
+@@ -12348,6 +12417,10 @@
+         ? 52
+         : cr.type === 'voidhulk'
+         ? 52
++        : cr.type === 'rifthydra'
++        ? 44
++        : cr.type === 'shadelord'
++        ? 28
+         : cr.type === 'thornking' || cr.type === 'ironwarden'
+         ? 46
+         : cr.type === 'rockcharger'
+@@ -12494,7 +12567,7 @@
+         ? 'rgba(28, 12, 8, 0.62)'
+         : cr.type === 'fireelemental'
+         ? 'rgba(154, 52, 18, 0.42)'
+-        : cr.type === 'obsidianknight' || cr.type === 'mirrorknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'vaultguardian' || cr.type === 'voidhulk' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
++        : cr.type === 'obsidianknight' || cr.type === 'mirrorknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'vaultguardian' || cr.type === 'voidhulk' || cr.type === 'rifthydra' || cr.type === 'shadelord' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
+         ? 'rgba(15, 10, 24, 0.56)'
+         : cr.type === 'emberhound'
+         ? 'rgba(28, 14, 10, 0.42)'
+@@ -12666,7 +12739,7 @@
+       ? calmLocomotion
+         ? 0
+         : -Math.abs(Math.sin(cr.animPhase * 0.6)) * 3.2
+-      : cr.type === 'mirrorknight'
++      : cr.type === 'mirrorknight' || cr.type === 'shadelord'
+       ? calmLocomotion
+         ? 0
+         : 1.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.44)), 0.55) * 2.2
+@@ -12706,7 +12779,7 @@
+       ? calmLocomotion
+         ? 0
+         : 2.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.42)), 0.65) * 3.8
+-      : cr.type === 'voidhulk'
++      : cr.type === 'voidhulk' || cr.type === 'rifthydra'
+       ? calmLocomotion
+         ? 0
+         : 4.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.34)), 0.52) * 5.8
+@@ -12820,7 +12893,7 @@
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.6) * 0.03
+-      : cr.type === 'mirrorknight'
++      : cr.type === 'mirrorknight' || cr.type === 'shadelord'
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.44) * 0.011
+@@ -12860,7 +12933,7 @@
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.42) * 0.034
+-      : cr.type === 'voidhulk'
++      : cr.type === 'voidhulk' || cr.type === 'rifthydra'
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.34) * 0.036
+@@ -12945,6 +13018,10 @@
+         ? 98
+         : cr.type === 'voidhulk'
+         ? 130
++        : cr.type === 'rifthydra'
++        ? 116
++        : cr.type === 'shadelord'
++        ? 108
+         : cr.type === 'shadowtwin'
+         ? 80
+         : cr.type === 'glyphwisp'
+@@ -13829,7 +13906,7 @@
+       ? 84
+       : cr.type === 'airship' || cr.type === 'gunship'
+       ? 66
+-      : cr.type === 'brute' || cr.type === 'shieldbearer' || cr.type === 'cragtroll' || cr.type === 'shellback' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'runegolem' || cr.type === 'gildedbeetle' || cr.type === 'voidhulk'
++      : cr.type === 'brute' || cr.type === 'shieldbearer' || cr.type === 'cragtroll' || cr.type === 'shellback' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'runegolem' || cr.type === 'gildedbeetle' || cr.type === 'voidhulk' || cr.type === 'rifthydra'
+       ? 60
+       : cr.type === 'shrieker' || cr.type === 'weaver' || cr.type === 'wyvern'
+       ? 54
+@@ -13974,6 +14051,39 @@
+ 
+   private drawProjectiles(ctx: CanvasRenderingContext2D) {
+     for (const p of this.projectiles) {
++      if (p.kind === 'starfall') {
++        // S-483 look: AI Studio may restyle. Thin pale gold streaks with a dark brown edge (so they show on a pale road) fall straight
++        // down and land together: three over the blast, five for Meteor Rain, one thick one for Star Spear. Calm motion: the streaks
++        // stand still where they will land. They never blink.
++        const spec = p.sourceDef?.spec;
++        const calm = this.isCalmMotion();
++        const r = p.splashRadius || 0;
++        const spots: Array<[number, number]> =
++          spec === 'b'
++            ? [[0, 0]]
++            : spec === 'a'
++            ? [[0, 0], [-0.62, -0.2], [0.6, 0.18], [-0.24, 0.44], [0.28, -0.46]]
++            : [[0, 0], [-0.55, 0.16], [0.52, -0.18]];
++        const long = spec === 'b' ? 78 : 52;
++        const wide = spec === 'b' ? 5 : 2.8;
++        const up = calm ? 0 : (1 - Math.min(1, p.progress)) * 260;
++        ctx.save();
++        ctx.lineCap = 'round';
++        for (const [ox, oy] of spots) {
++          const x = p.tx + ox * r;
++          const y = p.ty + oy * r - up;
++          for (const [color, w] of [['#5c3508', wide + 3.2], ['#fde68a', wide], ['#fffbeb', wide * 0.4]] as Array<[string, number]>) {
++            ctx.strokeStyle = color;
++            ctx.lineWidth = w;
++            ctx.beginPath();
++            ctx.moveTo(x, y - long);
++            ctx.lineTo(x, y);
++            ctx.stroke();
++          }
++        }
++        ctx.restore();
++        continue;
++      }
+       if (p.kind === 'photon') {
+         // S-455 look (was S-452 look): slow, round ball of pale gold light with a soft edge and a short soft tail (no tail in calm motion).
+         // Photon Burst (spec 'a'): bigger ball. Photon Lance (spec 'b'): smaller, brighter ball. Never blinks.
+diff -ru /tmp/claude-0/s/376177914987/scratchpad/s480/src/game/sprites.ts /tmp/claude-0/s/376177914987/scratchpad/s483/src/game/sprites.ts
+--- a/src/game/sprites.ts	2026-12-27 07:27:13.473813394 +0000
++++ b/src/game/sprites.ts	2026-12-27 07:27:13.697351299 +0000
+@@ -60,6 +60,9 @@
+   | 'photonspire'
+   | 'nullswarm'
+   | 'mirrorknight'
++  | 'starfall'
++  | 'rifthydra'
++  | 'shadelord'
+   | 'gildedbeetle'
+   | 'crystalspider'
+   | 'ashtitan'
+@@ -226,6 +229,9 @@
+   photonspire: '/src/assets/images/sprite_photon_spire_1798314556808.jpg', // S-469
+   nullswarm: '/src/assets/images/sprite_null_swarm_1798314681570.jpg', // S-469
+   mirrorknight: '/src/assets/images/sprite_mirror_knight_1798314786137.jpg', // S-469
++  starfall: '/src/assets/images/sprite_photon_cannon_1798226651233.jpg', // S-483 stand-in: point this at the newest sprite_starfall_array_ picture
++  rifthydra: '/src/assets/images/sprite_void_hulk_1798226902733.jpg', // S-483 stand-in: point this at the newest sprite_rift_hydra_ picture
++  shadelord: '/src/assets/images/sprite_obsidian_knight_1797436005229.jpg', // S-483 stand-in: point this at the newest sprite_shade_lord_ picture
+   ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+   fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+   shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',

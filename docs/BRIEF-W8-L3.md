@@ -83,6 +83,23 @@ The waves stay as drafted (mix h5). Four lighter versions of Waves 2 and 3 were 
 - **Final waves and health:** `tools/power-plan/step9w8l3/waves_traced.json`. Raw output: `results/traced/`.
 - **Not done:** Rule 3 for the 25 other towers has two seeds each. The Easy robot has four seeds. The search for the Hard plan was still gaining a little when it stopped, so a longer search could read 0.58. The stage 1 side questions (Gamma Ray and Chrono at full power, zap towers alone, the camo and split checks) were not repeated on the painting. The Test Plans alarms list waits for the built level (stage 6). Nothing was played in a browser: the picture is not wired into a level. The tower ground was checked by eye; stage 2 runs `spot_check.py` and `engine_grid.py`, and looks at why the Python rule counts 1,405 spots and the Lab 1,348.
 
+## 1c. Stage 2: the code and the prompts (Dec 27, Claude, Opus)
+
+Built and tested on a scratch copy of Studio 7ba812d. Prompts S-478 to S-487 are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); every check is in [Test 217](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Health did not change.** The built level gives the same answer as the level the health was set on in 64 of 64 battles.
+- **The hydra's three small ones now come out side by side.** The game's split rule put the third one exactly on top of the second, so a student would have counted two. Wins are the same on every plan and difficulty tried, also on 40 fresh rolls for six cells.
+- **The locks use the boss levels' rule** (lockGroups). Every word keeps the pattern of its own Rift Edge or Null Field lock, so its card, tiles and mic rule are the built ones. Short names on the lock bar: con-, in- / ex-, inter- / tele-, photo- / bio-, -meter.
+- **methodology splits method | ology.** The pool had it as meth | od | ology, and a tile that reads "meth" is a drug name. The word check now blocks it.
+- **All four question sentences are yes or no questions.** The card says the voice goes up at the end. "Who took that photograph?" and "How long is a kilometer?" go down in natural speech. New: "Did you take that photograph?" and "Did you write a biography?"
+- **No sentence uses "read".** The speech checker expects it to sound like "red" and failed every right reading.
+- **The comma cards show two lines,** the comma and the period, because each of those sentences ends with a period.
+- **The Shade Lord card was wrong about the sniper.** The Phase Sniper hits a hidden creature and shows it to no other tower. The card now says so. The star tower card no longer says it is slow to load.
+- **Scout reports:** 1, 3 and 5 sit before Waves 2, 4 and 6, as the brief picked.
+- **Tower ground:** the game and the ground map agree on all 1,348 spots. The 1,405 in the trace notes counted ground under the buttons at the screen's edges.
+- **The mic on robot voices:** 182 of 217 right readings of the new words pass, 30 open the Sound check, 5 miss. Sentences: 60 of 64 right readings pass, all 64 wrong ones are caught.
+- **The three pictures are not in the Studio yet.** The code stands in three older ones; S-483 stops if a new one is missing.
+
 ## 2. How the waves come in
 
 One rift, one road, one line. Each group follows the one before it. Rift Hydras come 2.2 seconds apart, Shade Lords 1.4, Null Swarm half a second.
