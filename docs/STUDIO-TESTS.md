@@ -23,7 +23,7 @@ All four prompts are in and work. Hydra Pools (World 8 Level 3) is **closed**. L
 | The thermometer just fell! | "The" not heard, 0 | "The" heard, 94; all four words 94 or better |
 | syl:bal | 89, v clearer than b | the same clip |
 
-Mr. Scott listened to the six and named no problem. Claude counts the five new ones as passed and asks him about "bal".
+Mr. Scott heard all six: five are good, and "bal" is accepted as it is.
 
 | Check | Result |
 |---|---|
@@ -40,6 +40,10 @@ Mr. Scott listened to the six and named no problem. Claude counts the five new o
 | A sentence clip that loads slowly | never plays after the card is gone |
 
 **Golden plans saved** (wins of 20). Hydra Pools, `tools/studio-tests/golden_331c3d0_w8l3.json`: robot's best plan Easy 20, Normal 19, Hard 17, Expert 0. The robot is weak on Expert here, so the set also holds the smart plans: A on Normal 20, Hard 20 and Expert 19; C on Expert 10. Null Field had no set, so one is saved too, `golden_331c3d0_w8l2.json`: Easy 19, Normal 20, Hard 20, Expert 0; smart plan A on Hard 20 and Expert 19, C on Expert 13. The Rift Edge set: 0 moved. Mr. Scott's own Hard plan is not known, so the Lab keeps plan A as the saved best plan.
+
+**Later the same day, Mr. Scott won Expert** with 10 of 20 on the Anchor: "that was tough but it is still beatable." **Expert 0.56 is locked.** His winning board is saved as a [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-winning-plan-expert.jpg). What can be seen: two Stone Golems holding the last bend, three Frost Totems (one on the south shore, two near the camp), two Poison Fogs over the bend, at least three Prism Towers and two Starfall Arrays, and nothing on the first half of the road. The fog hides part of the board and the buying order is not known, so the Lab keeps plan A. It fits Test 221: slow them, hold them, then blast them.
+
+**His word on the sounds:** the other five are good. "bal" still sounds a little like "bow" to him. After about five tries he accepts it. **Do not record or raise "bal" again,** whatever S-495 gives.
 
 **Pages rebuilt:** the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) (new autonomy rule; right answers at both sizes) and the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) (every checked clip cleared, so after S-495 only "bal" shows under Changed only).
 

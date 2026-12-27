@@ -233,7 +233,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27, [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): six wrong sounds; Hard feels right) Mr. Scott: listen to the new Hydra Pools clips and play the level
   - [x] (Done Dec 27, both pass, [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md); "bal" is left for S-495) Mr. Scott: S-493 (no read back) and S-494 (six sounds), then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)); then hear the six sounds (the five mark lines are good, Dec 27)
   - [x] (Done Dec 27, [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude (Sonnet), after S-494 is synced: check S-491 to S-494, save the golden plans, close W8-L3
-  - [ ] Mr. Scott: S-495, the "bal" sound tile, then sync and hear it ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Holds nothing up
+  - [ ] Mr. Scott: S-495, the "bal" sound tile, then sync ("bal" is accepted as it is, Dec 27; do not raise it again) ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Holds nothing up
   - [ ] Claude (Opus): the W8-L4 brief
   - [ ] Claude, a quiet session: cut the white gaps out of the Radar Tower's dish (SPRITE_HOLES, look only, Test 221)
   - [ ] Claude, in W8-L4: do not copy the Net Boat or the pool's `waterPolys` from W8-L3 unless the map has deep water

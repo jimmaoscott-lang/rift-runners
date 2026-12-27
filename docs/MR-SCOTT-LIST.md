@@ -23,10 +23,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] H9. (Done Dec 27: everything passes, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's test.
 - [x] H9a, H9b. (Done Dec 27, all four pass, [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-491 to S-494.
 - [x] H9c. (Done Dec 27) Hear the six new sounds. Five are new and good. "bal" was not recorded; see H11.
-- [ ] H11. Run **S-495** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt), then sync. No voice credits. Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only and hear "bal". Any time.
+- [ ] H11. S-495 is running. Sync when it is done. No need to listen: "bal" is accepted as it is (Mr. Scott, Dec 27).
 - [x] H9d. (Done Dec 27: all five are good) Hear the five mark lines on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
 - [x] H10. (Done Dec 27: Hard feels right and is locked, [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Play Hydra Pools on Hard.
-- [ ] H10a. Optional: play it once on Expert. Tell Claude only if it feels wrong.
+- [x] H10a. (Done Dec 27: won with 10 on the Anchor, Expert is locked, [your board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-winning-plan-expert.jpg)) Play it once on Expert.
 
 ## Done: World 8 Level 2, Null Field (closed Dec 27)
 

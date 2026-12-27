@@ -9,13 +9,14 @@ Newest entry at the top. Each session adds one entry.
 Studio 331c3d0, read only. [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
 
 - **Pass:** S-491, S-492 and S-493 are the prewritten code exactly. S-494: five of six clips are new and right.
-- **Open, rank 3:** syl:bal was not recorded (8 tries). **S-495** makes it from bag and pal with one command. Ask Mr. Scott if he has not said how "bal" sounds.
+- **Open, rank 3:** syl:bal was not recorded (8 tries). **S-495** makes it from bag and pal with one command. He then accepted "bal" as it is (it sounds a little like "bow"); do not raise it again.
+- **Expert 0.56 is locked:** Mr. Scott won it with 10 on the Anchor, "tough but it is still beatable" ([his board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-winning-plan-expert.jpg)).
 - **Golden sets saved:** `golden_331c3d0_w8l3` and `golden_331c3d0_w8l2` (Null Field had none), both with smart plans.
 - **Pages rebuilt:** mic test page and listening page. S-491 to S-494 moved to the prompt archive.
 - **Decided (Claude):** when the voice can not say a word part in 8 tries, build it from two clips, joined inside the vowel where their pitch meets, and score it with the speech checker (own word 90 or better).
 - Not tested: audio by ear, a real mic, a Chromebook, a student.
 
-**Start here next (Opus):** the W8-L4 brief. Read the two W8-L4 notes on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md) first (no Net Boat without deep water; "method" is never split meth | od). If S-495 is synced, check that one clip.
+**Start here next (Opus):** the W8-L4 brief. Read the two W8-L4 notes on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md) first (no Net Boat without deep water; "method" is never split meth | od). If S-495 is synced, only check that no other clip changed.
 
 ---
 

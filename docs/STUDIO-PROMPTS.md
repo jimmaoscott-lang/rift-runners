@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready (Dec 27): S-495**, one sound tile ("bal"), the first prompt below. It is small and holds nothing up. Sync after it.
+**Sent (Dec 27): S-495**, one sound tile ("bal"), the first prompt below. Mr. Scott is running it. No other prompt is ready.
 
 World 8 Level 3, Hydra Pools, is closed ([Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-478 to S-486 and S-488 to S-494 are built and tested. Do not run them again. S-487 is cancelled.
 
@@ -30,7 +30,7 @@ CLAUDE TESTS AFTER:
 
 ## S-495: The "bal" sound tile in Hydra Pools
 
-Status: ready
+Status: sent (Dec 27)
 Prewritten code: no (audio only; a sample to hear is in [studio-code/S-495](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-495))
 Goes with: [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. **Sync now.** No voice credits.
 
