@@ -20688,3 +20688,40 @@ Done when (Mr. Scott checks):
 Claude tests after: no number, target or timing changed (diff); flash measure on the bolts, the split and both falls; calm motion; the streaks' contrast on the road (2.4 or more, as in Test 215); drawing cost with a full Wave 7; both labels where S-484 put them.
 
 ---
+
+<!-- Moved December 27, 2026 (Test 223): S-487, cancelled. -->
+
+# Batch C: Fixes and balance
+
+Claude adds the fix prompts here after your listening list (stage 4) and the stage 6 test. One prompt is written now, because one doubt is already known: a student who only follows the Intel cards loses Hard.
+
+## S-487: Hydra Pools Hard health 0.56 to 0.52
+
+Status: cancelled (Dec 27: Mr. Scott played Hard, 0.56 feels right). Do not run.
+Prewritten code: yes, [studio-code/S-487](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-487)
+Goes with: W8-L3 stage 7 (Build C). Only if Mr. Scott plays Hard and finds it too hard. S-485 must be built.
+
+Why: 0.56 is the number the rule for strong players picks. 0.52 is the next step down. Strong players then have a little more room than the rule likes, so this waits for his play.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-487: Hydra Pools Hard health 0.56 to 0.52. Do only this task. S-485 must already be built.
+
+This is prewritten code: copy studio-code/S-487 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: use the .edits.txt file with the same name.
+Do not copy S-487.patch.
+Leave alone: every other file and every other number.
+
+In "Mr. Scott's decisions" in BUILD.md, in the line that starts "Hydra Pools health:", change "Hard 0.56" to "Hard 0.52".
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-487: Hydra Pools Hard health 0.56 to 0.52 (studio-code/S-487)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Hydra Pools on Hard feels hard and fair.
+
+Claude tests after: Studio equals studio-code/S-487; smart plans on Hard; no other level moved.
+
+---

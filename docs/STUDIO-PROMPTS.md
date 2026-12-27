@@ -4,9 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready (Dec 27): S-491**, the hydra's three small beasts, its card and its picture, then **S-492**, three Forge fixes from Mr. Scott's play. They are the first two prompts below. Run them in order and sync after S-492.
+**Ready (Dec 27): S-491**, the hydra's three small beasts, its card and its picture, then **S-492**, three Forge fixes from Mr. Scott's play. Then **S-493** (no read back after a right sentence) and **S-494** (six sounds again). They are the first four prompts below. Run them in order. Sync after S-492 and after S-494.
 
-World 8 Level 3, Hydra Pools ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md)): S-483 to S-486, S-489 and S-490 are built and tested (Studio a655d2b, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Do not run them again. S-487 is on hold.
+World 8 Level 3, Hydra Pools ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md)): S-483 to S-486, S-489 and S-490 are built and tested (Studio a655d2b, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Do not run them again. S-487 is cancelled: Mr. Scott played Hard and 0.56 feels right.
 
 S-447 to S-482 and S-488 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -99,38 +99,78 @@ Claude tests after: Studio equals studio-code/S-492; `s492_play.py` race, wait a
 
 ---
 
-# Batch C: Fixes and balance
+## S-493: No read back after a right sentence
 
-Claude adds the fix prompts here after your listening list (stage 4) and the stage 6 test. One prompt is written now, because one doubt is already known: a student who only follows the Intel cards loses Hard.
+Status: ready
+Prewritten code: yes, [studio-code/S-493](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-493)
+Goes with: [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). S-492 must be built. No sync; S-494 comes next.
 
-## S-487: Hydra Pools Hard health 0.56 to 0.52
-
-Status: on hold (AI Studio: do not run this unless Mr. Scott types "Run S-487")
-Prewritten code: yes, [studio-code/S-487](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-487)
-Goes with: W8-L3 stage 7 (Build C). Only if Mr. Scott plays Hard and finds it too hard. S-485 must be built.
-
-Why: 0.56 is the number the rule for strong players picks. 0.52 is the next step down. Strong players then have a little more room than the rule likes, so this waits for his play.
+Why: Mr. Scott's play: the read back sounds good and is annoying in practice.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-487: Hydra Pools Hard health 0.56 to 0.52. Do only this task. S-485 must already be built.
+Task S-493: no read back after a right sentence. Do only this task. S-492 must already be built.
 
-This is prewritten code: copy studio-code/S-487 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/level1.ts: use the .edits.txt file with the same name.
-Do not copy S-487.patch.
-Leave alone: every other file and every other number.
+This is prewritten code: copy studio-code/S-493 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/PhraseCard.tsx: use the .edits.txt file with the same name.
+Do not copy S-493.patch.
+Leave alone: every other file. The Hear button, the three sound choices, the mark lines, speech checking, voice fits, Spanish supports, tap mode and save data must work as before.
 
-In "Mr. Scott's decisions" in BUILD.md, in the line that starts "Hydra Pools health:", change "Hard 0.56" to "Hard 0.52".
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- After a right read on the mic, a sentence card goes straight to the next word. The recorded sentence plays only when a student taps Hear or a sound choice, or after a second miss. (Mr. Scott, Dec 27, S-493)
+- Hydra Pools Hard health 0.56 is locked. (Mr. Scott's play, Dec 27)
 
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-487: Hydra Pools Hard health 0.56 to 0.52 (studio-code/S-487)."
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-493: no read back after a right sentence (studio-code/S-493)."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Hydra Pools on Hard feels hard and fair.
+2. Read a sentence right on the mic: the next word shows at once.
+3. Do not sync yet. Run S-494.
 
-Claude tests after: Studio equals studio-code/S-487; smart plans on Hard; no other level moved.
+Claude tests after: Studio equals studio-code/S-493; `w8l3_words_play.py` parts mic and tap at both sizes.
+
+---
+
+## S-494: Six Hydra Pools sounds again
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Run after S-493. **Sync now.** Uses a few voice credits.
+
+Why: Mr. Scott's listening list. The sentence lost its first word. The word parts were too weak or were cut from other words with a bit of the next sound left on.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-494: record six clips in words2 again. Audio only: change no code. Do only this task.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+1. Voice Leda, American English. Skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction). Give the voice ONLY the "Say this" text, never the key name.
+| Key name | Say this | Must sound like | Must NOT sound like |
+| syl:pret | pret | the first part of "pretzel", rhymes with "bet" /pɹɛt/ | prit, print, pretty, "pre" with no t |
+| syl:val | Val | the name Val, rhymes with "pal", with a clear buzzing v /væl/ | vull, vowel, valve, a long drawn out l |
+| syl:ted | Ted | the name Ted, rhymes with "bed" /tɛd/ | tid, tad, "teh" with no d |
+| syl:bal | bal | "pal" with a b in front: starts like "bat", ends with a full l /bæl/ | val, ball, bale, "ba" with the l cut off |
+| syl:ance | unss | "dunce" with no d: a short quick vowel, then n, then s /əns/ | lence, once, ants, "ounce", anything before the vowel |
+| the thermometer just fell | The thermometer just fell! | all four words, with a clear "The" at the start, read like a surprise | the sentence with "The" missing or swallowed, a flat voice |
+2. The five word parts are one beat each, said alone, clear and at normal speed, never stretched. Each is shorter than 0.8 seconds after cleaning. The sentence is shorter than 3 seconds. No extra words. In the listening check, a take passes when it has the right first sound, vowel and last sound, however the check spells it.
+3. Up to 8 tries per key. Record these fresh; do not cut them out of other words. If a key still fails, leave its old clip in place, finish the rest and name it in your reply.
+4. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. For the sentence, check that the start of "The" was not trimmed off. Append the new takes to the end of public/assets/audio/words2/sprite.mp3 (24,000 Hz, mono, 64 kbps constant bit rate, the same quiet gap between clips) and point their entries in manifest.json at them. The old takes stay in the file, unused. Do not move any other clip.
+5. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must still show 1589 "en" clips. None of the six keys may appear on a FAIL line.
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-494: six Hydra Pools clips recorded again (words2)" with the check:audio summary, each length in seconds and the number of tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. If AI Studio left a clip out, tell Claude which.
+2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), listen to these six again.
+
+Claude tests after: `clip_scan.py` against a655d2b (0 new clips, only these six changed); the speech checker on each.
 
 ---
 

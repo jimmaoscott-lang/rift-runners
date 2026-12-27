@@ -2,7 +2,7 @@
 
 One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio a655d2b).
 
-**Where the game is:** 38 of 41 levels are built. World 8 Level 3, Hydra Pools, passed Claude's test. Next is S-491, a small fix, then your play.
+**Where the game is:** 38 of 41 levels are built. World 8 Level 3, Hydra Pools, passed Claude's test. Next are four small prompts, S-491 to S-494, then it closes.
 
 ## The mic fix is in (about 5 minutes)
 
@@ -16,14 +16,17 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] H4. (Done Dec 27) Claude's three batches are written.
 - [x] H5. (Done Dec 27, the code passes, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md); four clips are missing) **Batch A, Words** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): run S-478, S-479, S-480 and S-481, then sync. Run S-482, then sync. Uses voice credits. Check each prompt's "Done when" list.
 - [x] H5a. (Done Dec 27, synced) Run **S-489**, the four missing clips ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt), then sync.
-- [ ] H6. Listen on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): tick Changed only, mark any bad one Wrong, press Copy my list, paste it to Claude. Listen closely to "That plan is impossible!" and "Did you write a telegram?" (does the voice go up?). Then hear the five new mark lines at the end of the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
+- [x] H6. (Done Dec 27: six wrong sounds, S-494 fixes them) Listen to the new clips.
 - [x] H7. (Done Dec 27, all three match the art list, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The three pictures: Starfall Array, Rift Hydra, Shade Lord.
 - [x] H8. (Done Dec 27, synced) **Batch B, World** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): run S-483, S-484 and S-485, then sync. Run S-486, then sync. You can do this before or after listening.
 - [x] H8a. (Done Dec 27, passes, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Run **S-490**, the Net Boat ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt), place a boat on the pool, then sync. If you already pasted S-NET, skip this: it is the same change.
 - [x] H9. (Done Dec 27: everything passes, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's test.
 - [ ] H9a. Run **S-491** and then **S-492** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first two prompts), then sync. Read autonomy on the mic again.
-- [ ] H9b. Tell Claude: should the game keep reading the sentence back after a right read? Leave S-487 alone for now.
-- [ ] H10. Play Hydra Pools on Normal, Hard and Expert, and read 10 words and a few sentences on the mic. Hard is the one to judge: build something that slows them early (Frost Totem, Stone Golem or a Net Boat). Tell Claude only what felt wrong, and your Anchor on Hard and Expert.
+- [ ] H9b. Run **S-493** and then **S-494** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. S-494 uses voice credits.
+- [ ] H9c. Hear the six new sounds on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): pret, val, ted, bal, ance and "The thermometer just fell!"
+- [ ] H9d. Hear the five mark lines on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html). It now shows only those five.
+- [x] H10. (Done Dec 27: Hard feels right and is locked, [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Play Hydra Pools on Hard.
+- [ ] H10a. Optional: play it once on Expert. Tell Claude only if it feels wrong.
 
 ## Done: World 8 Level 2, Null Field (closed Dec 27)
 

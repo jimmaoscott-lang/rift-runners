@@ -100,11 +100,10 @@ async def mic(b):
     if s and s['mic'] == 'model': await pg.wait_for_timeout(4500); s = await pg.evaluate(CARD)  # a small word passed: the recorded sentence plays first (Test 219)
     if s is None: await to_phrase(pg)
     st['bad'] = None; c0 = await crystals(pg); await say(); s = await pg.evaluate(CARD); fb = await pg.evaluate(FB)
-    if PHR or os.environ.get('CLIPS'): ck("after a right read the recorded sentence plays, and the card waits for it", s and s['mic'] == 'model' and 'LISTEN' in s['text'] and 'how the marks sound' in fb, [s, fb[:200]]); await pg.screenshot(path=f"{OUT}/w8l3_model_{Wd}x{Ht}.png")
+    ck("after a right read the card goes at once, with no read back (S-493)", s is None, s)
     await pg.wait_for_timeout(2600); c1 = await crystals(pg); ck("a clean read forges the sentence and pays", c1 > c0 and (not await pg.locator('[data-phrase-card]').count()), [c0, c1]); ck("the feedback says sentence", 'That sentence counts as two words' in await pg.evaluate(FB) or c1 - c0 > 150)
     if await to_phrase(pg) >= 0:
       c0 = await crystals(pg); await say()
-      if PHR or os.environ.get('CLIPS'): await pg.locator('[data-phrase-mic]').click(); await pg.wait_for_timeout(400); ck("one tap skips the recorded sentence", not await pg.locator('[data-phrase-card]').count())
       c1 = await crystals(pg); ck("a first-try read aloud pays two spoken words (72 in World 8)", c1 - c0 in (72, 187), [c0, c1])  # 187: the Mega Forge bonus came with it
     await pg.context.close(); FIRM = [('f', 92), ('ɝ', 92), ('m', 90)]; full = lambda xs: [(p, 92) for p, _ in xs]; CON = [('k', 3), ('ə', 4), ('n', 5)]
     ZOO = [('z', 92), ('oʊ', 90), ('ɑ', 90), ('l', 90), ('ə', 80), ('dʒ', 92), ('i', 90)]

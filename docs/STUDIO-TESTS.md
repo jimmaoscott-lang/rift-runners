@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 223: Mr. Scott's listening list and his Hard play of Hydra Pools (Studio a655d2b, December 27); prompts S-493 and S-494
+
+**His play:** Hard felt right. **Hard 0.56 is locked and S-487 is cancelled.** He did not name Normal or Expert.
+
+**His listening list:** 6 of the 148 new clips are wrong. The game's speech checker and the sound pictures show why:
+
+| Clip | What is wrong | How sure |
+|---|---|---|
+| the thermometer just fell | "The" is missing to the ear; the checker hears "thermometer just fell" (Test 219 saw this and called it a quick "the") | sure |
+| syl:ance (cut by S-489) | starts with the l of balance: "lence" | sure |
+| syl:bal (cut by S-489) | starts with a buzz the checker hears as v, and the l is cut short | fairly sure |
+| syl:pret, syl:val, syl:ted | recorded as prit, vull and tid, the weak way they sound inside the word. On a tile read alone they do not match the letters. val also has a weak v and is stretched to half a second | fairly sure |
+
+**Decided (Claude):** a word part on a tile is read the way it is spelled (pret as in pretzel, Val, Ted), as World 6 parts are. The whole word then shows the relaxed sound. The ending -ance keeps its taught sound, "unss". **S-494** records all six fresh; nothing is cut from other words.
+
+**The sentence read back** after a right read is turned off (Mr. Scott): **S-493**, prewritten. Hear, the sound choices and the second miss still play it. Scratch copy: build passes, mic part 12 of 12 at 1366 x 768 and 1093 x 614, tap part 16 of 16; the next word shows 0.2 seconds after the check, with no sound.
+
+**The [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) kept asking for cards he had finished.** He did nothing wrong. The page listed all 102 cards, and the 97 older ones he accepted in chat had no mark, so they always showed as not checked. It now opens on only the five new mark lines, says how many are left, and says "All done" at the end. Page test: 0 fails at both sizes, marks stay after a reload.
+
+---
+
 ## Test 222: four things from Mr. Scott's play of Hydra Pools (Studio a655d2b, December 27); prompt S-492
 
 He sent a picture and four notes. Three are bugs, all fixed by **S-492** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). One is a feature he approved. Limits: robot voices and a pretend mic; his own reading of autonomy was not recorded.

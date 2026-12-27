@@ -81,9 +81,9 @@ PARTS = {'automated': {1: 'base:may'}, 'graphical': {1: 'syl:i_soft'}, 'odometer
 SYL_NEW = {
  'syl:fess': ('fɛs', 'fess, rhymes with less, as at the end of confess'), 'syl:sist': ('sɪst', 'sist, as at the end of insist'),
  'syl:bal': ('bæl', 'bal, rhymes with pal, as at the start of balance'), 'syl:ance': ('əns', 'unss, as at the end of balance'),
- 'syl:tinct': ('tɪŋkt', 'tinkt, as at the end of extinct'), 'syl:pret': ('pɹɪt', 'prit, as at the end of interpret'),
- 'syl:val': ('vəl', 'vull, as at the end of interval'), 'syl:lan': ('læn', 'lan, rhymes with plan, as in the middle of atlantic'),
- 'syl:thon': ('θɑn', 'thon, rhymes with on, with the th of thin, as at the end of marathon'), 'syl:ted': ('tɪd', 'tid, as at the end of waited'),
+ 'syl:tinct': ('tɪŋkt', 'tinkt, as at the end of extinct'), 'syl:pret': ('pɹɛt', 'pret, the first part of pretzel, rhymes with bet'),
+ 'syl:val': ('væl', 'val, like the name Val, rhymes with pal'), 'syl:lan': ('læn', 'lan, rhymes with plan, as in the middle of atlantic'),
+ 'syl:thon': ('θɑn', 'thon, rhymes with on, with the th of thin, as at the end of marathon'), 'syl:ted': ('tɛd', 'ted, like the name Ted, rhymes with bed'),
  'syl:tons': ('tɑnz', 'tahnz, rhymes with the name Ron with a z, as at the end of photons'), 'syl:crobes': ('kɹoʊbz', 'crobes, rhymes with robes, as at the end of microbes'),
  'syl:ome': ('oʊm', 'ohm, rhymes with home, as at the end of biome'), 'syl:zo': ('zoʊ', 'zoh, rhymes with go, as at the start of zoology'),
 }

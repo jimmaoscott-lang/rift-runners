@@ -93,6 +93,10 @@ The built level passes ([Test 221](https://github.com/jimmaoscott-lang/rift-runn
 
 **The Hard doubt is answered.** The Intel cards plan loses because no card names a slow tower. An ordinary plan with a Frost Totem and a Stone Golem wins Hard 33 of 40 with the 80% reader. For World 8 Level 4: when a level needs slowing, one creature card must say so.
 
+## 1f. His play (Dec 27)
+
+Hard 0.56 is locked. The recorded sentence no longer plays after a right read (S-493). The parts pret, val and ted are read the way they are spelled (S-494). [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
 ## 1c. Stage 2: the code and the prompts (Dec 27, Claude, Opus)
 
 Built and tested on a scratch copy of Studio 7ba812d. Prompts S-478 to S-487 are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); every check is in [Test 217](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

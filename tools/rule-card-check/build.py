@@ -3,7 +3,8 @@
 Usage:
   1. From a read-only clone of rift-runners-studio (after npm install --legacy-peer-deps):
        STUDIO=$PWD node_modules/.bin/tsx <this folder>/dump_rules.mts /home/claude/tests/rules.json
-  2. python3 -I tools/rule-card-check/build.py /home/claude/tests/rules.json STUDIO_FOLDER
+  2. NEED=rule.x.v1,rule.y.v1 python3 -I tools/rule-card-check/build.py /home/claude/tests/rules.json STUDIO_FOLDER
+     NEED = only the new or re-recorded cards since his last check. The page opens on those.
 
 What it bakes into the page (from page.html in this folder):
   CARDS     one entry per recorded rule line (cards that share a clip and the same text are one entry,
@@ -18,6 +19,8 @@ here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.normpath(os.path.join(here, "..", ".."))
 dump = json.load(open(sys.argv[1], encoding="utf-8"))
 studio = sys.argv[2]
+# The cards Mr. Scott still has to hear (env NEED=id,id). The page opens on these only (Dec 27). Without NEED it opens on every card.
+NEED = [x for x in os.environ.get('NEED', '').split(',') if x]
 ui = json.load(open(os.path.join(studio, "public/assets/audio/ui/manifest.json"), encoding="utf-8"))["en"]
 cache = set(os.listdir(os.path.join(studio, "public/assets/audio/tts-cache")))
 modal = open(os.path.join(studio, "src/components/SoundRuleModal.tsx"), encoding="utf-8").read()
@@ -133,8 +136,10 @@ page = open(os.path.join(here, "page.html"), encoding="utf-8").read()
 data = ("const CARDS=" + json.dumps(cards, ensure_ascii=False) + ";\n"
         "const BASELINE=" + json.dumps(baseline, separators=(",", ":")) + ";\n"
         "const PAUSES=" + json.dumps(card_pauses()) + ";\n"
+        "const NEED=" + json.dumps(NEED) + ";\n"
         "const PACKS=" + json.dumps(dump.get("packs", ["words"])) + ";\n"
         "const BUILT=" + json.dumps(f"{datetime.date.today():%B} {datetime.date.today().day}, {datetime.date.today().year}, Studio build {commit}") + ";\n")
+assert all(any(c['id'] == n for c in cards) for n in NEED), NEED
 assert page.count("/*DATA*/") == 1
 open(os.path.join(root, "learning-card-check.html"), "w", encoding="utf-8").write(page.replace("/*DATA*/", data))
 

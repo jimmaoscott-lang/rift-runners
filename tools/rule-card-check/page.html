@@ -42,7 +42,8 @@ details{margin-top:8px}summary{cursor:pointer;color:#7fe3ff;font-size:15px}
 #status{color:#ff9a9a}
 </style></head><body><main>
 <h1>Learning card check</h1>
-<p>Every learning card (Sound Rule card) in the game, by world in teaching order. These are the real game recordings. Cards that play the same recording with the same words share one box, so one mark covers all of them.</p>
+<p><b>This page opens on only the cards that need your ear now.</b> Every older card is already accepted. To hear one, change Show to All cards.</p>
+<details><summary>How this page works</summary><p>Every learning card (Sound Rule card) in the game, by world in teaching order. These are the real game recordings. Cards that play the same recording with the same words share one box, so one mark covers all of them.</p>
 <ol>
 <li>Press <b>Play line</b> to hear only the rule line. On each example, <b>&#9654; all</b> plays the whole card the way a student hears it, <b>End</b> plays only the ending (the sound, "as in", the word), and <b>Word</b> plays only the word. Use End and Word to check many examples without hearing the line again.</li>
 <li>World 6 and 7 cards teach word parts. In the game they play the rule line and then the student's own word, part by part. They never say "as in". Here they play the rule line and the example word.</li>
@@ -51,10 +52,11 @@ details{margin-top:8px}summary{cursor:pointer;color:#7fe3ff;font-size:15px}
 <li>Mark each box <b>OK</b>, <b>Redo audio</b> (wrong words, wrong voice, bad recording) or <b>Fix timing</b> (starts late, cut off, long gaps). Type a note if it helps.</li>
 <li>Colored tags are the page's own checks of each recording's length and silence. They tell you where to listen first; your ear decides.</li>
 <li>Press <b>Copy my list</b> and paste it to Claude. Marks are saved on this computer. If the game later re-records a line, its mark clears so you check only that one again.</li>
-</ol>
+</ol></details>
 <p id="status">Loading the game sounds...</p><p id="wstatus" style="color:#ffd76a">Word sounds (for &#9654; on examples): waiting...</p>
+<p id="need" style="font-size:22px;font-weight:700;color:#ffd76a"></p>
 <div class="bar"><button class="big" onclick="copyList()">Copy my list</button>
-<label>Show <select id="show" onchange="render()"><option value="all">All cards</option><option value="marked">Cards I marked</option><option value="fix">Marked Redo or Fix timing</option><option value="todo">Not marked yet</option><option value="flagged">Cards the page flagged</option></select></label>
+<label>Show <select id="show" onchange="render()"><option value="need">Only what needs a check now</option><option value="all">All cards</option><option value="marked">Cards I marked</option><option value="fix">Marked Redo or Fix timing</option><option value="todo">Not marked yet</option><option value="flagged">Cards the page flagged</option></select></label>
 <label><input type="checkbox" id="hideOk" onchange="render()"> Hide cards marked OK</label>
 <button class="stop" onclick="stopAll()">Stop</button><span id="count"></span></div>
 <textarea id="out" readonly placeholder="Your list shows here after you press Copy my list."></textarea>
@@ -63,6 +65,7 @@ details{margin-top:8px}summary{cursor:pointer;color:#7fe3ff;font-size:15px}
 </main>
 <script>
 /*DATA*/
+if(!NEED.length)document.getElementById('show').value='all';
 const q=new URLSearchParams(location.search);
 const BASE=q.get('base')||'https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/';
 let ctx,uiBuf,uiMan={},wBuf=null,wBufs=[],wMan={},wLoading=null,seq=0,src=null,info={},marks={};
@@ -75,8 +78,9 @@ try{marks=JSON.parse(localStorage.getItem('lccMarks')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('lccMarks',JSON.stringify(marks))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fp(c){const i=info[c.id];return i&&i.dur?i.dur.toFixed(2):'none';}
-function mk(c){const m=marks[c.id];return m&&m.fp===fp(c)?m:null;}
-function stale(c){const m=marks[c.id];return m&&m.s&&m.fp!==fp(c)?m:null;}
+function same(m,c){return m.fp===fp(c)||m.fp==='none'||fp(c)==='none'||Math.abs(m.fp-fp(c))<.03;}
+function mk(c){const m=marks[c.id];return m&&same(m,c)?m:null;}
+function stale(c){const m=marks[c.id];return m&&m.s&&!same(m,c)?m:null;}
 
 function analyse(buf,start,dur){
   const sr=buf.sampleRate,d=buf.getChannelData(0),fr=Math.round(sr*0.02),i0=Math.floor(start*sr),n=Math.floor(dur*sr/fr),db=[];
@@ -236,6 +240,7 @@ function render(){
   const show=document.getElementById('show').value,hideOk=document.getElementById('hideOk').checked;let h='',lastW=null,shown=0;
   CARDS.forEach((c,ci)=>{
     const m=mk(c),s=m?m.s:'';
+    if(show==='need'&&!NEED.includes(c.id))return;
     if(hideOk&&s==='ok')return;
     if(show==='marked'&&!s)return; if(show==='fix'&&!(s==='redo'||s==='timing'))return;
     if(show==='todo'&&s)return; if(show==='flagged'&&!flagged(c))return;
@@ -245,7 +250,8 @@ function render(){
   });
   document.getElementById('list').innerHTML=h||'<p>No cards match.</p>';
   const n=s=>CARDS.filter(c=>{const m=mk(c);return m&&m.s===s}).length;
-  document.getElementById('count').textContent=shown+' shown · '+n('ok')+' OK, '+n('redo')+' Redo audio, '+n('timing')+' Fix timing, '+CARDS.filter(c=>!(mk(c)||{}).s).length+' not marked';
+  const left=NEED.filter(id=>{const c=CARDS.find(x=>x.id===id);return c&&!(mk(c)||{}).s}).length;document.getElementById('need').textContent=!NEED.length?'Nothing needs a check right now.':left?left+' of '+NEED.length+' left to check.':'All done. Press Copy my list.';
+  document.getElementById('count').textContent=shown+' shown · '+n('ok')+' OK, '+n('redo')+' Redo audio, '+n('timing')+' Fix timing'+(show==='need'?'':', '+CARDS.filter(c=>!(mk(c)||{}).s).length+' not marked');
 }
 function copyList(){
   const lines=['Learning card check ('+BUILT+')'];
@@ -258,7 +264,7 @@ function copyList(){
     if(bad.length)lines.push('','Bad sounds ('+bad.length+'): '+bad.join(', '));if(good.length)lines.push('','OK sounds ('+good.length+'): '+good.join(', '));}
   const ok=CARDS.filter(c=>(mk(c)||{}).s==='ok');
   lines.push('','OK ('+ok.length+'): '+(ok.map(c=>c.audioId||c.id).join(', ')||'none'));
-  const todo=CARDS.filter(c=>c.world&&!(mk(c)||{}).s);
+  const todo=CARDS.filter(c=>NEED.includes(c.id)&&!(mk(c)||{}).s);
   if(todo.length)lines.push('Not checked yet ('+todo.length+'): '+todo.map(c=>c.audioId||c.id).join(', '));
   const notes=CARDS.filter(c=>{const m=mk(c);return m&&!m.s&&m.note});
   if(notes.length){lines.push('','Notes without a mark:');for(const c of notes)lines.push('- '+(c.audioId||c.id)+': '+mk(c).note);}
