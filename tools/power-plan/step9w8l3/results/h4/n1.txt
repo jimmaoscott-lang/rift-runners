@@ -1,0 +1,2 @@
+normal 0.4 win [64, 72, 63, 69] avg 67.0 random 46.5 best [100, 100, 100, 100]
+normal 0.44 win [56, 64, 57, 65] avg 60.5 random 38.2 best [100, 100, 100, 100]

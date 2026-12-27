@@ -4,9 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting (Dec 27): World 8 Level 2, Null Field, two small fixes.** Run S-476, then S-477. One sync, after S-477.
+**Nothing is waiting (Dec 27).** The next prompts come with World 8 Level 3, Hydra Pools, after its map is painted ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md)).
 
-S-447 to S-475 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
+S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
 ---
 
@@ -23,72 +23,6 @@ PASTE INTO AI STUDIO:
 CLAUDE TESTS AFTER:
 <what Claude checks in the next session>
 ```
-
----
-
-## S-476: The Photon Spire's chain shows on the pale road
-
-Status: ready
-Prewritten code: yes, [studio-code/S-476](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-476)
-Goes with: W8-L2 stage 7 (Build C); Test 213, problem 1. It was not in the Dec 26 sync. No sync yet; run S-477 right after it.
-
-Why: The spire's pale gold light is nearly the color of the road, so students can hardly see it run from creature to creature. That chain is what the tower is about. A dark edge makes it show.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-476: the Photon Spire's chain shows on the pale road. Do only this task. S-472 must already be built.
-
-This is prewritten code: copy studio-code/S-476 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt (2 blocks).
-Do not copy S-476.patch.
-Leave alone: every other file and every other drawing. Do not change any damage, range, timing, target, health, number, sound or word. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The Photon Spire's light has a dark brown edge so students can see it on a pale road. Keep the edge if the light is restyled. (Claude, Dec 27, S-476)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-476: the Photon Spire's chain shows on the pale road (studio-code/S-476)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Build a Photon Spire beside the road on Null Field and send a wave: you can see the light run from creature to creature on the pale road, and nothing flashes.
-3. If the line looks too dark or too thick to you, tell AI Studio directly.
-4. Go straight on to S-477, then sync.
-
-Claude tests after: Studio equals studio-code/S-476; `s476_contrast.py` 2.4 or more on the road; `s472_looks.py` part p.
-
----
-
-## S-477: The AI Studio preview takes long words on the mic
-
-Status: ready
-Prewritten code: yes, [studio-code/S-477](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-477)
-Goes with: Test 214, problem 1. Run it right after S-476. **Sync now** (one sync for both).
-
-Why: The preview inside AI Studio refuses every word over 12 letters before it listens. That is why "photoelectric" failed nine times. The published site already takes long words.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-477: the AI Studio preview takes long words on the mic. Do only this task.
-
-This is prewritten code: copy studio-code/S-477 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file has one FIND and REPLACE block; the FIND appears once. Do not retype or change anything else. If the FIND is not in the file, stop and tell Mr. Scott.
-- server.ts (in the project root): use server.ts.edits.txt.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every level must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The speech checker and the preview server both take words up to 20 letters. (Claude, Dec 27, S-477)
-
-Then run npm run lint and npm run build, and restart the preview server. Add a docs/SESSION-LOG.md entry: "S-477: the preview server takes long words on the mic (studio-code/S-477)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. If "photoelectric" comes up in the AI Studio preview, the mic scores it and "worker 400" no longer shows.
-3. **Sync now.**
-
-Claude tests after: Studio equals studio-code/S-477; `word_gate.mts` passes both gates.
 
 ---
 

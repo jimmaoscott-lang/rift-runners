@@ -1,0 +1,6 @@
+Starfall damage x0.85: smart/A_draft.json expert 0.5 wins of 40: 38 Anchor left 12.7 leaks {'voidhulk': 0.6, 'nullswarm': 0.4, 'shadelord': 0.3} dmg {'starfall': 43, 'mortar': 23, 'gammaray': 18, 'photon': 6, 'missile': 4}
+Starfall damage x0.85: smart/A_draft.json expert 0.54 wins of 40: 33 Anchor left 7.4 leaks {'nullswarm': 1.7, 'voidhulk': 1.0, 'tombswarm': 0.9} dmg {'starfall': 44, 'mortar': 22, 'gammaray': 18, 'photon': 6, 'missile': 4}
+Starfall damage x0.85: smart/A_draft.json expert 0.58 wins of 40: 19 Anchor left 1.9 leaks {'tombswarm': 2.9, 'nullswarm': 2.4, 'jettrooper': 1.1} dmg {'starfall': 44, 'mortar': 22, 'gammaray': 18, 'photon': 5, 'missile': 4}
+Starfall damage x0.75: smart/A_draft.json expert 0.5 wins of 40: 37 Anchor left 9.8 leaks {'voidhulk': 0.9, 'tombswarm': 0.7, 'nullswarm': 0.6} dmg {'starfall': 41, 'mortar': 24, 'gammaray': 19, 'photon': 6, 'missile': 4}
+Starfall damage x0.75: smart/A_draft.json expert 0.54 wins of 40: 28 Anchor left 4.2 leaks {'tombswarm': 1.6, 'nullswarm': 1.3, 'voidhulk': 0.9} dmg {'starfall': 41, 'mortar': 24, 'gammaray': 19, 'photon': 6, 'missile': 4}
+Starfall damage x0.75: smart/A_draft.json expert 0.58 wins of 40: 2 Anchor left 0.2 leaks {'tombswarm': 3.2, 'nullswarm': 1.7, 'gundrone': 1.6} dmg {'starfall': 42, 'mortar': 24, 'gammaray': 19, 'photon': 5, 'missile': 4}

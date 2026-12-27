@@ -1,0 +1,40 @@
+# solo.mts, Normal 0.42, draft waves, ANCHOR=100000 (the camp cannot fall, so every tower meets all seven waves). East band 0.78,0.49
+starfall         cost   775 harm   6526 per crystal 8.42 kills 53 waves played 7.0 
+starfall:a       cost  1145 harm   9260 per crystal 8.09 kills 90 waves played 7.0 
+starfall:b       cost  1145 harm   8226 per crystal 7.18 kills 66 waves played 7.0 
+photon:a         cost  1035 harm   6371 per crystal 6.16 kills 53 waves played 7.0 
+photon:b         cost  1035 harm   6607 per crystal 6.38 kills 44 waves played 7.0 
+photonspire:a    cost  1070 harm   7983 per crystal 7.46 kills 87 waves played 7.0 
+photonspire:b    cost  1070 harm   6640 per crystal 6.21 kills 61 waves played 7.0 
+gammaray:a       cost   730 harm   6926 per crystal 9.49 kills 52 waves played 7.0 
+gammaray:b       cost   730 harm   6495 per crystal 8.90 kills 56 waves played 7.0 
+tesla:a          cost   540 harm   4631 per crystal 8.58 kills 36 waves played 7.0 
+arclance:b       cost   770 harm   6270 per crystal 8.14 kills 33 waves played 7.0 
+prism:a          cost   670 harm   5160 per crystal 7.70 kills 50 waves played 7.0 
+ion:b            cost   840 harm   5784 per crystal 6.89 kills 53 waves played 7.0 
+phasesniper      cost   590 harm   4501 per crystal 7.63 kills 31 waves played 7.0 
+phasesniper:a    cost   880 harm   5287 per crystal 6.01 kills 38 waves played 7.0 
+plasma           cost   510 harm   5496 per crystal 10.78 kills 44 waves played 7.0 
+mortar           cost   370 harm   4640 per crystal 12.54 kills 39 waves played 7.0 
+mortar:a         cost   570 harm   5158 per crystal 9.05 kills 46 waves played 7.0 
+flame            cost   340 harm   5693 per crystal 16.75 kills 56 waves played 7.0 
+flame:a          cost   525 harm   7261 per crystal 13.83 kills 71 waves played 7.0 
+rocket           cost   415 harm   4059 per crystal 9.78 kills 32 waves played 7.0 
+missile          cost   535 harm   7891 per crystal 14.75 kills 53 waves played 7.0 
+# 0.71,0.63
+starfall         cost   775 harm   7032 per crystal 9.07 kills 58 waves played 7.0 
+starfall:a       cost  1145 harm   9548 per crystal 8.34 kills 89 waves played 7.0 
+starfall:b       cost  1145 harm   9251 per crystal 8.08 kills 72 waves played 7.0 
+photon:a         cost  1035 harm   7624 per crystal 7.37 kills 61 waves played 7.0 
+phasesniper:a    cost   880 harm   6691 per crystal 7.60 kills 48 waves played 7.0 
+gammaray:a       cost   730 harm   8145 per crystal 11.16 kills 66 waves played 7.0 
+photonspire:a    cost  1070 harm   8804 per crystal 8.23 kills 89 waves played 7.0 
+# north shore 0.52,0.36
+starfall         cost   775 harm  10791 per crystal 13.92 kills 87 waves played 7.0 
+starfall:a       cost  1145 harm  12219 per crystal 10.67 kills 108 waves played 7.0 
+starfall:b       cost  1145 harm  12230 per crystal 10.68 kills 116 waves played 7.0 
+photon:a         cost  1035 harm  10807 per crystal 10.44 kills 79 waves played 7.0 
+photon:b         cost  1035 harm  10813 per crystal 10.45 kills 85 waves played 7.0 
+phasesniper      cost   590 harm   6327 per crystal 10.72 kills 34 waves played 7.0 
+phasesniper:a    cost   880 harm   9527 per crystal 10.83 kills 60 waves played 7.0 
+missile          cost   535 harm   7374 per crystal 13.78 kills 54 waves played 7.0 

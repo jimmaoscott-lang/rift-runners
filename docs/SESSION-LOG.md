@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (third session): S-476 and S-477 pass; the Hydra Pools brief (W8-L3 stage 1)
+
+[Test 215](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Studio 7abc826, read only.
+
+- **S-476 and S-477:** both equal studio-code; `word_gate.mts` passes both rules; chain contrast 2.4 to 2.6. Moved to the prompt archive.
+- **[Brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md):** two helper sessions (Lab runs; card text). Map "the hook", a road round a pool, coverage 0.96. Starfall Array, Rift Hydra and Shade Lord at their planned numbers. Draft health 0.32 / 0.42 / 0.52 / 0.54.
+- **Reading (DESIGN.md 40):** no new part; four mixed locks; 32 returning and 32 new words; sentence cards with marks, taught and never scored. Pool `tools/word_plan/w8l3_mkpool.py`, text [docs/W8-L3-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-ORDERS.md), both 0 flags.
+- **Claude's calls against the helpers:** Easy 0.32 (band says 0.36; the careless plan decides), Hard 0.52 (the lowest the headroom rule allows), "the star tower" in place of "the star dish" (the Radar Tower is a dish).
+- **Weak spots for stage 1b:** Hard (robot 13% to 24%, Intel cards plan loses), Rule 3 on a weak control and run at 0.54.
+- **Tool notes:** `EXCLUDE` in `planopt.mts` does not strip a tower from the start plan. Quote `solo.mts` numbers only with `ANCHOR` set.
+- Not tested: anything in a browser for this level, audio, a real mic, a Chromebook.
+
+**Start here next (Opus):** after his answers and the synced map, W8-L3 stage 1b.
+
+---
+
 ## Dec 27, 2026 (Opus, second session, later): Null Field closed; long words in the preview (S-477)
 
 [Test 214](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Studio 770787c (S-473 in, S-476 not).

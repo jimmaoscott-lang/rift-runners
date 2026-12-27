@@ -211,10 +211,15 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Watch, rank 4 ([Test 211](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 2): about 1 word clip in 7 has a quarter second of near silence before the word. Fix by numbers only if a tap ever feels slow
   - [x] (Done Dec 26, Studio 2cacff6; Claude's stage 6 test passes, [Test 213](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: the Null Field World batch, S-469 to S-472; sync after S-471 and after S-472. Then Claude tests (stage 6)
   - [x] (Done Dec 26, [Test 214](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-473, the "Start fresh on this device" button
-  - [ ] Mr. Scott: S-476 (the Photon Spire's light shows on the road) and S-477 (the AI Studio preview takes words over 12 letters on the mic), one sync
+  - [x] (Done Dec 26, Studio 7abc826; both pass, [Test 215](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-476 (the Photon Spire's light shows on the road) and S-477 (the AI Studio preview takes words over 12 letters on the mic), one sync
   - [x] (Done Dec 27: his son won Expert with 19 on the Anchor; Expert 0.56 locked) Mr. Scott, stage 8: play Null Field
   - [x] (Done Dec 27, [Test 214](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude, stage 9: close Null Field
-  - [ ] Claude (Opus): the W8-L3 brief
+  - [x] (Done Dec 27) Claude (Opus): the W8-L3 Hydra Pools brief ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md), [card text](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-ORDERS.md), art list Level 3, DESIGN.md 40)
+  - [ ] Mr. Scott: answer the five questions in the Hydra Pools brief (section 13)
+  - [ ] Mr. Scott: paint the Hydra Pools map ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L3-A), sync, tell Claude
+  - [ ] Claude (Opus): W8-L3 stage 1b on the painted map (trace, health again, Hard and the Intel cards plan, Rule 3 at the final Hard)
+  - [ ] Claude (Sonnet): W8-L3 stage 2, the code and the three batches (sentence cards, the Starfall Array, `camoEasyVisible` on the Shade Lord, robot voice test of the new words)
+  - [ ] Mr. Scott: the three W8-L3 sprites (art list W8-L3-B to D), any time before the World batch
   - [x] (Done Dec 26, [Test 210](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L2 stage 2, the code and the three batches. Includes the "ch says k" checker key, the Photon Spire chain rule, the Gamma Ray glow setting, a road trap at the crossing (does it count creatures on both passes), and how the game takes an Easy wave list of its own
   - [x] (Done Dec 26, Studio 9656c90; all three match the art list) Mr. Scott: the three W8-L2 sprites ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L2-B to D), any time before the World batch
   - [x] (Dec 26: his headset is wired, so the wireless guess is out; the mic slow to open once and the silent first tap on "Jets" stay unexplained, [Test 206](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. Reopen if either happens again)

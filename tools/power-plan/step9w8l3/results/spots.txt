@@ -1,0 +1,15 @@
+0.78,0.49 reach 8.6: share 0.40 passes 1 | reach 13: share 0.45 passes 1 | reach 14: share 0.46 passes 1 | road 81 px tower ok 
+0.77,0.44 reach 8.6: share 0.37 passes 1 | reach 13: share 0.45 passes 1 | reach 14: share 0.46 passes 1 | road 76 px tower ok 
+0.71,0.62 reach 8.6: share 0.28 passes 2 | reach 13: share 0.51 passes 1 | reach 14: share 0.52 passes 1 | road 42 px tower ok trap ok
+0.45,0.36 reach 8.6: share 0.10 passes 1 | reach 13: share 0.36 passes 2 | reach 14: share 0.42 passes 2 | road 150 px tower ok 
+0.45,0.30 reach 8.6: share 0.12 passes 1 | reach 13: share 0.23 passes 2 | reach 14: share 0.33 passes 2 | road 140 px tower ok 
+0.52,0.36 reach 8.6: share 0.00 passes 0 | reach 13: share 0.41 passes 3 | reach 14: share 0.53 passes 2 | road 259 px tower ok 
+0.38,0.36 reach 8.6: share 0.17 passes 1 | reach 13: share 0.43 passes 2 | reach 14: share 0.51 passes 1 | road 45 px NO TOWER 
+0.60,0.36 reach 8.6: share 0.10 passes 1 | reach 13: share 0.36 passes 1 | reach 14: share 0.40 passes 1 | road 138 px tower ok 
+0.45,0.74 reach 8.6: share 0.18 passes 1 | reach 13: share 0.27 passes 1 | reach 14: share 0.30 passes 1 | road 63 px tower ok trap ok
+0.11,0.50 reach 8.6: share 0.13 passes 1 | reach 13: share 0.23 passes 1 | reach 14: share 0.25 passes 1 | road 96 px tower ok 
+0.27,0.28 reach 8.6: share 0.23 passes 1 | reach 13: share 0.36 passes 1 | reach 14: share 0.39 passes 1 | road 83 px tower ok 
+0.86,0.25 reach 8.6: share 0.13 passes 1 | reach 13: share 0.30 passes 1 | reach 14: share 0.32 passes 1 | road 102 px tower ok 
+0.90,0.50 reach 8.6: share 0.15 passes 1 | reach 13: share 0.31 passes 2 | reach 14: share 0.37 passes 2 | road 103 px tower ok 
+0.62,0.26 reach 8.6: share 0.10 passes 1 | reach 13: share 0.28 passes 1 | reach 14: share 0.34 passes 1 | road 134 px tower ok 
+0.755,0.36 reach 8.6: share 0.30 passes 1 | reach 13: share 0.43 passes 1 | reach 14: share 0.45 passes 1 | road 65 px tower ok trap ok

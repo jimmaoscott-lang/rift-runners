@@ -1,0 +1,520 @@
+{
+ "waves": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "tombswarm",
+     "count": 8,
+     "gap": 0.4
+    },
+    {
+     "type": "vaultguardian",
+     "count": 2,
+     "gap": 1.8,
+     "delay": 2.2
+    },
+    {
+     "type": "rifthydra",
+     "count": 1,
+     "gap": 2.2,
+     "delay": 10.4
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "jettrooper",
+     "count": 4,
+     "gap": 0.6
+    },
+    {
+     "type": "crystalspider",
+     "count": 3,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "nullswarm",
+     "count": 4,
+     "gap": 0.5,
+     "delay": 4.4
+    },
+    {
+     "type": "shadelord",
+     "count": 1,
+     "gap": 1.4,
+     "delay": 12.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "rifthydra",
+     "count": 1,
+     "gap": 2.2
+    },
+    {
+     "type": "shadelord",
+     "count": 2,
+     "gap": 1.4,
+     "delay": 2.2
+    },
+    {
+     "type": "nullswarm",
+     "count": 6,
+     "gap": 0.5,
+     "delay": 4.4
+    },
+    {
+     "type": "gundrone",
+     "count": 4,
+     "gap": 0.7,
+     "delay": 6.6
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0,
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "rifthydra",
+     "count": 2,
+     "gap": 2.2
+    },
+    {
+     "type": "shadelord",
+     "count": 2,
+     "gap": 1.4,
+     "delay": 2.2
+    },
+    {
+     "type": "mirrorknight",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 4.4
+    },
+    {
+     "type": "crystalspider",
+     "count": 3,
+     "gap": 0.9,
+     "delay": 6.6
+    },
+    {
+     "type": "tombswarm",
+     "count": 6,
+     "gap": 0.4,
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "rifthydra",
+     "count": 2,
+     "gap": 2.2
+    },
+    {
+     "type": "shadelord",
+     "count": 3,
+     "gap": 1.4,
+     "delay": 2.2
+    },
+    {
+     "type": "nullswarm",
+     "count": 8,
+     "gap": 0.5,
+     "delay": 4.4
+    },
+    {
+     "type": "mirrorknight",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 6.6
+    },
+    {
+     "type": "shadowtwin",
+     "count": 2,
+     "gap": 1.0,
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "rifthydra",
+     "count": 2,
+     "gap": 2.2
+    },
+    {
+     "type": "shadelord",
+     "count": 3,
+     "gap": 1.4,
+     "delay": 2.2
+    },
+    {
+     "type": "mirrorknight",
+     "count": 2,
+     "gap": 1.8,
+     "delay": 4.4
+    },
+    {
+     "type": "riftwraith",
+     "count": 2,
+     "gap": 1.0,
+     "delay": 6.6
+    },
+    {
+     "type": "nullswarm",
+     "count": 8,
+     "gap": 0.5,
+     "delay": 8.8
+    },
+    {
+     "type": "gundrone",
+     "count": 4,
+     "gap": 0.7,
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "rifthydra",
+     "count": 3,
+     "gap": 2.2
+    },
+    {
+     "type": "shadelord",
+     "count": 4,
+     "gap": 1.4,
+     "delay": 2.2
+    },
+    {
+     "type": "mirrorknight",
+     "count": 2,
+     "gap": 1.8,
+     "delay": 4.4
+    },
+    {
+     "type": "shadowtwin",
+     "count": 2,
+     "gap": 1.0,
+     "delay": 6.6
+    },
+    {
+     "type": "voidhulk",
+     "count": 1,
+     "gap": 3.0,
+     "delay": 8.8
+    },
+    {
+     "type": "nullswarm",
+     "count": 10,
+     "gap": 0.5,
+     "delay": 11.0
+    },
+    {
+     "type": "runegolem",
+     "count": 2,
+     "gap": 2.0,
+     "delay": 13.2
+    },
+    {
+     "type": "crystalspider",
+     "count": 3,
+     "gap": 0.9,
+     "delay": 15.4
+    },
+    {
+     "type": "jettrooper",
+     "count": 4,
+     "gap": 0.6,
+     "delay": 17.6
+    }
+   ]
+  }
+ ],
+ "start": 820,
+ "wavesEasy": [
+  {
+   "hp": 1.0,
+   "groups": [
+    {
+     "type": "tombswarm",
+     "count": 4,
+     "gap": 0.4
+    },
+    {
+     "type": "vaultguardian",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 2.2
+    },
+    {
+     "type": "rifthydra",
+     "count": 1,
+     "gap": 2.2,
+     "delay": 10.4
+    }
+   ]
+  },
+  {
+   "hp": 1.18,
+   "groups": [
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 0.6
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 2.2
+    },
+    {
+     "type": "nullswarm",
+     "count": 2,
+     "gap": 0.5,
+     "delay": 4.4
+    },
+    {
+     "type": "shadelord",
+     "count": 1,
+     "gap": 1.4,
+     "delay": 12.6
+    }
+   ]
+  },
+  {
+   "hp": 1.4,
+   "groups": [
+    {
+     "type": "rifthydra",
+     "count": 1,
+     "gap": 2.2
+    },
+    {
+     "type": "shadelord",
+     "count": 1,
+     "gap": 1.4,
+     "delay": 2.2
+    },
+    {
+     "type": "nullswarm",
+     "count": 3,
+     "gap": 0.5,
+     "delay": 4.4
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 0.7,
+     "delay": 6.6
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0,
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 1.65,
+   "groups": [
+    {
+     "type": "rifthydra",
+     "count": 1,
+     "gap": 2.2
+    },
+    {
+     "type": "shadelord",
+     "count": 1,
+     "gap": 1.4,
+     "delay": 2.2
+    },
+    {
+     "type": "mirrorknight",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 4.4
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 6.6
+    },
+    {
+     "type": "tombswarm",
+     "count": 3,
+     "gap": 0.4,
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 1.95,
+   "groups": [
+    {
+     "type": "rifthydra",
+     "count": 1,
+     "gap": 2.2
+    },
+    {
+     "type": "shadelord",
+     "count": 2,
+     "gap": 1.4,
+     "delay": 2.2
+    },
+    {
+     "type": "nullswarm",
+     "count": 4,
+     "gap": 0.5,
+     "delay": 4.4
+    },
+    {
+     "type": "mirrorknight",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 6.6
+    },
+    {
+     "type": "shadowtwin",
+     "count": 1,
+     "gap": 1.0,
+     "delay": 8.8
+    }
+   ]
+  },
+  {
+   "hp": 2.25,
+   "groups": [
+    {
+     "type": "rifthydra",
+     "count": 1,
+     "gap": 2.2
+    },
+    {
+     "type": "shadelord",
+     "count": 2,
+     "gap": 1.4,
+     "delay": 2.2
+    },
+    {
+     "type": "mirrorknight",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 4.4
+    },
+    {
+     "type": "riftwraith",
+     "count": 1,
+     "gap": 1.0,
+     "delay": 6.6
+    },
+    {
+     "type": "nullswarm",
+     "count": 4,
+     "gap": 0.5,
+     "delay": 8.8
+    },
+    {
+     "type": "gundrone",
+     "count": 2,
+     "gap": 0.7,
+     "delay": 11.0
+    }
+   ]
+  },
+  {
+   "hp": 2.6,
+   "groups": [
+    {
+     "type": "rifthydra",
+     "count": 2,
+     "gap": 2.2
+    },
+    {
+     "type": "shadelord",
+     "count": 2,
+     "gap": 1.4,
+     "delay": 2.2
+    },
+    {
+     "type": "mirrorknight",
+     "count": 1,
+     "gap": 1.8,
+     "delay": 4.4
+    },
+    {
+     "type": "shadowtwin",
+     "count": 1,
+     "gap": 1.0,
+     "delay": 6.6
+    },
+    {
+     "type": "voidhulk",
+     "count": 1,
+     "gap": 3.0,
+     "delay": 8.8
+    },
+    {
+     "type": "nullswarm",
+     "count": 5,
+     "gap": 0.5,
+     "delay": 11.0
+    },
+    {
+     "type": "runegolem",
+     "count": 1,
+     "gap": 2.0,
+     "delay": 13.2
+    },
+    {
+     "type": "crystalspider",
+     "count": 2,
+     "gap": 0.9,
+     "delay": 15.4
+    },
+    {
+     "type": "jettrooper",
+     "count": 2,
+     "gap": 0.6,
+     "delay": 17.6
+    }
+   ]
+  }
+ ],
+ "balance": {
+  "easy": 0.16,
+  "normal": 0.4,
+  "hard": 0.5,
+  "expert": 0.54
+ },
+ "countScale": {
+  "expert": 1.1
+ },
+ "trapPower": {
+  "chrono": 0.4,
+  "gammaray": 0.5
+ }
+}

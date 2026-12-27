@@ -1,0 +1,27 @@
+hard 0.42
+Intel cards tall 0/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"vaultguardian":1,"nullswarm":4.125,"jettrooper":2.875,"crystalspider":1,"shadelord":0.75,"gundrone":0.625,"tombswarm":0.25}
+Intel cards wide 0/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"tombswarm":1.25,"glyphwisp":0.625,"gundrone":1.5,"nullswarm":3.125,"mirrorknight":1.25,"shadelord":1.25,"shadowtwin":0.125,"riftwraith":0.25,"rifthydra":0.625,"jettrooper":0.125}
+One of each tall 0/8 towers 35 u 0.14 0.86 v 0.22 0.74 {"vaultguardian":2,"rifthydra":1,"jettrooper":2.125,"nullswarm":2.125,"crystalspider":0.625,"tombswarm":0.375}
+One of each wide 0/8 towers 35 u 0.14 0.86 v 0.22 0.74 {"vaultguardian":2,"rifthydra":1,"tombswarm":2.75,"shadelord":1,"jettrooper":1.25,"nullswarm":0.25}
+hard 0.46
+Intel cards tall 0/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"vaultguardian":1.25,"jettrooper":3,"nullswarm":2.75,"crystalspider":1,"gundrone":0.625,"rifthydra":0.125,"shadelord":0.625,"tombswarm":0.625}
+Intel cards wide 0/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"tombswarm":1.125,"nullswarm":2.5,"riftwraith":0.625,"gundrone":2,"mirrorknight":1,"crystalspider":0.75,"glyphwisp":2,"rifthydra":0.75,"shadelord":0.25,"shadowtwin":0.125}
+One of each tall 0/8 towers 35 u 0.14 0.86 v 0.22 0.74 {"vaultguardian":2,"rifthydra":1,"jettrooper":2.625,"nullswarm":2,"crystalspider":0.375}
+One of each wide 0/8 towers 35 u 0.14 0.86 v 0.22 0.74 {"vaultguardian":2,"rifthydra":1,"tombswarm":3.5,"shadelord":0.625,"jettrooper":1.25,"nullswarm":0.5}
+hard 0.52
+Intel cards tall 0/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"vaultguardian":2,"jettrooper":3,"nullswarm":1,"tombswarm":2.25,"crystalspider":1.125,"shadelord":0.25}
+Intel cards wide 0/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"nullswarm":6.75,"crystalspider":1.5,"gundrone":0.875,"mirrorknight":0.875,"glyphwisp":0.375,"shadelord":0.25,"shadowtwin":0.25,"tombswarm":1.75,"rifthydra":0.5}
+One of each tall 0/8 towers 35 u 0.14 0.86 v 0.22 0.74 {"tombswarm":0.625,"vaultguardian":2,"rifthydra":1,"jettrooper":2.75,"nullswarm":1.625,"crystalspider":0.25}
+One of each wide 0/8 towers 35 u 0.14 0.86 v 0.22 0.74 {"tombswarm":2.75,"vaultguardian":2,"rifthydra":1,"nullswarm":1,"crystalspider":0.5,"jettrooper":1.625}
+normal 0.42
+Counter plan tall 0/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"vaultguardian":2,"shadelord":2.375,"gundrone":0.375,"nullswarm":0.75,"tombswarm":1.625,"crystalspider":0.25}
+Counter plan wide 0/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"vaultguardian":1.125,"shadelord":3.875}
+Intel cards tall 2/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"nullswarm":3.875,"shadelord":1,"riftwraith":1,"jettrooper":1.75,"tombswarm":0.5,"crystalspider":0.125,"mirrorknight":0.5,"rifthydra":0.125}
+Intel cards wide 6/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"tombswarm":1.125,"jettrooper":0.5,"rifthydra":0.25,"mirrorknight":0.25,"shadelord":0.125,"crystalspider":0.25}
+One of each tall 0/8 towers 35 u 0.14 0.86 v 0.22 0.74 {"vaultguardian":2,"nullswarm":1.375,"shadelord":2.5,"tombswarm":0.5,"glyphwisp":0.5,"shadowtwin":0.125,"mirrorknight":0.125,"gundrone":0.25}
+One of each wide 0/8 towers 35 u 0.14 0.86 v 0.22 0.74 {"vaultguardian":2,"nullswarm":2.75,"shadelord":2.625,"gundrone":0.125,"tombswarm":0.75}
+easy 0.40
+Counter plan tall 1/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"vaultguardian":1,"riftwraith":1,"nullswarm":4.375,"glyphwisp":0.875,"shadelord":0.875,"rifthydra":0.5,"shadowtwin":0.375,"jettrooper":0.25,"tombswarm":0.125}
+Counter plan wide 3/8 towers 14 u 0.14 0.80 v 0.22 0.64 {"rifthydra":0.375,"mirrorknight":0.75,"runegolem":1.625,"crystalspider":0.25,"nullswarm":0.625,"riftwraith":0.125}
+Build only tall 8/8 towers 24 u 0.14 0.86 v 0.22 0.74 {"riftwraith":0.375}
+Build only wide 8/8 towers 24 u 0.14 0.86 v 0.22 0.74 {"riftwraith":0.375}

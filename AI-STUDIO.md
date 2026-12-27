@@ -255,7 +255,8 @@ Settled. Do not change them unless Mr. Scott says so.
 - Rift Edge Hard 0.40 is played and locked (Mr. Scott, Dec 26: won on his dials with the Anchor at 1 of 20, "perfect"). S-459 puts the number in.
 - Rift Edge Expert 0.38 is played and locked (Mr. Scott, Dec 26: won with the Anchor at 2 of 20, tough and about right).
 - The Loadout window shows its defenders in groups by what they do: Light, Blast, Zap, Shots, Slow, Acid, On the road, See hidden (Mr. Scott, Dec 26, S-461). The groups live in src/data/loadoutGroups.ts; Claude adds a new defender to a group.
-- Null Field (World 8 Level 2): S-465 to S-475 are built and tested (Dec 27). Do not run any of them again. Still to run: S-476, then S-477, one sync. Its Expert health, 0.56, is played and locked (Mr. Scott, Dec 27). All its words, orders, phrases, reports, waves and health come from studio-code; never write your own.
+- Null Field (World 8 Level 2): S-465 to S-475 are built and tested (Dec 27). Do not run any of them again. S-476 and S-477 are built and tested too (Dec 27, Test 215). Nothing is waiting. Its Expert health, 0.56, is played and locked (Mr. Scott, Dec 27). All its words, orders, phrases, reports, waves and health come from studio-code; never write your own.
+- World 8 Level 3 is Hydra Pools. Its brief is written (Dec 27, docs/BRIEF-W8-L3.md) and no prompt for it exists yet. Paint its map only from the World 8 art list, piece W8-L3-A, when Mr. Scott asks. Build nothing else for it until Claude's prompts come.
 - The Photon Spire's light has a dark brown edge so students can see it on a pale road. Keep the edge if the light is restyled (Claude, Dec 27, S-476).
 - The two-letter blend sounds (bl, cl, st and the rest) are accepted as they are (Mr. Scott, Dec 27). Do not re-record them.
 - A sound tile of a Greek word part plays its clear form (bio is BY-oh) and the whole word plays as it is said (Claude, Dec 26, S-465).

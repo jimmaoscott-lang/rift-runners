@@ -673,42 +673,18 @@ Runes: tele-flimp, auto-blap, tele-vump, photo-shog, micro-plish, photo-zump, bi
 ### W8-L3 Hydra Pools
 
 - **Map:** Stand-in: Skyreach Bridge (w3-l3)
-- **Locks:** dialogue and expression
-- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 66 real words, 15 runes.
-- Dialogue and expression.
+- **Locks:** con- and com-, in- and im-; ex- and sub-, inter- and trans-; tele- and auto-, photo- and micro-; bio- and geo- (with -ology), graph and -meter
+- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 64 real words, 12 runes, tap only.
+- Rewritten Dec 27 with the W8-L3 brief, `tools/word_plan/w8l3_mkpool.py`. No new word part: every lock mixes parts from Rift Edge and Null Field. Words marked * come back from those levels; the rest are new words made of the same parts. Words marked ^ move the stress. 16 sentence cards are in [docs/W8-L3-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-ORDERS.md).
 
 | Pattern | Real words |
 |---|---|
-| review: ai | claim |
-| review: start blends br cr dr tr pr gl pl sl sm sn sw sk sc fl tw qu | plot, quote |
-| review: doubling (stopping) | ad-mit-ted [ed_id], snapped [ed_t], shrugged [ed_d], nod-ded [ed_id] |
-| review: e_e | theme* |
-| review: ea | rea-son, scream |
-| review: -ed (three sounds) | shou-ted [ed_id], in-sis-ted [ed_id], de-man-ded [ed_id], plea-ded [ed_id], grum-bled [ed_d], bo-asted [ed_id], asked [ed_t], yelled [ed_d], ex-plained [ed_d], com-plained [ed_d], groaned [ed_d], gasped [ed_t], warned [ed_d], joked [ed_t], sighed [ed_d], screamed [ed_d], cheered [ed_d], en-ded [ed_id], whis-pered [ed_d], re-marked [ed_t], ad-ded [ed_id], or-dered [ed_d], smiled [ed_d], frowned [ow_cow], hissed [ed_t], growled [ow_cow], roared [ed_d] |
-| review: ee | speech |
-| review: er | spea-ker |
-| review: long vowel with no e (kind, wild, old, most) | told |
-| review: -ly | shar-ply, soft-ly, loud-ly, qui-et-ly |
-| review: three or more syllables | pro-tag-o-nist*, ev-i-dence*, ar-gu-ment* |
-| review: o_e | tone* |
-| review: oi | voice |
-| review: oo (moon and book) | mood |
-| review: open syllable V/CV (ro-bot) | he-ro*, stan-za, the-sis*, cli-max*, be-gan, be-gin* |
-| review: ph says f | met-a-phor* |
-| review: V/V (li-on) | po-em*, po-et* |
-| review: VCC/CV and VC/CCV (hun-dred) | con-flict*, con-trast* |
-| review: VC/CV (bas-ket) | ar-gued, set-ting, chap-ter |
-| review: flex VC/V (cam-el) | nov-el* |
-| review: y says long e (happy) | stor-y* |
+| con- and com-, in- and im- | com-plain*, com-mand*, con-vince*, con-clude*, in-spect*, in-vis-ible*, im-poss-ible*, im-pact*, con-firm, con-fess, com-ment, com-pose, in-sist, in-form, in-com-plete, im-bal-ance |
+| ex- and sub-, inter- and trans- | ex-claim*, ex-plode*, sub-merge*, sub-tract*, inter-rupt*, inter-cept*, trans-mit*, trans-port*, ex-plain, ex-tinct, sub-side, sub-plot, inter-pret, inter-val, trans-la-tion, trans-at-lan-tic |
+| tele- and auto-, photo- and micro- | tele-scope*, tele-phone*, auto-mat-ic*, auto-graph*, photo-graph*, pho-ton*, micro-scope*, micro-phone*, tele-scop-ic, tele-thon, auto-ma-ted, auto-no-my^, photo-gra-pher^, pho-tons, mi-crobes, micro-scopes |
+| bio- and geo- (with -ology), graph and -meter | bio-lo-gy*^, bio-gra-phy*^, geo-lo-gy*^, geo-me-try*^, graph*, graph-ic*, ther-mo-meter*^, ki-lo-meter*^, bi-ome, bio-tech, geo-graph-ic, geo-gra-pher^, zo-ology, meth-od-ology, o-do-meter^, graph-i-cal |
 
-Runes: VC/CV (bas-ket): shad-tab, zon-zib; consonant-le (can-dle): sig-gle, plab-ble; three or more syllables: mab-su-fud, sap-thi-thud; -ing: chit-ing, steb-ing; -tion and -sion: bro-tion, clo-tion; un-: un-fot, un-zat; re-: re-plip, re-crat; -ly: snup-ly
-
-Spanish swap tap sets (word: choice that shows the swap, far choice):
-
-- sh/ch: shouted: chouted, shiuted; chapter: shapter, chipter; speech: speesh, spoach; cheered: sheered, choered; sharply: charply, shirply
-- b/v: boasted: voasted, biasted; began: vegan, bogan; begin: vegin, bugin
-- short a/short o: plot: plat, plit
-- long e/short i: speech: spich, spoach; scream: scrim, scroam
+Runes: con-shog, im-flotch, in-zump, ex-flimp, sub-shog, trans-clug, tele-zump, auto-clug, micro-vump, geo-shog, bio-plish, flimp-meter
 
 ### W8-L4 Leech Hollow
 

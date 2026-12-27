@@ -1,0 +1,9 @@
+waves_draft: smart/A_draft.json expert 0.54 wins of 40: 38 Anchor left 11.3 leaks {'voidhulk': 0.8, 'nullswarm': 0.6, 'shadelord': 0.4} dmg {'starfall': 47, 'mortar': 21, 'gammaray': 16, 'photon': 6, 'missile': 4}
+waves_draft: smart/C_draft.json expert 0.54 wins of 40: 30 Anchor left 6.8 leaks {'riftwraith': 1.2, 'shadelord': 1.0, 'gundrone': 0.8} dmg {'photon': 24, 'missile': 21, 'mortar': 15, 'gammaray': 15, 'plasma': 10}
+waves_draft: smart/E_draft.json expert 0.54 wins of 40: 20 Anchor left 4.9 leaks {'nullswarm': 2.4, 'jettrooper': 1.7, 'tombswarm': 1.2} dmg {'starfall': 35, 'photon': 22, 'missile': 21, 'mortar': 17, 'golem': 2}
+tries/waves_gamma1: smart/A_draft.json expert 0.54 wins of 40: 38 Anchor left 14.0 leaks {'voidhulk': 0.7, 'nullswarm': 0.4, 'shadelord': 0.3} dmg {'starfall': 45, 'mortar': 20, 'gammaray': 20, 'photon': 6, 'missile': 4}
+tries/waves_gamma1: smart/C_draft.json expert 0.54 wins of 40: 38 Anchor left 10.2 leaks {'shadelord': 1.0, 'riftwraith': 1.0, 'gundrone': 0.7} dmg {'photon': 23, 'missile': 20, 'gammaray': 19, 'mortar': 14, 'plasma': 9}
+tries/waves_gamma1: smart/E_draft.json expert 0.54 wins of 40: 20 Anchor left 4.9 leaks {'nullswarm': 2.4, 'jettrooper': 1.7, 'tombswarm': 1.2} dmg {'starfall': 35, 'photon': 22, 'missile': 21, 'mortar': 17, 'golem': 2}
+tries/waves_chrono1: smart/A_draft.json expert 0.54 wins of 40: 38 Anchor left 11.3 leaks {'voidhulk': 0.8, 'nullswarm': 0.6, 'shadelord': 0.4} dmg {'starfall': 47, 'mortar': 21, 'gammaray': 16, 'photon': 6, 'missile': 4}
+tries/waves_chrono1: smart/C_draft.json expert 0.54 wins of 40: 30 Anchor left 6.8 leaks {'riftwraith': 1.2, 'shadelord': 1.0, 'gundrone': 0.8} dmg {'photon': 24, 'missile': 21, 'mortar': 15, 'gammaray': 15, 'plasma': 10}
+tries/waves_chrono1: smart/E_draft.json expert 0.54 wins of 40: 20 Anchor left 4.9 leaks {'nullswarm': 2.4, 'jettrooper': 1.7, 'tombswarm': 1.2} dmg {'starfall': 35, 'photon': 22, 'missile': 21, 'mortar': 17, 'golem': 2}

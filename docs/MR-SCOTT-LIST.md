@@ -1,10 +1,17 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 770787c).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 7abc826).
 
-**Where the game is:** 38 of 41 levels are built. Null Field is closed. The next level is World 8 Level 3; Claude writes its brief.
+**Where the game is:** 38 of 41 levels are built. Null Field is closed. The next level is World 8 Level 3, Hydra Pools; its brief is written.
 
-## World 8 Level 2, Null Field (closed Dec 27; one small batch left)
+## World 8 Level 3, Hydra Pools (do these next, in order)
+
+- [ ] H1. Answer Claude's five questions at the end of the [Hydra Pools brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md). "Yes to all" works.
+- [ ] H2. Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L3-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-sketch.png)), sync, and tell Claude.
+- [ ] H3. Any spare AI Studio time: the three pictures (W8-L3-B to D): Starfall Array, Rift Hydra, Shade Lord.
+- [ ] H4. Wait for Claude's Words batch (it comes after the map is traced).
+
+## Done: World 8 Level 2, Null Field (closed Dec 27)
 
 - [x] N1. (Done Dec 26) Answer Claude's six questions at the end of the [Null Field brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L2.md). "Yes to all" works.
 - [x] N2. (Done Dec 26; traced, no redo needed, [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L2-map-traced.jpg)) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L2-A), sync, and tell Claude.
@@ -16,7 +23,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] N5b. (Done Dec 27: no wrong sounds) The seven clips.
 - [x] N7a. (Done Dec 26, passes, [Test 214](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-473, the "Start fresh on this device" button. It erases all the game's saves on that computer, so press it only when you are ready to start over.
 - [x] N8. (Done Dec 27: his son won Expert with 19 on the Anchor; Expert is locked, [Test 214](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Play Null Field.
-- [ ] N7b. S-476 (the Photon Spire's light shows on the road; it was not in the last sync), then S-477 (long words on the mic in the AI Studio preview). Both are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md). Sync once, after S-477.
+- [x] N7b. (Done Dec 26, both pass, [Test 215](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-476 and S-477.
 
 ## Done: World 8 Level 1, Rift Edge (closed Dec 26)
 

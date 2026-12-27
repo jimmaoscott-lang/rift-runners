@@ -1,0 +1,7 @@
+Ground-hold check, w8-l3, Expert health 0.54, trapPower {"chrono":0.4,"gammaray":0.5}
+PASS wall  starfall_north_radar: wins 0/10, Anchor 0
+PASS share starfall_north_radar: top trap spike 1%  {"starfall":92,"radar":5,"spike":1,"meteor":1,"fog":0,"shocktrap":0}
+PASS wall  starfall_radar: wins 0/10, Anchor 0
+PASS share starfall_radar: top trap spike 2%  {"starfall":87,"radar":9,"fog":2,"spike":2,"shocktrap":0}
+PASS plan A A_draft: wins 8/8, Anchor 11, top tower starfall 47%  {"starfall":47,"mortar":21,"gammaray":16,"photon":6,"missile":4,"golem":3,"frost":2,"meteor":1}
+GROUND-HOLD CHECK PASSES

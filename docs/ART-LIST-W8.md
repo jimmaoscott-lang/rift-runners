@@ -195,3 +195,82 @@ Make a game sprite of a Mirror Knight creature for a teen fantasy tower defense 
 - Null Swarm: a zap that reaches it shows the game's "no effect" mark, the one the Jelly Drifter already has. The shards drift a little inside the cloud. Calm motion: a still cloud.
 - Mirror Knight: the Obsidian Knight's shield shimmer when its shield cuts a hit. Calm motion: none.
 - The null glass: painted, with no animation.
+
+---
+
+## Level 3: Hydra Pools
+
+Added December 27, 2026 (Claude), with the W8-L3 brief ([docs/BRIEF-W8-L3.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md), sections 1, 3, 4 and 11). Checked against Studio 7abc826 (`src/assets/images/`): none of the four pieces exists yet.
+
+The map: the same shelf of rock, deeper in, with a long pool of rift water in the middle. One rift and one road. The road runs three quarters of the way round the pool, hooks round in one bend and comes down to the camp. No tower can stand in the water. New tower: Starfall Array, which rains bolts of light from very far away. New creatures: Rift Hydra and Shade Lord.
+
+**Order for W8-L3 (map first):** the map (W8-L3-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W8-L3-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files.
+
+### [ ] W8-L3-A. Map: Hydra Pools
+
+- **Where used:** the battlefield of W8-L3. Claude traces the road, the pool and the tower ground on it (stage 1b), so the road shape must follow the layout below and the sketch [docs/W8-L3-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-sketch.png) (grey brown = rock for towers, dark violet = the open rift, deep teal = the pool, tan = the road, small arrows = the way creatures walk).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The open rift** along the top edge, from the top down to 0.09 high: the rock ends in a broken edge and violet and dark red mist shows below.
+  - **The rift** (one only) glows purple at the rock's edge at (0.36, 0.09).
+  - **The pool:** one long oval of still, dark teal rift water with a faint violet glow, centre (0.45, 0.50). It reaches from 0.20 to 0.70 wide and from 0.38 to 0.62 high.
+  - **The road, one piece, in this order:** from the rift south to the pool's north-west shore at (0.35, 0.34). West along the shore to the west bend at (0.17, 0.50). Back east along the south shore through (0.47, 0.67). Round the pool's east end at (0.73, 0.48) and up to (0.69, 0.35). One round bend over the top, from (0.72, 0.295) to (0.79, 0.295). Then south down the outside through (0.83, 0.56) to the camp at (0.79, 0.73).
+  - **The road hugs the water.** From the north-west shore round to the east end, the pool's edge touches the road's inner edge the whole way. No strip of rock between the road and the water.
+  - **The north shore** (from 0.38 to 0.66 wide, 0.20 to 0.37 high) is plain open rock with no road. It matters: only the new tower can reach across the water from there.
+  - **Open rock** everywhere else, for towers. The most important ground is the strip between the pool's east end and the last run of road, around (0.78, 0.49), and the rock south-east of the pool around (0.71, 0.62).
+  - **The Rift Anchor** at (0.79, 0.73): the explorers' camp beacon, the same as on Null Field (a short metal post with a glass lamp that glows amber, on a round stone base, with two supply crates). Keep the rock at (0.88, 0.83) open: the Warden stands there.
+- **Must show:** cracked basalt plates, a broken wet rim of rock round the pool, a few crystal clusters near the picture's edges. Keep the rock open for towers (no painted pads, no crystals in the middle of open ground or close to the road).
+- **Keep clear of:** road, rift, pool or camp in the bottom-left corner (34% wide by 20% high; the Rift Locks bar sits there). That corner is plain rock in this layout.
+- **Spec:** `src/assets/images/map_w8_l3_hydra_pools_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** one rift and one road; one long pool in the middle; the road touches the water from the north-west shore round the west, south and east sides; the north shore has no road; one round bend at the top right, then the road comes down to the lamp; the road never crosses itself; the road is clearly paler than the rock and the water clearly darker; the rock is not black; no bridge, no island, no text.
+- **Art request:**
+
+```
+Make a battle map painting for a level called Hydra Pools in a teen fantasy tower defense game. Same 2.5D top-down hand-inked illustrated style as the Saltglass Shore map (src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg) and the same place and colors as the Null Field map (the newest src/assets/images/map_w8_l2_null_field_ file): a shelf of dark volcanic rock that hangs over a huge glowing rift. Positions are fractions of the picture's width and height, from the top left. Along the top edge, from the top down to 0.09 of the height, the rock ends in a rough broken edge and below it there is only deep violet and dark red mist, the open rift. There is one purple swirling rift at the rock's edge at (0.36, 0.09). In the middle of the picture lies one long oval pool of still, dark teal water with a faint violet glow under the surface, centre (0.45, 0.50), reaching from 0.20 to 0.70 of the width and from 0.38 to 0.62 of the height, with a broken wet rim of rock. One dusty pale road, about 0.03 of the width across, runs in a single line: from the rift straight south to the pool's north-west shore at (0.35, 0.34); then west along the water's edge to a bend at (0.17, 0.50); then back east along the south edge of the water through (0.47, 0.67); then round the east end of the pool at (0.73, 0.48) and up to (0.69, 0.35); then one round bend over the top from (0.72, 0.295) to (0.79, 0.295); then south through (0.83, 0.56) to a camp beacon at (0.79, 0.73). From the north-west shore round the west, south and east sides the road's inner edge touches the water the whole way, with no strip of rock between road and water. The road never crosses itself. The rock north of the pool, from 0.38 to 0.66 of the width and 0.20 to 0.37 of the height, is plain open rock with no road. At (0.79, 0.73) stands the camp beacon: a short metal post with a glass lamp that glows amber, on a round stone base, with two supply crates beside it. Keep the rock at (0.88, 0.83) open and empty. All other ground is open cracked basalt for towers: no painted pads, no crystals in the middle of open ground or near the road. Keep the bottom-left corner (0.34 of the width by 0.20 of the height) plain rock with no road, water, rift or beacon. No bridge, no island in the pool, no creatures, no towers, no text.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with a shelf of dark volcanic rock hanging over a glowing violet rift instead of a beach. A detailed hand-inked illustration with real texture everywhere: rough plates of grey brown basalt with chipped edges, thin cracks with dull red heat deep inside a few of them, small clusters of violet and pale blue crystal, loose stones and ash. Natural, slightly muted colors: grey brown rock, dusty pale roads, deep violet and dark red mist in the rift. The rock is a middle grey brown, never black, so that game pieces show up on it. Every edge of the rock is irregular (broken plates, rubble), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no neon, no glossy toy look. No buildings except the ones named. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w8_l3_hydra_pools_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W8-L3-B. Starfall Array (tower sprite)
+
+- **Where used:** the new tower (code id `starfall`, cost 290). Tower bar, Loadout, Level Report, Intel and the map.
+- **Must show:** the usual barrel base with iron bands and one purple rift gem; on top, a low, wide crown of five short dark steel prongs that lean outward like an open hand and point at the sky, each tipped with a small pale gold point of light with a dark rim; above the crown, three short pale gold streaks pointing straight down, like falling stars.
+- **Different from:** the Radar Tower (a brass dish on a stand), the Photon Spire (tall and thin with one star at its tip), the Photon Cannon (short and wide with a round mouth): this one is low and wide, a crown of five points open to the sky. No dish.
+- **Spec:** `src/assets/images/sprite_starfall_array_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view, turned a little to the right. Fills about 85% of the square.
+- **Check it:** at 64 pixels you see a low wide crown of points aimed up with small streaks above it; nobody would mix it up with the Radar Tower or the Photon Spire; closed dark outline; the pale points do not melt into the white background.
+- **Art request:**
+
+```
+Make a game sprite of a Starfall Array defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg) and the Photon Spire sprite (the newest src/assets/images/sprite_photon_spire_ file). A wooden barrel base with iron bands and one small purple gem. On top, a low, wide crown of five short prongs of dark steel that lean outward like an open hand and point up at the sky. Each prong ends in a small point of pale gold light with a thin dark rim around it. Above the crown, three short streaks of pale gold light point straight down, like falling stars, each with a thin dark outline. No dish, no tall spire, no cannon mouth, no barrel pointing sideways, no copper coil. Front view, turned a little to the right. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no glow outside the dark outline, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_starfall_array_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W8-L3-C. Rift Hydra (creature sprite)
+
+- **Where used:** the new big ground creature (code id `rifthydra`, health 900, slow, drawn 1.2 times a normal creature). When it falls, three Null Swarm come out of it.
+- **Must show:** one heavy serpent body on four short legs with three long necks and three narrow heads, in dark violet and black scales. Thin seams of pale blue white light run down the body between the necks, where it will come apart (the same pale light as the heart of the Null Swarm). Walking right, seen from the side and a little above.
+- **Different from:** the Void Hulk (a four-legged beast with one head), the Leviathan and other sea creatures (blue green, wet): this one has three necks and the pale seams.
+- **Spec:** `src/assets/images/sprite_rift_hydra_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 88% of the square.
+- **Check it:** at 64 pixels you can count three heads; the pale seams show; closed mouths or small plain teeth only; no blood, no skull, no bones; not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Rift Hydra creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. One heavy serpent body on four short strong legs, with three long necks and three narrow heads, covered in dark violet and black scales. Thin seams of pale blue white light run down the body between the necks, as if the beast could come apart along them. The three heads look ahead with narrow pale eyes and closed mouths. Walking slowly to the right, seen from the side and a little above. Cold and heavy, not cute: no smile, no cartoon eyes. No blood, no skull, no bones, no wings, no fire, no water. Every scale plate has a dark ink outline, so no part fades into the background. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_rift_hydra_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W8-L3-D. Shade Lord (creature sprite)
+
+- **Where used:** the new hidden ground creature (code id `shadelord`, health 600, fairly quick, drawn 1.2 times a normal creature). It cannot be aimed at until a Radar Tower or Sentinel Lens shows it, and its shield cuts plain shots in half.
+- **Must show:** a tall, upright figure in dull black violet plate armor (matte, no shine), a closed helmet with a crest of three tall shards and one thin slit that glows pale violet, a long ragged cape of shadow behind it, and a round dark shield with a thin pale violet rim held in front on its right side. No weapon. Striding right, seen from the side and a little above.
+- **Different from:** the Smoke Shade (a hooded figure of grey smoke with orange eyes, no armor), the Mirror Knight (mirror bright plates, a tall shield, no cape), the Rift Wraith (thin and see-through): this one is armored, dull and dark, with a crest, a cape and a round shield.
+- **Spec:** `src/assets/images/sprite_shade_lord_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 88% of the square.
+- **Check it:** at 64 pixels you see an upright dark figure with a crest, a cape and a round shield; it is clearly not the Smoke Shade and not the Mirror Knight; one glow only (the helmet slit) plus the shield's thin rim; no hood, no skull, no bones; not cute.
+- **Art request:**
+
+```
+Make a game sprite of a Shade Lord creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A tall figure that stands upright in dull, matte plate armor of black and deep violet with no shine. A closed helmet with a crest of three tall sharp shards and one thin slit that glows pale violet. A long ragged cape of dark shadow trails behind it. It holds a round dark shield with a thin pale violet rim in front of it and carries no weapon. Striding to the right, seen from the side and a little above. Cold and proud, not cute: no smile, no cartoon eyes, no face. No hood, no smoke body, no orange eyes, no mirror plates, no skull, no bones. Every plate has a dark ink outline, so no part of the figure fades into the background. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_shade_lord_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- Starfall Array: thin pale gold streaks with a dark edge fall from above onto the patch of road, then a soft ring opens where they land and fades over about half a second. No flash, no white screen, no shake. Calm motion: the ring only.
+- Rift Hydra: when it falls it fades in place and the three Null Swarm appear where it stood. No burst. Calm motion: the same.
+- Shade Lord: the drawing rules the game already has for hidden creatures (faint until shown), and the Obsidian Knight's shield shimmer when its shield cuts a hit. Calm motion: no shimmer.

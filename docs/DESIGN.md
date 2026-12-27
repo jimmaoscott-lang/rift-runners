@@ -205,7 +205,8 @@ A structured literacy sequence built for older readers. Each world adds to every
 | W7 boss Keeper Throne | review: -ed, -ly, re-, -tion/-sion (one lock for each World 7 level) | | 0.15 |
 | W8-L1 | Latin prefixes con-/com-, in-/im-, ex-/sub-, inter-/trans- (section 38); phrase cards | all patterns | 0.15 |
 | W8-L2 | Greek parts bio, geo, tele, photo, micro, auto, graph, -ology, -meter; ph; ch says k (section 33); phrase reading | all patterns | 0.15 |
-| W8-L3 and L4 | phrase reading, punctuation, dialogue and expression, short passages read again; they reuse the W8-L1 and L2 word parts | all patterns | 0.15 |
+| W8-L3 Hydra Pools | sentence cards: whole sentences with their marks (period, comma, question mark, exclamation mark, quotation marks); four locks that mix the W8-L1 and L2 word parts (section 40) | all patterns | 0.15 |
+| W8-L4 | short passages read again; reuses the W8-L1 and L2 word parts (its brief decides the rest) | all patterns | 0.15 |
 
 **Made-up word share for Worlds 6 and 7 (Claude, Dec 17, 2026; replaces the Rune share column above for those two worlds):** about 0.15 in every W6 and W7 level and boss. Worlds 1 to 5 keep their shares. Reasons: (1) runes earn their place where real words may be known by sight, which is true of short one-syllable words and much less true of multisyllable and prefix or suffix words for these students; (2) real words build meaning and spelling memory, which matters most for emergent bilingual students; (3) made-up words with several syllables or word parts have no single right reading, so neither the mic nor a tap choice can judge them fairly. Mr. Scott's Dec 17 mic test and the robot voice pilot showed the mic is weakest on runes. Any rune the mic cannot judge becomes tap-only or is replaced, decided after the robot voice run. `docs/word-plan.json` and the pool size rule (runes needed = 49 x rune share x 1.4) follow this at each level's brief.
 | W8 boss Heart of the Rift | story cards and the last Seal | all patterns | 0.10 |
@@ -1265,6 +1266,23 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **No mark for the strong beat is drawn on the word.** The card and the tap on the whole word teach it.
 - **The Rift Scan's World 8 group and fourth story** are written in `docs/RIFT-SCAN.md` (Dec 26), not built.
 - No new heart words and no Rift Seal. Scout reports keep inference questions.
+
+## 40. W8-L3 Hydra Pools: sentences and their marks (decided December 27, 2026, Claude; brief `docs/BRIEF-W8-L3.md`)
+
+- **No new word part.** World 8's decoding was taught on Rift Edge and Null Field. This level mixes it and moves the reading up from a phrase to a whole sentence.
+- **Locks (4), 16 real words each, every one a mix of two older locks:** con-, com-, in-, im-; ex-, sub-, inter-, trans-; tele-, auto-, photo-, micro-; bio-, geo-, -ology, graph, -meter. A lock is still won on words the checker can judge. 12 made-up words, share 0.15, tap only. Pool: `tools/word_plan/w8l3_mkpool.py`, 0 flags. 49 of 64 are middle school words.
+- **Half of each lock comes back, half is new.** 32 words return from Rift Edge and Null Field as they are built (tiles, clips, mic rules). 32 are new words made of the same parts (confirm, extinct, telescopic, geographer), so a student has to carry a part over to a word the game never showed. Mixed review with new words is the check that the part was learned and the word was not memorized.
+- **Speech verbs on purpose.** exclaim, explain, complain, command, confirm, confess, insist, inform, interrupt and comment are pool words, because the level's sentences teach dialogue.
+- **The Dec 6 draft is replaced.** It had one lock called "dialogue" and a pool of speech verbs with older patterns (shouted, whispered). A lock has to be earned on something the checker can hear, and expression is not that.
+- **Sentence cards (new).** The phrase cards of the last two levels become whole sentences of 4 to 6 words with a capital letter and their marks. Same share (about 1 Forge card in 4), same rules: two reads, pays for two words, counts toward the lock of its pool word, every word can be tapped, a tap path always, no timer and no speed number. 16 sentences, four for each lock, one of each kind in every lock: a comma and a period, a question, an exclamation, a quote with a tag.
+- **The marks are taught, never scored.** The mic checks the words and ignores the marks. No mic can judge expression fairly, least of all for emergent bilingual students whose English melody is still forming. The model is the recorded sentence: the tap path already plays it, and after a right read on the mic the card plays it once.
+- **Five mark cards, never locks:** period (stop, the voice drops), comma (a short pause), question mark (the voice goes up at the end), exclamation mark (a strong voice), quotation marks (someone's exact words, read the way that person would say them). The sentence card shows the line for its own mark.
+- **Spanish notes on the marks.** Spanish opens a question with ¿ and an exclamation with ¡, so the reader knows from the first word. English marks only the end. The note says to look at the end of the sentence before reading. Spanish often writes dialogue with a dash; English uses quotation marks.
+- **Battle orders and scout reports carry the lesson too.** About a third of the orders are dialogue. Every scout report holds one spoken line, and at least three of the six inference questions ask what the speaker means or feels.
+- **Words keep their older cards and mic rules.** A Latin word shows its Rift Edge card and follows the Rift Edge mic rule; a Greek word its Null Field card and rule. The strong beat moves in four of the new words (autonomy, photographer, geographer, odometer).
+- **Kept out:** geomagnetic and autoshog, the Rift Scan's unpracticed words.
+- **W8-L4 takes "short passages read again".** This level stops at one sentence. Its brief decides how.
+- No new heart words and no Rift Seal.
 
 ## Word clip voices (Dec 21, 2026)
 

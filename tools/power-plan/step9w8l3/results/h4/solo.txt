@@ -1,0 +1,35 @@
+# solo.mts on Normal 0.42, draft waves (h4), Chrono 0.4 and Gamma glow 0.5. Spot 0.78,0.49 = the strong ground of the east band
+starfall         cost   775 harm   1148 per crystal 1.48 kills 25 
+starfall:a       cost  1145 harm   1447 per crystal 1.26 kills 34 
+starfall:b       cost  1145 harm   1183 per crystal 1.03 kills 26 
+photon:a         cost  1035 harm   1033 per crystal 1.00 kills 24 
+photon:b         cost  1035 harm    731 per crystal 0.71 kills 12 
+photonspire:a    cost  1070 harm   2006 per crystal 1.88 kills 41 
+photonspire:b    cost  1070 harm   1778 per crystal 1.66 kills 36 
+gammaray:a       cost   730 harm   1441 per crystal 1.97 kills 31 
+gammaray:b       cost   730 harm   1386 per crystal 1.90 kills 27 
+tesla:a          cost   540 harm   1172 per crystal 2.17 kills 19 
+arclance:b       cost   770 harm    890 per crystal 1.16 kills 16 
+prism:a          cost   670 harm   1339 per crystal 2.00 kills 23 
+ion:b            cost   840 harm   1261 per crystal 1.50 kills 28 
+phasesniper      cost   590 harm   1111 per crystal 1.88 kills 19 
+phasesniper:a    cost   880 harm   1209 per crystal 1.37 kills 23 
+plasma           cost   510 harm    776 per crystal 1.52 kills 16 
+mortar           cost   370 harm    639 per crystal 1.73 kills 14 
+mortar:a         cost   570 harm    763 per crystal 1.34 kills 19 
+flame            cost   340 harm    986 per crystal 2.90 kills 22 
+flame:a          cost   525 harm   1334 per crystal 2.54 kills 36 
+rocket           cost   415 harm    589 per crystal 1.42 kills 10 
+missile          cost   535 harm    661 per crystal 1.24 kills 13 
+# Starfall at its own best spots: 0.71,0.63 (sees 51% of the road) and the north shore 0.52,0.36 (41%, across the water)
+starfall         cost   775 harm   1406 per crystal 1.81 kills 27 
+starfall:a       cost  1145 harm   1524 per crystal 1.33 kills 35 
+starfall:b       cost  1145 harm   1069 per crystal 0.93 kills 22 
+photon:a         cost  1035 harm   1156 per crystal 1.12 kills 23 
+phasesniper:a    cost   880 harm   1473 per crystal 1.67 kills 29 
+starfall         cost   775 harm   3701 per crystal 4.78 kills 64 
+starfall:a       cost  1145 harm   4105 per crystal 3.58 kills 71 
+starfall:b       cost  1145 harm   4044 per crystal 3.53 kills 68 
+photon:a         cost  1035 harm   2125 per crystal 2.05 kills 38 
+phasesniper:a    cost   880 harm   2845 per crystal 3.23 kills 40 
+missile          cost   535 harm    574 per crystal 1.07 kills 10 

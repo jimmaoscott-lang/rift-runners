@@ -1,0 +1,16 @@
+tesla 101
+tesla 303
+tesla 505
+tesla 707
+radar 101
+radar 303
+radar 505
+radar 707
+plasma 101
+plasma 303
+plasma 505
+plasma 707
+golem 101
+golem 303
+golem 505
+golem 707

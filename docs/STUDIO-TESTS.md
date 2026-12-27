@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 215: S-476 and S-477 (Studio 7abc826, December 27); both pass
+
+Both prompts came in one sync and both pass. Nothing is ranked: no problem was found. Limits: no audio by ear, no real mic, no Chromebook, and Claude cannot open the AI Studio preview itself.
+
+| Check | Result |
+|---|---|
+| S-476 against studio-code | the same, byte for byte (2 edits, `src/game/CanvasBattleEngine.ts`) |
+| S-477 against studio-code | the same, byte for byte (1 edit, `server.ts`) |
+| Other files in the sync | only `BUILD.md` (the two decision lines, word for word) and the Studio's `docs/SESSION-LOG.md` (two entries) |
+| Lint, build | pass |
+| `word_gate.mts`: every game word against both word rules | live checker passes, preview server passes (1,923 words, up to 20 letters) |
+| `s476_contrast.py`: the Photon Spire's light on the pale road | 2.41, 2.51 and 2.59 (plain, Web, Arc); 1.5 before. Calm motion 3.27 to 3.58 |
+| The same on the rock | 2.53 to 3.72; calm motion 2.47 to 3.90 |
+| `s472_looks.py` part p at 1366 x 768 | 14 of 14: a quarter second, no shake, no flash, console clean |
+
+**For Mr. Scott to check by hand, only if he wants to:** in the AI Studio preview, a word of 13 letters or more (photoelectric, autobiography, misunderstand) is now scored on the mic. The published site already took them.
+
+---
+
 ## Test 214: "photoelectric" on the mic, his play of Null Field, and S-473 (Studio 770787c, December 27); Null Field is closed
 
 **Ranked**

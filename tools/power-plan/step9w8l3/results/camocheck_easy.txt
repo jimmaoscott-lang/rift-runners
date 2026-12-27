@@ -1,0 +1,6 @@
+0 all random plans                                   plans  400 win  85% Shade Lords through 0.00 Null Swarm through 0.06 Rift Hydras through 0.01
+1 sees hidden: has a Radar, Lens or Phase Sniper     plans  400 win  85% Shade Lords through 0.00 Null Swarm through 0.06 Rift Hydras through 0.01
+2 zap towers: 0                                      plans  144 win  78% Shade Lords through 0.00 Null Swarm through 0.01 Rift Hydras through 0.00
+2 zap towers: 1                                      plans  175 win  90% Shade Lords through 0.00 Null Swarm through 0.02 Rift Hydras through 0.01
+2 zap towers: 2 or more                              plans   81 win  85% Shade Lords through 0.00 Null Swarm through 0.22 Rift Hydras through 0.01
+3 zap share: under half                              plans  400 win  85% Shade Lords through 0.00 Null Swarm through 0.06 Rift Hydras through 0.01
