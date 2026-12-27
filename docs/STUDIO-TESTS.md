@@ -4,6 +4,22 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 216: the Hydra Pools map is traced; health set on it (Studio 7ba812d, December 27)
+
+The sync was art only: one picture, `map_w8_l3_hydra_pools_1798349751704.jpg` (1400 x 782, 142 KB). Lint and build pass. Full write-up: [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md). Picture of the trace: [docs/W8-L3-map-traced.jpg](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-traced.jpg).
+
+**What passed**
+- The painting follows the sketch. Coverage 0.96 (band 0.9 to 1.1). 1,348 tower spots, all on open rock. No redo.
+- Health on the painting: Easy 0.28, Normal 0.42, Hard 0.56, Expert 0.56 with 10% more creatures. Waves unchanged.
+- Rule 3 at Hard 0.56 and the ground-hold check on Expert both pass. Expert can be won without the Starfall Array and without the Gamma Ray.
+
+**Ranked doubts**
+1. **A student who only follows the Intel cards loses Hard** (0 of 8; on Null Field 4 of 8). Matters because a careful student who does what the cards say should have a chance on Hard. Lighter early waves and other Intel lines were tried and did not fix it. Sure of the Lab result; not sure how it feels in play. Stage 6 looks again on the built level, and Mr. Scott's play decides.
+2. **Hard sits at the top edge of its rule** (headroom 1.56 to 1.59; rule 1.55 or less) and the robot wins only 13.8%. Fairly sure 0.56 is right; 0.52 is the next number down if his play finds it too hard.
+3. Rule 3 ran on a weak control and two seeds for 25 of the towers. Low risk.
+
+**Not tested:** nothing of Hydra Pools was played in a browser (the picture is not wired into a level). No audio, mic or Chromebook.
+
 ## Test 215: S-476 and S-477 (Studio 7abc826, December 27); both pass
 
 Both prompts came in one sync and both pass. Nothing is ranked: no problem was found. Limits: no audio by ear, no real mic, no Chromebook, and Claude cannot open the AI Studio preview itself.

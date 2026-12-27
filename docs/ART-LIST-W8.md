@@ -206,7 +206,7 @@ The map: the same shelf of rock, deeper in, with a long pool of rift water in th
 
 **Order for W8-L3 (map first):** the map (W8-L3-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W8-L3-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files.
 
-### [ ] W8-L3-A. Map: Hydra Pools
+### [x] W8-L3-A. Map: Hydra Pools (painted and synced Dec 27, Studio 7ba812d; traced, no redo)
 
 - **Where used:** the battlefield of W8-L3. Claude traces the road, the pool and the tower ground on it (stage 1b), so the road shape must follow the layout below and the sketch [docs/W8-L3-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-sketch.png) (grey brown = rock for towers, dark violet = the open rift, deep teal = the pool, tan = the road, small arrows = the way creatures walk).
 - **Layout (fractions of width and height, 0,0 is the top left):**

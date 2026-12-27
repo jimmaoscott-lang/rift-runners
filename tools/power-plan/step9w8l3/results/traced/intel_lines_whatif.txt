@@ -1,0 +1,16 @@
+rifthydra ['starfall', 'mortar', 'gammaray'] shadelord ['radar', 'phasesniper', 'tesla']
+0.42 tall/set 0/8 left 0.0	0.42 tall/varied 0/8 left 0.0	0.42 wide/set 0/8 left 0.0	0.42 wide/varied 0/8 left 0.0
+0.50 tall/set 0/8 left 0.0	0.50 tall/varied 0/8 left 0.0	0.50 wide/set 0/8 left 0.0	0.50 wide/varied 0/8 left 0.0
+0.56 tall/set 0/8 left 0.0	0.56 tall/varied 0/8 left 0.0	0.56 wide/set 0/8 left 0.0	0.56 wide/varied 0/8 left 0.0
+rifthydra ['starfall', 'mortar', 'gammaray'] shadelord ['radar', 'starfall', 'phasesniper']
+0.42 tall/set 0/8 left 0.0	0.42 tall/varied 0/8 left 0.0	0.42 wide/set 0/8 left 0.0	0.42 wide/varied 0/8 left 0.0
+0.50 tall/set 0/8 left 0.0	0.50 tall/varied 0/8 left 0.0	0.50 wide/set 0/8 left 0.0	0.50 wide/varied 0/8 left 0.0
+0.56 tall/set 0/8 left 0.0	0.56 tall/varied 0/8 left 0.0	0.56 wide/set 0/8 left 0.0	0.56 wide/varied 0/8 left 0.0
+rifthydra ['starfall', 'mortar'] shadelord ['radar', 'starfall']
+0.42 tall/set 0/8 left 0.0	0.42 tall/varied 0/8 left 0.0	0.42 wide/set 1/8 left 0.1	0.42 wide/varied 0/8 left 0.0
+0.50 tall/set 0/8 left 0.0	0.50 tall/varied 0/8 left 0.0	0.50 wide/set 0/8 left 0.0	0.50 wide/varied 0/8 left 0.0
+0.56 tall/set 0/8 left 0.0	0.56 tall/varied 0/8 left 0.0	0.56 wide/set 0/8 left 0.0	0.56 wide/varied 0/8 left 0.0
+rifthydra ['starfall'] shadelord ['radar', 'gammaray']
+0.42 tall/set 0/8 left 0.0	0.42 tall/varied 0/8 left 0.0	0.42 wide/set 0/8 left 0.0	0.42 wide/varied 0/8 left 0.0
+0.50 tall/set 0/8 left 0.0	0.50 tall/varied 0/8 left 0.0	0.50 wide/set 0/8 left 0.0	0.50 wide/varied 0/8 left 0.0
+0.56 tall/set 0/8 left 0.0	0.56 tall/varied 0/8 left 0.0	0.56 wide/set 0/8 left 0.0	0.56 wide/varied 0/8 left 0.0

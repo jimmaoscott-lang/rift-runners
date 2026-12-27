@@ -1,0 +1,8 @@
+waves_draft.json hard 0.42 Intel cards tall/set 0/8 Anchor left 0.0 lost by wave 3.0 12.6 4.4 {"tombswarm":5.63,"jettrooper":3,"nullswarm":2.13,"shadelord":1.4,"gundrone":0.89}
+waves_draft.json hard 0.42 Intel cards tall/varied 0/8 Anchor left 0.0 lost by wave 2.1 12.4 5.1 0.4 {"tombswarm":4.5,"jettrooper":3.13,"nullswarm":3.38,"shadelord":1.02,"gundrone":1.13}
+waves_draft.json hard 0.42 Intel cards wide/set 0/8 Anchor left 0.0 lost by wave 0.0 0.6 3.4 0.4 1.9 9.9 3.9 {"nullswarm":2.75,"riftwraith":1.75,"mirrorknight":1.26,"gundrone":1.14,"rifthydra":0.78,"tombswarm":0.63,"shadelord":0.39,"glyphwisp":0.25,"jettrooper":0.13}
+waves_draft.json hard 0.42 Intel cards wide/varied 0/8 Anchor left 0.0 lost by wave 0.0 2.4 5.4 4.1 3.8 4.4 {"jettrooper":1.02,"nullswarm":7.38,"riftwraith":0.88,"gundrone":1.75,"shadelord":0.89,"glyphwisp":0.38,"tombswarm":0.63,"rifthydra":0.13}
+waves_draft.json hard 0.52 Intel cards tall/set 0/8 Anchor left 0.0 lost by wave 4.4 14.5 1.1 {"tombswarm":5.88,"jettrooper":3.63,"nullswarm":2.01,"crystalspider":0.89,"shadelord":1.04}
+waves_draft.json hard 0.52 Intel cards tall/varied 0/8 Anchor left 0.0 lost by wave 2.8 13.8 3.5 {"tombswarm":5.38,"jettrooper":3.63,"nullswarm":2.75,"shadelord":1.16,"gundrone":0.38,"crystalspider":0.13}
+waves_draft.json hard 0.52 Intel cards wide/set 0/8 Anchor left 0.0 lost by wave 0.0 4.3 15.0 0.6 0.1 {"tombswarm":1.5,"gundrone":3.27,"shadelord":1.63,"nullswarm":1.75,"crystalspider":1.38,"rifthydra":0.52}
+waves_draft.json hard 0.52 Intel cards wide/varied 0/8 Anchor left 0.0 lost by wave 0.0 7.0 12.4 0.6 {"jettrooper":2.13,"nullswarm":1.75,"shadelord":1.75,"gundrone":2.52,"tombswarm":2.25}

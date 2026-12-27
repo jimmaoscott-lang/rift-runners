@@ -1,0 +1,12 @@
+smart/tries/A_firstfit.json expert 0.5 wins of 40: 38 Anchor left 14.6 leaks {'gundrone': 0.5, 'voidhulk': 0.4, 'jettrooper': 0.4} dmg {'starfall': 47, 'mortar': 22, 'gammaray': 16, 'photon': 5, 'miss
+smart/tries/A_firstfit.json expert 0.54 wins of 40: 32 Anchor left 8.6 leaks {'gundrone': 1.0, 'jettrooper': 0.9, 'nullswarm': 0.9} dmg {'starfall': 47, 'mortar': 22, 'gammaray': 16, 'photon': 5, 'mis
+smart/tries/A_firstfit.json expert 0.58 wins of 40: 24 Anchor left 3.2 leaks {'nullswarm': 2.2, 'gundrone': 1.4, 'jettrooper': 1.3} dmg {'starfall': 48, 'mortar': 21, 'gammaray': 17, 'photon': 5, 'mis
+smart/tries/A_firstfit.json expert 0.62 wins of 40: 3 Anchor left 0.2 leaks {'gundrone': 2.8, 'tombswarm': 2.5, 'jettrooper': 1.7} dmg {'starfall': 48, 'mortar': 21, 'gammaray': 17, 'photon': 4, 'miss
+smart/tries/C_firstfit.json expert 0.5 wins of 40: 38 Anchor left 11.0 leaks {'shadelord': 1.1, 'riftwraith': 0.9, 'nullswarm': 0.5} dmg {'photon': 24, 'missile': 21, 'mortar': 15, 'gammaray': 14, 'pl
+smart/tries/C_firstfit.json expert 0.54 wins of 40: 28 Anchor left 6.2 leaks {'riftwraith': 1.4, 'shadelord': 1.1, 'gundrone': 1.0} dmg {'photon': 24, 'missile': 21, 'mortar': 15, 'gammaray': 14, 'pla
+smart/tries/C_firstfit.json expert 0.58 wins of 40: 17 Anchor left 2.3 leaks {'gundrone': 1.5, 'riftwraith': 1.3, 'shadelord': 1.1} dmg {'photon': 25, 'missile': 21, 'mortar': 15, 'gammaray': 14, 'pla
+smart/tries/C_firstfit.json expert 0.62 wins of 40: 1 Anchor left 0.2 leaks {'nullswarm': 2.7, 'gundrone': 1.7, 'tombswarm': 1.3} dmg {'photon': 27, 'missile': 21, 'mortar': 16, 'gammaray': 13, 'plasm
+smart/tries/E_firstfit.json expert 0.5 wins of 40: 38 Anchor left 11.8 leaks {'jettrooper': 1.4, 'tombswarm': 0.7, 'shadelord': 0.5} dmg {'starfall': 35, 'photon': 22, 'missile': 21, 'mortar': 17, 'go
+smart/tries/E_firstfit.json expert 0.54 wins of 40: 26 Anchor left 5.8 leaks {'nullswarm': 1.8, 'jettrooper': 1.6, 'crystalspider': 1.1} dmg {'starfall': 35, 'photon': 22, 'missile': 21, 'mortar': 17,
+smart/tries/E_firstfit.json expert 0.58 wins of 40: 12 Anchor left 1.4 leaks {'nullswarm': 3.3, 'jettrooper': 2.2, 'crystalspider': 1.4} dmg {'starfall': 35, 'photon': 23, 'missile': 21, 'mortar': 16,
+smart/tries/E_firstfit.json expert 0.62 wins of 40: 1 Anchor left 0.2 leaks {'nullswarm': 3.6, 'jettrooper': 2.5, 'gundrone': 1.9} dmg {'starfall': 35, 'photon': 23, 'missile': 22, 'mortar': 16, 'gole

@@ -10,12 +10,12 @@ Hydra Pools is the third level of World 8, The Rift Core. Its road runs round a 
 |---|---|
 | Level | W8-L3 Hydra Pools, World 8: The Rift Core |
 | Reading lesson | Sentence cards: whole sentences of 4 to 6 words with their marks (period, comma, question mark, exclamation mark, quotation marks). No new word part: four locks mix the Latin prefixes of Rift Edge and the Greek parts of Null Field, half returning words and half new ones |
-| Map | Own map, sketched ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-sketch.png)). **One road that runs three quarters of the way round a long pool, then hooks round and down to the camp. No tower can stand in the pool** |
+| Map | Own map, painted and traced ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-traced.jpg); section 1b). **One road that runs three quarters of the way round a long pool, then hooks round and down to the camp. No tower can stand in the pool** |
 | New tower | Starfall Array (rains photon bolts on a wide patch of road from very far away; goes through armor and shields) |
 | New creatures | Rift Hydra (big and slow; when it falls, three Null Swarm come out), Shade Lord (hidden, fairly quick, shielded) |
 | Waves | 7 |
 | Start | 820 crystals |
-| Health (draft, on the sketch) | Easy 0.32 with half the creatures, Normal 0.42, Hard 0.52, Expert 0.54 with 10% more creatures |
+| Health (on the painted map, section 1b) | Easy 0.28 with half the creatures, Normal 0.42, Hard 0.56, Expert 0.56 with 10% more creatures |
 | Level-only settings | The Chrono Tower's harm is 0.4 of normal and the Gamma Ray's glow is 0.5 of normal, both as on Null Field. Road traps at full power |
 
 ## 1. The map (sketch)
@@ -34,6 +34,54 @@ Picture: [docs/W8-L3-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 - **The Lab can already run this.** No new rule is needed for the map.
 - **For the painter:** the water must reach the road's inner edge all the way round, with no strip of rock between them.
 - **Tries** (`results/m*.txt`): 13 plain shapes (a road that only circles the pool scores 0.57 to 0.88: a medium tower sees too little), 213 sizes of three families, 36 hooks with a wide flat pool (0.87 to 1.16), 48 hooks with a round bend (0.81 to 1.04; the pick is one of these). **A rock island in the pool was tried and left out:** on this pool it is weaker ground than the east band, and in a small round pool it let the Starfall see 73% to 82% of the road.
+
+## 1b. Stage 1b: the traced map (Dec 27, Claude)
+
+Mr. Scott painted the map and synced it (Studio 7ba812d, art only: one picture, 1400 x 782, 142 KB; lint and build pass). **Where this section and the sketch numbers in sections 1 and 5 to 9 differ, this section is the one to build.**
+
+- **The painting follows the sketch; no redo.** One rift, one road three quarters of the way round the pool, the hook over the top, and the lamp at the end. The pool is 695 x 193 px with its centre at (0.45, 0.51) (sketch 706 x 188).
+- **1,348 tower spots, all on open rock** ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-traced.jpg)). No tower on the open rift along the top, the swirl, the pool and its stone rim, the four crystal clusters, the lamp or the two crates. Cracks and loose stones are rock. Trace tools: `tools/placement/w8l3/`.
+- **Measured centre line (painting px):** rift x 505, down to y 213, bend west at (473, 272), along the north-west shore through (326, 305), west bend at (243, 406), east along the south shore through (431, 507), (652, 526) and (878, 499), round the pool's east end at (1019, 380), up to (965, 255), over the top through (1058, 229) and (1115, 236), down the east side through (1166, 385) to the lamp at (1110, 570). Worst turn 53 degrees in 20 px (limit 180). Rift (0.361, 0.09), Anchor (0.793, 0.729), Warden (0.88, 0.83), open rock.
+- **Coverage score 0.96, inside the band (0.9 to 1.1; sketch 0.96).** The painted road is 2,054 painting px (sketch 2,064).
+- **The pool has a stone rim** 15 to 35 px wide that reaches the road everywhere except the north shore, so no tower fits between road and water. The north shore's legal ground starts about 0.03 further north than the sketch, and the Starfall Array sees 36% of the road from there (sketch 41%). Its best spot is south-east of the pool near (0.71, 0.63), with 51%.
+- **Dark creatures will show.** The rock's average brightness is 98 of 255 and the road is about 200.
+- **Plans on the painting:** A moved three towers, C two, E one, B none.
+
+### No change to the waves
+
+The waves stay as drafted (mix h5). Four lighter versions of Waves 2 and 3 were tried so that a student who only follows the Intel cards could win Hard. None worked at any Hard number from 0.50 up, and the best of them gave a strong plan more room (headroom up 0.07 to 0.09), which would push Hard higher again. The tries and the reasons are kept in `tools/power-plan/step9w8l3/mkwaves.py`.
+
+### Health on the real map
+
+| | Health | Robot wins | Band |
+|---|---|---|---|
+| Easy | **0.28** (draft 0.32), half the creatures | 98.5% (4 seeds) | 85 to 95; over the band is accepted here (see below) |
+| Normal | **0.42** (as drafted) | 65.9% (8 seeds) | 60 to 70 |
+| Hard | **0.56** (draft 0.52) | 13.8% (8 seeds) | set by the headroom check |
+| Expert | **0.56** (draft 0.54), 10% more creatures | plans A, C, E win 36, 26 and 19 of 40 | set by smart plans |
+
+**Easy is 0.28 (Claude), for the careless plan.** Plan B (a student who builds with little thought) wins 36 and 32 of 40 on two sets of rolls at 0.28, and 31 and 29 at 0.32. Easy is the setting where that student should still win most games. The robot sits over its band (98.5%), and that is accepted.
+
+**Hard is settled at 0.56 (Claude).**
+- A plan searched for Hard with the 80% reader (`smart/A_hard_traced.json`: 2 Starfall Arrays, 2 Mortars, 2 Golems, 2 Frost towers, a Photon Cannon) has headroom 1.68 at 0.52, 1.64 at 0.54, **1.56 at 0.56** and 1.51 at 0.58 (120 rolls each). Two later versions of it read 1.58 and 1.59 at 0.56. The rule is 1.35 to 1.55. Null Field was accepted at 1.56, and 0.56 is taken here for the same reason, with the two points below against going higher.
+- **The robot wins 13.8%** (Null Field 27%), and 8.9% at 0.58.
+- **A student who only follows the Intel cards loses Hard** (0 of 8 at every number from 0.36 up; on Null Field 4 of 8). The plan loses in Waves 2 and 3 to Hornet Drones and Shade Lords. Changing the waves or the two new Intel lines did not fix it. **This is the level's open doubt.** It wins Normal 7 of 8 and Easy 8 of 8.
+- The 80% reader wins 39 of 40 with the Hard plan and 40, 39 and 39 with A, C and E, so Hard is fair for a student who plans.
+- Mr. Scott's play (stage 8) is the final check. If Hard feels too hard, 0.52 is the next number down.
+
+**Normal neighbors:** 0.40 gives 69.1%, 0.44 gives 63.4%.
+
+**Expert, 40 fresh rolls with a 95% reader** (A, C, E): at 0.52, 38, 34, 35; at 0.54, 38, 28, 26; **at 0.56, 36, 26, 19**; at 0.58, 34, 17, 12. It can still be won without the Starfall Array (C) and without the Gamma Ray (E). Null Field Expert reads 36, 26 and 21. With the same reader the three plans win 40, 40 and 39 on Hard 0.56, so Expert stays the harder setting.
+
+### The checks
+
+- **Rule 3 (Hard 0.56, limit 15 under control): passes for all 35 towers, on a weak control.** Ten towers on eight seeds (control 13.8%): the lowest are Plasma 8.4 under and Radar 5.8 under. The other 25 on the two seeds with the highest control (18.5%): the lowest are Chrono 5.5 under and Frost 4.0 under. A control this low can hardly fall 15, so two more runs back it: Hard 0.54 (control 17.0%, lowest Plasma 10.4 under) and Hard 0.42 (control 45.2%, seven towers, lowest Plasma 3.8 under).
+- **Ground-hold check (Expert 0.56): passes.** All 30 walls lose 10 of 10. `search.mts` tried 1,000 versions of each of four walls and none wins. Plan A wins 8 of 8 and its top tower, the Starfall Array, deals 47% (limit 60). Top road trap share 21% (Poison Fog) (limit 35).
+- **Two best plans.** Plan A (`smart/A_traced.json`, 18 pieces, 3 Starfall Arrays) is the Expert plan. The Hard plan leans on the Starfall Array too much for Expert (60% of its damage). The saved best plan will be Mr. Scott's winning plan at stage 8, as always.
+- **Smart plans** (`smart/*_traced.json`): A, the Hard plan, C and E each win 8 of 8 on Easy, Normal and Hard with the Anchor at 12.0 or more. Careless plan B: Easy 8 of 8, Normal and Hard 0 of 8, Expert 0 of 40.
+- **Test Plans.** Intel cards: Easy 8 of 8, Normal 7 of 8, Hard 0 of 8. One of each: 8, 0 and 0. Random plans: Easy 39 of 40, Normal 4 of 40, Hard 0 of 40. Every other plan loses Hard.
+- **Final waves and health:** `tools/power-plan/step9w8l3/waves_traced.json`. Raw output: `results/traced/`.
+- **Not done:** Rule 3 for the 25 other towers has two seeds each. The Easy robot has four seeds. The search for the Hard plan was still gaining a little when it stopped, so a longer search could read 0.58. The stage 1 side questions (Gamma Ray and Chrono at full power, zap towers alone, the camo and split checks) were not repeated on the painting. The Test Plans alarms list waits for the built level (stage 6). Nothing was played in a browser: the picture is not wired into a level. The tower ground was checked by eye; stage 2 runs `spot_check.py` and `engine_grid.py`, and looks at why the Python rule counts 1,405 spots and the Lab 1,348.
 
 ## 2. How the waves come in
 

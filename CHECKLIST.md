@@ -217,7 +217,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27) Claude (Opus): the W8-L3 Hydra Pools brief ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md), [card text](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-ORDERS.md), art list Level 3, DESIGN.md 40)
   - [x] (Done Dec 27: yes to all five) Mr. Scott: answer the five questions in the Hydra Pools brief (section 13)
   - [x] (Done Dec 27, Studio 7ba812d; follows the sketch) Mr. Scott: paint the Hydra Pools map ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L3-A), sync, tell Claude
-  - [ ] Claude (Opus): W8-L3 stage 1b on the painted map (trace, health again, Hard and the Intel cards plan, Rule 3 at the final Hard)
+  - [x] (Done Dec 27, [Test 216](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md); health 0.28 / 0.42 / 0.56 / 0.56, waves unchanged; open doubt: the Intel cards plan loses Hard) Claude: W8-L3 stage 1b on the painted map
   - [ ] Claude (Sonnet): W8-L3 stage 2, the code and the three batches (sentence cards, the Starfall Array, `camoEasyVisible` on the Shade Lord, robot voice test of the new words)
   - [ ] Mr. Scott: the three W8-L3 sprites (art list W8-L3-B to D), any time before the World batch
   - [x] (Done Dec 26, [Test 210](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L2 stage 2, the code and the three batches. Includes the "ch says k" checker key, the Photon Spire chain rule, the Gamma Ray glow setting, a road trap at the crossing (does it count creatures on both passes), and how the game takes an Easy wave list of its own

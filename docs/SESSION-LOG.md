@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (third session, later): Hydra Pools stage 1b, the traced map
+
+- Mr. Scott answered the brief's five questions (yes to all) and synced the painted map (Studio 7ba812d). It follows the sketch; no redo.
+- A helper traced the road and tower ground and reran the Lab on the painting. Claude checked the picture and the raw results and made the calls: Easy 0.28, Normal 0.42, Hard 0.56, Expert 0.56; waves unchanged. Written up in the [brief, section 1b](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md) and [Test 216](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+- Open doubt: the Intel cards plan loses Hard. Stage 6 and his play look again.
+- Three playtest notes from his play as a student are parked on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md) until the build is complete (speedometer voice, the cogs line before the scans, Sound Rule card timing).
+- Next: stage 2 (Sonnet): the code and the three batches.
+
 ## Dec 27, 2026 (third session): S-476 and S-477 pass; the Hydra Pools brief (W8-L3 stage 1)
 
 [Test 215](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Studio 7abc826, read only.

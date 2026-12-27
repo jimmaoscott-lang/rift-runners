@@ -48,6 +48,27 @@ MIXES['h6'][2] = [('rifthydra', 1), ('shadelord', 1), ('nullswarm', 6), ('gundro
 MIXES['h6'][4] = [('rifthydra', 2), ('shadelord', 2), ('nullswarm', 8), ('mirrorknight', 2), ('shadowtwin', 2)]
 MIXES['h6'][5] = [('rifthydra', 2), ('shadelord', 2), ('mirrorknight', 2), ('riftwraith', 2), ('nullswarm', 8), ('gundrone', 4), ('crystalspider', 1)]
 MIXES['h6'][6] = [('rifthydra', 3), ('shadelord', 3), ('mirrorknight', 2), ('shadowtwin', 2), ('voidhulk', 1), ('nullswarm', 10), ('runegolem', 2), ('crystalspider', 4), ('jettrooper', 4)]
+# Stage 1b (Dec 27), on the traced map: the Intel cards plan loses Hard in Waves 2 and 3 (at 0.52 its best version loses 4.3 of
+# the Anchor's 20 in Wave 2 and 15.0 in Wave 3: Hornet Drones 3.3 of 4 get through, Shade Lords 1.6, Null Swarm 1.8). Tries:
+# t1: two Jet Troopers in Wave 2 (4 before; 2 Null Swarm in their place). t2: t1 and two Hornet Drones in Wave 3 (4 before; 4 Tomb
+# Swarm in their place). t3: t2 and one Shade Lord in Wave 3 (2 before; 1 Crystal Spider in its place). t4: t3 with no Hornet Drones
+# in Wave 3 at all (6 Tomb Swarm in their place) and 6 in Wave 6.
+T = {k: [list(w) for w in MIXES['h5']] for k in ('t1', 't2', 't3', 't4', 't5', 't6')}
+for k in T: T[k][1] = [('jettrooper', 2), ('crystalspider', 3), ('nullswarm', 6), ('shadelord', 1, 'alone')]
+T['t2'][2] = [('rifthydra', 1), ('shadelord', 2), ('nullswarm', 6), ('gundrone', 2), ('tombswarm', 4), ('runegolem', 1)]
+T['t3'][2] = [('rifthydra', 1), ('shadelord', 1), ('nullswarm', 6), ('gundrone', 2), ('tombswarm', 4), ('runegolem', 1), ('crystalspider', 1)]
+T['t4'][2] = [('rifthydra', 1), ('shadelord', 1), ('nullswarm', 6), ('tombswarm', 6), ('runegolem', 1), ('crystalspider', 1)]
+T['t4'][5] = [('rifthydra', 2), ('shadelord', 3), ('mirrorknight', 2), ('riftwraith', 2), ('nullswarm', 8), ('gundrone', 6)]
+T['t5'][2] = [('rifthydra', 1), ('shadelord', 2), ('nullswarm', 6), ('tombswarm', 6), ('runegolem', 1)]
+T['t5'][5] = T['t4'][5]
+T['t6'][1] = list(MIXES['h5'][1]); T['t6'][2] = T['t5'][2]; T['t6'][5] = T['t4'][5]
+MIXES.update(T)
+# h7 = t2, the stage 1b mix: Wave 2 has 2 Jet Troopers (4 before) and 6 Null Swarm (4 before); Wave 3 has 2 Hornet Drones (4 before)
+# and 4 Tomb Swarm more. On the traced map at Hard 0.52 the Intel cards plan then loses 0.6 of the Anchor in Wave 2 and 6.1 in
+# Wave 3 (h5: 4.3 and 15.0) and lasts to Wave 6 or 7. It still wins 0 of 8 there: no early-wave change got it to 4 of 8 (t3 and
+# t4, which also take a Shade Lord and every Hornet Drone out of Wave 3, win 0 of 8 at 0.46 and up, 2 of 8 at 0.42). On Normal 0.42
+# it goes from 7 of 8 to 8 of 8. The best plan's Hard headroom moves by 0.03. t5 and t6 change Wave 3 only.
+MIXES['h7'] = T['t2']
 mix = MIXES[os.environ.get('MIX', 'h1')]
 def build(se=None, drop=()):
     out = []

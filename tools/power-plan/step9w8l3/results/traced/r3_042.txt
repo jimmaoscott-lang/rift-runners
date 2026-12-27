@@ -1,0 +1,8 @@
+plasma       {'101': 39, '202': 38, '303': 46, '404': 43} avg 41.5  control on the same seeds 45.2  diff -3.8
+radar        {'101': 46, '202': 41, '303': 43, '404': 39} avg 42.2  control on the same seeds 45.2  diff -3.0
+starfall     {'101': 44, '202': 40, '303': 44, '404': 41} avg 42.2  control on the same seeds 45.2  diff -3.0
+tesla        {'101': 38, '202': 39, '303': 50, '404': 45} avg 43.0  control on the same seeds 45.2  diff -2.2
+golem        {'101': 41, '202': 44, '303': 45, '404': 43} avg 43.2  control on the same seeds 45.2  diff -2.0
+gammaray     {'101': 47, '202': 42, '303': 46, '404': 45} avg 45.0  control on the same seeds 45.2  diff -0.2
+none         {'101': 43, '202': 47, '303': 47, '404': 44} avg 45.2  control on the same seeds 45.2  diff +0.0
+mortar       {'101': 47, '202': 42, '303': 49, '404': 48} avg 46.5  control on the same seeds 45.2  diff +1.2
