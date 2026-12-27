@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (tenth session): the W8-L4 brief, Leech Hollow; S-495 passes
+
+Studio 9f75816, read only. [Leech Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md), [Test 225](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Two helper sessions ran the Lab and wrote the reading text; Claude set the map idea and the reading design.
+
+- **S-495 passes** (files only): just the `syl:bal` clip changed.
+- **Map idea:** a sunken hollow. One road in an S on the floor; a ring of slope that takes no tower; the rim outside. Coverage 1.02, road 2,130 px ([sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png)).
+- **Rift Leech:** data only, the Hornet Drone's `jam` rule at reach 4.5, every 4 seconds, 2 seconds. At those numbers a floor-only plan and a rim-only plan tie on Normal (23 of 40 each). **Prism Drake:** data only. **Nova Bomb:** plan numbers kept; it needs its own code and drawing.
+- **Draft health:** Easy 0.30, Normal 0.40, Hard 0.58, Expert 0.60 with 10% more creatures. Expert: plans A, E, C win 38, 37, 17 of 40.
+- **Reading (Claude's call, [DESIGN](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md) section 41):** passage cards, three sentences read three times, in place of sentence cards. Four locks, each a Latin pair with a Greek pair; 10 returning and 6 new words a lock. 8 passages, 24 tap questions, 48 orders, 6 scout reports, one rule card ([cards](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-ORDERS.md)); all checkers 0 flags. About 88 to 90 new clips.
+- **Watch at stage 1b:** Expert without the Nova wins 17 of 40; Hard needs a Chrono (the leech card now says to slow the pack); the Intel cards plan wins Normal 5 of 8 and loses in Wave 2; Rule 3 and the Test Plans ran at Hard 0.52, before Hard moved to 0.58.
+- **Not tested:** nothing was built or played; no audio, mic or Chromebook; every number is on the sketch; the passage card exists nowhere yet.
+- **Lab tools:** `tools/power-plan/step9w8l4/` ([README](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/power-plan/step9w8l4/README.md)).
+- **Next:** Mr. Scott answers the five questions and paints the map (art list W8-L4-A). Then stage 1b (Sonnet).
+
+---
+
 ## Dec 27, 2026 (ninth session): S-491 to S-494 pass; Hydra Pools (W8-L3) is closed
 
 Studio 331c3d0, read only. [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).

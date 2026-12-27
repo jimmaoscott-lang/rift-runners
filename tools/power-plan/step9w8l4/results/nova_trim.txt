@@ -1,0 +1,12 @@
+Nova damage x 1
+smart/A_draft.json expert 0.54 wins of 40: 40 Anchor left 19 leaks {'nullswarm': 0.5, 'riftleech': 0.2, 'prismdrake': 0} dmg {'nova': 40, 'tesla': 26, 'mortar': 9, 'photonspire': 7, 'sonic': 6}
+smart/A_draft.json expert 0.58 wins of 40: 39 Anchor left 16.7 leaks {'nullswarm': 1.2, 'riftleech': 0.7, 'prismdrake': 0.1, 'shadelord': 0.1} dmg {'nova': 40, 'tesla': 25, 'mortar': 9, 'photonspire': 7, 'sonic': 6}
+smart/A_draft.json expert 0.62 wins of 40: 37 Anchor left 15.3 leaks {'nullswarm': 1.6, 'riftleech': 1.1, 'prismdrake': 0.1, 'jettrooper': 0.1} dmg {'nova': 41, 'tesla': 24, 'mortar': 8, 'sonic': 7, 'photonspire': 6}
+Nova damage x 0.85
+smart/A_draft.json expert 0.54 wins of 40: 39 Anchor left 18.5 leaks {'nullswarm': 0.7, 'riftleech': 0.2, 'jettrooper': 0.1, 'prismdrake': 0} dmg {'nova': 37, 'tesla': 26, 'mortar': 9, 'photonspire': 7, 'sonic': 7}
+smart/A_draft.json expert 0.58 wins of 40: 39 Anchor left 16.6 leaks {'nullswarm': 1.3, 'riftleech': 0.7, 'prismdrake': 0.1, 'rifthydra': 0} dmg {'nova': 37, 'tesla': 26, 'mortar': 9, 'sonic': 7, 'photonspire': 7}
+smart/A_draft.json expert 0.62 wins of 40: 34 Anchor left 13.6 leaks {'nullswarm': 1.8, 'riftleech': 1.1, 'prismdrake': 0.2, 'voidhulk': 0.2} dmg {'nova': 38, 'tesla': 25, 'mortar': 8, 'sonic': 8, 'photonspire': 7}
+Nova damage x 0.7
+smart/A_draft.json expert 0.54 wins of 40: 39 Anchor left 18.3 leaks {'nullswarm': 0.6, 'riftleech': 0.2, 'jettrooper': 0.1, 'prismdrake': 0} dmg {'nova': 33, 'tesla': 27, 'mortar': 9, 'sonic': 8, 'photonspire': 7}
+smart/A_draft.json expert 0.58 wins of 40: 36 Anchor left 15.6 leaks {'nullswarm': 1.3, 'riftleech': 0.8, 'prismdrake': 0.3, 'shadelord': 0.1} dmg {'nova': 33, 'tesla': 26, 'mortar': 9, 'sonic': 8, 'photonspire': 7}
+smart/A_draft.json expert 0.62 wins of 40: 25 Anchor left 7.8 leaks {'nullswarm': 2.4, 'riftleech': 1.4, 'shadelord': 0.5, 'voidhulk': 0.5} dmg {'nova': 34, 'tesla': 26, 'sonic': 9, 'mortar': 8, 'photonspire': 7}

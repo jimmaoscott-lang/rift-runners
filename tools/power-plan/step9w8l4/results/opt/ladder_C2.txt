@@ -1,0 +1,2 @@
+C2 expert 0.56 best 716.8
+C2 expert 0.58 best 510.6

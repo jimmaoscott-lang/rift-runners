@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 27, 2026. Newest Studio commit: 331c3d0 (S-491 to S-494 are in, all tested). Hydra Pools is closed. Next: the World 8 Level 4 brief. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 27, 2026. Newest Studio commit: 9f75816 (S-495 is in and checked). Hydra Pools is closed. The [Leech Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md) is written. Next: Mr. Scott answers its five questions and paints the map. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
@@ -8,6 +8,7 @@ Updated December 27, 2026. Newest Studio commit: 331c3d0 (S-491 to S-494 are in,
 - Built: 39 of 41 levels. Worlds 1 to 7 are closed, and so are Rift Edge, Null Field and Hydra Pools in World 8. Two are left: World 8 Levels 4 and 5.
 
 ## Latest news
+- Dec 27 (latest), **the World 8 Level 4 brief is written: Leech Hollow** ([Leech Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md)). One road in an S across the floor of a sunken hollow; towers stand on the floor or the rim, never on the slope. New: the Nova Bomb, the Rift Leech (it shuts off the closest tower, the Hornet Drone's rule with new numbers) and the Prism Drake (beams do nothing). Draft health 0.30 / 0.40 / 0.58 / 0.60. Reading: passage cards, three sentences read three times; four locks that each mix a Latin pair with a Greek pair. Five questions for Mr. Scott at the end. S-495 passes ([Test 225](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 - Dec 27 (latest), **Hydra Pools is closed** ([Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-491 to S-494 pass. Mr. Scott won Expert with 10 on the Anchor and it is locked ([his board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-winning-plan-expert.jpg)). The "bal" tile is accepted; **S-495** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)) replaces it and holds nothing up. Golden plans are saved for Hydra Pools and Null Field.
 - Dec 27, **Hard 0.56 in Hydra Pools is locked: Mr. Scott played it and it felt right** ([Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The sentence read back goes away (S-493), and six sounds are recorded again (S-494). The [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) now shows only the five cards he still has to hear.
 - Dec 27, **Mr. Scott's play found three Forge bugs; S-492 fixes them** ([Test 222](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): the mic refused "autonomy", a slow sentence played over a later word, and a battle order took a word away.
@@ -19,8 +20,8 @@ Updated December 27, 2026. Newest Studio commit: 331c3d0 (S-491 to S-494 are in,
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Claude (Opus):** the World 8 Level 4 brief.
-- **Mr. Scott:** S-495 is running; sync after it ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Read blast and blend in W2-L5 in a normal voice. The rest is on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
+- **Mr. Scott:** answer the five questions at the end of the [Leech Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md), then paint the map ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L4-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png)) and sync. Read blast and blend in W2-L5 in a normal voice. The rest is on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
+- **Claude (Sonnet), after the map is synced:** stage 1b, trace the map and repeat the health runs.
 - **Claude (Opus), a quiet session:** the Rift Scan's World 5, 6 and 7 groups and the unpracticed words for groups 1 to 12, then its prompts. It must be in before the first tracked student.
 - **Claude, a quiet session:** golden plans for Worlds 4 to 7 with robot v3.3.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).

@@ -1,0 +1,3 @@
+band 90 spots 1138 rim 891 min road 134 rim best: reach 8.6 0.208 reach 9 0.222 top8 0.2 Starfall 0.424 top8 0.411 score 1.02
+band 110 spots 1008 rim 761 min road 148 rim best: reach 8.6 0.178 reach 9 0.206 top8 0.171 Starfall 0.355 top8 0.343 score 1.02
+band 130 spots 877 rim 630 min road 175 rim best: reach 8.6 0.137 reach 9 0.171 top8 0.132 Starfall 0.349 top8 0.322 score 1.02

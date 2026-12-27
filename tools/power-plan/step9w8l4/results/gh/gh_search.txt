@@ -1,0 +1,5 @@
+Ground-hold check, w8-l4, Expert health 0.6, trapPower {"chrono":0.4,"gammaray":0.5}
+PASS wall  chrono2_nova2_radar: wins 0/10, Anchor 0
+PASS share chrono2_nova2_radar: top trap fog 2%  {"nova":80,"chrono":11,"radar":3,"fog":2,"meteor":1,"spike":1,"shocktrap":1}
+PASS plan A A_draft: wins 8/8, Anchor 20, top tower nova 42%  {"nova":42,"tesla":24,"mortar":8,"photonspire":6,"sonic":6,"plasma":5,"chrono":5,"missile":2,"radar":1,"spike":1,"meteor":1,"golem":0}
+GROUND-HOLD CHECK PASSES

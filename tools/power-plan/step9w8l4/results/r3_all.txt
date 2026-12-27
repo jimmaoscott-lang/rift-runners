@@ -1,0 +1,10 @@
+gammaray     {'101': 5, '202': 23, '303': 2, '404': 8, '505': 4, '606': 23, '707': 0, '808': 7} avg 9.0  control on the same seeds 14.2  diff -5.2
+nova         {'101': 2, '202': 0, '303': 3, '404': 13, '505': 16, '606': 26, '707': 7, '808': 6} avg 9.1  control on the same seeds 14.2  diff -5.1
+flame        {'101': 4, '505': 21, '606': 20, '808': 17} avg 15.5  control on the same seeds 20.5  diff -5.0
+frost        {'101': 2, '202': 24, '303': 0, '404': 2, '505': 4, '606': 18, '707': 6, '808': 21} avg 9.6  control on the same seeds 14.2  diff -4.6
+tesla        {'101': 3, '505': 32, '606': 17, '808': 12} avg 16.0  control on the same seeds 20.5  diff -4.5
+golem        {'101': 3, '505': 17, '606': 29, '808': 17} avg 16.5  control on the same seeds 20.5  diff -4.0
+mortar       {'101': 9, '505': 19, '606': 21, '808': 17} avg 16.5  control on the same seeds 20.5  diff -4.0
+radar        {'101': 15, '505': 18, '606': 22, '808': 15} avg 17.5  control on the same seeds 20.5  diff -3.0
+starfall     {'101': 1, '202': 5, '303': 5, '404': 26, '505': 16, '606': 14, '707': 15, '808': 9} avg 11.4  control on the same seeds 14.2  diff -2.9
+none         {'101': 19, '202': 16, '303': 0, '404': 7, '505': 12, '606': 23, '707': 9, '808': 28} avg 14.2  control on the same seeds 14.2  diff +0.0

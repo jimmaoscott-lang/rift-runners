@@ -1,0 +1,6 @@
+waves_draft.json normal 0.30 Intel cards wide/set 7/8 Anchor left 14.6 lost by wave 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 {"jettrooper":1,"nullswarm":0.63,"riftleech":0.63,"shadelord":0.38}
+waves_draft.json normal 0.30 Intel cards wide/varied 5/8 Anchor left 12.4 lost by wave 0.0 0.4 0.0 0.0 0.0 0.0 0.0 0.0 0.0 {"nullswarm":0.51,"riftleech":0.39,"prismdrake":1.38,"shadelord":0.63}
+waves_draft.json normal 0.34 Intel cards wide/set 5/8 Anchor left 12.5 lost by wave 0.0 0.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 {"shadelord":1.14,"nullswarm":0.75,"jettrooper":1.14}
+waves_draft.json normal 0.34 Intel cards wide/varied 5/8 Anchor left 11.8 lost by wave 0.0 0.4 0.0 0.0 0.0 0.0 0.5 0.0 0.1 {"nullswarm":1.26,"shadelord":0.89,"prismdrake":0.75,"riftleech":0.5,"rifthydra":0.13}
+waves_draft.json normal 0.38 Intel cards wide/set 5/8 Anchor left 12.5 lost by wave 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 {"shadelord":0.63,"jettrooper":1.38,"nullswarm":0.63,"riftleech":0.51,"mirrorknight":0.13,"prismdrake":0.26}
+waves_draft.json normal 0.38 Intel cards wide/varied 5/8 Anchor left 9.0 lost by wave 0.0 1.1 0.0 0.0 0.0 0.0 0.0 3.6 4.9 {"shadelord":1.25,"nullswarm":2.02,"jettrooper":0.77,"riftleech":1.26,"prismdrake":0.26}

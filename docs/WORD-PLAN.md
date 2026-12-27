@@ -689,38 +689,18 @@ Runes: con-shog, im-flotch, in-zump, ex-flimp, sub-shog, trans-clug, tele-zump, 
 ### W8-L4 Leech Hollow
 
 - **Map:** Stand-in: Crucible Bastion (w2-l4)
-- **Locks:** short passages, read again
-- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 69 real words, 15 runes.
-- Repeated reading of short passages with questions. DESIGN.md said 'short timed passages'; there is no timer (hard rule). Words correct per minute is shown, never a countdown.
+- **Locks:** con-, com-, tele- and auto-; in-, im-, photo- and micro-; ex-, sub-, bio- and geo- (with -ology); inter-, trans-, graph and -meter
+- **Rune share 0.15.** At least 49 reads: needs 59 real words and 11 runes. Pool: 64 real words, 12 runes, tap only.
+- Rewritten Dec 27 with the W8-L4 brief, `tools/word_plan/w8l4_mkpool.py`. No new word part: every lock holds one Latin prefix pair from Rift Edge and one Greek pair from Null Field. Words marked * come back from W8-L1 to W8-L3; the rest are new words made of the same parts. Words marked ^ move the stress. 8 passage cards are in [docs/W8-L4-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-ORDERS.md).
 
 | Pattern | Real words |
 |---|---|
-| review: a | map* |
-| review: ar | chart |
-| review: are | square |
-| review: au | cause* |
-| review: end blends (nt ft lt lk lp sk pt ct xt) | next |
-| review: consonant-le (can-dle) | an-gle*, cir-cle*, sam-ple* |
-| review: ea | rea-son |
-| review: ir | third, first |
-| review: -ly | fi-nal-ly |
-| review: three or more syllables | in-fer-ence*, ev-i-dence*, en-er-gy*, vol-ca-no*, min-er-al*, hab-i-tat*, en-vi-ron-ment, re-cy-cle, grav-i-ty*, how-ev-er [ow_cow], ex-am-ple* |
-| review: open syllable V/CV (ro-bot) | re-sult*, de-scribe*, pre-dict*, de-tail*, se-quence*, e-vent*, da-ta*, cli-mate*, to-tal*, la-bel, re-cord*, re-port |
-| review: ph says f | graph* |
-| review: -tion and -sion | con-clu-sion*, so-lu-tion*, e-ro-sion*, pol-lu-tion*, frac-tion* |
-| review: V/V (li-on) | i-de-a*, tri-an-gle*, di-ag-ram* |
-| review: VCC/CV and VC/CCV (hun-dred) | con-trast*, ex-plain, con-clude* [u_e_oo], in-stead [ea_short] |
-| review: VC/CV (bas-ket) | ef-fect*, com-pare*, in-fer*, prob-lem*, time-line, sup-port, ob-serve*, fos-sil*, mag-net*, or-bit*, un-less, sur-face*, pat-tern*, chap-ter |
-| review: flex VC/V (cam-el) | plan-et*, meth-od*, sec-ond*, prod-uct*, vol-ume*, mod-el*, top-ic* |
+| con-, com-, tele- and auto- | con-nect*, com-bine*, com-pare*, con-firm*, com-pose*, tele-graph*, tele-port*, auto-pi-lot*, tele-thon*, auto-ma-ted*, con-struct, con-sid-er, com-mu-ni-cate, tele-pa-thy^, auto-fo-cus, auto-com-plete |
+| in-, im-, photo- and micro- | in-clude*, in-vent*, im-port*, im-po-lite*, in-com-plete*, photo-gen-ic*, photo-gra-phy*^, micro-wave*, micro-chip*, mi-crobes*, in-hab-it, im-print, im-mi-grate, photo-shoot, photo-cop-ies, micro-plas-tic |
+| ex-, sub-, bio- and geo- (with -ology) | ex-pand*, ex-tend*, ex-tinct*, sub-ze-ro*, sub-mit*, bio-lo-gist*^, bi-ome*, zo-ology*, geo-gra-phy*^, geo-ther-mal*, ex-plore, ex-pect, sub-to-tal, bio-fuel, bio-de-grad-able, geo-sci-ence |
+| inter-, trans-, graph and -meter | inter-act*, inter-net*, inter-val*, trans-late*, trans-fer*, graph-ics*, in-fo-graph-ic*, speed-o-meter*^, cen-ti-meter*, o-do-meter*^, inter-sec-tion, inter-face, trans-lu-cent, top-o-graph-ic, al-ti-meter^, graph-ed |
 
-Runes: VC/CV (bas-ket): hob-kump, hag-simp; consonant-le (can-dle): snig-gle, stod-dle; three or more syllables: sheg-sha-zag, sug-ta-hap; -ing: pep-ing, plad-ing; -tion and -sion: sme-tion, cli-tion; un-: un-slug, un-speb; re-: re-glog, re-brund; -ly: brob-ly
-
-Spanish swap tap sets (word: choice that shows the swap, far choice):
-
-- sh/ch: chart: shart, churt; chapter: shapter, chipter
-- b/v: volcano: bolcano, vilcano; volume: bolume, vilume
-- short i/short e: next: nixt, noxt
-- short a/short o: graph: groph, griph; map: mop, mip
+Runes: com-zump, tele-clug, auto-flimp, im-vump, photo-clug, micro-zump, ex-shog, sub-plish, geo-vump, inter-clug, trans-vump, plish-meter
 
 ### W8-BOSS Heart of the Rift (final boss)
 

@@ -1,0 +1,79 @@
+Ground-hold check, w8-l4, Expert health 0.62, trapPower {"chrono":0.4,"gammaray":0.5}
+PASS wall  arclance: wins 0/10, Anchor 0
+PASS share arclance: top trap fog 7%  {"arclance":89,"fog":7,"spike":2,"shocktrap":2,"meteor":1}
+PASS wall  arclance_radar: wins 0/10, Anchor 0
+PASS share arclance_radar: top trap fog 5%  {"arclance":87,"fog":5,"radar":3,"spike":2,"shocktrap":1,"meteor":1}
+PASS wall  arclance_rim: wins 0/10, Anchor 0
+PASS share arclance_rim: top trap fog 5%  {"arclance":91,"fog":5,"spike":2,"shocktrap":1,"meteor":1}
+PASS wall  arclance_rim_radar: wins 0/10, Anchor 0
+PASS share arclance_rim_radar: top trap fog 4%  {"arclance":90,"fog":4,"spike":2,"radar":2,"shocktrap":1,"meteor":1}
+PASS wall  chrono2: wins 0/10, Anchor 0
+PASS share chrono2: top trap fog 29%  {"chrono":61,"fog":29,"shocktrap":8,"spike":2}
+PASS wall  chrono2_gamma2: wins 0/10, Anchor 0
+PASS share chrono2_gamma2: top trap fog 14%  {"gammaray":56,"chrono":25,"fog":14,"shocktrap":3,"spike":2,"meteor":0}
+PASS wall  chrono2_gamma2_radar: wins 0/10, Anchor 0
+PASS share chrono2_gamma2_radar: top trap fog 15%  {"gammaray":49,"chrono":28,"fog":15,"radar":4,"shocktrap":3,"spike":1,"meteor":0}
+PASS wall  chrono2_nova2: wins 0/10, Anchor 0
+PASS share chrono2_nova2: top trap fog 7%  {"nova":45,"chrono":44,"fog":7,"shocktrap":3,"spike":1}
+PASS wall  chrono2_nova2_radar: wins 0/10, Anchor 0
+PASS share chrono2_nova2_radar: top trap fog 5%  {"chrono":46,"nova":42,"fog":5,"radar":3,"spike":2,"shocktrap":2}
+PASS wall  chrono2_radar: wins 0/10, Anchor 0
+PASS share chrono2_radar: top trap fog 27%  {"chrono":59,"fog":27,"radar":9,"shocktrap":4,"spike":1}
+PASS wall  flame: wins 0/10, Anchor 0
+PASS share flame: top trap fog 12%  {"flame":84,"fog":12,"shocktrap":2,"spike":1}
+PASS wall  flame_radar: wins 0/10, Anchor 0
+PASS share flame_radar: top trap fog 9%  {"flame":83,"fog":9,"radar":6,"shocktrap":2,"spike":1}
+PASS wall  gammaray: wins 0/10, Anchor 0
+PASS share gammaray: top trap fog 10%  {"gammaray":87,"fog":10,"shocktrap":2,"spike":1}
+PASS wall  gammaray_radar: wins 0/10, Anchor 0
+PASS share gammaray_radar: top trap fog 7%  {"gammaray":86,"fog":7,"radar":4,"shocktrap":2,"spike":1}
+PASS wall  nova: wins 0/10, Anchor 0
+PASS share nova: top trap fog 11%  {"nova":85,"fog":11,"shocktrap":2,"spike":2}
+PASS wall  nova2_star2: wins 0/10, Anchor 0
+PASS share nova2_star2: top trap fog 6%  {"nova":63,"starfall":26,"fog":6,"shocktrap":3,"spike":2}
+PASS wall  nova2_star2_radar: wins 0/10, Anchor 0
+PASS share nova2_star2_radar: top trap fog 6%  {"nova":57,"starfall":28,"radar":8,"fog":6,"spike":2,"shocktrap":0}
+PASS wall  nova2_star2_rim: wins 0/10, Anchor 0
+PASS share nova2_star2_rim: top trap fog 4%  {"nova":67,"starfall":26,"fog":4,"shocktrap":2,"spike":1}
+PASS wall  nova2_star2_rim_radar: wins 0/10, Anchor 0
+PASS share nova2_star2_rim_radar: top trap fog 3%  {"nova":67,"starfall":26,"fog":3,"radar":3,"spike":1,"shocktrap":0}
+PASS wall  nova_radar: wins 0/10, Anchor 0
+PASS share nova_radar: top trap fog 10%  {"nova":85,"fog":10,"radar":4,"spike":1,"shocktrap":0}
+PASS wall  nova_rim: wins 0/10, Anchor 0
+PASS share nova_rim: top trap fog 5%  {"nova":91,"fog":5,"spike":2,"meteor":1,"shocktrap":1}
+PASS wall  nova_rim_radar: wins 0/10, Anchor 0
+PASS share nova_rim_radar: top trap fog 4%  {"nova":91,"fog":4,"spike":2,"radar":1,"meteor":1,"shocktrap":0}
+PASS wall  phasesniper: wins 0/10, Anchor 0
+PASS share phasesniper: top trap fog 12%  {"phasesniper":83,"fog":12,"shocktrap":2,"spike":2}
+PASS wall  phasesniper_radar: wins 0/10, Anchor 0
+PASS share phasesniper_radar: top trap fog 8%  {"phasesniper":84,"fog":8,"radar":5,"shocktrap":2,"spike":1}
+PASS wall  phasesniper_rim: wins 0/10, Anchor 0
+PASS share phasesniper_rim: top trap fog 8%  {"phasesniper":87,"fog":8,"spike":3,"shocktrap":2,"meteor":1}
+PASS wall  phasesniper_rim_radar: wins 0/10, Anchor 0
+PASS share phasesniper_rim_radar: top trap fog 6%  {"phasesniper":87,"fog":6,"radar":3,"spike":2,"shocktrap":1,"meteor":1}
+PASS wall  photon: wins 0/10, Anchor 0
+PASS share photon: top trap spike 2%  {"photon":97,"spike":2,"shocktrap":2}
+PASS wall  photon_radar: wins 0/10, Anchor 0
+PASS share photon_radar: top trap spike 2%  {"photon":94,"radar":5,"spike":2}
+PASS wall  photonspire: wins 0/10, Anchor 0
+PASS share photonspire: top trap fog 5%  {"photonspire":91,"fog":5,"shocktrap":2,"spike":1,"meteor":1}
+PASS wall  photonspire_radar: wins 0/10, Anchor 0
+PASS share photonspire_radar: top trap fog 2%  {"photonspire":91,"radar":4,"fog":2,"spike":1,"meteor":1,"shocktrap":1}
+PASS wall  plasma: wins 0/10, Anchor 0
+PASS share plasma: top trap fog 8%  {"plasma":87,"fog":8,"shocktrap":3,"spike":2,"meteor":1}
+PASS wall  plasma_radar: wins 0/10, Anchor 0
+PASS share plasma_radar: top trap fog 7%  {"plasma":82,"fog":7,"radar":6,"shocktrap":2,"spike":2,"meteor":1}
+PASS wall  starfall: wins 0/10, Anchor 0
+PASS share starfall: top trap shocktrap 4%  {"starfall":91,"shocktrap":4,"fog":3,"spike":2}
+PASS wall  starfall_radar: wins 0/10, Anchor 0
+PASS share starfall_radar: top trap spike 2%  {"starfall":85,"radar":12,"spike":2,"fog":1,"shocktrap":0}
+PASS wall  starfall_rim: wins 0/10, Anchor 0
+PASS share starfall_rim: top trap fog 3%  {"starfall":93,"shocktrap":3,"fog":3,"spike":1}
+PASS wall  starfall_rim_radar: wins 0/10, Anchor 0
+PASS share starfall_rim_radar: top trap spike 1%  {"starfall":93,"radar":5,"spike":1,"fog":0,"shocktrap":0}
+PASS wall  tesla: wins 0/10, Anchor 0
+PASS share tesla: top trap fog 18%  {"tesla":78,"fog":18,"shocktrap":3,"spike":1}
+PASS wall  tesla_radar: wins 0/10, Anchor 0
+PASS share tesla_radar: top trap fog 13%  {"tesla":76,"fog":13,"radar":8,"shocktrap":2,"spike":1}
+PASS plan A A_draft: wins 8/8, Anchor 19.4, top tower nova 42%  {"nova":42,"tesla":24,"mortar":8,"sonic":7,"photonspire":6,"plasma":5,"chrono":5,"missile":2,"radar":1,"spike":1,"meteor":1,"golem":0}
+GROUND-HOLD CHECK PASSES

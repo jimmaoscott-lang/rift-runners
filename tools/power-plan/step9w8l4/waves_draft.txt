@@ -1,0 +1,32 @@
+Leech Hollow (W8-L4) draft waves. Start 820 crystals. Health: {'easy': 0.3, 'normal': 0.4, 'hard': 0.58, 'expert': 0.6}. Count scale: {'expert': 1.1}. Level-only trap power: {'chrono': 0.4, 'gammaray': 0.5}.
+Gaps inside a group: Rift Leech 0.6 s, Prism Drake 1.3 s, Rift Hydra 2.2 s, Shade Lord 1.4 s, Null Swarm 0.5 s. Each group starts 2.2 s after the one before it.
+Normal, Hard and Expert list (Expert sends 10% more of each, rounded):
+  Wave 1 (health x 1.00): 10 Tomb Swarm, 1 Rift Leech (alone, 8.2 s after the wave starts). Kills 11, health 1180
+  Wave 2 (health x 1.18): 4 Jet Trooper, 4 Rift Leech, 4 Null Swarm, 1 Prism Drake (alone, 12.6 s after the wave starts). Kills 13, health 3965
+  Wave 3 (health x 1.40): 5 Rift Leech, 2 Prism Drake, 1 Rift Hydra, 6 Null Swarm, 3 Hornet Drone. Kills 20, health 7924
+  Wave 4 (health x 1.65): 5 Rift Leech, 2 Shade Lord, 3 Prism Drake, 1 Mirror Knight, 1 Rift Hydra. Kills 15, health 11121
+  Wave 5 (health x 1.95): 5 Rift Leech, 3 Prism Drake, 2 Shade Lord, 8 Null Swarm, 1 Mirror Knight, 1 Rift Hydra. Kills 23, health 15015
+  Wave 6 (health x 2.25): 6 Rift Leech, 3 Prism Drake, 2 Rift Hydra, 2 Shade Lord, 2 Mirror Knight, 8 Null Swarm, 4 Hornet Drone. Kills 33, health 24570
+  Wave 7 (health x 2.60): 6 Rift Leech, 4 Prism Drake, 2 Rift Hydra, 3 Shade Lord, 2 Mirror Knight, 1 Void Hulk, 4 Rift Leech, 8 Null Swarm, 4 Jet Trooper. Kills 40, health 39052
+  Total health at health 1: 102827. Shares: Rift Leech 26.0%, Rift Hydra 18.0%, Prism Drake 17.4%, Shade Lord 11.4%, Mirror Knight 9.1%, Null Swarm 7.9%, Void Hulk 3.8%, Jet Trooper 2.9%, Hornet Drone 2.8%, Tomb Swarm 0.8%
+  Counts: 36 Rift Leech, 7 Rift Hydra, 16 Prism Drake, 9 Shade Lord, 6 Mirror Knight, 34 Null Swarm, 1 Void Hulk, 8 Jet Trooper, 7 Hornet Drone, 10 Tomb Swarm
+The same list as Expert sends it (counts x 1.1, rounded):
+  Wave 1 (health x 1.00): 11 Tomb Swarm, 1 Rift Leech (alone, 8.2 s after the wave starts). Kills 12, health 1260
+  Wave 2 (health x 1.18): 4 Jet Trooper, 4 Rift Leech, 4 Null Swarm, 1 Prism Drake (alone, 12.6 s after the wave starts). Kills 13, health 3965
+  Wave 3 (health x 1.40): 6 Rift Leech, 2 Prism Drake, 1 Rift Hydra, 7 Null Swarm, 3 Hornet Drone. Kills 22, health 8624
+  Wave 4 (health x 1.65): 6 Rift Leech, 2 Shade Lord, 3 Prism Drake, 1 Mirror Knight, 1 Rift Hydra. Kills 16, health 11748
+  Wave 5 (health x 1.95): 6 Rift Leech, 3 Prism Drake, 2 Shade Lord, 9 Null Swarm, 1 Mirror Knight, 1 Rift Hydra. Kills 25, health 15990
+  Wave 6 (health x 2.25): 7 Rift Leech, 3 Prism Drake, 2 Rift Hydra, 2 Shade Lord, 2 Mirror Knight, 9 Null Swarm, 4 Hornet Drone. Kills 35, health 25695
+  Wave 7 (health x 2.60): 7 Rift Leech, 4 Prism Drake, 2 Rift Hydra, 3 Shade Lord, 2 Mirror Knight, 1 Void Hulk, 4 Rift Leech, 9 Null Swarm, 4 Jet Trooper. Kills 42, health 40352
+  Total health at health 1: 107634. Shares: Rift Leech 28.3%, Rift Hydra 17.2%, Prism Drake 16.6%, Shade Lord 10.9%, Mirror Knight 8.6%, Null Swarm 8.4%, Void Hulk 3.6%, Jet Trooper 2.8%, Hornet Drone 2.7%, Tomb Swarm 0.8%
+  Counts: 41 Rift Leech, 7 Rift Hydra, 16 Prism Drake, 9 Shade Lord, 6 Mirror Knight, 38 Null Swarm, 1 Void Hulk, 8 Jet Trooper, 7 Hornet Drone, 11 Tomb Swarm
+Easy list:
+  Wave 1 (health x 1.00): 5 Tomb Swarm, 1 Rift Leech (alone, 8.2 s after the wave starts). Kills 6, health 780
+  Wave 2 (health x 1.18): 2 Jet Trooper, 2 Rift Leech, 2 Null Swarm, 1 Prism Drake (alone, 12.6 s after the wave starts). Kills 7, health 2313
+  Wave 3 (health x 1.40): 2 Rift Leech, 1 Prism Drake, 1 Rift Hydra, 3 Null Swarm, 2 Hornet Drone. Kills 12, health 4732
+  Wave 4 (health x 1.65): 2 Rift Leech, 1 Shade Lord, 2 Prism Drake, 1 Mirror Knight, 1 Rift Hydra. Kills 10, health 7326
+  Wave 5 (health x 1.95): 2 Rift Leech, 2 Prism Drake, 1 Shade Lord, 4 Null Swarm, 1 Mirror Knight, 1 Rift Hydra. Kills 14, health 9594
+  Wave 6 (health x 2.25): 3 Rift Leech, 2 Prism Drake, 1 Rift Hydra, 1 Shade Lord, 1 Mirror Knight, 4 Null Swarm, 2 Hornet Drone. Kills 17, health 12915
+  Wave 7 (health x 2.60): 3 Rift Leech, 2 Prism Drake, 1 Rift Hydra, 2 Shade Lord, 1 Mirror Knight, 1 Void Hulk, 2 Rift Leech, 4 Null Swarm, 2 Jet Trooper. Kills 21, health 22256
+  Total health at health 1: 59916. Shares: Rift Leech 21.0%, Rift Hydra 20.7%, Prism Drake 18.2%, Shade Lord 11.1%, Mirror Knight 9.9%, Null Swarm 6.8%, Void Hulk 6.5%, Hornet Drone 2.7%, Jet Trooper 2.5%, Tomb Swarm 0.7%
+  Counts: 17 Rift Leech, 5 Rift Hydra, 10 Prism Drake, 5 Shade Lord, 4 Mirror Knight, 17 Null Swarm, 1 Void Hulk, 4 Hornet Drone, 4 Jet Trooper, 5 Tomb Swarm

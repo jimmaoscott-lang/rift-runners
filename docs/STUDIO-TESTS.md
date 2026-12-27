@@ -4,6 +4,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 225: S-495 passes (Studio 9f75816, December 27); the W8-L4 brief
+
+A check of the files only. Limits: nothing was heard by ear and nothing was played; the Studio was not built again, because no code changed.
+
+**Ranked:** nothing open.
+
+**S-495, against its Done when list**
+- Three files changed from 331c3d0 to 9f75816: the words2 sound sprite, its manifest, and the Studio session log. No code.
+- In the manifest only `syl:bal` moved: it now starts at 2337.64 seconds and runs 0.69 seconds (the old clip ran 0.53). The sprite is 2338.63 seconds long, so the clip fits. No other clip moved.
+- "bal" is accepted as it sounds (Mr. Scott, Dec 27). It is not raised again.
+
+**Also this session:** the [Leech Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md). All of its numbers are Lab runs on a sketch; its section 12 lists what was not run.
+
+---
+
 ## Test 224: S-491 to S-494 pass; Hydra Pools is closed (Studio 331c3d0, December 27); prompt S-495
 
 All four prompts are in and work. Hydra Pools (World 8 Level 3) is **closed**. Limits: no audio by ear, no real mic, no Chromebook, no student; the mic was tested with stand-in answers.

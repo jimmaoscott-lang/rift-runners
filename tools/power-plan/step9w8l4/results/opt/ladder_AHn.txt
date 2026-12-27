@@ -1,0 +1,3 @@
+AHn hard 0.56 best 820.0
+AHn hard 0.62 best 820.0
+AHn hard 0.68 best 819.3

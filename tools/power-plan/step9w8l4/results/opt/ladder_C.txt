@@ -1,0 +1,4 @@
+C expert 0.46 best 820.0
+C expert 0.50 best 820.0
+C expert 0.54 best 815.6
+C expert 0.58 best 402.4

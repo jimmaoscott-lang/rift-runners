@@ -1,8 +1,15 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 331c3d0).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 9f75816).
 
-**Where the game is:** 39 of 41 levels are built. World 8 Level 3, Hydra Pools, is closed. Next is the World 8 Level 4 brief (Claude).
+**Where the game is:** 39 of 41 levels are built. World 8 Level 3, Hydra Pools, is closed. The [Leech Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md) is written and waits for your five answers and your map.
+
+## World 8 Level 4, Leech Hollow
+
+- [ ] L1. Answer Claude's five questions at the end of the [Leech Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md). "Yes to all" works.
+- [ ] L2. Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L4-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png)), sync, and tell Claude.
+- [ ] L3. Any time before the World batch: the three pictures (same art list, pieces W8-L4-B to D): Nova Bomb, Rift Leech, Prism Drake.
+- [ ] L4. Claude traces the map and writes the three batches. Nothing for you until then.
 
 ## The mic fix is in (about 5 minutes)
 
@@ -23,7 +30,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] H9. (Done Dec 27: everything passes, [Test 221](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's test.
 - [x] H9a, H9b. (Done Dec 27, all four pass, [Test 224](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-491 to S-494.
 - [x] H9c. (Done Dec 27) Hear the six new sounds. Five are new and good. "bal" was not recorded; see H11.
-- [ ] H11. S-495 is running. Sync when it is done. No need to listen: "bal" is accepted as it is (Mr. Scott, Dec 27).
+- [x] H11. (Done Dec 27, synced and checked, [Test 225](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-495. No need to listen: "bal" is accepted as it is (Mr. Scott, Dec 27).
 - [x] H9d. (Done Dec 27: all five are good) Hear the five mark lines on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html).
 - [x] H10. (Done Dec 27: Hard feels right and is locked, [Test 223](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Play Hydra Pools on Hard.
 - [x] H10a. (Done Dec 27: won with 10 on the Anchor, Expert is locked, [your board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-winning-plan-expert.jpg)) Play it once on Expert.
