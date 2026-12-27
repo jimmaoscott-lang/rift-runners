@@ -6,8 +6,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## World 8 Level 3, Hydra Pools (do these next, in order)
 
-- [ ] H1. Answer Claude's five questions at the end of the [Hydra Pools brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md). "Yes to all" works.
-- [ ] H2. Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L3-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-sketch.png)), sync, and tell Claude.
+- [x] H1. (Done Dec 27: yes to all) Answer Claude's five questions at the end of the [Hydra Pools brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md). "Yes to all" works.
+- [x] H2. (Done Dec 27, synced; it follows the sketch) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L3-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L3-map-sketch.png)), sync, and tell Claude.
 - [ ] H3. Any spare AI Studio time: the three pictures (W8-L3-B to D): Starfall Array, Rift Hydra, Shade Lord.
 - [ ] H4. Wait for Claude's Words batch (it comes after the map is traced).
 

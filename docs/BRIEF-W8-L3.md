@@ -237,7 +237,9 @@ The 48 sentence clips matter most. Each has to be read the way its mark asks, be
 - The mic was not run on the new words or the sentence pairs. Stage 2 runs the robot voice test before the Words batch.
 - The Test Plans alarms list needs the built level (stage 6). The reading pay with this level's cards was not run.
 
-## 13. Questions for Mr. Scott
+## 13. Questions for Mr. Scott (answered Dec 27)
+
+**His answers:** yes to all five. The map idea, sentence cards of 4 or 5 words, the recorded sentence played once after a right read on the mic, "the star tower" on the reading cards, and both looks.
 
 One message with five short answers is all this needs. "Yes to all" works.
 
