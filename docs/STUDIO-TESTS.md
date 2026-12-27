@@ -4,6 +4,77 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 213: Null Field stage 6, the seven clips and the World batch (Studio 2cacff6, December 27); Build C is S-473 and S-476
+
+S-474, S-475 and S-469 to S-472 are synced, and all six pass. Health does not change. No rank 1 or 2 problem is open. The World code came in with commit 353e7e6, whose message only mentions audio. Limits: no audio by ear, no real mic, no Chromebook. Gemini still refuses Claude's sessions, so nothing could write down what the new clips say.
+
+**Ranked**
+1. **(Rank 3, sure, fixed by S-476) The Photon Spire's light is hard to see on the pale road.** The gold is nearly the road's color: contrast 1.5 (1 is invisible) against about 3 on the rock, and 1.3 in calm motion. The light running from creature to creature is what the tower is about. Claude's S-472 prompt asked for pale gold and did not ask for an edge. With a dark brown edge it is 2.4 to 2.6, and 3.3 or more in calm motion.
+2. **(Rank 4, sure, watch) "microplish" has a quarter second of near silence before the word.** The same as the 26 clips in Test 211, problem 2.
+3. **(Rank 4, sure, no change) Every hit makes a creature blink lighter for a moment.** That is an old rule for every creature. A walking Mirror Knight hit four times a second passes the three flashes a second mark on the knight itself; the screen as a whole changes by 0.4%. Many older creatures brighten more (Vault Drake, Rime Hound, Vault Guardian). Changing it would touch every level, so Claude leaves it unless Mr. Scott sees blinking that bothers him.
+
+**The seven clips**
+
+| Check | Result |
+|---|---|
+| Clips in | six new; only biovump changed; no other clip moved; none missing anywhere |
+| check:audio | none of the seven on a FAIL line; 198 older ones as before |
+| gra, ki, ther, li | the same sound as the samples in studio-code/S-474 (match 0.99 or better) |
+| biovump, microplish, clugmeter | 1.09, 1.38 and 0.91 seconds, no clipped end. **Only Mr. Scott's ear can say they are right.** The offline listener could not tell the old wrong biovump from a good one, so its answer was thrown out |
+| [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) | rebuilt: "Changed only" shows exactly these seven, at both sizes |
+
+**The code**
+
+| Check | Result |
+|---|---|
+| Lint, build | pass; the live site was published after this sync |
+| S-469 to S-471 against studio-code | the same, byte for byte, in every file but the engine, which S-472 restyled |
+| S-472, the whole change read | drawing only; no damage, range, timing, target or number moved |
+| `s465_466.test.mts` with clips; `s469_471.test.mts` | 13 of 13; 9 of 9 |
+| Road trap on the crossing (`later_pass.mts`) | Null Field only, of 38 levels |
+| Older levels, saved plans on a6ea232 and this build | 37 levels, 1,196 battles, 0 different |
+
+**Played in the browser**
+
+| Check | 1366 x 768 | 1093 x 614 | 1366 x 650 | 1093 x 500 |
+|---|---|---|---|---|
+| Map, placement, waves (a) | 19 of 19 | 19 of 19 | 19 of 19 | 19 of 19 |
+| Photon Spire, Null Swarm, Mirror Knight, crossing trap (b) | 17 of 17 | 17 of 17 | not run | not run |
+| Scout report and Intel cards (c) | 6 of 6 | 6 of 6 | not run | not run |
+| Rule cards, tiles, battle order | 30 of 30 | 30 of 30 | not run | not run |
+| Phrase cards by tap; by mic (a stand-in answers) | 11 of 11; 10 of 10 | 11 of 11; 10 of 10 | not run | not run |
+
+**The looks (S-472)**, 1366 x 768
+
+| Check | Result |
+|---|---|
+| The chain, plain, Web and Arc, normal and calm | 14 of 14: a quarter second, no shake, no flash |
+| Null Swarm and Mirror Knight falls | 0.57 and 0.63 seconds, no shake, no flash; calm motion fades in place |
+| Null Swarm walking | reads as one flash in 3.5 seconds; the older Tomb Swarm reads the same on that stretch, and a swarm standing still reads none. It is the road behind them |
+| Drawing time, 16 new creatures and 3 spires against 16 older ones | the same (0.5 to 0.6 ms a frame here) |
+| The swarm on the pale road and on the rock | easy to see |
+
+**Balance on the built level** (the saved plans give exactly the stage 1b numbers)
+
+| Check | Result |
+|---|---|
+| Expert, 95% reader, 40 rolls | A 36, C 26, E 21, careless B 0 |
+| Easy, Normal, Hard, 8 rolls | A, C and E 8 of 8 each; B wins Easy only |
+| Ground-hold check, 30 walls | passes |
+| Intel cards plan | Easy 8, Normal 8, Hard 4 of 8 |
+| Robot, floor alarm only | Easy 89.8% (4 seeds), Normal 66.8% (8 seeds), Hard 26.2% (8 seeds; 27.1 at stage 1b, accepted there) |
+| Test Plan alarms | six "required tower" alarms on Hard, all answered: see below |
+
+The six alarms come from one robot seed. Plans that win Hard 8 of 8 already do without the Frost Totem (A, C, E), the Flamethrower (A, E) and the Photon Cannon (C). With the tower taken out, the worst of plans A, C and E still wins 31 of 40 without the Stone Golem, 38 without the Tide Mortar and 40 without the Cryo Cannon.
+
+**Build C on a scratch copy:** S-473 and S-476 go on together; lint and build pass; `s473_play.py` all pass, `s472_looks.py` p 14 of 14 and part b 17 of 17, each at 1366 x 768 and 1093 x 614.
+
+**Mr. Scott checks by hand:** the seven clips on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html); then, after Build C, the play in N8 of [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
+
+**New tools:** `tools/studio-tests/w8l2/s472_looks.py`, `tools/studio-tests/w8l2/s476_contrast.py`, `tools/studio-tests/old_new_plans.mts` (older levels, two builds, any number of shards).
+
+---
+
 ## Test 212: Mr. Scott's listening and mic sample for Null Field (Studio a6ea232, December 27)
 
 S-474 is not synced yet, so the game is the one from Test 211.

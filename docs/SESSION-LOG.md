@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (Opus, second session): Null Field stage 6 passes; Build C written
+
+[Test 213](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Studio 2cacff6, everything through S-472, S-474 and S-475.
+
+- **Pass:** all six prompts. The World code equals studio-code, older levels did not move, balance is the stage 1b balance. Moved to the [prompt archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+- **Found:** the Photon Spire's pale gold light is nearly the color of the road (contrast 1.5). S-476 gives it a dark edge (2.4 to 2.6). Prewritten and tested with S-473 on.
+- **Listening page rebuilt** with CHANGED_SINCE a6ea232: Changed only shows the seven clips. The mic test page and learning card page did not need it (no word, card or speech change).
+- **A mistake caught:** a trial copy of the Studio made without its git clone has no pictures, and a contrast measured there is measured on a green stand-in. Make trial copies with `git clone`.
+- **Robot on this level is noisy:** use eight seeds for Normal too (four gave 74.5, eight 66.8).
+- Not tested: audio by ear, a real mic, a Chromebook.
+
+**Start here next (Sonnet):** after he has listened, run S-473 and S-476, synced and played Normal and Expert: check Build C, take in his notes, close Null Field. Then the W8-L3 brief (Opus).
+
+---
+
 ## Dec 27, 2026 (Opus): his Null Field listening and mic sample; the learning card page fixed
 
 [Test 212](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Studio a6ea232, nothing new synced.

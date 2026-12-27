@@ -4,15 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Waiting (Dec 26): World 8 Level 2, Null Field, in three batches.** Run S-474 and S-475 first, then S-469 to S-472, then S-473.
+**Waiting (Dec 27): World 8 Level 2, Null Field, Build C (the last batch).** Run S-473, then S-476. One sync, after S-476.
 
-| Batch | Prompts | Sync |
-|---|---|---|
-| A, Words | S-465 to S-468 are done. **S-474** (six missing clips) and **S-475** (biovump again) are left | once, after S-475 |
-| B, World (he has listened, Dec 27) | S-469, S-470, S-471, S-472 | after S-471 and after S-472 |
-| C, Fixes | S-473, plus whatever Claude's test of batch B finds | once, at the end |
-
-S-447 to S-468 are built and tested. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
+S-447 to S-472, S-474 and S-475 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
 ---
 
@@ -32,231 +26,11 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-474: The six Null Field clips that are missing
-
-Status: ready
-Prewritten code: no (audio only; four samples to hear are in [studio-code/S-474](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-474))
-Goes with: Test 211, problem 1. Run S-475 right after it. Sync once, after S-475. Uses a few voice credits.
-
-Why: AI Studio left out six clips after five tries each. Until they are in, the computer's own voice says them. Four are short word parts, and the game already has those sounds inside other words, so they are cut out. Two made-up words are recorded again with an easier check.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-474: add the six missing Null Field clips to words2. Audio only: change no code. Do only this task.
-
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337; read it, never write it), every other clip, the "es" Spanish audio, UI sounds and rule clips.
-
-Part 1. Cut four clips. Record nothing for these and call no voice model. Run these exact commands from the project root:
-ffmpeg -y -i public/assets/audio/words/sprite.mp3 -af "atrim=start=144.0515:end=144.3615,asetpts=PTS-STARTPTS,afade=t=out:st=0.21:d=0.10,apad=pad_dur=0.16" -ar 24000 -ac 1 /tmp/syl_gra.wav
-ffmpeg -y -i public/assets/audio/words/sprite.mp3 -af "atrim=start=217.0192:end=217.3192,asetpts=PTS-STARTPTS,afade=t=out:st=0.20:d=0.10,apad=pad_dur=0.16" -ar 24000 -ac 1 /tmp/syl_ki.wav
-ffmpeg -y -i public/assets/audio/words/sprite.mp3 -af "atrim=start=2449.0783:end=2449.4583,asetpts=PTS-STARTPTS,afade=t=out:st=0.26:d=0.12,apad=pad_dur=0.16" -ar 24000 -ac 1 /tmp/syl_ther.wav
-ffmpeg -y -i public/assets/audio/words/sprite.mp3 -af "atrim=start=240.4970:end=240.8770,asetpts=PTS-STARTPTS,afade=t=out:st=0.28:d=0.10,apad=pad_dur=0.16" -ar 24000 -ac 1 /tmp/syl_li_soft.wav
-The results are 0.47, 0.46, 0.54 and 0.54 seconds long. Do not trim them, clean them or change their loudness. Their keys are syl:gra, syl:ki, syl:ther and syl:li_soft.
-
-Part 2. Record two made-up words. Voice Leda, American English, normal speed, no pause in the middle. Skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction). Give the voice ONLY the "Say this" text, never the key spelling.
-| Key name | Say this | Must sound like | Also fine | Must NOT sound like |
-| microplish | my-crow-PLISH | MY-crow as in "microchip", then PLISH: rhymes with "wish" /maɪkɹoʊˈplɪʃ/ | loud on MY; the check writes it as two words, "micro plish" | plish alone, bioplish, "polish", "publish" |
-| clugmeter | clug-meeter | CLUG: rhymes with "plug", then MEE-ter /ˈklʌgmitɚ/ | the check writes it as two words, "clug meter"; a quick d sound for the t | meter alone, clugometer, "clock meter" |
-Up to 8 tries per key. If a key still fails, leave it out, finish the rest and name it in your reply. A clip must be shorter than 2.2 seconds after cleaning. Throw away a take with any extra words. Clean these two the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB.
-
-Part 3. Append all six to the end of public/assets/audio/words2/sprite.mp3 the same way S-468 appended its clips (24,000 Hz, mono, 64 kbps constant bit rate, the same quiet gap of about 0.3 seconds between clips). Add their entries to "en" in its manifest.json. Do not move any other clip.
-Then run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 1441 "en" clips (1435 before). None of the six keys may appear on a FAIL line.
-Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-474: six Null Field clips, four cut and two recorded (words2)" with the check:audio summary and the number of tries for the two recorded words.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says words2 has 1441 clips. If it left one out, tell Claude which.
-2. Go straight on to S-475, then sync.
-
-Claude tests after: `clip_scan.py` against a6ea232 (six new clips, none changed); `s465_466.test.mts` with CLIPS=1 passes 14 of 14.
-
----
-
-## S-475: Record "biovump" again
-
-Status: ready
-Prewritten code: no (audio only)
-Goes with: Test 212, problem 1. Run it right after S-474. **Sync now** (one sync for S-474 and S-475). Uses a few voice credits.
-
-Why: Mr. Scott listened to the new Null Field clips and only this one is wrong.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-475: record the clip biovump in words2 again. Audio only: change no code. Do only this task. S-474 must already be built.
-
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
-
-1. Voice Leda, American English, normal speed, no pause in the middle. Skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (gemini-4-live, Leda, coaching in systemInstruction). Give the voice ONLY the "Say this" text, never the key spelling.
-| Key name | Say this | Must sound like | Also fine | Must NOT sound like |
-| biovump | by-oh-VUMP | BY-oh as in "biomass", two full beats, then VUMP: a clear v, then UMP as in "jump" /baɪoʊˈvʌmp/ | the check writes it as two words, "bio vump" | televump, vump alone, "by a vump", "bio bump", "bio pump", "bio vamp" |
-2. Up to 8 tries. The clip must be shorter than 2.2 seconds after cleaning, with no extra words. If it still fails, change nothing and tell Mr. Scott.
-3. Clean it the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Append it to the end of public/assets/audio/words2/sprite.mp3 (24,000 Hz, mono, 64 kbps constant bit rate, the same quiet gap between clips) and point the biovump entry in manifest.json at the new take. The old take stays in the file, unused. Do not move any other clip.
-4. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show the same number of "en" clips as after S-474. biovump must not appear on a FAIL line.
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-475: biovump recorded again (words2)" with the check:audio summary, the length in seconds and the number of tries.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), find "biovump" and the six clips from S-474 (microplish, clugmeter, and the parts gra, ki, ther and li) and listen.
-
-Claude tests after: `clip_scan.py` against a6ea232: six new clips, only biovump changed.
-
----
-
-## S-469: Photon Spire, Null Swarm and Mirror Knight
-
-Status: ready
-Prewritten code: yes, [studio-code/S-469](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-469)
-Goes with: W8-L2 stage 5 (Build B, World). First in the batch. S-466 must be built. No sync.
-
-Why: The new tower and the two new creatures, the same in the game and in the Balance Lab.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-469: Photon Spire, Null Swarm and Mirror Knight. Do only this task. S-466 must already be built.
-
-This is prewritten code: copy studio-code/S-469 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/data/loadoutGroups.ts, src/balance/planned/plannedLevels.ts, src/balance/sim.ts, src/game/sprites.ts, src/balance/testPlans.ts: use the .edits.txt file with the same name.
-Do not copy S-469.patch.
-The three pictures are already in src/assets/images and the code points at them. Do not change them.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The Photon Spire sends a chain of light from creature to creature, on the ground and in the air. No coat, shell or shield takes anything off it, and zap proof creatures do not stop it. No limit on how many. Both of its specialties, Photon Web and Photon Arc, are open from the start. (Mr. Scott and Claude, Dec 26, S-469)
-- The Null Swarm can not be hurt by zaps. It is small, fast and walks in a tight pack. (Mr. Scott and Claude, Dec 26, S-469)
-- The Mirror Knight can not be hurt by light beams, and its shield cuts what hits it from the front. It walks slowly. (Mr. Scott and Claude, Dec 26, S-469)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-469: Photon Spire, Null Swarm and Mirror Knight (studio-code/S-469)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play any older level for one wave: it works as before.
-3. Do not sync yet. Run S-470.
-
-Claude tests after: Studio equals studio-code/S-469; s469_471.test.mts after S-471; saved plans of the older levels 0 moved.
-
----
-
-## S-470: Null Field map, waves and health
-
-Status: ready
-Prewritten code: yes, [studio-code/S-470](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-470)
-Goes with: W8-L2 stage 5 (Build B, World). Run after S-469. No sync.
-
-Why: The traced map, its tower ground, seven waves, and the health the smart plans set.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-470: Null Field map, waves and health. Do only this task. S-469 must already be built.
-
-This is prewritten code: copy studio-code/S-470 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts, src/data/buildGround.ts, src/data/level1.ts, src/balance/sim.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-470.patch.
-Leave alone: every other file. The Null Field painting is already in src/assets/images; do not change it. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Null Field has one rift and one road that crosses itself once, flat, with no bridge. A road trap on the crossing hurts creatures both times they pass. No tower stands on the black glass. (Mr. Scott and Claude, Dec 26, S-470)
-- Null Field health: Easy 0.16 with its own smaller waves, Normal 0.40, Hard 0.52, Expert 0.56 with 10% more creatures; 820 start crystals. The Chrono Tower does two fifths of its harm here, and the Gamma Ray's glow does half. (Claude, Dec 26, smart plans on the traced map, S-470)
-- On Null Field the Rift label sits on the rock beside the rift, and the Rift Anchor badge under the lamp. (Claude, Dec 26, S-470)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-470: Null Field map, waves and health (studio-code/S-470)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Open Null Field: your own map, one purple rift, one pale road that crosses itself, and the black glass at the top.
-3. Tap Spike Pit, then the middle of the crossing: it can be built there.
-4. Try to place a tower on the black glass: the game says "No tower can stand on the null glass".
-5. Do not sync yet. Run S-471.
-
-Claude tests after: Studio equals studio-code/S-470; `built_vs_draft.mts` 0 different; `w8l2_world_play.py` parts a and b; `later_pass.mts`; both labels at 1366 x 650 and 1093 x 500.
-
----
-
-## S-471: Null Field scout reports
-
-Status: ready
-Prewritten code: yes, [studio-code/S-471](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-471)
-Goes with: W8-L2 stage 5 (Build B, World). Run after S-470. **Sync now.**
-
-Why: Scout reports for Null Field. Each question asks the student to work something out from the clues.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-471: Null Field scout reports. Do only this task. S-470 must already be built.
-
-This is prewritten code: copy studio-code/S-471 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/scoutReports.ts: use the .edits.txt file with the same name.
-Do not copy S-471.patch or s469_471.test.mts.
-Leave alone: every other file. Every older level's scout reports must stay as they are. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- On a level with seven waves a scout report opens before Waves 2, 4 and 6, and battle orders open before Waves 3, 5 and 7. Claude puts the reports that matter most on Waves 2, 4 and 6. (Claude, Dec 26, S-471)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-471: Null Field scout reports (studio-code/S-471)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Null Field to Wave 2: a scout report opens and asks "What can you tell about darts and a glass knight? Darts are ... on it."
-3. **Sync now.** Then run S-472.
-
-Claude tests after: Studio equals studio-code/S-471; s469_471.test.mts 9 of 9; `w8l2_world_play.py` a, b and c at both sizes.
-
----
-
-## S-472: Null Field looks
-
-Status: ready
-Prewritten code: no (look only)
-Goes with: W8-L2 stage 5 (Build B, World). Run after S-471 is synced. **Sync now.**
-
-Why: Claude's code draws a plain thin line and gives the two creatures the walks of older ones. The look is AI Studio's job.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-472: Null Field looks. Do only this task. S-471 must already be built and synced.
-
-All drawing is in src/game/CanvasBattleEngine.ts. The Photon Spire's places to restyle are marked "S-469 look".
-1. The Photon Spire's chain. A thin line of pale gold light from the star at the top of the spire to the first creature, then on to the next ones, with a soft edge and a small soft dot where it lands on each creature. The whole line fades once over about a quarter of a second. Photon Web (specialty A): thinner lines, because it reaches 6 creatures. Photon Arc (specialty B): one slightly thicker line. No flash, no white screen, no shaking screen.
-2. The Null Swarm. A small dark cloud of shards that moves fast, close to the ground. The shards drift a little inside the cloud. It must stay easy to see on the grey brown rock and on the pale road, with 14 of them close together. Keep it at its present size.
-3. The Mirror Knight. A slow, stiff, upright walk with its shield held in front. When its shield cuts a hit, it uses the Obsidian Knight's shield shimmer, no brighter. Keep it at its present size.
-4. How they fall. The Null Swarm comes apart into a few dark shards that fade. The Mirror Knight sinks to one knee and its plates crumble over about 0.6 seconds. Both soft, no bright flash.
-No flashing: nothing may blink, flash the screen, or brighten and fade over and over. Follow the calm motion setting (this.isCalmMotion()): plain thin lines with no fade, a still cloud, no sway and no shimmer. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, and reuse offscreen pictures for tints and edges.
-Do not change any damage, range, timing, target, health, number, creature, wave, sound or word. Do not change how often the "No effect" mark shows. Do not move the Rift Anchor badge or the Rift label. Do not change the three pictures. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-472: Null Field looks."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Build a Photon Spire on Null Field: the light runs from creature to creature, fades softly, and nothing flashes.
-3. The swarm is easy to see and the knight looks slow and heavy.
-4. You like how it looks. If one thing is off, tell AI Studio directly.
-5. **Sync now.** Then tell Claude for the test.
-
-Claude tests after: no number, target or timing changed (diff); flash measure on the chain and both falls; calm motion; drawing cost with a full swarm; both labels where S-470 put them.
-
----
-
 ## S-473: Start fresh on this device (Builder Mode)
 
 Status: ready
 Prewritten code: yes, [studio-code/S-473](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-473)
-Goes with: W8-L2 stage 7 (Build C). Mr. Scott's decision, Dec 26 (his play-through as a new student). It can run any time after S-466. One sync with the rest of its batch.
+Goes with: W8-L2 stage 7 (Build C), first in the batch. Mr. Scott's decision, Dec 26 (his play-through as a new student). Tested again on the newest build, Dec 27. No sync yet.
 
 Why: You want to play the whole game as a new student with a code. A web page can not clear your browser history, so this clears everything the game saved.
 
@@ -285,6 +59,40 @@ Done when (Mr. Scott checks):
 4. Only when you are ready to lose the saves on that computer: press Start fresh, then Erase and start fresh. The game opens as if it had never been played.
 
 Claude tests after: Studio equals studio-code/S-473; `s473_play.py` at both sizes.
+
+---
+
+## S-476: The Photon Spire's chain shows on the pale road
+
+Status: ready
+Prewritten code: yes, [studio-code/S-476](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-476)
+Goes with: W8-L2 stage 7 (Build C); Test 213, problem 1. Run it after S-473. **Sync now.**
+
+Why: The spire's pale gold light is nearly the color of the road, so students can hardly see it run from creature to creature. That chain is what the tower is about. A dark edge makes it show.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-476: the Photon Spire's chain shows on the pale road. Do only this task. S-472 must already be built.
+
+This is prewritten code: copy studio-code/S-476 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use CanvasBattleEngine.ts.edits.txt (2 blocks).
+Do not copy S-476.patch.
+Leave alone: every other file and every other drawing. Do not change any damage, range, timing, target, health, number, sound or word. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Photon Spire's light has a dark brown edge so students can see it on a pale road. Keep the edge if the light is restyled. (Claude, Dec 27, S-476)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-476: the Photon Spire's chain shows on the pale road (studio-code/S-476)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Build a Photon Spire beside the road on Null Field and send a wave: you can see the light run from creature to creature on the pale road, and nothing flashes.
+3. If the line looks too dark or too thick to you, tell AI Studio directly.
+4. **Sync now.** Then play the level (your list, N8).
+
+Claude tests after: Studio equals studio-code/S-476; `s476_contrast.py` 2.4 or more on the road; `s472_looks.py` part p; `s473_play.py` at both sizes.
 
 ---
 
