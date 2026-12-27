@@ -2,7 +2,12 @@
 
 One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 27, 2026 (Studio 7ba812d).
 
-**Where the game is:** 38 of 41 levels are built. Null Field is closed. The next level is World 8 Level 3, Hydra Pools; its prompts are ready.
+**Where the game is:** 38 of 41 levels are built. Null Field is closed. The next level is World 8 Level 3, Hydra Pools; its prompts are ready. One mic fix (S-488) comes first.
+
+## One mic fix (first, about 5 minutes)
+
+- [ ] M1. Run **S-488** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt). No sync of its own; it goes with your next sync. Why: [Test 218](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+- [ ] M2. After the next sync, in World 2 Level 5 with the mic on, read blast and blend a few times in a normal voice. Each should be accepted or show the Sound check. Tell Claude only if one is refused.
 
 ## World 8 Level 3, Hydra Pools (do these next, in order)
 

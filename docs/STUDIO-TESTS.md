@@ -4,6 +4,52 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 218: Mr. Scott's Sheet data and the blend rule on the mic (Studio 7ba812d, December 27)
+
+Mr. Scott sent three tabs of his teacher Sheet (Levels, Missed words, Scans) and a mic test list. Nothing new was synced. Only his Dec 26 night sitting counts (one code, 15 battles on Hard and one scan, every word read right; his earlier rows hold misses made on purpose). The Sheet files are not in the repo. His marked mic tries are in [mic-fixtures/2026-12-27b.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/mic-fixtures/2026-12-27b.json).
+
+**What the Sheet shows**
+
+| Check | Result |
+|---|---|
+| Records | 15 battles and 1 scan; every record number is present, none lost |
+| Checker | every spoken word went to the speech worker; none fell to Chrome |
+| Right words refused by the mic | 39 of 826 (about 1 in 20) |
+| Largest groups | bl 8 (blast 3, blend 3, blush, blip), th 5, wh 4 (whum 3), v with silent e 3 |
+| Levels with no refusal | W1-L3, W1-L4, W1-L5, W3-L1 |
+| Hard | 13 wins of 15; both losses are boss levels (W2-L5, W3-L5); the W2-L5 loss had 6 refused words |
+| Scan passage "scan-mine" | 44 of 52 words, while the other two passages were 50 of 50 and 51 of 51 |
+| Level length | 4 to 7 minutes, 43 to 57 words |
+| Second device | labeled Re-scan, as designed |
+
+**His mic test list (39 tries, Dec 27)**
+
+| Word | Right readings | Accepted | Refused |
+|---|---|---|---|
+| blast | 5 | 3 | 2 |
+| blend | 8 | 5 | 3 |
+| whum | 5 | 1 | 4 |
+| thin, clock, notch | 17 | 17 | 0 |
+
+His planned wrong reading "last" for blast was accepted.
+
+**Ranked problems**
+
+1. **(Rank 2) The blend rule refuses a natural reading of a bl word.** In all 5 refusals the word scored 85 to 95 and only the b was weak (44 to 68), with the checker's first guess for it p, l or g. With a first guess of b at the same score the word passed. Mr. Scott had to stress the b. A struggling reader will not think to. Across all his saved right readings of blend words, 7 of 60 were refused, 6 by this rule. **Fix: S-488**, prewritten and tested ([studio-code/S-488](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-488)): such a reading passes and opens one Sound check. On 15,246 saved replies: his refusals 7 to 3, robot right readings 166 to 132 of 646, no wrong reading passes plainly that did not before, 6 of 1,242 wrong readings move to a Sound check, and a dropped first sound is still refused 24 times in 26. Browser test 60 of 60 at three sizes. Sure of the cause; the fix is tested on saved replies, not on a student.
+2. **(Rank 3) The mic costs a perfect reader about 5 words in 100, and it cost a boss level.** The Lab's Expert reader is set at 95%, so a perfect reader on the mic plays like that reader. A student who reads 90 in 100 right would score about 85. Fairly sure; one adult voice. S-488 should take out the largest group. Look at the Sheet again after it is built.
+3. **(Rank 3) "whum" is refused 4 times in 5.** The checker hears "one" or "womb" and scores the w at 39 to 45 (limit 50). His other wh words score 66 to 100, so it is this made-up word. Four checker spellings (whumm, whum, wum, wumm) score the same with robot voices. Open: take whum out of W2-L2, or give it its own limit. Needs the word count check first. Sure of the cause.
+4. **(Rank 4) Misses bunch up in busy battles.** Eleven of the 39 are in the two W2-L5 battles. Thin, clock and notch pass 17 of 17 on the quiet test page and were refused in battles. His first test try picked up other voices in the room. Room sound reaching the mic is the likely cause. Not testable here. [Parked mic fix 4](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) (a teacher-only list of the last 20 mic results) would show it.
+5. **(Rank 4) Minutes are wrong when the tab stays open.** A Dec 25 battle shows 180 minutes (the cap). `teacherReport.ts` counts battle start to end. A "minutes this week" number on the hub would be too high. Fix when the hub is designed: stop the clock while the tab is hidden. Sure.
+6. **(Rank 4, open) The scan passage "scan-mine"** scored 44 of 52 on two devices. Some of its words may be refused every time. The record does not say which. Not tested yet.
+
+**Checked and fine:** the Wrong picks column. The mic never fills it; a tap or a Sound check does ("zup" for zump came from his one missed Sound check).
+
+**Robot voices** ([2026-12-27-sheet-misses](https://github.com/jimmaoscott-lang/rift-runners/tree/main/tools/robot-voice-test/2026-12-27-sheet-misses), 306 clips, about $0.17): right readings of the 33 refused words pass 133 of 174. They did not reproduce blast and blend, so his own readings are the evidence. Cutting the first 50 thousandths of a second off a word turned 19 of 56 accepted clips into a miss.
+
+**Not tested:** a student voice, a Chromebook, audio by ear, battle noise, Worlds 4 to 8 in the Sheet, a Rift Seal record, tap-only play.
+
+---
+
 ## Test 217: Hydra Pools stage 2, the code and three prompt batches (scratch copy of Studio 7ba812d, December 27)
 
 Nothing new was synced. Claude wrote and tested the code for World 8 Level 3 on its own copy. Prompts S-478 to S-487 are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); the write-up is [brief section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md).

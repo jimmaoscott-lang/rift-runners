@@ -1,0 +1,191 @@
+{
+ "blast": [
+  {
+   "kind": "real",
+   "pattern": "bl"
+  }
+ ],
+ "blend": [
+  {
+   "kind": "real",
+   "pattern": "bl"
+  }
+ ],
+ "blush": [
+  {
+   "kind": "real",
+   "pattern": "bl"
+  }
+ ],
+ "blip": [
+  {
+   "kind": "real",
+   "pattern": "bl"
+  }
+ ],
+ "thin": [
+  {
+   "kind": "real",
+   "pattern": "th"
+  }
+ ],
+ "math": [
+  {
+   "kind": "real",
+   "pattern": "th"
+  }
+ ],
+ "bath": [
+  {
+   "kind": "real",
+   "pattern": "th"
+  }
+ ],
+ "thip": [
+  {
+   "kind": "rune",
+   "pattern": "th",
+   "azureRef": "thipp"
+  }
+ ],
+ "whum": [
+  {
+   "kind": "rune",
+   "pattern": "wh",
+   "azureRef": "whumm"
+  }
+ ],
+ "which": [
+  {
+   "kind": "real",
+   "pattern": "wh"
+  }
+ ],
+ "vope": [
+  {
+   "kind": "rune",
+   "pattern": "o_e",
+   "azureRef": "vope"
+  }
+ ],
+ "vote": [
+  {
+   "kind": "real",
+   "pattern": "o_e"
+  }
+ ],
+ "grab": [
+  {
+   "kind": "real",
+   "pattern": "gr"
+  }
+ ],
+ "grin": [
+  {
+   "kind": "real",
+   "pattern": "gr"
+  }
+ ],
+ "frung": [
+  {
+   "kind": "rune",
+   "pattern": "ng",
+   "azureRef": "frung"
+  }
+ ],
+ "cling": [
+  {
+   "kind": "real",
+   "pattern": "ng"
+  }
+ ],
+ "price": [
+  {
+   "kind": "real",
+   "pattern": "soft_c",
+   "vowelSound": "s"
+  }
+ ],
+ "plince": [
+  {
+   "kind": "rune",
+   "pattern": "soft_c",
+   "azureRef": "plince",
+   "vowelSound": "s"
+  }
+ ],
+ "frock": [
+  {
+   "kind": "real",
+   "pattern": "fr"
+  }
+ ],
+ "clock": [
+  {
+   "kind": "real",
+   "pattern": "cl"
+  }
+ ],
+ "kib": [],
+ "jut": [],
+ "sun": [],
+ "cash": [
+  {
+   "kind": "real",
+   "pattern": "sh"
+  }
+ ],
+ "stun": [
+  {
+   "kind": "real",
+   "pattern": "st"
+  }
+ ],
+ "pump": [
+  {
+   "kind": "real",
+   "pattern": "mp"
+  }
+ ],
+ "zump": [
+  {
+   "kind": "rune",
+   "pattern": "mp",
+   "azureRef": "zump"
+  }
+ ],
+ "hube": [
+  {
+   "kind": "rune",
+   "pattern": "u_e",
+   "azureRef": "hube"
+  }
+ ],
+ "spell": [
+  {
+   "kind": "real",
+   "pattern": "floss",
+   "vowelSound": "ll"
+  }
+ ],
+ "strap": [
+  {
+   "kind": "real",
+   "pattern": "blend3"
+  }
+ ],
+ "plunge": [
+  {
+   "kind": "real",
+   "pattern": "soft_g",
+   "vowelSound": "j"
+  }
+ ],
+ "cab": [],
+ "notch": [
+  {
+   "kind": "real",
+   "pattern": "tch"
+  }
+ ]
+}

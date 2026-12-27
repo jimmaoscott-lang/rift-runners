@@ -1,0 +1,86 @@
+EDITS FOR src/lib/speech.ts  (4 edits)
+Written and tested by Claude on Studio commit 7ba812d. Apply the edits in order. Each one says: find
+this text (it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and
+do not reorder. If any FIND text is not in the file, stop and tell Mr. Scott.
+
+===== EDIT 1 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+const BLEND_LEAD_NEAR_SWAPS: Record<string, string[]> = {
+  b: ['p', 'd'], p: ['b'], d: ['b', 't'], t: ['d'], k: ['g'], g: ['k'], f: ['v', 'θ'], s: ['ʃ', 'z'],
+};
+----- REPLACE it with this exact text -----
+const BLEND_LEAD_NEAR_SWAPS: Record<string, string[]> = {
+  b: ['p', 'd'], p: ['b'], d: ['b', 't'], t: ['d'], k: ['g'], g: ['k'], f: ['v', 'θ'], s: ['ʃ', 'z'],
+};
+// S-488 (Claude, Dec 27): the first sound of an l or r blend (the b of blast) is very short in normal speech. Mr. Scott's
+// right readings of blast and blend were refused 5 times in 13 unless he stressed the b: the rest of the word scored 85 or
+// more and only the checker's first guess for the b was another sound. His planned wrong reading "last" passed with the
+// same scores, so that first guess cannot tell the two apart. When the first sound scored at least BLEND_LEAD_DOUBT_LEAD,
+// the l or r is clean, the whole word scored well and the checker did not write the word without its first sound, this
+// is no longer a miss. It is a doubt, as in S-406: the word passes and the Forge asks one Sound check.
+const BLEND_LEAD_DOUBT_LEAD = 40;
+const BLEND_LEAD_DOUBT_LIQUID = 84;
+const BLEND_LEAD_DOUBT_WORD = 85;
+----- END EDIT -----
+
+===== EDIT 2 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const initBlendMatch = targetLower.match(/^(bl|cl|fl|gl|pl|sl|br|cr|dr|fr|gr|pr|tr)/);
+----- REPLACE it with this exact text -----
+  let blendLeadDoubt: { expected: string; heard: string } | null = null; // S-488
+  const initBlendMatch = targetLower.match(/^(bl|cl|fl|gl|pl|sl|br|cr|dr|fr|gr|pr|tr)/);
+----- END EDIT -----
+
+===== EDIT 3 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+        (leadSwallowedByLiquid && (leadSc < BLEND_LEAD_SWALLOW_FLOOR || heardDroppedLead))
+      ) {
+        digraphSwapMiss = true;
+        digraphBorderlineMiss = !mismatchedLead && leadSc >= 20;
+        digraphExpected = blendKey;
+        digraphHeard = ipaToPlainSound(leadTop);
+        digraphScore = Math.round(leadSc);
+      }
+    }
+  }
+
+  // Catch initial S-blend drops
+----- REPLACE it with this exact text -----
+        (leadSwallowedByLiquid && (leadSc < BLEND_LEAD_SWALLOW_FLOOR || heardDroppedLead))
+      ) {
+        // S-488: a short first sound with a clean rest of the word is a doubt (a Sound check), not a miss.
+        const leadUnsure =
+          mismatchedLead &&
+          leadSc >= BLEND_LEAD_DOUBT_LEAD &&
+          liqSc >= BLEND_LEAD_DOUBT_LIQUID &&
+          !mismatchedLiquid &&
+          Math.round(w.accuracy || 0) >= BLEND_LEAD_DOUBT_WORD &&
+          !heardDroppedLead &&
+          !heardSingleWord;
+        if (leadUnsure) {
+          blendLeadDoubt = { expected: blendKey, heard: ipaToPlainSound(leadTop) || String(leadTop || '') };
+          digraphDetail += ' (lead unsure)';
+        } else {
+          digraphSwapMiss = true;
+          digraphBorderlineMiss = !mismatchedLead && leadSc >= 20;
+          digraphExpected = blendKey;
+          digraphHeard = ipaToPlainSound(leadTop);
+          digraphScore = Math.round(leadSc);
+        }
+      }
+    }
+  }
+
+  // Catch initial S-blend drops
+----- END EDIT -----
+
+===== EDIT 4 of 4 =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ...(vowelDoubt || orDoubt || longENear ? { doubt: { expected: rControlled ? explicitKey : ipaToPlainSound(want) || want, heard: doubtHeard } } : {}),
+----- REPLACE it with this exact text -----
+      ...(vowelDoubt || orDoubt || longENear
+        ? { doubt: { expected: rControlled ? explicitKey : ipaToPlainSound(want) || want, heard: doubtHeard } }
+        : blendLeadDoubt
+        ? { doubt: blendLeadDoubt } // S-488
+        : {}),
+----- END EDIT -----

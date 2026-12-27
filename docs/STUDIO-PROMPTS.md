@@ -4,6 +4,8 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
+**Ready (Dec 27): one mic fix, S-488.** It stands alone. Run it first tomorrow, before S-478, or any time later; it syncs with the next sync. It is the first prompt below, under "Mic fix".
+
 **Ready (Dec 27): World 8 Level 3, Hydra Pools, in three batches** ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md)). Run them in this order.
 
 | Batch | Prompts, in order | Sync |
@@ -31,6 +33,45 @@ PASTE INTO AI STUDIO:
 CLAUDE TESTS AFTER:
 <what Claude checks in the next session>
 ```
+
+---
+
+# Mic fix
+
+## S-488: A short first sound in a blend opens the Sound check
+
+Status: ready
+Prewritten code: yes, [studio-code/S-488](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-488)
+Goes with: [Test 218](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Stands alone. No sync of its own.
+
+Why: Mr. Scott read blast and blend right 13 times on the mic test page and 5 were refused. Only the "b" was weak; the rest of each word scored 85 to 95. He had to stress the b to be sure of a pass. A student should get credit for a natural reading. With this fix, such a reading passes and the Forge asks one Sound check (blast, last, fast).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-488: A short first sound in a blend opens the Sound check. Do only this task.
+
+This is prewritten code: copy studio-code/S-488 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/speech.ts: use speech.ts.edits.txt (4 blocks).
+Do not copy S-488.patch or s488.test.mts.
+Leave alone: every other file. Do not change any number in speech.ts. Speech checking for every other word, voice fits, Spanish supports, the Sound check screen, tap mode and save data must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- A word that starts with an l or r blend (blast, clock, grin) is not refused for a short first sound when the rest of the word is clear. It passes and the Forge asks one Sound check. (Claude, from Mr. Scott's mic tries, Dec 27, S-488)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-488: a short first sound in an l or r blend opens the Sound check (studio-code/S-488)."
+
+Done when:
+- npm run lint and npm run build pass.
+- src/lib/speech.ts has the three numbers BLEND_LEAD_DOUBT_LEAD = 40, BLEND_LEAD_DOUBT_LIQUID = 84 and BLEND_LEAD_DOUBT_WORD = 85.
+- No other file changed, except BUILD.md and docs/SESSION-LOG.md.
+- Mr. Scott: in World 2 Level 5 with the mic on, read blast and blend a few times in a normal voice. Each one is accepted, or shows the Sound check with three sound buttons. Tap the right sound and it pays.
+```
+
+CLAUDE TESTS AFTER:
+- `src/lib/speech.ts` equals the tested file (`tools/studio-tests/apply_edits_check.py`), and `studio-code/S-488/s488.test.mts` passes 7 of 7 on the synced build.
+- `tools/studio-tests/w1w5-mic/s488_e2e.py` passes at three sizes.
+- Rebuild the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) (`node tools/mic-test/build.mjs <Studio folder>`), since speech checking changed.
 
 ---
 

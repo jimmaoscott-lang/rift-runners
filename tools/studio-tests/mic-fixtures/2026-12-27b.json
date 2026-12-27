@@ -1,0 +1,4542 @@
+{
+ "gameBuild": "a6ea232",
+ "note": "Mr. Scott, mic test page, Dec 27 (night): blast, blend, thin, whum, clock, notch. Marked tries only.",
+ "tries": [
+  {
+   "time": "2026-12-27T07:27:58.960Z",
+   "id": "w2-l5:real:blast",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blast",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "blast",
+   "note": "vowel æ 100 (heard æ), bl 92/100 (heard l), cons 92/100/100/89, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "blast",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blast",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blast",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 92,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 52
+         },
+         {
+          "p": "p",
+          "score": 30
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "b",
+          "score": 42
+         },
+         {
+          "p": "æ",
+          "score": 33
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "aʊ",
+          "score": 12
+         },
+         {
+          "p": "ɛ",
+          "score": 8
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 100,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 53
+         },
+         {
+          "p": "z",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 89,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 34
+         },
+         {
+          "p": "d",
+          "score": 32
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "blast",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:28:07.057Z",
+   "id": "w2-l5:real:blast",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blast",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "blast",
+   "note": "vowel æ 100 (heard æ), bl 87/100 (heard l), cons 87/100/100/92, word 97",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 97,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 97
+    }
+   },
+   "azure": {
+    "ref": "blast",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blast",
+     "score": {
+      "accuracy": 97,
+      "pron": 98.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blast",
+      "accuracy": 97,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 87,
+        "best": [
+         {
+          "p": "b",
+          "score": 94
+         },
+         {
+          "p": "l",
+          "score": 77
+         },
+         {
+          "p": "p",
+          "score": 67
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 7
+         },
+         {
+          "p": "g",
+          "score": 6
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 49
+         },
+         {
+          "p": "ɛ",
+          "score": 7
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 100,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 58
+         },
+         {
+          "p": "z",
+          "score": 8
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 92,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 39
+         },
+         {
+          "p": "d",
+          "score": 34
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.56,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "blast",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:28:19.811Z",
+   "id": "w2-l5:real:blast",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blast",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "blast",
+   "note": "vowel æ 100 (heard æ), bl 72/100 (heard l), cons 72/100/100/92, word 95",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 95,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 95
+    }
+   },
+   "azure": {
+    "ref": "blast",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blast",
+     "score": {
+      "accuracy": 95,
+      "pron": 97,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blast",
+      "accuracy": 95,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 72,
+        "best": [
+         {
+          "p": "b",
+          "score": 78
+         },
+         {
+          "p": "l",
+          "score": 73
+         },
+         {
+          "p": "g",
+          "score": 58
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 12
+         },
+         {
+          "p": "b",
+          "score": 12
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 58
+         },
+         {
+          "p": "s",
+          "score": 16
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 100,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 53
+         },
+         {
+          "p": "z",
+          "score": 10
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 92,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 46
+         },
+         {
+          "p": "d",
+          "score": 34
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.43,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "wrong",
+   "myNote": "",
+   "said": "last",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:28:25.004Z",
+   "id": "w2-l5:real:blast",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blast",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "blast",
+   "note": "vowel æ 100 (heard æ), bl 67/100 (lead p) (heard l), cons 67/100/100/94, word 95",
+   "diagnostic": {
+    "kind": "digraph_swap",
+    "expected": "bl",
+    "heard": "p",
+    "score": 67,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 95
+    }
+   },
+   "azure": {
+    "ref": "blast",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blast",
+     "score": {
+      "accuracy": 95,
+      "pron": 97,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blast",
+      "accuracy": 95,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 67,
+        "best": [
+         {
+          "p": "p",
+          "score": 78
+         },
+         {
+          "p": "t",
+          "score": 71
+         },
+         {
+          "p": "b",
+          "score": 67
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 20
+         },
+         {
+          "p": "g",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 41
+         },
+         {
+          "p": "ɛ",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 100,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 54
+         },
+         {
+          "p": "z",
+          "score": 11
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 94,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 41
+         },
+         {
+          "p": "s",
+          "score": 35
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.61,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "wrong",
+   "myNote": "",
+   "said": "blast",
+   "saidBy": "word"
+  },
+  {
+   "time": "2026-12-27T07:28:34.585Z",
+   "id": "w2-l5:real:blast",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blast",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "blast",
+   "note": "vowel æ 100 (heard æ), bl 66/100 (lead l) (heard l), cons 66/100/100/94, word 95",
+   "diagnostic": {
+    "kind": "digraph_swap",
+    "expected": "bl",
+    "heard": "l",
+    "score": 66,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 95
+    }
+   },
+   "azure": {
+    "ref": "blast",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blast",
+     "score": {
+      "accuracy": 95,
+      "pron": 97,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blast",
+      "accuracy": 95,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 66,
+        "best": [
+         {
+          "p": "l",
+          "score": 92
+         },
+         {
+          "p": "g",
+          "score": 73
+         },
+         {
+          "p": "b",
+          "score": 65
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 5
+         },
+         {
+          "p": "ə",
+          "score": 5
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 51
+         },
+         {
+          "p": "s",
+          "score": 21
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 100,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 43
+         },
+         {
+          "p": "z",
+          "score": 7
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 94,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 32
+         },
+         {
+          "p": "d",
+          "score": 30
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.46,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "wrong",
+   "myNote": "",
+   "said": "blast",
+   "saidBy": "word"
+  },
+  {
+   "time": "2026-12-27T07:28:41.168Z",
+   "id": "w2-l5:real:blast",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blast",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "blast",
+   "note": "vowel æ 100 (heard æ), bl 68/100 (heard l), cons 68/100/100/92, word 95",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 95,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 95
+    }
+   },
+   "azure": {
+    "ref": "blast",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blast",
+     "score": {
+      "accuracy": 95,
+      "pron": 97,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blast",
+      "accuracy": 95,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 68,
+        "best": [
+         {
+          "p": "b",
+          "score": 77
+         },
+         {
+          "p": "t",
+          "score": 71
+         },
+         {
+          "p": "p",
+          "score": 70
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "ə",
+          "score": 28
+         },
+         {
+          "p": "t",
+          "score": 16
+         }
+        ]
+       },
+       {
+        "p": "æ",
+        "score": 100,
+        "best": [
+         {
+          "p": "æ",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 51
+         },
+         {
+          "p": "ɛ",
+          "score": 14
+         }
+        ]
+       },
+       {
+        "p": "s",
+        "score": 100,
+        "best": [
+         {
+          "p": "s",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 50
+         },
+         {
+          "p": "z",
+          "score": 10
+         }
+        ]
+       },
+       {
+        "p": "t",
+        "score": 92,
+        "best": [
+         {
+          "p": "t",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 45
+         },
+         {
+          "p": "d",
+          "score": 40
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.43,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "blast",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:30:19.676Z",
+   "id": "w2-l5:real:blend",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blend",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "blend",
+   "note": "vowel ɛ 100 (heard ɛ), bl 68/100 (lead p) (heard l), cons 68/100/100/85, word 91",
+   "diagnostic": {
+    "kind": "digraph_swap",
+    "expected": "bl",
+    "heard": "p",
+    "score": 68,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 91
+    }
+   },
+   "azure": {
+    "ref": "blend",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blend",
+     "score": {
+      "accuracy": 91,
+      "pron": 94.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blend",
+      "accuracy": 91,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 68,
+        "best": [
+         {
+          "p": "p",
+          "score": 97
+         },
+         {
+          "p": "b",
+          "score": 71
+         },
+         {
+          "p": "t",
+          "score": 57
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "p",
+          "score": 34
+         },
+         {
+          "p": "b",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 97
+         },
+         {
+          "p": "ɪ",
+          "score": 51
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 48
+         },
+         {
+          "p": "m",
+          "score": 20
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 85,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 48
+         },
+         {
+          "p": "oʊ",
+          "score": 42
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.61,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "wrong",
+   "myNote": "",
+   "said": "blend",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:30:33.578Z",
+   "id": "w2-l5:real:blend",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blend",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "blend",
+   "note": "vowel ɛ 100 (heard ɛ), bl 88/100 (heard l), -nd 100/91, cons 88/100/100/91, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "blend",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blend",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blend",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 88,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         },
+         {
+          "p": "l",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "b",
+          "score": 16
+         },
+         {
+          "p": "ɛ",
+          "score": 16
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 53
+         },
+         {
+          "p": "æ",
+          "score": 40
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 33
+         },
+         {
+          "p": "d",
+          "score": 29
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 91,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 48
+         },
+         {
+          "p": "oʊ",
+          "score": 32
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.84,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "blend",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:30:39.647Z",
+   "id": "w2-l5:real:blend",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blend",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "blend",
+   "note": "vowel ɛ 100 (heard ɛ), bl 94/100 (heard l), -nd 100/90, cons 94/100/100/90, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "blend",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blend",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blend",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 94,
+        "best": [
+         {
+          "p": "b",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 40
+         },
+         {
+          "p": "oʊ",
+          "score": 35
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 33
+         },
+         {
+          "p": "w",
+          "score": 18
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 67
+         },
+         {
+          "p": "ɪ",
+          "score": 57
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 42
+         },
+         {
+          "p": "ɛ",
+          "score": 11
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 90,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 43
+         },
+         {
+          "p": "oʊ",
+          "score": 31
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.74,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "blend",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:30:45.463Z",
+   "id": "w2-l5:real:blend",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blend",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "blend",
+   "note": "vowel ɛ 100 (heard ɛ), bl 72/100 (heard l), -nd 100/87, cons 72/100/100/87, word 91",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 91,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 91
+    }
+   },
+   "azure": {
+    "ref": "blend",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blend",
+     "score": {
+      "accuracy": 91,
+      "pron": 94.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blend",
+      "accuracy": 91,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 72,
+        "best": [
+         {
+          "p": "b",
+          "score": 96
+         },
+         {
+          "p": "l",
+          "score": 61
+         },
+         {
+          "p": "oʊ",
+          "score": 54
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "w",
+          "score": 22
+         },
+         {
+          "p": "ɪ",
+          "score": 13
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 60
+         },
+         {
+          "p": "ɪ",
+          "score": 55
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 46
+         },
+         {
+          "p": "ɛ",
+          "score": 15
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 87,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 52
+         },
+         {
+          "p": "ə",
+          "score": 40
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.48,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "blend",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:30:50.461Z",
+   "id": "w2-l5:real:blend",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blend",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "blend",
+   "note": "vowel ɛ 100 (heard ɛ), bl 73/100 (heard l), -nd 100/90, cons 73/100/100/90, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "blend",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blend",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blend",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 73,
+        "best": [
+         {
+          "p": "b",
+          "score": 90
+         },
+         {
+          "p": "l",
+          "score": 67
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "w",
+          "score": 36
+         },
+         {
+          "p": "ɛ",
+          "score": 34
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 77
+         },
+         {
+          "p": "æ",
+          "score": 52
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 21
+         },
+         {
+          "p": "ɪ",
+          "score": 21
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 90,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 54
+         },
+         {
+          "p": "oʊ",
+          "score": 36
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.9,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "blend",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:30:57.666Z",
+   "id": "w2-l5:real:blend",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blend",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "blend",
+   "note": "vowel ɛ 100 (heard ɛ), bl 49/84 (lead l) (heard l), cons 49/84/100/86, word 86",
+   "diagnostic": {
+    "kind": "digraph_swap",
+    "expected": "bl",
+    "heard": "l",
+    "score": 49,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 84,
+     "heardIpa": "l",
+     "wordScore": 86
+    }
+   },
+   "azure": {
+    "ref": "blend",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blend",
+     "score": {
+      "accuracy": 86,
+      "pron": 91.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blend",
+      "accuracy": 86,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 49,
+        "best": [
+         {
+          "p": "l",
+          "score": 73
+         },
+         {
+          "p": "oʊ",
+          "score": 63
+         },
+         {
+          "p": "b",
+          "score": 53
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 84,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 47
+         },
+         {
+          "p": "w",
+          "score": 42
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 85
+         },
+         {
+          "p": "ɪ",
+          "score": 67
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 52
+         },
+         {
+          "p": "ɛ",
+          "score": 27
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 86,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 71
+         },
+         {
+          "p": "oʊ",
+          "score": 35
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.62,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "wrong",
+   "myNote": "",
+   "said": "blend",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:31:03.689Z",
+   "id": "w2-l5:real:blend",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blend",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "blend",
+   "note": "vowel ɛ 100 (heard ɛ), bl 44/79 (lead g) (heard l), cons 44/79/100/88, word 85",
+   "diagnostic": {
+    "kind": "digraph_swap",
+    "expected": "bl",
+    "heard": "g",
+    "score": 44,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 79,
+     "heardIpa": "l",
+     "wordScore": 85
+    }
+   },
+   "azure": {
+    "ref": "blend",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blend",
+     "score": {
+      "accuracy": 85,
+      "pron": 91,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blend",
+      "accuracy": 85,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 44,
+        "best": [
+         {
+          "p": "g",
+          "score": 77
+         },
+         {
+          "p": "oʊ",
+          "score": 52
+         },
+         {
+          "p": "v",
+          "score": 52
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 79,
+        "best": [
+         {
+          "p": "l",
+          "score": 98
+         },
+         {
+          "p": "v",
+          "score": 80
+         },
+         {
+          "p": "g",
+          "score": 58
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 93
+         },
+         {
+          "p": "ɪ",
+          "score": 52
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 40
+         },
+         {
+          "p": "ɛ",
+          "score": 14
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 88,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 58
+         },
+         {
+          "p": "oʊ",
+          "score": 35
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.74,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "wrong",
+   "myNote": "",
+   "said": "blend",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:31:08.771Z",
+   "id": "w2-l5:real:blend",
+   "level": "W2-L5 The Furnace Core",
+   "word": "blend",
+   "kind": "real",
+   "pattern": "bl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "blend",
+   "note": "vowel ɛ 100 (heard ɛ), bl 74/100 (heard l), -nd 100/86, cons 74/100/100/86, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "blend",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "blend",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "blend",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "b",
+        "score": 74,
+        "best": [
+         {
+          "p": "b",
+          "score": 93
+         },
+         {
+          "p": "l",
+          "score": 77
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "b",
+          "score": 35
+         },
+         {
+          "p": "w",
+          "score": 30
+         }
+        ]
+       },
+       {
+        "p": "ɛ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "æ",
+          "score": 61
+         },
+         {
+          "p": "ɪ",
+          "score": 59
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 100,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 41
+         },
+         {
+          "p": "ɛ",
+          "score": 8
+         }
+        ]
+       },
+       {
+        "p": "d",
+        "score": 86,
+        "best": [
+         {
+          "p": "d",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 57
+         },
+         {
+          "p": "oʊ",
+          "score": 45
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.94,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "blend",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:31:36.280Z",
+   "id": "w2-l5:real:thin",
+   "level": "W2-L5 The Furnace Core",
+   "word": "thin",
+   "kind": "real",
+   "pattern": "th",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "thin",
+   "note": "vowel ɪ 84 (heard ɛ), θ 63 (heard f), cons 63/80, word 82",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 82,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "θ",
+     "targetScore": 63,
+     "heardIpa": "f",
+     "wordScore": 82
+    }
+   },
+   "azure": {
+    "ref": "thin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "thin",
+     "score": {
+      "accuracy": 82,
+      "pron": 89.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "thin",
+      "accuracy": 82,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "θ",
+        "score": 63,
+        "best": [
+         {
+          "p": "f",
+          "score": 97
+         },
+         {
+          "p": "v",
+          "score": 75
+         },
+         {
+          "p": "θ",
+          "score": 60
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 84,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 95
+         },
+         {
+          "p": "æ",
+          "score": 60
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 80,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "d",
+          "score": 59
+         },
+         {
+          "p": "ɛ",
+          "score": 46
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "thin",
+   "saidBy": "word"
+  },
+  {
+   "time": "2026-12-27T07:31:53.336Z",
+   "id": "w2-l5:real:thin",
+   "level": "W2-L5 The Furnace Core",
+   "word": "thin",
+   "kind": "real",
+   "pattern": "th",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "thin",
+   "note": "vowel ɪ 87 (heard æ), θ 77 (heard f), cons 77/79, word 85",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 85,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "θ",
+     "targetScore": 77,
+     "heardIpa": "f",
+     "wordScore": 85
+    }
+   },
+   "azure": {
+    "ref": "thin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "thin",
+     "score": {
+      "accuracy": 85,
+      "pron": 91,
+      "completeness": 100
+     },
+     "word": {
+      "w": "thin",
+      "accuracy": 85,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "θ",
+        "score": 77,
+        "best": [
+         {
+          "p": "f",
+          "score": 100
+         },
+         {
+          "p": "v",
+          "score": 88
+         },
+         {
+          "p": "θ",
+          "score": 62
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 87,
+        "best": [
+         {
+          "p": "æ",
+          "score": 95
+         },
+         {
+          "p": "ɛ",
+          "score": 94
+         },
+         {
+          "p": "ɪ",
+          "score": 91
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 79,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 47
+         },
+         {
+          "p": "d",
+          "score": 40
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.6,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "thin",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:32:00.449Z",
+   "id": "w2-l5:real:thin",
+   "level": "W2-L5 The Furnace Core",
+   "word": "thin",
+   "kind": "real",
+   "pattern": "th",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "thin",
+   "note": "vowel ɪ 87 (heard ɛ), θ 73 (heard f), cons 73/82, word 86",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 86,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "θ",
+     "targetScore": 73,
+     "heardIpa": "f",
+     "wordScore": 86
+    }
+   },
+   "azure": {
+    "ref": "thin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "thin",
+     "score": {
+      "accuracy": 86,
+      "pron": 91.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "thin",
+      "accuracy": 86,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "θ",
+        "score": 73,
+        "best": [
+         {
+          "p": "f",
+          "score": 86
+         },
+         {
+          "p": "θ",
+          "score": 77
+         },
+         {
+          "p": "v",
+          "score": 68
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 87,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 99
+         },
+         {
+          "p": "ɪ",
+          "score": 97
+         },
+         {
+          "p": "i",
+          "score": 54
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 82,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 49
+         },
+         {
+          "p": "oʊ",
+          "score": 42
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.59,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "thin",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:32:05.531Z",
+   "id": "w2-l5:real:thin",
+   "level": "W2-L5 The Furnace Core",
+   "word": "thin",
+   "kind": "real",
+   "pattern": "th",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "thin",
+   "note": "vowel ɪ 88 (heard ɛ), θ 68 (heard θ), cons 68/82, word 84",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 84,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "θ",
+     "targetScore": 68,
+     "heardIpa": "θ",
+     "wordScore": 84
+    }
+   },
+   "azure": {
+    "ref": "thin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "thin",
+     "score": {
+      "accuracy": 84,
+      "pron": 90.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "thin",
+      "accuracy": 84,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "θ",
+        "score": 68,
+        "best": [
+         {
+          "p": "θ",
+          "score": 89
+         },
+         {
+          "p": "f",
+          "score": 84
+         },
+         {
+          "p": "ð",
+          "score": 69
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 88,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 94
+         },
+         {
+          "p": "i",
+          "score": 61
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 82,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 50
+         },
+         {
+          "p": "oʊ",
+          "score": 39
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.65,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "thin",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:32:11.062Z",
+   "id": "w2-l5:real:thin",
+   "level": "W2-L5 The Furnace Core",
+   "word": "thin",
+   "kind": "real",
+   "pattern": "th",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "thin",
+   "note": "vowel ɪ 88 (heard ɛ), θ 72 (heard θ), cons 72/80, word 84",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 84,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "θ",
+     "targetScore": 72,
+     "heardIpa": "θ",
+     "wordScore": 84
+    }
+   },
+   "azure": {
+    "ref": "thin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "thin",
+     "score": {
+      "accuracy": 84,
+      "pron": 90.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "thin",
+      "accuracy": 84,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "θ",
+        "score": 72,
+        "best": [
+         {
+          "p": "θ",
+          "score": 92
+         },
+         {
+          "p": "f",
+          "score": 86
+         },
+         {
+          "p": "v",
+          "score": 64
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 88,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 91
+         },
+         {
+          "p": "i",
+          "score": 67
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 80,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 52
+         },
+         {
+          "p": "d",
+          "score": 41
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.84,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "thin",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:32:16.287Z",
+   "id": "w2-l5:real:thin",
+   "level": "W2-L5 The Furnace Core",
+   "word": "thin",
+   "kind": "real",
+   "pattern": "th",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "thin",
+   "note": "vowel ɪ 89 (heard ɛ), θ 80 (heard θ), cons 80/77, word 85",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 85,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "θ",
+     "targetScore": 80,
+     "heardIpa": "θ",
+     "wordScore": 85
+    }
+   },
+   "azure": {
+    "ref": "thin",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "thin",
+     "score": {
+      "accuracy": 85,
+      "pron": 91,
+      "completeness": 100
+     },
+     "word": {
+      "w": "thin",
+      "accuracy": 85,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "θ",
+        "score": 80,
+        "best": [
+         {
+          "p": "θ",
+          "score": 95
+         },
+         {
+          "p": "ð",
+          "score": 91
+         },
+         {
+          "p": "v",
+          "score": 53
+         }
+        ]
+       },
+       {
+        "p": "ɪ",
+        "score": 89,
+        "best": [
+         {
+          "p": "ɛ",
+          "score": 100
+         },
+         {
+          "p": "ɪ",
+          "score": 91
+         },
+         {
+          "p": "æ",
+          "score": 74
+         }
+        ]
+       },
+       {
+        "p": "n",
+        "score": 77,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "ɛ",
+          "score": 46
+         },
+         {
+          "p": "oʊ",
+          "score": 40
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.89,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "thin",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:32:34.593Z",
+   "id": "w2-l2:rune:whum",
+   "level": "W2-L2 Smelter Causeway",
+   "word": "whum",
+   "kind": "rune",
+   "pattern": "wh",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "whumm",
+   "note": "vowel ʌ 73 (heard ɑ), w 45 (heard w), cons 43/45/67, word 69",
+   "diagnostic": {
+    "kind": "borderline",
+    "expected": "wh",
+    "heard": "wh",
+    "score": 45,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "w",
+     "targetScore": 45,
+     "heardIpa": "w",
+     "wordScore": 69
+    }
+   },
+   "azure": {
+    "ref": "whumm",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "whumm",
+     "score": {
+      "accuracy": 69,
+      "pron": 81.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "whumm",
+      "accuracy": 69,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "h",
+        "score": 43,
+        "best": [
+         {
+          "p": "w",
+          "score": 78
+         },
+         {
+          "p": "oʊ",
+          "score": 74
+         },
+         {
+          "p": "h",
+          "score": 69
+         }
+        ]
+       },
+       {
+        "p": "w",
+        "score": 45,
+        "best": [
+         {
+          "p": "w",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 45
+         },
+         {
+          "p": "ɹ",
+          "score": 30
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 73,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 97
+         },
+         {
+          "p": "æ",
+          "score": 71
+         },
+         {
+          "p": "ʌ",
+          "score": 54
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 67,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 76
+         },
+         {
+          "p": "oʊ",
+          "score": 46
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.91,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "wrong",
+   "myNote": "",
+   "said": "whum",
+   "saidBy": "word"
+  },
+  {
+   "time": "2026-12-27T07:32:42.797Z",
+   "id": "w2-l2:rune:whum",
+   "level": "W2-L2 Smelter Causeway",
+   "word": "whum",
+   "kind": "rune",
+   "pattern": "wh",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "whumm",
+   "note": "vowel ʌ 75 (heard ɑ), w 45 (heard w), cons 41/45/76, word 72",
+   "diagnostic": {
+    "kind": "borderline",
+    "expected": "wh",
+    "heard": "wh",
+    "score": 45,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "w",
+     "targetScore": 45,
+     "heardIpa": "w",
+     "wordScore": 72
+    }
+   },
+   "azure": {
+    "ref": "whumm",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "whumm",
+     "score": {
+      "accuracy": 72,
+      "pron": 83.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "whumm",
+      "accuracy": 72,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "h",
+        "score": 41,
+        "best": [
+         {
+          "p": "w",
+          "score": 77
+         },
+         {
+          "p": "oʊ",
+          "score": 76
+         },
+         {
+          "p": "h",
+          "score": 64
+         }
+        ]
+       },
+       {
+        "p": "w",
+        "score": 45,
+        "best": [
+         {
+          "p": "w",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 54
+         },
+         {
+          "p": "ɹ",
+          "score": 26
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 75,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 91
+         },
+         {
+          "p": "ʌ",
+          "score": 75
+         },
+         {
+          "p": "ɹ",
+          "score": 67
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 76,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 73
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.5,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "wrong",
+   "myNote": "",
+   "said": "whum",
+   "saidBy": "word"
+  },
+  {
+   "time": "2026-12-27T07:32:49.982Z",
+   "id": "w2-l2:rune:whum",
+   "level": "W2-L2 Smelter Causeway",
+   "word": "whum",
+   "kind": "rune",
+   "pattern": "wh",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "whumm",
+   "note": "vowel ʌ 76 (heard ɑ), w 41 (heard w), cons 47/41/74, word 75",
+   "diagnostic": {
+    "kind": "borderline",
+    "expected": "wh",
+    "heard": "wh",
+    "score": 41,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "w",
+     "targetScore": 41,
+     "heardIpa": "w",
+     "wordScore": 75
+    }
+   },
+   "azure": {
+    "ref": "whumm",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "whumm",
+     "score": {
+      "accuracy": 75,
+      "pron": 85,
+      "completeness": 100
+     },
+     "word": {
+      "w": "whumm",
+      "accuracy": 75,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "h",
+        "score": 47,
+        "best": [
+         {
+          "p": "w",
+          "score": 92
+         },
+         {
+          "p": "oʊ",
+          "score": 57
+         },
+         {
+          "p": "g",
+          "score": 54
+         }
+        ]
+       },
+       {
+        "p": "w",
+        "score": 41,
+        "best": [
+         {
+          "p": "w",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 52
+         },
+         {
+          "p": "ɹ",
+          "score": 31
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 76,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 97
+         },
+         {
+          "p": "ʌ",
+          "score": 72
+         },
+         {
+          "p": "æ",
+          "score": 60
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 74,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 61
+         },
+         {
+          "p": "oʊ",
+          "score": 43
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.74,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "wrong",
+   "myNote": "",
+   "said": "whum",
+   "saidBy": "word"
+  },
+  {
+   "time": "2026-12-27T07:32:56.398Z",
+   "id": "w2-l2:rune:whum",
+   "level": "W2-L2 Smelter Causeway",
+   "word": "whum",
+   "kind": "rune",
+   "pattern": "wh",
+   "tapOnly": false,
+   "outcome": "miss",
+   "engine": "azure",
+   "heard": "whumm",
+   "note": "vowel ʌ 85 (heard ʌ), w 39 (heard w), cons 39/75, word 78",
+   "diagnostic": {
+    "kind": "borderline",
+    "expected": "wh",
+    "heard": "wh",
+    "score": 39,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "w",
+     "targetScore": 39,
+     "heardIpa": "w",
+     "wordScore": 78
+    }
+   },
+   "azure": {
+    "ref": "whumm",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "whumm",
+     "score": {
+      "accuracy": 78,
+      "pron": 86.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "whumm",
+      "accuracy": 78,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "w",
+        "score": 39,
+        "best": [
+         {
+          "p": "w",
+          "score": 96
+         },
+         {
+          "p": "k",
+          "score": 62
+         },
+         {
+          "p": "g",
+          "score": 59
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 85,
+        "best": [
+         {
+          "p": "ʌ",
+          "score": 96
+         },
+         {
+          "p": "ɑ",
+          "score": 94
+         },
+         {
+          "p": "ɹ",
+          "score": 46
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 75,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 51
+         },
+         {
+          "p": "ə",
+          "score": 45
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.94,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "wrong",
+   "myNote": "",
+   "said": "whum",
+   "saidBy": "word"
+  },
+  {
+   "time": "2026-12-27T07:33:04.902Z",
+   "id": "w2-l2:rune:whum",
+   "level": "W2-L2 Smelter Causeway",
+   "word": "whum",
+   "kind": "rune",
+   "pattern": "wh",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "whumm",
+   "note": "vowel ʌ 78 (heard ɑ), w 51 (heard w), cons 38/51/72, word 69",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 69,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "w",
+     "targetScore": 51,
+     "heardIpa": "w",
+     "wordScore": 69
+    }
+   },
+   "azure": {
+    "ref": "whumm",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "whumm",
+     "score": {
+      "accuracy": 69,
+      "pron": 81.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "whumm",
+      "accuracy": 69,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "h",
+        "score": 38,
+        "best": [
+         {
+          "p": "h",
+          "score": 83
+         },
+         {
+          "p": "w",
+          "score": 70
+         },
+         {
+          "p": "oʊ",
+          "score": 66
+         }
+        ]
+       },
+       {
+        "p": "w",
+        "score": 51,
+        "best": [
+         {
+          "p": "w",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 45
+         },
+         {
+          "p": "h",
+          "score": 40
+         }
+        ]
+       },
+       {
+        "p": "ʌ",
+        "score": 78,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 94
+         },
+         {
+          "p": "ʌ",
+          "score": 91
+         },
+         {
+          "p": "ʊ",
+          "score": 47
+         }
+        ]
+       },
+       {
+        "p": "m",
+        "score": 72,
+        "best": [
+         {
+          "p": "m",
+          "score": 100
+         },
+         {
+          "p": "n",
+          "score": 62
+         },
+         {
+          "p": "oʊ",
+          "score": 44
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.85,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "whum",
+   "saidBy": "word"
+  },
+  {
+   "time": "2026-12-27T07:34:23.232Z",
+   "id": "w2-l3:real:clock",
+   "level": "W2-L3 Ironrift Crossing",
+   "word": "clock",
+   "kind": "real",
+   "pattern": "cl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "clock",
+   "note": "vowel ɑ 100 (heard ɑ), k 91 (heard k), cl 100/100 (heard l), cons 100/100/91, word 97",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 97,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 97
+    }
+   },
+   "azure": {
+    "ref": "clock",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "clock",
+     "score": {
+      "accuracy": 97,
+      "pron": 98.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "clock",
+      "accuracy": 97,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 21
+         },
+         {
+          "p": "l",
+          "score": 17
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "w",
+          "score": 50
+         },
+         {
+          "p": "k",
+          "score": 13
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 69
+         },
+         {
+          "p": "k",
+          "score": 40
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 91,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 30
+         },
+         {
+          "p": "t",
+          "score": 21
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "clock",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:34:29.760Z",
+   "id": "w2-l3:real:clock",
+   "level": "W2-L3 Ironrift Crossing",
+   "word": "clock",
+   "kind": "real",
+   "pattern": "cl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "clock",
+   "note": "vowel ɑ 100 (heard ɑ), k 99 (heard k), cl 100/100 (heard l), cons 100/100/99, word 100",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 100,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 100
+    }
+   },
+   "azure": {
+    "ref": "clock",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "clock",
+     "score": {
+      "accuracy": 100,
+      "pron": 100,
+      "completeness": 100
+     },
+     "word": {
+      "w": "clock",
+      "accuracy": 100,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 19
+         },
+         {
+          "p": "l",
+          "score": 17
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "w",
+          "score": 99
+         },
+         {
+          "p": "k",
+          "score": 36
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 71
+         },
+         {
+          "p": "l",
+          "score": 35
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 99,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 29
+         },
+         {
+          "p": "oʊ",
+          "score": 26
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "clock",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:34:34.542Z",
+   "id": "w2-l3:real:clock",
+   "level": "W2-L3 Ironrift Crossing",
+   "word": "clock",
+   "kind": "real",
+   "pattern": "cl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "clock",
+   "note": "vowel ɑ 100 (heard ɑ), k 88 (heard k), cl 100/100 (heard l), cons 100/100/88, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "clock",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "clock",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "clock",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "l",
+          "score": 26
+         },
+         {
+          "p": "oʊ",
+          "score": 20
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "w",
+          "score": 42
+         },
+         {
+          "p": "ɔ",
+          "score": 31
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 71
+         },
+         {
+          "p": "k",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 88,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 35
+         },
+         {
+          "p": "oʊ",
+          "score": 34
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "clock",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:34:38.990Z",
+   "id": "w2-l3:real:clock",
+   "level": "W2-L3 Ironrift Crossing",
+   "word": "clock",
+   "kind": "real",
+   "pattern": "cl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "clock",
+   "note": "vowel ɑ 100 (heard ɑ), k 89 (heard k), cl 94/100 (heard l), cons 94/100/89, word 95",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 95,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 95
+    }
+   },
+   "azure": {
+    "ref": "clock",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "clock",
+     "score": {
+      "accuracy": 95,
+      "pron": 97,
+      "completeness": 100
+     },
+     "word": {
+      "w": "clock",
+      "accuracy": 95,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "k",
+        "score": 94,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 36
+         },
+         {
+          "p": "t",
+          "score": 27
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "w",
+          "score": 80
+         },
+         {
+          "p": "ɑ",
+          "score": 53
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 72
+         },
+         {
+          "p": "ɹ",
+          "score": 37
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 89,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 39
+         },
+         {
+          "p": "t",
+          "score": 29
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "clock",
+   "saidBy": "word"
+  },
+  {
+   "time": "2026-12-27T07:34:43.385Z",
+   "id": "w2-l3:real:clock",
+   "level": "W2-L3 Ironrift Crossing",
+   "word": "clock",
+   "kind": "real",
+   "pattern": "cl",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "clock",
+   "note": "vowel ɑ 100 (heard ɑ), k 92 (heard k), cl 100/100 (heard l), cons 100/100/92, word 97",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 97,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "l",
+     "targetScore": 100,
+     "heardIpa": "l",
+     "wordScore": 97
+    }
+   },
+   "azure": {
+    "ref": "clock",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "clock",
+     "score": {
+      "accuracy": 97,
+      "pron": 98.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "clock",
+      "accuracy": 97,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "k",
+        "score": 100,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 36
+         },
+         {
+          "p": "l",
+          "score": 30
+         }
+        ]
+       },
+       {
+        "p": "l",
+        "score": 100,
+        "best": [
+         {
+          "p": "l",
+          "score": 100
+         },
+         {
+          "p": "w",
+          "score": 41
+         },
+         {
+          "p": "ɑ",
+          "score": 21
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 76
+         },
+         {
+          "p": "ɹ",
+          "score": 31
+         }
+        ]
+       },
+       {
+        "p": "k",
+        "score": 92,
+        "best": [
+         {
+          "p": "k",
+          "score": 100
+         },
+         {
+          "p": "g",
+          "score": 48
+         },
+         {
+          "p": "oʊ",
+          "score": 30
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "clock",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:35:42.054Z",
+   "id": "w3-l4:real:notch",
+   "level": "W3-L4 Mistveil Gorge",
+   "word": "notch",
+   "kind": "real",
+   "pattern": "tch",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "notch",
+   "note": "vowel ɑ 100 (heard ɑ), tʃ 86 (heard tʃ), cons 87/86, word 92",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 92,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 86,
+     "heardIpa": "tʃ",
+     "wordScore": 92
+    }
+   },
+   "azure": {
+    "ref": "notch",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "notch",
+     "score": {
+      "accuracy": 92,
+      "pron": 95.2,
+      "completeness": 100
+     },
+     "word": {
+      "w": "notch",
+      "accuracy": 92,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "n",
+        "score": 87,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         },
+         {
+          "p": "l",
+          "score": 28
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 69
+         },
+         {
+          "p": "t",
+          "score": 49
+         }
+        ]
+       },
+       {
+        "p": "tʃ",
+        "score": 86,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 62
+         },
+         {
+          "p": "oʊ",
+          "score": 51
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "notch",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:35:47.792Z",
+   "id": "w3-l4:real:notch",
+   "level": "W3-L4 Mistveil Gorge",
+   "word": "notch",
+   "kind": "real",
+   "pattern": "tch",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "notch",
+   "note": "vowel ɑ 100 (heard ɑ), tʃ 95 (heard tʃ), cons 90/95, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 95,
+     "heardIpa": "tʃ",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "notch",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "notch",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "notch",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "n",
+        "score": 90,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 45
+         },
+         {
+          "p": "oʊ",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 91
+         },
+         {
+          "p": "æ",
+          "score": 48
+         }
+        ]
+       },
+       {
+        "p": "tʃ",
+        "score": 95,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 46
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.71,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "notch",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:35:52.770Z",
+   "id": "w3-l4:real:notch",
+   "level": "W3-L4 Mistveil Gorge",
+   "word": "notch",
+   "kind": "real",
+   "pattern": "tch",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "notch",
+   "note": "vowel ɑ 100 (heard ɑ), tʃ 100 (heard tʃ), cons 96/100, word 99",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 99,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 100,
+     "heardIpa": "tʃ",
+     "wordScore": 99
+    }
+   },
+   "azure": {
+    "ref": "notch",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "notch",
+     "score": {
+      "accuracy": 99,
+      "pron": 99.4,
+      "completeness": 100
+     },
+     "word": {
+      "w": "notch",
+      "accuracy": 99,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "n",
+        "score": 96,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 36
+         },
+         {
+          "p": "oʊ",
+          "score": 33
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 91
+         },
+         {
+          "p": "tʃ",
+          "score": 27
+         }
+        ]
+       },
+       {
+        "p": "tʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 46
+         },
+         {
+          "p": "oʊ",
+          "score": 30
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 1,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "notch",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:35:57.518Z",
+   "id": "w3-l4:real:notch",
+   "level": "W3-L4 Mistveil Gorge",
+   "word": "notch",
+   "kind": "real",
+   "pattern": "tch",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "notch",
+   "note": "vowel ɑ 100 (heard ɑ), tʃ 85 (heard tʃ), cons 86/85, word 91",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 91,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 85,
+     "heardIpa": "tʃ",
+     "wordScore": 91
+    }
+   },
+   "azure": {
+    "ref": "notch",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "notch",
+     "score": {
+      "accuracy": 91,
+      "pron": 94.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "notch",
+      "accuracy": 91,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "n",
+        "score": 86,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 49
+         },
+         {
+          "p": "s",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 87
+         },
+         {
+          "p": "æ",
+          "score": 38
+         }
+        ]
+       },
+       {
+        "p": "tʃ",
+        "score": 85,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 52
+         },
+         {
+          "p": "t",
+          "score": 50
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.94,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "notch",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:36:01.862Z",
+   "id": "w3-l4:real:notch",
+   "level": "W3-L4 Mistveil Gorge",
+   "word": "notch",
+   "kind": "real",
+   "pattern": "tch",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "notch",
+   "note": "vowel ɑ 100 (heard ɑ), tʃ 100 (heard tʃ), cons 94/100, word 98",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 98,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 100,
+     "heardIpa": "tʃ",
+     "wordScore": 98
+    }
+   },
+   "azure": {
+    "ref": "notch",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "notch",
+     "score": {
+      "accuracy": 98,
+      "pron": 98.8,
+      "completeness": 100
+     },
+     "word": {
+      "w": "notch",
+      "accuracy": 98,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "n",
+        "score": 94,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "oʊ",
+          "score": 41
+         },
+         {
+          "p": "m",
+          "score": 33
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 86
+         },
+         {
+          "p": "aʊ",
+          "score": 30
+         }
+        ]
+       },
+       {
+        "p": "tʃ",
+        "score": 100,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 41
+         },
+         {
+          "p": "oʊ",
+          "score": 34
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.77,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "notch",
+   "saidBy": "guess"
+  },
+  {
+   "time": "2026-12-27T07:36:06.358Z",
+   "id": "w3-l4:real:notch",
+   "level": "W3-L4 Mistveil Gorge",
+   "word": "notch",
+   "kind": "real",
+   "pattern": "tch",
+   "tapOnly": false,
+   "outcome": "match",
+   "engine": "azure",
+   "heard": "notch",
+   "note": "vowel ɑ 100 (heard ɑ), tʃ 95 (heard tʃ), cons 90/95, word 96",
+   "diagnostic": {
+    "kind": "pass",
+    "score": 96,
+    "usedGrace": false,
+    "usedProfile": false,
+    "observed": {
+     "targetIpa": "tʃ",
+     "targetScore": 95,
+     "heardIpa": "tʃ",
+     "wordScore": 96
+    }
+   },
+   "azure": {
+    "ref": "notch",
+    "httpStatus": 200,
+    "body": {
+     "ok": true,
+     "status": "Success",
+     "heard": "notch",
+     "score": {
+      "accuracy": 96,
+      "pron": 97.6,
+      "completeness": 100
+     },
+     "word": {
+      "w": "notch",
+      "accuracy": 96,
+      "error": "None",
+      "phonemes": [
+       {
+        "p": "n",
+        "score": 90,
+        "best": [
+         {
+          "p": "n",
+          "score": 100
+         },
+         {
+          "p": "s",
+          "score": 55
+         },
+         {
+          "p": "t",
+          "score": 44
+         }
+        ]
+       },
+       {
+        "p": "ɑ",
+        "score": 100,
+        "best": [
+         {
+          "p": "ɑ",
+          "score": 100
+         },
+         {
+          "p": "ɔ",
+          "score": 87
+         },
+         {
+          "p": "n",
+          "score": 34
+         }
+        ]
+       },
+       {
+        "p": "tʃ",
+        "score": 95,
+        "best": [
+         {
+          "p": "tʃ",
+          "score": 100
+         },
+         {
+          "p": "t",
+          "score": 48
+         },
+         {
+          "p": "oʊ",
+          "score": 42
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "micPeak": 0.74,
+   "savedVoiceSettingsUsed": false,
+   "gameBuild": "a6ea232",
+   "mark": "right",
+   "myNote": "",
+   "said": "notch",
+   "saidBy": "guess"
+  }
+ ]
+}

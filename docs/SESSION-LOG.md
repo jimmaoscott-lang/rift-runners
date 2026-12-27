@@ -4,6 +4,24 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (fifth session): Mr. Scott's Sheet data; the blend rule on the mic (S-488)
+
+Studio 7ba812d, read only. [Test 218](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **His data:** three Sheet tabs and a mic test list. Only the Dec 26 night sitting counts (he missed on purpose before it). The mic refused 39 of 826 right words; bl words lead.
+- **Cause found:** the blend rule refuses a short first sound when the checker's first guess for it is another sound. He had to stress the b of blast and blend.
+- **Written and tested: S-488** (prewritten, `speech.ts`, 4 blocks). Such a reading passes and opens one Sound check. 7 of 7 rule tests on 15,246 saved replies; browser 60 of 60. The limits (40, 84, 85) were set before the replay.
+- **Decided (Claude):** a natural reading is never refused for a short first sound alone; the Sound check is the check ([DESIGN](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md), "The blend rule and a short first sound").
+- **Mr. Scott said (Dec 27):** his own data, under a code, may go in the repo. The Sheet files were still left out; his marked mic tries are in `tools/studio-tests/mic-fixtures/2026-12-27b.json` (one unmarked try that held other people's words was dropped).
+- **Open:** whum (refused 4 in 5), the scan-mine passage, the minutes clock, battle noise. All on the checklist.
+- **For the next test of older words on the mic:** after S-488 is built, blend words differ from 7ba812d by design.
+- Robot voices: 318 clips, about $0.18. Tools: `tools/studio-tests/w1w5-mic/s488_patch.py`, `s488_e2e.py`; `tools/robot-voice-test/2026-12-27-sheet-misses/`.
+- Not tested: a student voice, a Chromebook, audio by ear, battle noise.
+
+**Start here next (Sonnet):** W8-L3 stage 4 as planned. If S-488 is synced, also run its "Claude tests after" list and rebuild the mic test page.
+
+---
+
 ## Dec 27, 2026 (fourth session, Opus): Hydra Pools stage 2, the code and three prompt batches
 
 Studio 7ba812d, read only. [Test 217](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [brief section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L3.md).
