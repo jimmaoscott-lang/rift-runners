@@ -4,6 +4,18 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 235: S-503 is in, 38 of 39 clips (Studio 13f603f, December 28)
+
+Quick check while S-504 runs. Only the words2 sound file, its manifest and the Studio log changed.
+
+1. **(Pass) 38 of the 39 keys are in words2, each once.** All 20 real words, all 12 made-up words, 6 of 7 word parts. Mr. Scott heard no problem in them.
+2. **(Rank 3, open) `syl:thy` is missing.** It is the last part of telepathy. The prompt let AI Studio leave a part out after 5 tries. Until it is in, that one part is silent when telepathy is broken into parts. Fix: Claude gives the cut points from the new telepathy clip and a small prompt adds the key.
+3. **(Watch) The words2 sound file is 18.27 MB of its 20 MB limit.** S-504 adds about 0.54 MB and S-516 about 0.35 MB, which ends near 19.2 MB. A third sound file (words3) must be started before the last level's words.
+
+Not tested: by ear by Claude; a browser play. Full stage 4 comes after S-504.
+
+---
+
 ## Test 234: his bad-sound list; new wrong choices for Worlds 6 and 7 (Studio b586a85, December 28); prompts S-516 and S-517, S-515 updated
 
 Mr. Scott sent his list again from the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) with the Bad sound marks: the same 49 pairs, 176 rows clear, 10 bad sounds. He also heard no problem in the Blackout Hollow clips that are in.

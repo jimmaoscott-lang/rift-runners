@@ -20,7 +20,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] W5d. Next time the mic takes a mumble in World 5, write down the word on screen. Three or four words are enough for Claude to find the cause.
 - [ ] L5a. Run **S-510** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt). It fixes the Rift Seal and Rift Scan mic and uses no voice time. Do not sync yet.
 - [ ] L5a2. Run **S-511** (same page, now the first prompt). It fixes the mic for five made-up words (houn, thoab and three more), uses no voice time and needs no check from you beyond lint and build. Do not sync yet.
-- [ ] L5b. Run **S-503** again. None of its clips were saved the first time. It now saves as it goes, so if your voice time runs out, sync and say "Run S-503" again later. Sync.
+- [x] L5b. (Done Dec 28: 38 of 39 clips in, [Test 235](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-503.
 - [ ] L5c. Run **S-504** the same way, then sync. Then tell Claude.
 - [ ] L6. **Batch B, World** (same page): run S-505, S-506 and S-507, then sync. Run S-508, then sync. It uses no voice time, so do it first if your voice time is used up. Then tell Claude.
 - [ ] L7. After Claude rebuilds the listening page: listen to the new clips. The eight passages matter most. Each should sound like a good reader reading to a friend.

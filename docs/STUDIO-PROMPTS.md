@@ -326,7 +326,7 @@ S-500, S-501 and S-502 are in and pass ([Test 228](https://github.com/jimmaoscot
 
 ## S-503: Blackout Hollow clips 1: words, made-up words and word parts
 
-Status: ready
+Status: built, tested Dec 28 (38 of 39 clips; syl:thy is left, Test 235)
 Prewritten code: no (audio only)
 Goes with: W8-L4 stage 3 (Build A, Words). Run after S-502. **Sync now.** Uses voice credits.
 
