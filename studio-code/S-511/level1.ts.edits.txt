@@ -1,0 +1,50 @@
+EDITS FOR src/data/level1.ts  (5 edits)
+Written and tested by Claude on Studio commit b586a85. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Each edit changes only the azureRef of one made-up word.
+The word a student sees (w), its tiles, its tap choices and its sound clip do not change.
+
+===== EDIT 1 of 5 (near line 6310, the word grob) =====
+----- FIND this exact text (it appears once; keep every space) -----
+azureRef: 'grahb'
+
+----- REPLACE it with this exact text -----
+azureRef: 'grob'
+
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 8864, the word plaip) =====
+----- FIND this exact text (it appears once; keep every space) -----
+azureRef: 'plaip'
+
+----- REPLACE it with this exact text -----
+azureRef: 'plape'
+
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 9175, the word houn) =====
+----- FIND this exact text (it appears once; keep every space) -----
+azureRef: 'houn'
+
+----- REPLACE it with this exact text -----
+azureRef: 'howne'
+
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 9801, the word thoab) =====
+----- FIND this exact text (it appears once; keep every space) -----
+azureRef: 'thoab'
+
+----- REPLACE it with this exact text -----
+azureRef: 'thobe'
+
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 9810, the word doip) =====
+----- FIND this exact text (it appears once; keep every space) -----
+azureRef: 'doip'
+
+----- REPLACE it with this exact text -----
+azureRef: 'doyp'
+
+----- END EDIT -----

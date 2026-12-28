@@ -28,6 +28,38 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-511: The speech checker's spelling for five made-up words
+
+Status: ready
+Prewritten code: yes, [studio-code/S-511](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-511)
+Goes with: [Test 229](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Uses no voice credits. No sync of its own: it goes with the next sync. Run it before or after S-510; they touch different files.
+
+Why: When you read "houn" and "thoab" right in World 4, the mic refused them. The checker was reading their spellings the wrong way.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-511: the speech checker's spelling for five made-up words. Do only this task.
+
+This is prewritten code: copy studio-code/S-511 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. level1.ts.edits.txt lists 5 FIND and REPLACE blocks for src/data/level1.ts; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+Each block changes only the azureRef of one made-up word: grob, plaip, houn, thoab, doip. Do not change w, tiles, options, vowelSound or any sound clip. Do not record anything.
+Do not copy S-511.patch.
+Leave alone: every other file and every other line. Speech checking rules, scoring, voice fits, Tap only mode, Spanish supports and save data must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The azureRef of a made-up word is the spelling the speech checker reads, and Claude tests each one with voices. Do not add, change or "tidy" an azureRef without Claude. (Claude, Dec 27, S-511)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-511: the checker spelling of grob, plaip, houn, thoab and doip (studio-code/S-511)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. AI Studio says it changed five lines in one file.
+
+Claude tests after: `src/data/level1.ts` equals the tested file; the mic test page is rebuilt.
+
+---
+
 ## S-510: The Rift Seal and the Rift Scan keep the first and last words
 
 Status: ready

@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (fourteenth session, night): his World 4 play; five made-up words the checker misreads (S-511)
+
+Studio b586a85, unchanged, read only; no build or browser run. [Test 229](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **His Sheet:** five World 4 wins on Hard, 262 of 285 first try, Seal 61 of 61. No balance change. The waiting prompts (S-510 and Blackout Hollow) fix none of his misses.
+- **Found:** the checker reads the spelling of houn, thoab, doip, plaip and grob wrong. **S-511** is prewritten (five `azureRef` values) and tested with nine voices.
+- **Sweep:** every made-up word, three voices, for the sounds the checker expects. 53 words differ; the World 5 single-syllable ones are a job for a later session. The sweep's pass counts are not to be trusted (clips without stress).
+- **Open:** praif (refused 5 of 6 for him, passes for 7 of 9 voices) and glooch. His readings on the mic test page are asked for (M2a on his list).
+- **Tools:** `tools/robot-voice-test/2026-12-27-w4-sheet/`. About 2,650 clips, about $1.50.
+- Not tested: a real mic, a student, a Chromebook, audio by ear.
+
+**Start here next (Sonnet):** as the entry below says, and also check the Studio equals studio-code/S-511 once it is synced, then rebuild the mic test page.
+
+---
+
 ## Dec 27, 2026 (thirteenth session, Opus): new Sheet data, the Seal and Scan mic fix (S-510), S-498 to S-502 pass
 
 Studio b586a85, read only. [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).

@@ -4,6 +4,41 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 229: Mr. Scott's World 4 play on Hard, and every made-up word checked (Studio b586a85, December 27, night); prompt S-511
+
+Mr. Scott sent the Sheet rows of five World 4 battles. The Studio has not changed since Test 228, so S-510 is not in yet and nothing was built again. No Sheet row is in this repo.
+
+**His play:** five wins on Hard, 285 words, 262 right the first time (92%). The Deep Still Seal: 61 of 61 words at 212 a minute, no word lost. Stars 3, 3, 3, 3 and 2 (Anchor 14 of 20 on the boss level). No balance change.
+
+**Ranked**
+1. **(Rank 2, cause proven with computer voices, fixed by S-511) The speech checker reads five made-up words the wrong way.** It gets a spelling for each made-up word and works out the sounds from it. It reads "houn" as "hoon" and "thoab" as "tho-ab", so a right reading is refused. He missed houn twice and thoab once. A sweep of all 476 made-up words found three more of the same kind in Worlds 2 and 4: grob, plaip and doip. S-511 gives the checker a spelling it reads right. On screen nothing changes.
+2. **(Rank 3, open, needs his voice) "praif" was refused 5 times in 6, and three times he gave up and tapped.** The checker expects the right sounds and seven of nine computer voices pass, so the cause is in how his reading scores, which only his own readings can show. "glooch" (2 misses) is the same. Ask: say each a few times on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) and send Copy my list.
+3. **(Rank 3, sure, for a later session) The sweep flags single-syllable World 5 words the same way:** blorsh (read "blersh"), flirb and smirb (the b dropped), thoarth and joarf ("tho-arth"), keern and smeerk ("kern"), pleerb and reerm. Each needs the nine-voice test and a new spelling. Long made-up words of Worlds 6 to 8 show a weak middle vowel in the checker's reading; those levels had their own voice runs and rules, so they are a check and no proven fault.
+4. **(Rank 4, sure) The Sheet shows the word "true" as TRUE.** The Sheet turns the text into a yes or no value. The game's record is right. Fix it the next time the Sheet script is opened: write the Word column as plain text.
+
+**No fix needed**
+- rupe, vede and theng are read wrong by the checker too, and all three are tap only already (`noSpeak`). No spelling was found for theng: each one that accepts "theng" accepts "thing".
+- stug, lufe, cloof, thaid and chot are fine with nine voices or are covered by a rule.
+- The other 12 missed words came once each (speeth, grain, clouch, mouth, brown, shawl, true, smue, health, reef, dreesh, gloom). Each passes with most voices. One miss in about 20 words is the mic's normal rate after S-488.
+- "brown" shows a wrong pick, "vrown": that was a Sound check answer, then he read it right.
+- Do the waiting prompts fix any of this? No. S-510 changes only the Seal and Scan reader, and his Seal lost no word this time.
+
+**S-511 on a scratch copy, nine voices, the live speech checker**
+
+| Word | Checker spelling | Right reading accepted | Wrong readings accepted |
+|---|---|---|---|
+| houn | houn, now howne | 2 of 9, now 6 of 9 | hoon, hone, hon, han: 0 of 36 |
+| thoab | thoab, now thobe | 1 of 9, now 7 of 9 | thob, thab, thoob: 0 of 27 |
+| doip | doip, now doyp | 2 of 9, now 5 of 9 | dop, dope, dip: 0 of 27 |
+| plaip | plaip, now plape | 3 of 9, now 5 of 9 | plap, plep: 0 of 18 |
+| grob | grahb, now grob | 0 of 9, now 5 of 9 | grab 2, grub 1, grobe 0 of 9 |
+
+These voices are refused about one time in four on any word, so 5 to 7 of 9 is a working word. Lint and build pass with the five changes in. Files: `tools/robot-voice-test/2026-12-27-w4-sheet/`. About 2,650 clips, about $1.50 of speech time.
+
+**Not tested:** a real mic, a student voice, a Chromebook, audio by ear. The browser was not run: no screen changes.
+
+---
+
 ## Test 228: new Sheet data, the World 5 pictures, and S-500 to S-502 (Studio b586a85, December 27); prompt S-510
 
 Mr. Scott sent new rows from his teacher Sheet and synced twice. The rows up to 1:03 AM were in [Test 218](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) already; the 16 battles after them are new. No Sheet row and no code is in this repo.

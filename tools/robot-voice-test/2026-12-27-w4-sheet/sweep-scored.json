@@ -1,0 +1,6368 @@
+{
+ "shep": {
+  "ref": "shepp",
+  "ipa": "ʃɛp",
+  "pattern": "sh",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ʃɛp": 3
+  },
+  "notes": [
+   "lib203 vowel ɛ 97 (heard ɪ), ʃ 64 (heard tʃ), cons 64/74, word 81",
+   "lib12 vowel ɛ 73 (heard æ), ʃ 62 (heard tʃ), cons 62/53, word 72"
+  ]
+ },
+ "shib": {
+  "ref": "shibb",
+  "ipa": "ʃɪb",
+  "pattern": "sh",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ʃɪb": 3
+  },
+  "notes": [
+   "lib300 vowel ɪ 66 (heard ɪ), ʃ 91 (heard ʃ), swap b>p, cons 91/35, word 75",
+   "lib12 vowel ɪ 51 (heard ɛ), ʃ 94 (heard ʃ), swap b>r, cons 94/30, word 72"
+  ]
+ },
+ "shab": {
+  "ref": "shabb",
+  "ipa": "ʃæb",
+  "pattern": "sh",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ʃæb": 3
+  },
+  "notes": []
+ },
+ "shom": {
+  "ref": "shomm",
+  "ipa": "ʃɑm",
+  "pattern": "sh",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ʃɑm": 3
+  },
+  "notes": [
+   "lib12 vowel ɑ 67 (heard ɑ), ʃ 71 (heard tʃ), swap m>l, cons 71/35, word 71"
+  ]
+ },
+ "shup": {
+  "ref": "shupp",
+  "ipa": "ʃʌp",
+  "pattern": "sh",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ʃʌp": 3
+  },
+  "notes": [
+   "lib203 vowel ʌ 51 (heard oʊ), ʃ 62 (heard tʃ), cons 62/46, word 63",
+   "lib12 vowel ʌ 46 (heard oʊ), ʃ 89 (heard ʃ), cons 89/54, word 79"
+  ]
+ },
+ "chab": {
+  "ref": "chabb",
+  "ipa": "tʃæb",
+  "pattern": "ch",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "tʃæb": 2,
+   "ʃæb": 1
+  },
+  "notes": [
+   "lib203 vowel æ 100 (heard æ), tʃ 55 (heard d), cons 55/98, word 92",
+   "lib300 vowel æ 100 (heard æ), tʃ 100 (heard ʃ), cons 100/84, word 96",
+   "lib12 vowel æ 100 (heard æ), tʃ 100 (heard tʃ), swap b>d, cons 100/55, word 89"
+  ]
+ },
+ "chep": {
+  "ref": "chepp",
+  "ipa": "tʃɛp",
+  "pattern": "ch",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "tʃɛp": 3
+  },
+  "notes": []
+ },
+ "chib": {
+  "ref": "chibb",
+  "ipa": "tʃɪb",
+  "pattern": "ch",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ʃɪb": 1,
+   "tʃɪb": 2
+  },
+  "notes": [
+   "lib203 vowel ɪ 98 (heard ɪ), tʃ 100 (heard ʃ), cons 100/65, word 88",
+   "lib300 vowel ɪ 26 (heard ɛ), tʃ 99 (heard tʃ), cons 99/54, word 72"
+  ]
+ },
+ "chot": {
+  "ref": "chott",
+  "ipa": "tʃɑt",
+  "pattern": "ch",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ʃɑt": 3
+  },
+  "notes": [
+   "lib12 vowel ɑ 100 (heard ʌ), tʃ 94 (heard ʃ), cons 94/76, word 91"
+  ]
+ },
+ "chup": {
+  "ref": "chupp",
+  "ipa": "tʃʌp",
+  "pattern": "ch",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "tʃʌp": 3
+  },
+  "notes": [
+   "lib300 vowel ʌ 42 (heard ɛ), tʃ 100 (heard tʃ), swap p>l, cons 100/49, word 80"
+  ]
+ },
+ "thab": {
+  "ref": "thabb",
+  "ipa": "θæb",
+  "pattern": "th",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "θæb": 3
+  },
+  "notes": [
+   "lib12 vowel æ 69 (heard æ), θ 17 (heard æ), cons 17/76, word 72"
+  ]
+ },
+ "thip": {
+  "ref": "thipp",
+  "ipa": "θɪp",
+  "pattern": "th",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "θɪp": 3
+  },
+  "notes": [
+   "lib203 vowel ɪ 55 (heard ɛ), θ 60 (heard s), cons 60/78, word 76",
+   "lib300 vowel ɪ 61 (heard ɛ), θ 46 (heard s), cons 46/72, word 72",
+   "lib12 vowel ɪ 54 (heard ɛ), θ 41 (heard s), swap th>s, cons 41/68, word 67"
+  ]
+ },
+ "thog": {
+  "ref": "thogg",
+  "ipa": "θɑg",
+  "pattern": "th",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "θɑg": 3
+  },
+  "notes": [
+   "lib300 vowel ɑ 75 (heard ɑ), θ 45 (heard f), cons 45/90, word 82"
+  ]
+ },
+ "whep": {
+  "ref": "whepp",
+  "ipa": "wɛp",
+  "pattern": "wh",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "wɛp": 3
+  },
+  "notes": [
+   "lib300 vowel ɛ 70 (heard ʌ), w 58 (heard w), swap p>t, cons 58/25, word 60"
+  ]
+ },
+ "whib": {
+  "ref": "whibb",
+  "ipa": "wɪb",
+  "pattern": "wh",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "wɪb": 3
+  },
+  "notes": [
+   "lib300 vowel ɪ 62 (heard ʌ), w 61 (heard w), swap b>t, cons 61/36, word 61"
+  ]
+ },
+ "whum": {
+  "ref": "whumm",
+  "ipa": "wʌm",
+  "pattern": "wh",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "wʌm": 3
+  },
+  "notes": [
+   "lib203 vowel ʌ 68 (heard ʌ), w 92 (heard w), swap m>n, cons 92/33, word 73",
+   "lib300 vowel ʌ 39 (heard ɑ), w 67 (heard w), swap m>n, cons 67/40, word 58",
+   "lib12 vowel ʌ 12 (heard ɑ), w 69 (heard w), swap m>t, cons 69/9, word 44"
+  ]
+ },
+ "teck": {
+  "ref": "teck",
+  "ipa": "tɛk",
+  "pattern": "ck",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "tɛk": 3
+  },
+  "notes": [
+   "lib203 vowel ɛ 81 (heard ɛ), k 65 (heard p), cons 91/65, word 81"
+  ]
+ },
+ "bick": {
+  "ref": "bick",
+  "ipa": "bɪk",
+  "pattern": "ck",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "bɪk": 3
+  },
+  "notes": []
+ },
+ "zock": {
+  "ref": "zock",
+  "ipa": "zɑk",
+  "pattern": "ck",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "zɑk": 3
+  },
+  "notes": [
+   "lib203 vowel ɑ 72 (heard ɑ), k 48 (heard p), swap k>p, cons 63/48, word 70"
+  ]
+ },
+ "blap": {
+  "ref": "blapp",
+  "ipa": "blæp",
+  "pattern": "bl",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "blæp": 3
+  },
+  "notes": [
+   "lib300 vowel æ 68 (heard ɑ), bl 84/74 (heard ɔ), cons 84/74/45, word 73",
+   "lib12 vowel æ 62 (heard ɑ), bl 25/7 (lead ð) (heard ə), swap b>th, cons 25/7/43, word 45"
+  ]
+ },
+ "bleg": {
+  "ref": "blegg",
+  "ipa": "blɛg",
+  "pattern": "bl",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "blɛg": 2,
+   "bəlɛg": 1
+  },
+  "notes": [
+   "lib203 vowel ɛ 66 (heard aɪ), bl 72/28 (lead l) (heard l), swap g>k, cons 72/28/43, word 65",
+   "lib300 vowel ə 36 (heard ə), bl 35/58 (lead ð) (heard l), swap b>th, cons 35/58/54/49, word 58",
+   "lib12 vowel ɛ 86 (heard eɪ), bl 100/100 (heard l), swap g>k, cons 100/100/59, word 86"
+  ]
+ },
+ "clep": {
+  "ref": "clepp",
+  "ipa": "klɛp",
+  "pattern": "cl",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "klɛp": 3
+  },
+  "notes": [
+   "lib12 vowel ɛ 100 (heard ɛ), cl 56/57 (lead f) (heard l), cons 56/57/56, word 73",
+   "lib300 vowel ɛ 67 (heard æ), cl 73/72 (lead f) (heard l), cons 73/72/72, word 78"
+  ]
+ },
+ "clug": {
+  "ref": "clugg",
+  "ipa": "klʌg",
+  "pattern": "cl",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "klʌg": 3
+  },
+  "notes": [
+   "lib300 vowel ʌ 54 (heard oʊ), cl 100/100 (heard l), swap g>p, cons 100/100/45, word 79"
+  ]
+ },
+ "frab": {
+  "ref": "frabb",
+  "ipa": "fɹæb",
+  "pattern": "fr",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "fɹæb": 2,
+   "fɹəb": 1
+  },
+  "notes": [
+   "lib203 vowel æ 60 (heard æ), fr 98/100 (heard ɹ), swap b>m, cons 98/100/58, word 83",
+   "lib300 vowel ə 19 (heard ə), fr 71/75 (heard ɝ), swap b>k, cons 71/75/16, word 54"
+  ]
+ },
+ "frep": {
+  "ref": "frepp",
+  "ipa": "fɹɛp",
+  "pattern": "fr",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "fɹɛp": 3
+  },
+  "notes": [
+   "lib12 vowel ɛ 90 (heard ə), fr 65/24 (heard ɹ), cons 65/24/72, word 74"
+  ]
+ },
+ "grem": {
+  "ref": "gremm",
+  "ipa": "gɹɛm",
+  "pattern": "gr",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "gɹɪm": 1,
+   "gɹɛm": 2
+  },
+  "notes": [
+   "lib12 vowel ɛ 79 (heard æ), gr 72/84 (lead b) (heard ɹ), cons 72/84/81, word 84"
+  ]
+ },
+ "grob": {
+  "ref": "grahb",
+  "ipa": "gɹɑb",
+  "pattern": "gr",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "gɹeɪb": 1,
+   "gɹæhb": 2
+  },
+  "notes": [
+   "lib12 vowel æ 49 (heard ɑ), gr 46/4 (lead h) (heard ɹ), swap b>p, cons 46/4/0/37, word 42",
+   "lib203 vowel æ 42 (heard ɔ), gr 73/17 (lead k) (heard ɹ), swap h>l, cons 73/17/0/31, word 53"
+  ]
+ },
+ "spab": {
+  "ref": "spabb",
+  "ipa": "spæb",
+  "pattern": "sp",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "spɑb": 2,
+   "spæb": 1
+  },
+  "notes": [
+   "lib203 vowel ɑ 90 (heard ɑ), sp 88/100, cons 88/100/77, word 90",
+   "lib300 vowel ɑ 70 (heard aɪ), sp 82/100, cons 82/100/60, word 81"
+  ]
+ },
+ "spog": {
+  "ref": "spogg",
+  "ipa": "spɑg",
+  "pattern": "sp",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "spɔg": 2,
+   "spɑg": 1
+  },
+  "notes": []
+ },
+ "steb": {
+  "ref": "stebb",
+  "ipa": "stɛb",
+  "pattern": "st",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "stɛb": 3
+  },
+  "notes": [
+   "lib203 vowel ɛ 54 (heard ɛ), st 84/100, swap b>p, cons 84/100/48, word 78"
+  ]
+ },
+ "stug": {
+  "ref": "stugg",
+  "ipa": "stʌg",
+  "pattern": "st",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "stʊg": 3
+  },
+  "notes": [
+   "lib203 vowel ʊ 2 (heard ɛ), st 52/9 (t->s), swap t>s, cons 52/9/10, word 28",
+   "lib300 vowel ʊ 28 (heard ə), st 53/22 (t->s), swap t>s, cons 53/22/30, word 45",
+   "lib12 vowel ʊ 72 (heard u), st 90/100, swap g>k, cons 90/100/58, word 83"
+  ]
+ },
+ "fand": {
+  "ref": "fand",
+  "ipa": "fænd",
+  "pattern": "nd",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "fænd": 3
+  },
+  "notes": [
+   "lib203 vowel æ 69 (heard aɪ), -nd 41/51 (d->n), swap d>n, cons 67/41/51, word 68",
+   "lib300 vowel æ 48 (heard aɪ), -nd 34/71 (d->n), cons 65/34/71, word 67",
+   "lib12 vowel æ 46 (heard æ), -nd 27/36 (n->ɹ) (d->t), cons 85/27/36, word 60"
+  ]
+ },
+ "rond": {
+  "ref": "rond",
+  "ipa": "ɹɑnd",
+  "pattern": "nd",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ɹɑnd": 3
+  },
+  "notes": [
+   "lib300 vowel ɑ 100 (heard ɑ), -nd 53/38 (d->n), swap d>n, cons 100/53/38, word 85"
+  ]
+ },
+ "bamp": {
+  "ref": "bamp",
+  "ipa": "bæmp",
+  "pattern": "mp",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "bæmp": 3
+  },
+  "notes": [
+   "lib203 vowel æ 14 (heard æ), -mp 51/53 (m->n) (p->n), swap p>n, cons 18/51/53, word 48",
+   "lib12 vowel æ 0 (heard æ), -mp 60/57 (m->n) (p->n), cons 5/60/57, word 53",
+   "lib300 vowel æ 72 (heard æ), -mp 50/39 (m->n) (p->n), swap p>n, cons 85/50/39, word 73"
+  ]
+ },
+ "zump": {
+  "ref": "zump",
+  "ipa": "zʌmp",
+  "pattern": "mp",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "zəmp": 1,
+   "zʌm": 2
+  },
+  "notes": [
+   "lib203 vowel ə 100 (heard ə), -mp 60/39 (p->m), swap p>m, cons 29/60/39, word 64"
+  ]
+ },
+ "shog": {
+  "ref": "shogg",
+  "ipa": "ʃɑg",
+  "pattern": "sh",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ʃɑg": 3
+  },
+  "notes": [
+   "lib12 vowel ɑ 55 (heard ʌ), ʃ 68 (heard tʃ), swap g>k, cons 68/48, word 67",
+   "lib203 vowel ɑ 57 (heard ʌ), ʃ 100 (heard ʃ), swap g>p, cons 100/48, word 83"
+  ]
+ },
+ "bape": {
+  "ref": "bape",
+  "ipa": "beɪp",
+  "pattern": "a_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "beɪp": 3
+  },
+  "notes": []
+ },
+ "dake": {
+  "ref": "dake",
+  "ipa": "deɪk",
+  "pattern": "a_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "deɪk": 3
+  },
+  "notes": []
+ },
+ "zate": {
+  "ref": "zate",
+  "ipa": "zeɪt",
+  "pattern": "a_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "zeɪt": 3
+  },
+  "notes": []
+ },
+ "mave": {
+  "ref": "mave",
+  "ipa": "meɪv",
+  "pattern": "a_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "meɪv": 3
+  },
+  "notes": [
+   "lib12 vowel eɪ 38 (heard eɪ), swap v>k, cons 52/25, word 49"
+  ]
+ },
+ "bipe": {
+  "ref": "bipe",
+  "ipa": "baɪp",
+  "pattern": "i_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "baɪp": 3
+  },
+  "notes": []
+ },
+ "zime": {
+  "ref": "zime",
+  "ipa": "zaɪm",
+  "pattern": "i_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "zaɪm": 3
+  },
+  "notes": [
+   "lib12 vowel aɪ 57 (heard aɪ), swap m>d, cons 49/42, word 59"
+  ]
+ },
+ "tibe": {
+  "ref": "tibe",
+  "ipa": "taɪb",
+  "pattern": "i_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "taɪb": 3
+  },
+  "notes": [
+   "lib300 vowel aɪ 65 (heard aɪ), swap b>d, cons 100/59, word 81"
+  ]
+ },
+ "kide": {
+  "ref": "kide",
+  "ipa": "kaɪd",
+  "pattern": "i_e",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "kaɪd": 3
+  },
+  "notes": [
+   "lib300 vowel aɪ 88 (heard aɪ), swap k>p, cons 39/87, word 83",
+   "lib12 vowel aɪ 53 (heard ɑ), swap k>p, cons 41/49, word 60"
+  ]
+ },
+ "zote": {
+  "ref": "zote",
+  "ipa": "zoʊt",
+  "pattern": "o_e",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "zoʊt": 3
+  },
+  "notes": [
+   "lib300 vowel oʊ 44 (heard oʊ), swap t>d, cons 46/48, word 56",
+   "lib12 vowel oʊ 47 (heard oʊ), cons 21/36, word 42"
+  ]
+ },
+ "vope": {
+  "ref": "vope",
+  "ipa": "voʊp",
+  "pattern": "o_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "voʊp": 3
+  },
+  "notes": []
+ },
+ "fobe": {
+  "ref": "fobe",
+  "ipa": "foʊb",
+  "pattern": "o_e",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "foʊb": 3
+  },
+  "notes": [
+   "lib12 vowel oʊ 48 (heard oʊ), swap b>l, cons 100/29, word 68",
+   "lib300 vowel oʊ 62 (heard oʊ), swap b>l, cons 100/51, word 76"
+  ]
+ },
+ "jome": {
+  "ref": "jome",
+  "ipa": "dʒoʊm",
+  "pattern": "o_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dʒoʊm": 3
+  },
+  "notes": []
+ },
+ "dobe": {
+  "ref": "dobe",
+  "ipa": "doʊb",
+  "pattern": "o_e",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "doʊb": 3
+  },
+  "notes": [
+   "lib300 vowel oʊ 75 (heard oʊ), swap b>p, cons 45/52, word 68",
+   "lib12 vowel oʊ 39 (heard ɛ), swap b>p, cons 53/48, word 55"
+  ]
+ },
+ "tobe": {
+  "ref": "tobe",
+  "ipa": "toʊb",
+  "pattern": "o_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "toʊb": 3
+  },
+  "notes": [
+   "lib300 vowel oʊ 53 (heard oʊ), swap b>l, cons 89/29, word 72"
+  ]
+ },
+ "pume": {
+  "ref": "pume",
+  "ipa": "pjuːm",
+  "pattern": "u_e",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "pjum": 1,
+   "pjəm": 2
+  },
+  "notes": [
+   "lib300 vowel ə 94 (heard oʊ), cons 56/60/86, word 84",
+   "lib12 vowel ə 58 (heard ʌ), cons 97/71/70, word 80"
+  ]
+ },
+ "vune": {
+  "ref": "vune",
+  "ipa": "vjuːn",
+  "pattern": "u_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "vjun": 3
+  },
+  "notes": [
+   "lib12 vowel u 31 (heard i), swap v>b, cons 21/48, word 46"
+  ]
+ },
+ "hube": {
+  "ref": "hube",
+  "ipa": "hjuːb",
+  "pattern": "u_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "hjub": 3
+  },
+  "notes": [
+   "lib300 vowel u 97 (heard u), swap b>p, cons 100/51, word 87"
+  ]
+ },
+ "rupe": {
+  "ref": "rupe",
+  "ipa": "ɹuːp",
+  "pattern": "u_e",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "ɹupi": 3
+  },
+  "notes": [
+   "lib203 vowel u 100 (heard oʊ), swap i>p, cons 100/49/1, word 87",
+   "lib300 vowel u 93 (heard oʊ), swap i>p, cons 65/22/4, word 72",
+   "lib12 vowel u 30 (heard ɪ), swap r>w, cons 39/16/6, word 39"
+  ]
+ },
+ "zede": {
+  "ref": "zede",
+  "ipa": "ziːd",
+  "pattern": "e_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "zid": 3
+  },
+  "notes": [
+   "lib203 vowel i 46 (heard i), swap z>ch, cons 0/33, word 38"
+  ]
+ },
+ "kete": {
+  "ref": "kete",
+  "ipa": "kiːt",
+  "pattern": "e_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "kit": 3
+  },
+  "notes": []
+ },
+ "vede": {
+  "ref": "vede",
+  "ipa": "viːd",
+  "pattern": "e_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "veɪd": 2,
+   "vidi": 1
+  },
+  "notes": [
+   "lib12 vowel i 24 (heard i), cons 45/0/79, word 71"
+  ]
+ },
+ "zeme": {
+  "ref": "zeme",
+  "ipa": "ziːm",
+  "pattern": "e_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "zim": 3
+  },
+  "notes": []
+ },
+ "tepe": {
+  "ref": "tepe",
+  "ipa": "tiːp",
+  "pattern": "e_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "tip": 3
+  },
+  "notes": []
+ },
+ "freng": {
+  "ref": "freng",
+  "ipa": "fɹɛŋ",
+  "pattern": "ng",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "fɹɛŋ": 3
+  },
+  "notes": [
+   "lib300 vowel ɛ 85 (heard eɪ), ŋ 29 (heard n), swap ng>n, cons 100/88/29, word 79"
+  ]
+ },
+ "sping": {
+  "ref": "sping",
+  "ipa": "spɪŋ",
+  "pattern": "ng",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "spɪŋ": 3
+  },
+  "notes": [
+   "lib203 vowel ɪ 37 (heard eɪ), ŋ 57 (heard n), swap ng>n, cons 88/100/57, word 75"
+  ]
+ },
+ "grong": {
+  "ref": "grong",
+  "ipa": "gɹɔŋ",
+  "pattern": "ng",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "gɹoʊŋ": 1,
+   "gɹɑŋ": 1,
+   "gɹɔŋ": 1
+  },
+  "notes": [
+   "lib300 vowel oʊ 100 (heard oʊ), ŋ 76 (heard m), gr 62/63 (lead k) (heard ɹ), cons 62/63/76, word 85",
+   "lib12 vowel ɔ 79 (heard ɑ), ŋ 36 (heard ɔ), cons 100/100/36, word 84"
+  ]
+ },
+ "veng": {
+  "ref": "veng",
+  "ipa": "vɛŋ",
+  "pattern": "ng",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "vɛŋ": 3
+  },
+  "notes": [
+   "lib203 vowel ɛ 100 (heard ɛ), ŋ 58 (heard n), swap v>th, cons 44/58, word 74",
+   "lib12 vowel ɛ 11 (heard eɪ), ŋ 62 (heard n), swap v>m, cons 9/62, word 48"
+  ]
+ },
+ "frung": {
+  "ref": "frung",
+  "ipa": "fɹʌŋ",
+  "pattern": "ng",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "fɹʌŋ": 3
+  },
+  "notes": [
+   "lib203 vowel ʌ 91 (heard ʌ), ŋ 78 (heard n), fr 70/74 (heard f), cons 70/74/78, word 84",
+   "lib300 vowel ʌ 100 (heard ʌ), ŋ 92 (heard n), fr 79/87 (heard f), cons 79/87/92, word 93",
+   "lib12 vowel ʌ 53 (heard ɑ), ŋ 48 (heard n), swap ng>n, cons 77/85/48, word 68"
+  ]
+ },
+ "theng": {
+  "ref": "theng",
+  "ipa": "θɛŋ",
+  "pattern": "ng",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "θəŋ": 3
+  },
+  "notes": [
+   "lib203 vowel ə 0 (heard ɛ), ŋ 23 (heard n), cons 85/23, word 52",
+   "lib300 vowel ə 0 (heard ɪ), ŋ 12 (heard ŋ), cons 95/12, word 55",
+   "lib12 vowel ə 0 (heard eɪ), ŋ 32 (heard n), swap th>t, cons 42/32, word 38"
+  ]
+ },
+ "grank": {
+  "ref": "grank",
+  "ipa": "gɹæŋk",
+  "pattern": "nk",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "gɹæŋk": 3
+  },
+  "notes": [
+   "lib12 vowel æ 100 (heard æ), ŋ 100 (heard eɪ), gr 46/68 (lead b) (heard ɹ), cons 46/68/100/97, word 89"
+  ]
+ },
+ "tenk": {
+  "ref": "tenk",
+  "ipa": "tɛŋk",
+  "pattern": "nk",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "tɛŋk": 3
+  },
+  "notes": [
+   "lib300 vowel ɛ 58 (heard æ), ŋ 100 (heard ŋ), -nk 100/85, cons 87/100/85, word 88",
+   "lib12 vowel ɛ 0 (heard ɪ), ŋ 7 (heard ɪ), cons 65/7/68, word 69",
+   "lib203 vowel ɛ 87 (heard æ), ŋ 94 (heard n), -nk 94/61 (ŋ->n) (k->t), cons 74/94/61, word 82"
+  ]
+ },
+ "nonk": {
+  "ref": "nonk",
+  "ipa": "nɑŋk",
+  "pattern": "nk",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "nʌŋk": 2,
+   "nɑŋk": 1
+  },
+  "notes": [
+   "lib300 vowel ʌ 53 (heard aʊ), ŋ 38 (heard n), swap ng>n, cons 100/38/33, word 75"
+  ]
+ },
+ "nank": {
+  "ref": "nank",
+  "ipa": "næŋk",
+  "pattern": "nk",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "nænk": 1,
+   "næŋk": 2
+  },
+  "notes": [
+   "lib203 vowel æ 54 (heard ɛ), -nk 44/36 (k->d), swap k>d, cons 55/44/36, word 56",
+   "lib12 vowel æ 100 (heard æ), ŋ 100 (heard n), -nk 100/59 (ŋ->n) (k->t), cons 91/100/59, word 89",
+   "lib300 vowel æ 98 (heard æ), ŋ 78 (heard n), -nk 78/49 (ŋ->n) (k->n), swap k>n, cons 84/78/49, word 84"
+  ]
+ },
+ "jonk": {
+  "ref": "jonk",
+  "ipa": "dʒɑŋk",
+  "pattern": "nk",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dʒʌŋk": 2,
+   "dʒɑŋk": 1
+  },
+  "notes": [
+   "lib203 vowel ʌ 100 (heard ʌ), ŋ 100 (heard ŋ), -nk 100/98, cons 100/100/98, word 99",
+   "lib12 vowel ɑ 100 (heard ɑ), ŋ 84 (heard t), -nk 84/59 (ŋ->t) (k->t), cons 100/84/59, word 89"
+  ]
+ },
+ "venk": {
+  "ref": "venk",
+  "ipa": "vɛŋk",
+  "pattern": "nk",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "vɛŋk": 3
+  },
+  "notes": [
+   "lib203 vowel ɛ 100 (heard ɛ), ŋ 96 (heard n), -nk 96/83 (ŋ->n) (k->t), cons 92/96/83, word 92",
+   "lib300 vowel ɛ 56 (heard æ), ŋ 100 (heard ŋ), -nk 100/94, cons 61/100/94, word 86",
+   "lib12 vowel ɛ 44 (heard æ), ŋ 100 (heard ŋ), -nk 100/94, swap v>th, cons 37/100/94, word 84"
+  ]
+ },
+ "clitch": {
+  "ref": "clitch",
+  "ipa": "klɪtʃ",
+  "pattern": "tch",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "klɪtʃ": 3
+  },
+  "notes": []
+ },
+ "sputch": {
+  "ref": "sputch",
+  "ipa": "spʌtʃ",
+  "pattern": "tch",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "spʌtʃ": 3
+  },
+  "notes": [
+   "lib203 vowel ʌ 55 (heard æ), tʃ 100 (heard tʃ), sp 98/100, cons 98/100/100, word 96"
+  ]
+ },
+ "shatch": {
+  "ref": "shatch",
+  "ipa": "ʃætʃ",
+  "pattern": "tch",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ʃætʃ": 3
+  },
+  "notes": [
+   "lib203 vowel æ 100 (heard ɛ), tʃ 87 (heard tʃ), cons 79/87, word 91",
+   "lib12 vowel æ 77 (heard ɛ), tʃ 89 (heard tʃ), cons 63/89, word 85"
+  ]
+ },
+ "jotch": {
+  "ref": "jotch",
+  "ipa": "dʒɑtʃ",
+  "pattern": "tch",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "dʒɑtʃ": 3
+  },
+  "notes": [
+   "lib203 vowel ɑ 18 (heard ɛ), tʃ 84 (heard tʃ), cons 79/84, word 75",
+   "lib300 vowel ɑ 44 (heard ʌ), tʃ 69 (heard dʒ), cons 100/69, word 78",
+   "lib12 vowel ɑ 48 (heard ɛ), tʃ 91 (heard tʃ), cons 91/91, word 87"
+  ]
+ },
+ "jetch": {
+  "ref": "jetch",
+  "ipa": "dʒɛtʃ",
+  "pattern": "tch",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dʒɛtʃ": 3
+  },
+  "notes": []
+ },
+ "stetch": {
+  "ref": "stetch",
+  "ipa": "stɛtʃ",
+  "pattern": "tch",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "stɛtʃ": 3
+  },
+  "notes": [
+   "lib12 vowel ɛ 86 (heard ʌ), tʃ 93 (heard tʃ), st 54/44 (t->s), swap t>s, cons 54/44/93, word 83"
+  ]
+ },
+ "fraff": {
+  "ref": "fraff",
+  "ipa": "fɹæf",
+  "pattern": "floss",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "fɹæf": 3
+  },
+  "notes": []
+ },
+ "juff": {
+  "ref": "juff",
+  "ipa": "dʒʌf",
+  "pattern": "floss",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dʒʌf": 3
+  },
+  "notes": [
+   "lib12 vowel ʌ 16 (heard ɑ), cons 61/88, word 78",
+   "lib203 vowel ʌ 56 (heard ɔ), cons 94/90, word 87"
+  ]
+ },
+ "zess": {
+  "ref": "zess",
+  "ipa": "zɛs",
+  "pattern": "floss",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "zɛs": 1,
+   "zɪs": 2
+  },
+  "notes": [
+   "lib203 vowel ɛ 52 (heard ʌ), cons 71/74, word 78"
+  ]
+ },
+ "peff": {
+  "ref": "peff",
+  "ipa": "pɛf",
+  "pattern": "floss",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "pɪf": 1,
+   "pɛf": 2
+  },
+  "notes": []
+ },
+ "thuss": {
+  "ref": "thuss",
+  "ipa": "θʌs",
+  "pattern": "floss",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "θʌs": 3
+  },
+  "notes": [
+   "lib300 vowel ʌ 55 (heard ɛ), θ 29 (heard l), swap th>l, cons 29/85, word 76",
+   "lib203 vowel ʌ 94 (heard ʌ), θ 22 (heard p), swap th>p, cons 22/98, word 91",
+   "lib12 vowel ʌ 78 (heard ʌ), θ 2 (heard ʌ), cons 2/65, word 71"
+  ]
+ },
+ "vuss": {
+  "ref": "vuss",
+  "ipa": "vʌs",
+  "pattern": "floss",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "vʌs": 3
+  },
+  "notes": [
+   "lib300 vowel ʌ 98 (heard ɛ), swap v>m, cons 21/78, word 77"
+  ]
+ },
+ "drence": {
+  "ref": "drence",
+  "ipa": "dɹɛns",
+  "pattern": "soft_c",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "dɹɛns": 3
+  },
+  "notes": [
+   "lib12 vowel ɛ 47 (heard ɛ), s 75 (heard s), dr 18/16 (lead f) (heard ɹ), swap d>f, cons 18/16/49/75, word 67"
+  ]
+ },
+ "rence": {
+  "ref": "rence",
+  "ipa": "ɹɛns",
+  "pattern": "soft_c",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ɹɛns": 3
+  },
+  "notes": [
+   "lib203 vowel ɛ 46 (heard æ), s 57 (heard s), cons 70/64/57, word 71"
+  ]
+ },
+ "brence": {
+  "ref": "brence",
+  "ipa": "bɹɛns",
+  "pattern": "soft_c",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "bɹɛns": 3
+  },
+  "notes": []
+ },
+ "prace": {
+  "ref": "prace",
+  "ipa": "pɹeɪs",
+  "pattern": "soft_c",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "pɹeɪs": 3
+  },
+  "notes": [
+   "lib203 vowel eɪ 53 (heard ɛ), s 67 (heard s), pr 100/82 (heard ɹ), cons 100/82/67, word 80"
+  ]
+ },
+ "thace": {
+  "ref": "thace",
+  "ipa": "θeɪs",
+  "pattern": "soft_c",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "θeɪs": 3
+  },
+  "notes": [
+   "lib203 vowel eɪ 100 (heard eɪ), s 66 (heard s), swap th>th, cons 44/66, word 75"
+  ]
+ },
+ "plince": {
+  "ref": "plince",
+  "ipa": "plɪns",
+  "pattern": "soft_c",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "plɪns": 2,
+   "lɪns": 1
+  },
+  "notes": [
+   "lib203 vowel ɪ 54 (heard ɛ), s 77 (heard s), pl 27/91 (lead θ) (heard n), swap l>th, cons 27/91/77, word 76"
+  ]
+ },
+ "slince": {
+  "ref": "slince",
+  "ipa": "slɪns",
+  "pattern": "soft_c",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "slɪns": 3
+  },
+  "notes": [
+   "lib12 vowel ɪ 13 (heard ɛ), s 63 (heard s), sl 80/78 (heard l), swap n>t, cons 80/78/25/63, word 72"
+  ]
+ },
+ "dadge": {
+  "ref": "dadge",
+  "ipa": "dædʒ",
+  "pattern": "soft_g",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "dædʒ": 3
+  },
+  "notes": [
+   "lib203 vowel æ 65 (heard æ), dʒ 87 (heard dʒ), swap d>ch, cons 42/87, word 78",
+   "lib300 vowel æ 41 (heard ɛ), dʒ 79 (heard dʒ), swap d>ch, cons 15/79, word 64",
+   "lib12 vowel æ 48 (heard ɛ), dʒ 92 (heard dʒ), cons 45/92, word 78"
+  ]
+ },
+ "clidge": {
+  "ref": "clidge",
+  "ipa": "klɪdʒ",
+  "pattern": "soft_g",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "klɪdʒ": 3
+  },
+  "notes": [
+   "lib203 vowel ɪ 89 (heard ʌ), dʒ 86 (heard tʃ), cl 66/74 (lead f) (heard ʌ), cons 66/74/86, word 86",
+   "lib300 vowel ɪ 86 (heard ɪ), dʒ 31 (heard ʃ), cons 98/100/31, word 76",
+   "lib12 vowel ɪ 84 (heard ʌ), dʒ 86 (heard tʃ), cl 88/78 (lead f) (heard l), cons 88/78/86, word 89"
+  ]
+ },
+ "tradge": {
+  "ref": "tradge",
+  "ipa": "tɹædʒ",
+  "pattern": "soft_g",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "tɹædʒ": 3
+  },
+  "notes": [
+   "lib300 vowel æ 68 (heard aɪ), dʒ 100 (heard dʒ), tr 100/44 (lead tʃ) (heard ɑ), cons 100/44/100, word 90",
+   "lib12 vowel æ 85 (heard ɑ), dʒ 100 (heard dʒ), tr 89/60 (lead tʃ) (heard ɑ), cons 89/60/100, word 92"
+  ]
+ },
+ "smodge": {
+  "ref": "smodge",
+  "ipa": "smɑdʒ",
+  "pattern": "soft_g",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "smɑdʒ": 2,
+   "smʌdʒ": 1
+  },
+  "notes": []
+ },
+ "spedge": {
+  "ref": "spedge",
+  "ipa": "spɛdʒ",
+  "pattern": "soft_g",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "spɪdʒ": 1,
+   "spɛdʒ": 2
+  },
+  "notes": [
+   "lib203 vowel ɪ 78 (heard ɪ), dʒ 79 (heard tʃ), sp 46/58 (p->f), swap p>f, cons 46/58/79, word 79"
+  ]
+ },
+ "thodge": {
+  "ref": "thodge",
+  "ipa": "θɑdʒ",
+  "pattern": "soft_g",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "θɑdʒ": 3
+  },
+  "notes": [
+   "lib12 vowel ɑ 18 (heard ʌ), dʒ 65 (heard tʃ), swap th>b, cons 43/65, word 66",
+   "lib203 vowel ɑ 63 (heard ʌ), dʒ 93 (heard tʃ), swap th>f, cons 36/93, word 82"
+  ]
+ },
+ "studge": {
+  "ref": "studge",
+  "ipa": "stʌdʒ",
+  "pattern": "soft_g",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "stʌddʒ": 2,
+   "stʌdʒ": 1
+  },
+  "notes": []
+ },
+ "ludge": {
+  "ref": "ludge",
+  "ipa": "lʌdʒ",
+  "pattern": "soft_g",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "lʌdʒ": 3
+  },
+  "notes": [
+   "lib12 vowel ʌ 24 (heard ɑ), dʒ 57 (heard tʃ), cons 60/57, word 63",
+   "lib300 vowel ʌ 55 (heard ɛ), dʒ 64 (heard tʃ), cons 100/64, word 80"
+  ]
+ },
+ "vodge": {
+  "ref": "vodge",
+  "ipa": "vɑdʒ",
+  "pattern": "soft_g",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "vɑdʒ": 2,
+   "vɔdʒ": 1
+  },
+  "notes": [
+   "lib12 vowel ɔ 63 (heard ɔ), dʒ 73 (heard tʃ), swap v>th, cons 0/73, word 72"
+  ]
+ },
+ "thramp": {
+  "ref": "thramp",
+  "ipa": "θɹæmp",
+  "pattern": "blend3",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "θɹæmp": 3
+  },
+  "notes": [
+   "lib203 vowel æ 100 (heard æ), θ 58 (heard f), thr 85 (heard ɹ), -mp 90/47 (p->n), cons 58/85/90/47, word 78",
+   "lib300 vowel æ 79 (heard ɛ), θ 11 (heard f), swap th>f, cons 11/0/49/57, word 58",
+   "lib12 vowel æ 100 (heard æ), θ 38 (heard f), swap th>f, cons 38/70/91/59, word 77"
+  ]
+ },
+ "splud": {
+  "ref": "splud",
+  "ipa": "splʌd",
+  "pattern": "blend3",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "splʌd": 3
+  },
+  "notes": [
+   "lib12 vowel ʌ 71 (heard ɑ), sp 61/75 (s->b) (p->b), swap d>t, cons 61/75/55/50, word 71"
+  ]
+ },
+ "sprid": {
+  "ref": "sprid",
+  "ipa": "spɹɪd",
+  "pattern": "blend3",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "spɹɪd": 3
+  },
+  "notes": []
+ },
+ "shrud": {
+  "ref": "shrud",
+  "ipa": "ʃɹʌd",
+  "pattern": "blend3",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ʃɹʌd": 3
+  },
+  "notes": [
+   "lib203 vowel ʌ 100 (heard ʌ), ʃ 83 (heard ʃ), shr 1 (heard ʌ), cons 83/1/84, word 86",
+   "lib12 vowel ʌ 81 (heard aɪ), ʃ 68 (heard t), cons 68/76/72, word 81"
+  ]
+ },
+ "shrab": {
+  "ref": "shrab",
+  "ipa": "ʃɹæb",
+  "pattern": "blend3",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ʃɹæb": 2,
+   "ʃɹəb": 1
+  },
+  "notes": [
+   "lib203 vowel æ 80 (heard æ), ʃ 64 (heard tʃ), cons 64/5/72, word 75",
+   "lib300 vowel ə 75 (heard ə), ʃ 79 (heard ʃ), shr 8 (heard ɹ), swap b>p, cons 79/8/56, word 74"
+  ]
+ },
+ "sprod": {
+  "ref": "sprod",
+  "ipa": "spɹɑd",
+  "pattern": "blend3",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "spɹɑd": 3
+  },
+  "notes": []
+ },
+ "thrip": {
+  "ref": "thrip",
+  "ipa": "θɹɪp",
+  "pattern": "blend3",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "θɹɪp": 2,
+   "θɹəp": 1
+  },
+  "notes": [
+   "lib203 vowel ə 52 (heard u), θ 66 (heard f), thr 37 (heard ɹ), cons 66/37/89, word 78",
+   "lib12 vowel ɪ 0 (heard ɛ), θ 100 (heard θ), thr 82 (heard ɹ), swap p>d, cons 100/82/0, word 63"
+  ]
+ },
+ "strup": {
+  "ref": "strup",
+  "ipa": "stɹʌp",
+  "pattern": "blend3",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "stɹʌp": 2,
+   "stɹəp": 1
+  },
+  "notes": [
+   "lib203 vowel ʌ 100 (heard ʌ), st 72/84 (t->ʃ), cons 72/84/81/70, word 81",
+   "lib300 vowel ə 100 (heard ə), st 72/62 (t->s), cons 72/62/25/85, word 80"
+  ]
+ },
+ "thrag": {
+  "ref": "thrag",
+  "ipa": "θɹæg",
+  "pattern": "blend3",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "θɹæg": 3
+  },
+  "notes": [
+   "lib300 vowel æ 51 (heard eɪ), θ 100 (heard θ), thr 63 (heard ɹ), cons 100/63/59, word 77"
+  ]
+ },
+ "frafe": {
+  "ref": "frafe",
+  "ipa": "fɹeɪf",
+  "pattern": "a_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "fɹeɪf": 3
+  },
+  "notes": [
+   "lib12 vowel eɪ 53 (heard eɪ), fr 100/100 (heard ɹ), swap f>t, cons 100/100/21, word 78"
+  ]
+ },
+ "dafe": {
+  "ref": "dafe",
+  "ipa": "deɪf",
+  "pattern": "a_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "deɪf": 3
+  },
+  "notes": []
+ },
+ "clale": {
+  "ref": "clale",
+  "ipa": "kleɪl",
+  "pattern": "a_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "kleɪl": 3
+  },
+  "notes": []
+ },
+ "snade": {
+  "ref": "snade",
+  "ipa": "sneɪd",
+  "pattern": "a_e",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "snaɪd": 2,
+   "sneɪd": 1
+  },
+  "notes": [
+   "lib203 vowel aɪ 83 (heard aɪ), sn 76/100 (s->n), cons 76/100/87, word 90",
+   "lib300 vowel aɪ 56 (heard aɪ), sn 42/6 (n->s), swap n>s, cons 42/6/78, word 67"
+  ]
+ },
+ "prane": {
+  "ref": "prane",
+  "ipa": "pɹeɪn",
+  "pattern": "a_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "pɹeɪn": 3
+  },
+  "notes": []
+ },
+ "spame": {
+  "ref": "spame",
+  "ipa": "speɪm",
+  "pattern": "a_e",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "speɪm": 2,
+   "spæm": 1
+  },
+  "notes": [
+   "lib12 vowel eɪ 82 (heard eɪ), sp 34/21 (p->s), swap p>s, cons 34/21/100, word 83",
+   "lib300 vowel æ 80 (heard æ), sp 91/100, cons 91/100/67, word 85"
+  ]
+ },
+ "smipe": {
+  "ref": "smipe",
+  "ipa": "smaɪp",
+  "pattern": "i_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "smaɪp": 3
+  },
+  "notes": []
+ },
+ "plipe": {
+  "ref": "plipe",
+  "ipa": "plaɪp",
+  "pattern": "i_e",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "plaɪp": 3
+  },
+  "notes": [
+   "lib203 vowel aɪ 60 (heard eɪ), pl 82/75 (lead b) (heard l), cons 82/75/47, word 72",
+   "lib300 vowel aɪ 68 (heard aɪ), pl 76/87 (lead f) (heard l), swap p>t, cons 76/87/39, word 72"
+  ]
+ },
+ "sife": {
+  "ref": "sife",
+  "ipa": "saɪf",
+  "pattern": "i_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "saɪf": 2,
+   "sɪf": 1
+  },
+  "notes": [
+   "lib12 vowel ɪ 74 (heard eɪ), cons 64/64, word 74"
+  ]
+ },
+ "spime": {
+  "ref": "spime",
+  "ipa": "spaɪm",
+  "pattern": "i_e",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "spaɪm": 3
+  },
+  "notes": [
+   "lib203 vowel aɪ 54 (heard aɪ), sp 98/100, swap m>n, cons 98/100/41, word 78",
+   "lib12 vowel aɪ 66 (heard aɪ), sp 99/100, swap m>t, cons 99/100/12, word 78"
+  ]
+ },
+ "nibe": {
+  "ref": "nibe",
+  "ipa": "naɪb",
+  "pattern": "i_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "naɪb": 3
+  },
+  "notes": []
+ },
+ "crife": {
+  "ref": "crife",
+  "ipa": "kɹaɪf",
+  "pattern": "i_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "kɹaɪf": 3
+  },
+  "notes": []
+ },
+ "bofe": {
+  "ref": "bofe",
+  "ipa": "boʊf",
+  "pattern": "o_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "boʊf": 3
+  },
+  "notes": [
+   "lib203 vowel oʊ 48 (heard ɔ), cons 83/36, word 64"
+  ]
+ },
+ "drode": {
+  "ref": "drode",
+  "ipa": "dɹoʊd",
+  "pattern": "o_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dɹoʊd": 3
+  },
+  "notes": []
+ },
+ "plone": {
+  "ref": "plone",
+  "ipa": "ploʊn",
+  "pattern": "o_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ploʊn": 2,
+   "plɑn": 1
+  },
+  "notes": [
+   "lib12 vowel ɑ 64 (heard ɔ), pl 70/32 (heard ɔ), cons 70/32/74, word 74"
+  ]
+ },
+ "snofe": {
+  "ref": "snofe",
+  "ipa": "snoʊf",
+  "pattern": "o_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "snoʊf": 3
+  },
+  "notes": []
+ },
+ "snote": {
+  "ref": "snote",
+  "ipa": "snoʊt",
+  "pattern": "o_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "snoʊt": 3
+  },
+  "notes": []
+ },
+ "joze": {
+  "ref": "joze",
+  "ipa": "dʒoʊz",
+  "pattern": "o_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dʒoʊz": 3
+  },
+  "notes": []
+ },
+ "fluze": {
+  "ref": "fluze",
+  "ipa": "fluːz",
+  "pattern": "u_e",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "fluz": 3
+  },
+  "notes": []
+ },
+ "trute": {
+  "ref": "trute",
+  "ipa": "tɹuːt",
+  "pattern": "u_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "tɹut": 3
+  },
+  "notes": [
+   "lib203 vowel u 71 (heard ʊ), tr 88/86 (heard ʊ), cons 88/86/50, word 76"
+  ]
+ },
+ "lufe": {
+  "ref": "lufe",
+  "ipa": "luːf",
+  "pattern": "u_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "lʊf": 3
+  },
+  "notes": [
+   "lib12 vowel ʊ 96 (heard ʊ), cons 66/77, word 86"
+  ]
+ },
+ "mume": {
+  "ref": "mume",
+  "ipa": "mjuːm",
+  "pattern": "u_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "mjum": 2,
+   "mjəm": 1
+  },
+  "notes": [
+   "lib12 vowel ə 75 (heard ə), cons 81/0/71, word 78"
+  ]
+ },
+ "sluze": {
+  "ref": "sluze",
+  "ipa": "sluːz",
+  "pattern": "u_e",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "sluz": 3
+  },
+  "notes": [
+   "lib12 vowel u 59 (heard u), sl 77/74 (heard ə), cons 77/74/34, word 65"
+  ]
+ },
+ "preef": {
+  "ref": "preef",
+  "ipa": "pɹif",
+  "pattern": "ee",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "pɹif": 3
+  },
+  "notes": []
+ },
+ "speeth": {
+  "ref": "speeth",
+  "ipa": "spiθ",
+  "pattern": "ee",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "spiθ": 3
+  },
+  "notes": []
+ },
+ "cleem": {
+  "ref": "cleem",
+  "ipa": "klim",
+  "pattern": "ee",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "klim": 3
+  },
+  "notes": [
+   "lib203 vowel i 44 (heard ɪ), cl 99/89 (heard l), cons 99/89/68, word 80"
+  ]
+ },
+ "gleeb": {
+  "ref": "gleeb",
+  "ipa": "glib",
+  "pattern": "ee",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "glib": 3
+  },
+  "notes": [
+   "lib300 vowel i 71 (heard i), gl 56/59 (lead k) (heard l), cons 56/59/42, word 68",
+   "lib12 vowel i 83 (heard i), gl 52/63 (lead f) (heard l), swap b>p, cons 52/63/28, word 70"
+  ]
+ },
+ "seef": {
+  "ref": "seef",
+  "ipa": "sif",
+  "pattern": "ee",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "sif": 3
+  },
+  "notes": []
+ },
+ "deech": {
+  "ref": "deech",
+  "ipa": "ditʃ",
+  "pattern": "ee",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ditʃ": 3
+  },
+  "notes": []
+ },
+ "dreet": {
+  "ref": "dreet",
+  "ipa": "dɹit",
+  "pattern": "ee",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "dɹit": 3
+  },
+  "notes": [
+   "lib203 vowel i 100 (heard i), dr 60/64 (lead f) (heard ɹ), cons 60/64/69, word 80",
+   "lib12 vowel i 54 (heard i), dr 100/100 (heard ɹ), swap t>k, cons 100/100/34, word 73",
+   "lib300 vowel i 100 (heard i), dr 88/77 (lead t) (heard ɹ), cons 88/77/91, word 92"
+  ]
+ },
+ "sneel": {
+  "ref": "sneel",
+  "ipa": "snil",
+  "pattern": "ee",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "snil": 3
+  },
+  "notes": []
+ },
+ "cleet": {
+  "ref": "cleet",
+  "ipa": "klit",
+  "pattern": "ee",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "klit": 3
+  },
+  "notes": [
+   "lib12 vowel i 95 (heard i), cl 71/98 (lead s) (heard l), cons 71/98/57, word 80"
+  ]
+ },
+ "fleech": {
+  "ref": "fleech",
+  "ipa": "flitʃ",
+  "pattern": "ee",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "flitʃ": 3
+  },
+  "notes": [
+   "lib203 vowel i 94 (heard i), tʃ 96 (heard tʃ), fl 90/84 (heard ɹ), cons 90/84/96, word 96"
+  ]
+ },
+ "greesh": {
+  "ref": "greesh",
+  "ipa": "gɹiʃ",
+  "pattern": "ee",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "gɹiʃ": 3
+  },
+  "notes": [
+   "lib203 vowel i 100 (heard i), ʃ 100 (heard ʃ), gr 62/52 (lead k) (heard ɹ), cons 62/52/100, word 90"
+  ]
+ },
+ "claid": {
+  "ref": "claid",
+  "ipa": "kleɪd",
+  "pattern": "ai",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "kleɪd": 3
+  },
+  "notes": [
+   "lib12 vowel eɪ 59 (heard eɪ), cl 52/91 (lead p) (heard l), cons 52/91/37, word 66"
+  ]
+ },
+ "plaip": {
+  "ref": "plaip",
+  "ipa": "pleɪp",
+  "pattern": "ai",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "pleɪɪp": 3
+  },
+  "notes": []
+ },
+ "zail": {
+  "ref": "zail",
+  "ipa": "zeɪl",
+  "pattern": "ai",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "zeɪl": 3
+  },
+  "notes": []
+ },
+ "snaist": {
+  "ref": "snaist",
+  "ipa": "sneɪst",
+  "pattern": "ai",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "sneɪst": 2,
+   "snæɪst": 1
+  },
+  "notes": [
+   "lib203 vowel eɪ 93 (heard eɪ), sn 38/6 (n->s), swap n>s, cons 38/6/100/96, word 83",
+   "lib300 vowel æ 45 (heard ɛ), sn 93/100, cons 93/100/23/42/98, word 85"
+  ]
+ },
+ "zaik": {
+  "ref": "zaik",
+  "ipa": "zeɪk",
+  "pattern": "ai",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "zeɪk": 3
+  },
+  "notes": []
+ },
+ "craim": {
+  "ref": "craim",
+  "ipa": "kɹeɪm",
+  "pattern": "ai",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "kɹeɪm": 3
+  },
+  "notes": [
+   "lib12 vowel eɪ 99 (heard ɪ), cr 60/66 (lead p) (heard ɹ), cons 60/66/91, word 87"
+  ]
+ },
+ "saip": {
+  "ref": "saip",
+  "ipa": "seɪp",
+  "pattern": "ai",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "seɪp": 3
+  },
+  "notes": [
+   "lib12 vowel eɪ 74 (heard i), swap p>t, cons 94/52, word 81"
+  ]
+ },
+ "slaist": {
+  "ref": "slaist",
+  "ipa": "sleɪst",
+  "pattern": "ai",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "sleɪst": 3
+  },
+  "notes": [
+   "lib300 vowel eɪ 46 (heard ɪ), sl 86/84 (heard l), cons 86/84/84/86, word 86",
+   "lib12 vowel eɪ 75 (heard aɪ), sl 86/76 (heard l), swap t>s, cons 86/76/50/53, word 77"
+  ]
+ },
+ "staist": {
+  "ref": "staist",
+  "ipa": "steɪst",
+  "pattern": "ai",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "steɪst": 3
+  },
+  "notes": [
+   "lib12 vowel eɪ 100 (heard eɪ), st 94/100, swap t>s, cons 94/100/64/52, word 88"
+  ]
+ },
+ "clight": {
+  "ref": "clight",
+  "ipa": "klaɪt",
+  "pattern": "igh",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "klaɪt": 3
+  },
+  "notes": [
+   "lib300 vowel aɪ 88 (heard aɪ), cl 52/52 (lead f) (heard l), cons 52/52/70, word 75"
+  ]
+ },
+ "jight": {
+  "ref": "jight",
+  "ipa": "dʒaɪt",
+  "pattern": "igh",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dʒaɪt": 3
+  },
+  "notes": [
+   "lib300 vowel aɪ 53 (heard eɪ), cons 98/47, word 79",
+   "lib203 vowel aɪ 100 (heard aɪ), swap j>d, cons 28/92, word 86"
+  ]
+ },
+ "thight": {
+  "ref": "thight",
+  "ipa": "θaɪt",
+  "pattern": "igh",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "θaɪt": 2,
+   "thaɪt": 1
+  },
+  "notes": [
+   "lib203 vowel aɪ 100 (heard aɪ), θ 40 (heard f), swap th>f, cons 40/96, word 92",
+   "lib300 vowel aɪ 71 (heard aɪ), swap t>h, cons 0/57/53, word 67",
+   "lib12 vowel aɪ 100 (heard aɪ), θ 38 (heard f), swap th>f, cons 38/79, word 84"
+  ]
+ },
+ "chight": {
+  "ref": "chight",
+  "ipa": "tʃaɪt",
+  "pattern": "igh",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ʃaɪt": 1,
+   "tʃaɪt": 2
+  },
+  "notes": [
+   "lib203 vowel aɪ 68 (heard aɪ), tʃ 100 (heard ʃ), cons 100/44, word 79"
+  ]
+ },
+ "gright": {
+  "ref": "gright",
+  "ipa": "gɹaɪt",
+  "pattern": "igh",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "gɹaɪt": 3
+  },
+  "notes": [
+   "lib203 vowel aɪ 100 (heard aɪ), gr 61/53 (lead k) (heard ɹ), cons 61/53/91, word 87",
+   "lib300 vowel aɪ 65 (heard aɪ), gr 86/90 (lead k) (heard ɹ), cons 86/90/51, word 78"
+  ]
+ },
+ "glight": {
+  "ref": "glight",
+  "ipa": "glaɪt",
+  "pattern": "igh",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "laɪt": 1,
+   "glaɪt": 2
+  },
+  "notes": [
+   "lib203 vowel aɪ 76 (heard aɪ), gl 42/95 (lead w) (heard t), swap l>w, cons 42/95, word 84",
+   "lib300 vowel aɪ 89 (heard aɪ), gl 53/62 (lead f) (heard l), cons 53/62/56, word 73",
+   "lib12 vowel aɪ 86 (heard aɪ), gl 100/86 (heard w), cons 100/86/91, word 93"
+  ]
+ },
+ "cligh": {
+  "ref": "cligh",
+  "ipa": "klaɪ",
+  "pattern": "igh",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "klaɪ": 3
+  },
+  "notes": [
+   "lib12 vowel aɪ 87 (heard aɪ), cl 54/63 (lead p) (heard l), cons 54/63, word 85"
+  ]
+ },
+ "smigh": {
+  "ref": "smigh",
+  "ipa": "smaɪ",
+  "pattern": "igh",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "smaɪ": 3
+  },
+  "notes": []
+ },
+ "thoach": {
+  "ref": "thoach",
+  "ipa": "θoʊtʃ",
+  "pattern": "oa",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "θoʊtʃ": 3
+  },
+  "notes": [
+   "lib203 vowel oʊ 70 (heard oʊ), tʃ 100 (heard tʃ), swap th>f, cons 32/100, word 86"
+  ]
+ },
+ "smoan": {
+  "ref": "smoan",
+  "ipa": "smoʊn",
+  "pattern": "oa",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "smoʊn": 3
+  },
+  "notes": []
+ },
+ "noaf": {
+  "ref": "noaf",
+  "ipa": "noʊf",
+  "pattern": "oa",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "noʊf": 3
+  },
+  "notes": []
+ },
+ "droach": {
+  "ref": "droach",
+  "ipa": "dɹoʊtʃ",
+  "pattern": "oa",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dɹoʊtʃ": 3
+  },
+  "notes": [
+   "lib203 vowel oʊ 100 (heard oʊ), tʃ 100 (heard tʃ), dr 44/74 (lead p) (heard ɹ), swap d>p, cons 44/74/100, word 92",
+   "lib300 vowel oʊ 81 (heard oʊ), tʃ 64 (heard ʃ), cons 100/100/64, word 83"
+  ]
+ },
+ "smoal": {
+  "ref": "smoal",
+  "ipa": "smoʊl",
+  "pattern": "oa",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "smoʊl": 3
+  },
+  "notes": []
+ },
+ "troat": {
+  "ref": "troat",
+  "ipa": "tɹoʊt",
+  "pattern": "oa",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "tɹoʊt": 3
+  },
+  "notes": [
+   "lib203 vowel oʊ 49 (heard ʌ), tr 100/89 (heard ɹ), cons 100/89/44, word 74"
+  ]
+ },
+ "snoad": {
+  "ref": "snoad",
+  "ipa": "snoʊd",
+  "pattern": "oa",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "snoʊæd": 1,
+   "snoʊd": 2
+  },
+  "notes": []
+ },
+ "bround": {
+  "ref": "bround",
+  "ipa": "bɹaʊnd",
+  "pattern": "ou",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "bɹaʊnd": 3
+  },
+  "notes": [
+   "lib203 vowel aʊ 100 (heard aʊ), br 100/100 (heard ɹ), -nd 74/56 (d->n), swap d>n, cons 100/100/74/56, word 86",
+   "lib12 vowel aʊ 100 (heard aʊ), br 100/100 (heard ɹ), -nd 82/71 (n->d) (d->t), cons 100/100/82/71, word 91"
+  ]
+ },
+ "houn": {
+  "ref": "houn",
+  "ipa": "haʊn",
+  "pattern": "ou",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "hoʊʌn": 2,
+   "hun": 1
+  },
+  "notes": [
+   "lib203 vowel oʊ 0 (heard ɛ), swap n>m, cons 77/29/36, word 55",
+   "lib300 vowel oʊ 0 (heard aʊ), cons 32/14/28, word 32",
+   "lib12 vowel u 18 (heard aʊ), cons 0/60, word 56"
+  ]
+ },
+ "snoun": {
+  "ref": "snoun",
+  "ipa": "snaʊn",
+  "pattern": "ou",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "snaʊn": 3
+  },
+  "notes": []
+ },
+ "clouch": {
+  "ref": "clouch",
+  "ipa": "klaʊtʃ",
+  "pattern": "ou",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "klaʊtʃ": 3
+  },
+  "notes": [
+   "lib12 vowel aʊ 86 (heard ɑ), tʃ 91 (heard tʃ), cl 85/89 (heard ɑ), cons 85/89/91, word 92",
+   "lib300 vowel aʊ 100 (heard ʌ), tʃ 95 (heard tʃ), cl 61/78 (lead f) (heard l), cons 61/78/95, word 92"
+  ]
+ },
+ "stoud": {
+  "ref": "stoud",
+  "ipa": "staʊd",
+  "pattern": "ou",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "staʊd": 3
+  },
+  "notes": [
+   "lib203 vowel aʊ 49 (heard ɔ), st 84/80, swap d>l, cons 84/80/20, word 64",
+   "lib12 vowel aʊ 0 (heard ɑ), st 77/25, swap d>p, cons 77/25/24, word 35"
+  ]
+ },
+ "flound": {
+  "ref": "flound",
+  "ipa": "flaʊnd",
+  "pattern": "ou",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "flaʊnd": 3
+  },
+  "notes": []
+ },
+ "loun": {
+  "ref": "loun",
+  "ipa": "laʊn",
+  "pattern": "ou",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "laʊn": 3
+  },
+  "notes": [
+   "lib203 vowel aʊ 55 (heard aʊ), swap l>m, cons 28/76, word 72"
+  ]
+ },
+ "foit": {
+  "ref": "foit",
+  "ipa": "fɔɪt",
+  "pattern": "oi",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "fɔɪt": 3
+  },
+  "notes": [
+   "lib203 vowel ɔɪ 49 (heard ɪ), cons 66/66, word 72",
+   "lib12 vowel ɔɪ 8 (heard ʊ), cons 62/32, word 40"
+  ]
+ },
+ "spoit": {
+  "ref": "spoit",
+  "ipa": "spɔɪt",
+  "pattern": "oi",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "spɔɪt": 3
+  },
+  "notes": [
+   "lib12 vowel ɔɪ 51 (heard ɪ), sp 94/89 (p->k), cons 94/89/37, word 72"
+  ]
+ },
+ "ploin": {
+  "ref": "ploin",
+  "ipa": "plɔɪn",
+  "pattern": "oi",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "plɔɪn": 3
+  },
+  "notes": [
+   "lib203 vowel ɔɪ 24 (heard ɑ), pl 60/39 (lead w) (heard w), swap l>w, cons 60/39/77, word 66"
+  ]
+ },
+ "foid": {
+  "ref": "foid",
+  "ipa": "fɔɪd",
+  "pattern": "oi",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "fɔɪd": 3
+  },
+  "notes": []
+ },
+ "zoip": {
+  "ref": "zoip",
+  "ipa": "zɔɪp",
+  "pattern": "oi",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "zoʊɪp": 1,
+   "zɔɪp": 1,
+   "zʊɪp": 1
+  },
+  "notes": [
+   "lib300 vowel oʊ 0 (heard ə), swap p>t, cons 0/23/0, word 8",
+   "lib203 vowel ɔɪ 33 (heard i), cons 0/86, word 58",
+   "lib12 vowel ʊ 59 (heard ʊ), swap z>f, cons 0/68/89, word 80"
+  ]
+ },
+ "smoit": {
+  "ref": "smoit",
+  "ipa": "smɔɪt",
+  "pattern": "oi",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "smɔɪt": 1,
+   "smoʊɪt": 2
+  },
+  "notes": [
+   "lib203 vowel ɔɪ 46 (heard eɪ), sm 59/0 (m->w), swap m>w, cons 59/0/84, word 72",
+   "lib12 vowel oʊ 4 (heard oʊ), sm 55/0 (m->w), swap m>w, cons 55/0/76/70, word 71",
+   "lib300 vowel oʊ 18 (heard ɛ), sm 74/19 (m->w), swap m>w, cons 74/19/54/57, word 66"
+  ]
+ },
+ "smoy": {
+  "ref": "smoy",
+  "ipa": "smɔɪ",
+  "pattern": "oy",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "smɔɪ": 3
+  },
+  "notes": [
+   "lib203 vowel ɔɪ 69 (heard aɪ), sm 60/9 (m->w), swap m>w, cons 60/9, word 70",
+   "lib300 vowel ɔɪ 38 (heard aɪ), sm 100/100, cons 100/100, word 80"
+  ]
+ },
+ "thoy": {
+  "ref": "thoy",
+  "ipa": "θɔɪ",
+  "pattern": "oy",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "θɔɪ": 3
+  },
+  "notes": []
+ },
+ "sloy": {
+  "ref": "sloy",
+  "ipa": "slɔɪ",
+  "pattern": "oy",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "slɔɪ": 3
+  },
+  "notes": [
+   "lib12 vowel ɔɪ 77 (heard ɔɪ), sl 69/100 (lead f) (heard l), cons 69/100, word 84"
+  ]
+ },
+ "shoy": {
+  "ref": "shoy",
+  "ipa": "ʃɔɪ",
+  "pattern": "oy",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "ʃɔɪ": 3
+  },
+  "notes": [
+   "lib203 vowel ɔɪ 100 (heard ɔɪ), ʃ 36 (heard dʒ), cons 36, word 89",
+   "lib12 vowel ɔɪ 100 (heard ɔɪ), ʃ 63 (heard tʃ), cons 63, word 93",
+   "lib300 vowel ɔɪ 36 (heard ʊ), ʃ 92 (heard ʃ), cons 92, word 71"
+  ]
+ },
+ "droy": {
+  "ref": "droy",
+  "ipa": "dɹɔɪ",
+  "pattern": "oy",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "dɹɔɪ": 3
+  },
+  "notes": [
+   "lib203 vowel ɔɪ 100 (heard ɔɪ), dr 22/73 (lead b) (heard b), swap d>b, cons 22/73, word 90"
+  ]
+ },
+ "gloy": {
+  "ref": "gloy",
+  "ipa": "glɔɪ",
+  "pattern": "oy",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "glɔɪ": 3
+  },
+  "notes": [
+   "lib12 vowel ɔɪ 60 (heard aɪ), gl 32/0 (lead w) (heard w), swap g>w, cons 32/0, word 60",
+   "lib300 vowel ɔɪ 100 (heard ɔɪ), gl 62/100 (lead k) (heard k), cons 62/100, word 94"
+  ]
+ },
+ "plawk": {
+  "ref": "plawk",
+  "ipa": "plɔk",
+  "pattern": "aw",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "plɔk": 1,
+   "plɑk": 2
+  },
+  "notes": [
+   "lib300 vowel ɔ 60 (heard ɔ), pl 43/47 (lead t) (heard ɔ), cons 43/47/94, word 79",
+   "lib203 vowel ɑ 94 (heard ɑ), pl 62/100 (lead f) (heard l), cons 62/100/60, word 81"
+  ]
+ },
+ "blawl": {
+  "ref": "blawl",
+  "ipa": "blɔl",
+  "pattern": "aw",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "blɔl": 3
+  },
+  "notes": [
+   "lib12 vowel ɔ 60 (heard ɔ), bl 68/65 (heard ɔ), cons 68/65/73, word 78",
+   "lib300 vowel ɔ 59 (heard ɔ), bl 67/54 (heard b), swap l>b, cons 67/54/79, word 80"
+  ]
+ },
+ "trawk": {
+  "ref": "trawk",
+  "ipa": "tɹɔk",
+  "pattern": "aw",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "tɹɔk": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 82 (heard ɑ), tr 89/100 (lead d) (heard ɹ), cons 89/100/47, word 77",
+   "lib300 vowel ɔ 68 (heard ɔ), tr 83/80 (lead f) (heard ɹ), cons 83/80/28, word 74",
+   "lib12 vowel ɔ 60 (heard ɑ), tr 86/96 (lead tʃ) (heard ɑ), cons 86/96/52, word 77"
+  ]
+ },
+ "drawk": {
+  "ref": "drawk",
+  "ipa": "dɹɔk",
+  "pattern": "aw",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "dɹɔk": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 88 (heard ɑ), dr 100/100 (heard ɹ), swap k>p, cons 100/100/38, word 86"
+  ]
+ },
+ "glawp": {
+  "ref": "glawp",
+  "ipa": "glɔp",
+  "pattern": "aw",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "glɔp": 1,
+   "glɑwp": 1,
+   "glɔ": 1
+  },
+  "notes": [
+   "lib12 vowel ɑ 80 (heard ʌ), gl 11/66 (lead f) (heard l), swap g>f, cons 11/66/0/53, word 64",
+   "lib300 vowel ɔ 95 (heard ɔ), gl 48/79 (lead k) (heard l), cons 48/79, word 85"
+  ]
+ },
+ "vawl": {
+  "ref": "vawl",
+  "ipa": "vɔl",
+  "pattern": "aw",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "vɔl": 3
+  },
+  "notes": []
+ },
+ "vaul": {
+  "ref": "vaul",
+  "ipa": "vɔl",
+  "pattern": "au",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "vɔl": 3
+  },
+  "notes": [
+   "lib12 vowel ɔ 42 (heard ɔ), swap v>th, cons 10/64, word 56"
+  ]
+ },
+ "bauth": {
+  "ref": "bauth",
+  "ipa": "bɔθ",
+  "pattern": "au",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "baʊʌθ": 1,
+   "bɔθ": 2
+  },
+  "notes": [
+   "lib203 vowel aʊ 12 (heard ɑ), θ 42 (heard oʊ), cons 79/50/42, word 61",
+   "lib300 vowel ɔ 66 (heard ɑ), θ 89 (heard θ), swap b>w, cons 44/89, word 81"
+  ]
+ },
+ "glaut": {
+  "ref": "glaut",
+  "ipa": "glɔt",
+  "pattern": "au",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "glɔt": 3
+  },
+  "notes": [
+   "lib300 vowel ɔ 74 (heard ɑ), gl 56/46 (lead p) (heard l), cons 56/46/52, word 67",
+   "lib203 vowel ɔ 83 (heard ɑ), gl 28/0 (lead b) (heard b), swap g>b, cons 28/0/89, word 80",
+   "lib12 vowel ɔ 77 (heard ɑ), gl 56/73 (lead b) (heard l), cons 56/73/82, word 81"
+  ]
+ },
+ "zauch": {
+  "ref": "zauch",
+  "ipa": "zɔtʃ",
+  "pattern": "au",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "zɑtʃ": 3
+  },
+  "notes": [
+   "lib300 vowel ɑ 69 (heard ʌ), tʃ 100 (heard tʃ), cons 33/100, word 81",
+   "lib12 vowel ɑ 53 (heard ʌ), tʃ 100 (heard tʃ), cons 25/100, word 77"
+  ]
+ },
+ "hoosh": {
+  "ref": "hoosh",
+  "ipa": "huʃ",
+  "pattern": "oo",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "huʃ": 3
+  },
+  "notes": []
+ },
+ "staun": {
+  "ref": "staun",
+  "ipa": "stɔn",
+  "pattern": "au",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "stɔn": 3
+  },
+  "notes": [
+   "lib300 vowel ɔ 52 (heard ɑ), st 79/77, swap n>r, cons 79/77/35, word 68"
+  ]
+ },
+ "groob": {
+  "ref": "groob",
+  "ipa": "gɹub",
+  "pattern": "oo",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "gɹub": 2,
+   "gɹoʊɑb": 1
+  },
+  "notes": [
+   "lib300 vowel oʊ 65 (heard oʊ), gr 76/79 (lead k) (heard ɹ), swap ɑ>v, cons 76/79/0/47, word 70",
+   "lib12 vowel u 85 (heard u), gr 83/100 (lead ɹ) (heard ɹ), cons 83/100/48, word 84"
+  ]
+ },
+ "glooch": {
+  "ref": "glooch",
+  "ipa": "glutʃ",
+  "pattern": "oo",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "glutʃ": 3
+  },
+  "notes": [
+   "lib203 vowel u 89 (heard ʊ), tʃ 94 (heard tʃ), gl 67/2 (lead k) (heard k), swap l>k, cons 67/2/94, word 88",
+   "lib12 vowel u 45 (heard ɪ), tʃ 100 (heard tʃ), gl 0/27 (lead ə) (heard w), cons 0/27/100, word 77",
+   "lib300 vowel u 69 (heard ʊ), tʃ 85 (heard tʃ), gl 43/43 (lead b) (heard ʊ), swap g>b, cons 43/43/85, word 78"
+  ]
+ },
+ "smoon": {
+  "ref": "smoon",
+  "ipa": "smun",
+  "pattern": "oo",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "smun": 3
+  },
+  "notes": []
+ },
+ "croob": {
+  "ref": "croob",
+  "ipa": "kɹub",
+  "pattern": "oo",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "kɹub": 3
+  },
+  "notes": [
+   "lib12 vowel u 72 (heard u), cr 51/100 (lead f) (heard ɹ), swap b>p, cons 51/100/39, word 74"
+  ]
+ },
+ "cloof": {
+  "ref": "cloof",
+  "ipa": "kluf",
+  "pattern": "oo",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "klʊf": 3
+  },
+  "notes": [
+   "lib203 vowel ʊ 89 (heard ʊ), cl 72/54 (heard ɔ), cons 72/54/47, word 72",
+   "lib300 vowel ʊ 92 (heard ə), cl 39/42 (lead f) (heard ə), swap k>f, cons 39/42/75, word 77"
+  ]
+ },
+ "troof": {
+  "ref": "troof",
+  "ipa": "tɹuf",
+  "pattern": "oo",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "tɹuf": 3
+  },
+  "notes": []
+ },
+ "snew": {
+  "ref": "snew",
+  "ipa": "snu",
+  "pattern": "ew",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "snu": 3
+  },
+  "notes": [
+   "lib300 vowel u 10 (heard ə), sn 100/84, cons 100/84, word 59",
+   "lib12 vowel u 96 (heard u), sn 85/89 (s->n), cons 85/89, word 94"
+  ]
+ },
+ "twew": {
+  "ref": "twew",
+  "ipa": "twu",
+  "pattern": "ew",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "twu": 3
+  },
+  "notes": [
+   "lib300 vowel u 99 (heard u), tw 99/82, cons 99/82, word 98",
+   "lib203 vowel u 75 (heard u), tw 59/30, cons 59/30, word 77",
+   "lib12 vowel u 85 (heard u), tw 55/23, cons 55/23, word 80"
+  ]
+ },
+ "frue": {
+  "ref": "frue",
+  "ipa": "fɹu",
+  "pattern": "ue",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "fɹu": 3
+  },
+  "notes": [
+   "lib300 vowel u 68 (heard ə), fr 50/35 (heard ɹ), cons 50/35, word 67"
+  ]
+ },
+ "smue": {
+  "ref": "smue",
+  "ipa": "smu",
+  "pattern": "ue",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "smu": 3
+  },
+  "notes": [
+   "lib300 vowel u 29 (heard oʊ), sm 100/58 (m->n), swap m>n, cons 100/58, word 74",
+   "lib12 vowel u 60 (heard u), sm 58/0 (m->u), cons 58/0, word 67"
+  ]
+ },
+ "strue": {
+  "ref": "strue",
+  "ipa": "stɹu",
+  "pattern": "ue",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "stɹu": 3
+  },
+  "notes": [
+   "lib203 vowel u 100 (heard u), st 43/50 (s->t), swap s>t, cons 43/50/100, word 91",
+   "lib300 vowel u 95 (heard u), st 65/74 (s->θ) (t->θ), cons 65/74/100, word 90",
+   "lib12 vowel u 100 (heard u), st 68/40 (t->s), swap t>s, cons 68/40/100, word 90"
+  ]
+ },
+ "snoak": {
+  "ref": "snoak",
+  "ipa": "snoʊk",
+  "pattern": "oa",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "snoʊk": 3
+  },
+  "notes": [
+   "lib300 vowel oʊ 63 (heard ɪ), sn 50/0 (n->ɪ), cons 50/0/91, word 72"
+  ]
+ },
+ "thoab": {
+  "ref": "thoab",
+  "ipa": "θoʊb",
+  "pattern": "oa",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "θoʊæb": 3
+  },
+  "notes": [
+   "lib203 vowel oʊ 33 (heard oʊ), θ 50 (heard b), swap æ>l, cons 50/0/38, word 45",
+   "lib12 vowel oʊ 36 (heard ɛ), θ 63 (heard f), swap æ>l, cons 63/4/47, word 54",
+   "lib300 vowel oʊ 50 (heard oʊ), θ 55 (heard s), cons 55/0/34, word 54"
+  ]
+ },
+ "stoab": {
+  "ref": "stoab",
+  "ipa": "stoʊb",
+  "pattern": "oa",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "stoʊb": 3
+  },
+  "notes": [
+   "lib300 vowel oʊ 92 (heard oʊ), st 89/100, swap b>p, cons 89/100/49, word 86"
+  ]
+ },
+ "boach": {
+  "ref": "boach",
+  "ipa": "boʊtʃ",
+  "pattern": "oa",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "boʊtʃ": 3
+  },
+  "notes": [
+   "lib300 vowel oʊ 63 (heard oʊ), tʃ 91 (heard tʃ), swap b>th, cons 13/91, word 80"
+  ]
+ },
+ "thaid": {
+  "ref": "thaid",
+  "ipa": "θeɪd",
+  "pattern": "ai",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ðeɪd": 3
+  },
+  "notes": []
+ },
+ "glaim": {
+  "ref": "glaim",
+  "ipa": "gleɪm",
+  "pattern": "ai",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "gleɪm": 3
+  },
+  "notes": []
+ },
+ "paif": {
+  "ref": "paif",
+  "ipa": "peɪf",
+  "pattern": "ai",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "peɪf": 2,
+   "pæɪf": 1
+  },
+  "notes": [
+   "lib300 vowel æ 0 (heard ɪ), cons 0/83/86, word 80"
+  ]
+ },
+ "praif": {
+  "ref": "praif",
+  "ipa": "pɹeɪf",
+  "pattern": "ai",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "pɹeɪf": 3
+  },
+  "notes": []
+ },
+ "thoist": {
+  "ref": "thoist",
+  "ipa": "θɔɪst",
+  "pattern": "oi",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "θɔɪst": 3
+  },
+  "notes": [
+   "lib203 vowel ɔɪ 77 (heard eɪ), θ 40 (heard f), swap th>f, cons 40/100/97, word 86",
+   "lib12 vowel ɔɪ 75 (heard ɝ), θ 39 (heard f), swap th>f, cons 39/87/89, word 83"
+  ]
+ },
+ "gloik": {
+  "ref": "gloik",
+  "ipa": "glɔɪk",
+  "pattern": "oi",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "glɔɪk": 2,
+   "gloʊɪk": 1
+  },
+  "notes": [
+   "lib12 vowel oʊ 32 (heard ɔɪ), gl 44/14 (lead k) (heard l), swap g>k, cons 44/14/76/88, word 78"
+  ]
+ },
+ "doip": {
+  "ref": "doip",
+  "ipa": "dɔɪp",
+  "pattern": "oi",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "duɪp": 2,
+   "doʊɪp": 1
+  },
+  "notes": [
+   "lib12 vowel u 22 (heard ʊ), swap d>b, cons 14/58/55, word 55",
+   "lib300 vowel oʊ 7 (heard ɔɪ), swap d>w, cons 19/52/87, word 66",
+   "lib203 vowel u 33 (heard w), cons 42/57/62, word 62"
+  ]
+ },
+ "gloin": {
+  "ref": "gloin",
+  "ipa": "glɔɪn",
+  "pattern": "oi",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "glɔɪn": 3
+  },
+  "notes": [
+   "lib203 vowel ɔɪ 75 (heard aɪ), gl 70/21 (lead b) (heard w), swap l>w, cons 70/21/84, word 81",
+   "lib300 vowel ɔɪ 97 (heard ɔɪ), gl 48/5 (lead w) (heard w), swap l>w, cons 48/5/83, word 83",
+   "lib12 vowel ɔɪ 60 (heard aɪ), gl 47/0 (lead w) (heard w), swap l>w, cons 47/0/78, word 73"
+  ]
+ },
+ "cheel": {
+  "ref": "cheel",
+  "ipa": "tʃil",
+  "pattern": "ee",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "tʃil": 3
+  },
+  "notes": []
+ },
+ "taist": {
+  "ref": "taist",
+  "ipa": "teɪst",
+  "pattern": "ai",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "teɪst": 3
+  },
+  "notes": []
+ },
+ "poaf": {
+  "ref": "poaf",
+  "ipa": "poʊf",
+  "pattern": "oa",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "poʊf": 3
+  },
+  "notes": [
+   "lib12 vowel oʊ 63 (heard oʊ), swap p>h, cons 42/44, word 59"
+  ]
+ },
+ "shoid": {
+  "ref": "shoid",
+  "ipa": "ʃɔɪd",
+  "pattern": "oi",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ʃɔɪd": 3
+  },
+  "notes": [
+   "lib203 vowel ɔɪ 89 (heard ɔɪ), ʃ 59 (heard tʃ), cons 59/45, word 78"
+  ]
+ },
+ "vight": {
+  "ref": "vight",
+  "ipa": "vaɪt",
+  "pattern": "igh",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "vaɪt": 3
+  },
+  "notes": [
+   "lib300 vowel aɪ 66 (heard aɪ), swap v>l, cons 34/72, word 70"
+  ]
+ },
+ "croist": {
+  "ref": "croist",
+  "ipa": "kɹɔɪst",
+  "pattern": "oi",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "kɹɔɪst": 3
+  },
+  "notes": [
+   "lib203 vowel ɔɪ 80 (heard ɪ), cr 65/0 (heard w), swap r>w, cons 65/0/83/91, word 84",
+   "lib300 vowel ɔɪ 96 (heard ɔɪ), cr 20/0 (lead p) (heard ɔɪ), swap k>p, cons 20/0/100/98, word 87",
+   "lib12 vowel ɔɪ 71 (heard eɪ), cr 46/0 (heard w), swap r>w, cons 46/0/99/81, word 78"
+  ]
+ },
+ "snaif": {
+  "ref": "snaif",
+  "ipa": "sneɪf",
+  "pattern": "ai",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "sneɪf": 2,
+   "snæɪf": 1
+  },
+  "notes": []
+ },
+ "sloam": {
+  "ref": "sloam",
+  "ipa": "sloʊm",
+  "pattern": "oa",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "sloʊm": 2,
+   "sloʊəm": 1
+  },
+  "notes": [
+   "lib12 vowel oʊ 56 (heard aʊ), sl 80/100 (heard l), cons 80/100/0/0, word 76"
+  ]
+ },
+ "floik": {
+  "ref": "floik",
+  "ipa": "flɔɪk",
+  "pattern": "oi",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "flɔɪk": 3
+  },
+  "notes": [
+   "lib12 vowel ɔɪ 93 (heard ɪ), fl 91/60 (heard ʊ), cons 91/60/68, word 86"
+  ]
+ },
+ "smaid": {
+  "ref": "smaid",
+  "ipa": "smeɪd",
+  "pattern": "ai",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "smeɪd": 3
+  },
+  "notes": []
+ },
+ "smouch": {
+  "ref": "smouch",
+  "ipa": "smaʊtʃ",
+  "pattern": "ou",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "smaʊtʃ": 3
+  },
+  "notes": []
+ },
+ "droash": {
+  "ref": "droash",
+  "ipa": "dɹoʊʃ",
+  "pattern": "oa",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dɹoʊʃ": 2,
+   "dɹɔæʃ": 1
+  },
+  "notes": [
+   "lib300 vowel oʊ 72 (heard ʌ), ʃ 89 (heard ʃ), dr 88/79 (heard ɝ), cons 88/79/89, word 90",
+   "lib12 vowel ɔ 95 (heard ɔ), ʃ 100 (heard ʃ), dr 100/100 (heard ɹ), cons 100/100/53/100, word 98"
+  ]
+ },
+ "spawk": {
+  "ref": "spawk",
+  "ipa": "spɔk",
+  "pattern": "aw",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "spɔk": 3
+  },
+  "notes": []
+ },
+ "sleen": {
+  "ref": "sleen",
+  "ipa": "slin",
+  "pattern": "ee",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "slin": 3
+  },
+  "notes": [
+   "lib12 vowel i 46 (heard ɪ), sl 95/73 (heard l), swap n>ng, cons 95/73/34, word 74"
+  ]
+ },
+ "joat": {
+  "ref": "joat",
+  "ipa": "dʒoʊt",
+  "pattern": "oa",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dʒoʊt": 3
+  },
+  "notes": []
+ },
+ "leem": {
+  "ref": "leem",
+  "ipa": "lim",
+  "pattern": "ee",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "lim": 3
+  },
+  "notes": []
+ },
+ "snigh": {
+  "ref": "snigh",
+  "ipa": "snaɪ",
+  "pattern": "igh",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "snaɪ": 3
+  },
+  "notes": [
+   "lib300 vowel aɪ 84 (heard aɪ), sn 66/63 (n->s), cons 66/63, word 82",
+   "lib12 vowel aɪ 91 (heard aɪ), sn 44/0 (n->s), swap n>s, cons 44/0, word 74"
+  ]
+ },
+ "ploon": {
+  "ref": "ploon",
+  "ipa": "plun",
+  "pattern": "oo",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "plun": 3
+  },
+  "notes": [
+   "lib203 vowel u 38 (heard ʌ), pl 41/31 (lead f) (heard ʌ), cons 41/31/50, word 55",
+   "lib300 vowel u 52 (heard oʊ), pl 71/46 (heard oʊ), cons 71/46/77, word 77",
+   "lib12 vowel u 60 (heard oʊ), pl 28/28 (lead f) (heard f), swap p>f, cons 28/28/96, word 74"
+  ]
+ },
+ "dreesh": {
+  "ref": "dreesh",
+  "ipa": "dɹiʃ",
+  "pattern": "ee",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dɹiʃ": 3
+  },
+  "notes": [
+   "lib300 vowel i 93 (heard ɪ), ʃ 90 (heard ʃ), dr 57/72 (lead t) (heard ɹ), cons 57/72/90, word 86",
+   "lib12 vowel i 100 (heard i), ʃ 93 (heard ʃ), dr 83/83 (lead b) (heard ɹ), cons 83/83/93, word 93"
+  ]
+ },
+ "sloof": {
+  "ref": "sloof",
+  "ipa": "sluf",
+  "pattern": "oo",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "sluf": 3
+  },
+  "notes": [
+   "lib300 vowel u 71 (heard oʊ), sl 48/24 (heard oʊ), cons 48/24/91, word 78"
+  ]
+ },
+ "throom": {
+  "ref": "throom",
+  "ipa": "θɹum",
+  "pattern": "oo",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "θɹum": 3
+  },
+  "notes": [
+   "lib203 vowel u 44 (heard ʌ), θ 48 (heard f), thr 40 (heard ɹ), cons 48/40/78, word 70"
+  ]
+ },
+ "spoom": {
+  "ref": "spoom",
+  "ipa": "spum",
+  "pattern": "oo",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "spum": 3
+  },
+  "notes": []
+ },
+ "gloof": {
+  "ref": "gloof",
+  "ipa": "ɡluf",
+  "pattern": "oo",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "gluf": 1,
+   "glʊf": 2
+  },
+  "notes": [
+   "lib300 vowel ʊ 100 (heard ʊ), gl 59/67 (lead k) (heard l), cons 59/67/83, word 84",
+   "lib12 vowel ʊ 100 (heard u), gl 50/79 (lead b) (heard l), cons 50/79/68, word 81"
+  ]
+ },
+ "larm": {
+  "ref": "larm",
+  "ipa": "lɑɹm",
+  "pattern": "ar",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "lɑɹm": 3
+  },
+  "notes": []
+ },
+ "blorsh": {
+  "ref": "blorsh",
+  "ipa": "blɔɹʃ",
+  "pattern": "or",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "blɚʃ": 3
+  },
+  "notes": [
+   "lib203 vowel ɚ 63 (heard ɔ), ʃ 100 (heard ʃ), bl 82/58 (heard ɔ), cons 82/58/100, word 90",
+   "lib300 vowel ɚ 64 (heard ʊ), ʃ 100 (heard ʃ), bl 88/48 (heard ɔ), cons 88/48/100, word 91",
+   "lib12 vowel ɚ 75 (heard ɝ), ʃ 100 (heard ʃ), bl 91/72 (lead f) (heard l), cons 91/72/100, word 92"
+  ]
+ },
+ "jarth": {
+  "ref": "jarth",
+  "ipa": "dʒɑɹθ",
+  "pattern": "ar",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "dʒɑɹθ": 3
+  },
+  "notes": [
+   "lib12 vowel ɑ 25 (heard ʊ), θ 49 (heard ɹ), swap j>sh, cons 0/49, word 28"
+  ]
+ },
+ "brorf": {
+  "ref": "brorf",
+  "ipa": "bɹɔɹf",
+  "pattern": "or",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "bɹɔɹf": 2,
+   "bɹɚf": 1
+  },
+  "notes": [
+   "lib203 vowel ɔ 92 (heard ɔ), br 48/33 (heard ɔ), cons 48/33/91, word 84",
+   "lib300 vowel ɚ 91 (heard ɑ), br 52/31 (lead ɔ) (heard ɹ), cons 52/31/76, word 80"
+  ]
+ },
+ "crart": {
+  "ref": "crart",
+  "ipa": "kɹɑɹt",
+  "pattern": "ar",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "kɹɑɹt": 3
+  },
+  "notes": [
+   "lib203 vowel ɑ 93 (heard ɑ), cr 55/63 (lead p) (heard ɹ), cons 55/63/88, word 84"
+  ]
+ },
+ "grorch": {
+  "ref": "grorch",
+  "ipa": "gɹɔɹtʃ",
+  "pattern": "or",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "gɹɔɹtʃ": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 90 (heard ɔ), tʃ 100 (heard tʃ), gr 31/0 (lead k) (heard w), swap g>k, cons 31/0/100, word 84",
+   "lib300 vowel ɔ 86 (heard ɔ), tʃ 99 (heard tʃ), gr 26/0 (lead k) (heard w), swap g>k, cons 26/0/99, word 82",
+   "lib12 vowel ɔ 69 (heard ɝ), tʃ 100 (heard tʃ), gr 18/0 (lead k) (heard k), swap g>k, cons 18/0/100, word 85"
+  ]
+ },
+ "drarp": {
+  "ref": "drarp",
+  "ipa": "dɹɑɹp",
+  "pattern": "ar",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dɹɑɹp": 3
+  },
+  "notes": [
+   "lib300 vowel ɑ 79 (heard ʌ), dr 76/92 (lead t) (heard ɹ), cons 76/92/48, word 78",
+   "lib12 vowel ɑ 75 (heard ɑ), dr 91/100 (lead dʒ) (heard ɑ), swap p>r, cons 91/100/48, word 84"
+  ]
+ },
+ "prorl": {
+  "ref": "prorl",
+  "ipa": "pɹɔɹl",
+  "pattern": "or",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "pɹɔɹl": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 91 (heard ɔɪ), pr 62/41 (lead ɹ) (heard ɹ), cons 62/41/74, word 83",
+   "lib300 vowel ɔ 53 (heard ɔ), pr 42/0 (lead b) (heard b), swap r>b, cons 42/0/78, word 71",
+   "lib12 vowel ɔ 47 (heard ə), pr 50/0 (heard ɔ), cons 50/0/79, word 70"
+  ]
+ },
+ "grarch": {
+  "ref": "grarch",
+  "ipa": "gɹɑɹtʃ",
+  "pattern": "ar",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "gɹɑɹtʃ": 3
+  },
+  "notes": [
+   "lib203 vowel ɑ 78 (heard ɝ), tʃ 100 (heard tʃ), gr 3/0 (lead p) (heard ɑ), swap g>p, cons 3/0/100, word 83",
+   "lib12 vowel ɑ 100 (heard ɑ), tʃ 99 (heard tʃ), gr 6/33 (lead f) (heard ɹ), swap g>f, cons 6/33/99, word 89"
+  ]
+ },
+ "shork": {
+  "ref": "shork",
+  "ipa": "ʃɔɹk",
+  "pattern": "or",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ʃɔɹk": 3
+  },
+  "notes": []
+ },
+ "plarth": {
+  "ref": "plarth",
+  "ipa": "plɑɹθ",
+  "pattern": "ar",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "plɑɹθ": 3
+  },
+  "notes": [
+   "lib203 vowel ɑ 78 (heard ɑ), θ 73 (heard f), pl 61/40 (heard ɑ), cons 61/40/73, word 78",
+   "lib12 vowel ɑ 91 (heard ɝ), θ 82 (heard θ), pl 58/62 (heard ɔ), cons 58/62/82, word 84"
+  ]
+ },
+ "clorb": {
+  "ref": "clorb",
+  "ipa": "klɔɹb",
+  "pattern": "or",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "klɔɹb": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 61 (heard ɔ), cl 62/62 (lead p) (heard ɔ), swap b>r, cons 62/62/39, word 65",
+   "lib300 vowel ɔ 37 (heard ɔ), cl 71/25 (heard ɔ), swap b>r, cons 71/25/5, word 51",
+   "lib12 vowel ɔ 71 (heard ɔ), cl 51/5 (lead p) (heard ɔ), swap b>p, cons 51/5/42, word 64"
+  ]
+ },
+ "slarb": {
+  "ref": "slarb",
+  "ipa": "slɑɹb",
+  "pattern": "ar",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "slɑɹb": 3
+  },
+  "notes": [
+   "lib12 vowel ɑ 31 (heard ɝ), sl 92/94 (heard l), swap b>r, cons 92/94/15, word 71"
+  ]
+ },
+ "thorch": {
+  "ref": "thorch",
+  "ipa": "θɔɹtʃ",
+  "pattern": "or",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "θɔɹtʃ": 3
+  },
+  "notes": [
+   "lib300 vowel ɔ 81 (heard ɔ), tʃ 96 (heard tʃ), swap th>f, cons 42/96, word 88",
+   "lib203 vowel ɔ 85 (heard ɔ), tʃ 100 (heard tʃ), swap th>f, cons 41/100, word 91",
+   "lib12 vowel ɔ 75 (heard ɔ), tʃ 100 (heard tʃ), swap th>f, cons 38/100, word 87"
+  ]
+ },
+ "slarsh": {
+  "ref": "slarsh",
+  "ipa": "slɑɹʃ",
+  "pattern": "ar",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "slɑɹʃ": 3
+  },
+  "notes": []
+ },
+ "grort": {
+  "ref": "grort",
+  "ipa": "gɹɔɹt",
+  "pattern": "or",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "gɹɔɹ": 2,
+   "gɹɔɹt": 1
+  },
+  "notes": [
+   "lib203 vowel ɔ 75 (heard ɔ), gr 44/0 (lead w) (heard w), swap g>w, cons 44/0, word 74",
+   "lib300 vowel ɔ 75 (heard ɔ), gr 11/0 (lead k) (heard k), swap g>k, cons 11/0, word 71",
+   "lib12 vowel ɔ 94 (heard ɔ), gr 24/19 (lead p) (heard ɹ), swap g>p, cons 24/19/76, word 79"
+  ]
+ },
+ "drarf": {
+  "ref": "drarf",
+  "ipa": "dɹɑɹf",
+  "pattern": "ar",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dɹɑɹf": 3
+  },
+  "notes": []
+ },
+ "thorth": {
+  "ref": "thorth",
+  "ipa": "θɔɹθ",
+  "pattern": "or",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "θɔɹθ": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 69 (heard ɔ), θ 100 (heard θ), swap th>f, cons 28/100, word 84",
+   "lib300 vowel ɔ 82 (heard ɔ), θ 96 (heard θ), swap th>f, cons 43/96, word 88",
+   "lib12 vowel ɔ 60 (heard ɔ), θ 51 (heard ɹ), swap th>r, cons 58/51, word 67"
+  ]
+ },
+ "flark": {
+  "ref": "flark",
+  "ipa": "flɑɹk",
+  "pattern": "ar",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "flɑɹk": 3
+  },
+  "notes": [
+   "lib203 vowel ɑ 73 (heard ɑ), fl 85/68 (heard ɔ), cons 85/68/53, word 74"
+  ]
+ },
+ "thord": {
+  "ref": "thord",
+  "ipa": "θɔɹd",
+  "pattern": "or",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "tɔɹd": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 84 (heard ɔ), swap t>f, cons 40/100, word 86"
+  ]
+ },
+ "sherb": {
+  "ref": "sherb",
+  "ipa": "ʃɝb",
+  "pattern": "er",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "ʃɝb": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 58 (heard ʊ), ʃ 94 (heard ʃ), swap b>r, cons 94/17, word 72",
+   "lib300 vowel ɝ 56 (heard ʊ), ʃ 89 (heard tʃ), swap b>r, cons 89/1, word 75",
+   "lib12 vowel ɝ 81 (heard ʊ), ʃ 96 (heard tʃ), swap b>r, cons 96/37, word 81"
+  ]
+ },
+ "grirn": {
+  "ref": "grirn",
+  "ipa": "gɹɝn",
+  "pattern": "ir",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "gɹɝn": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 75 (heard ɝ), gr 0/0 (lead b) (heard b), swap g>b, cons 0/0/100, word 84",
+   "lib12 vowel ɝ 75 (heard ɝ), gr 22/0 (lead b) (heard b), swap g>b, cons 22/0/100, word 82",
+   "lib300 vowel ɝ 94 (heard ɝ), gr 79/46 (heard ɝ), cons 79/46/100, word 94"
+  ]
+ },
+ "blurp": {
+  "ref": "blurp",
+  "ipa": "blɝp",
+  "pattern": "ur",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "blɝp": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 53 (heard ɛ), bl 66/50 (heard w), swap l>w, cons 66/50/42, word 64",
+   "lib300 vowel ɝ 86 (heard ɝ), bl 90/100 (heard l), swap p>r, cons 90/100/23, word 81",
+   "lib12 vowel ɝ 64 (heard ɑ), bl 55/36 (heard ɔ), swap p>k, cons 55/36/50, word 66"
+  ]
+ },
+ "rerth": {
+  "ref": "rerth",
+  "ipa": "ɹɝθ",
+  "pattern": "er",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "ɹɝθ": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 89 (heard ɝ), θ 64 (heard f), swap r>b, cons 14/64, word 75",
+   "lib300 vowel ɝ 88 (heard ɝ), θ 100 (heard θ), swap r>w, cons 23/100, word 87",
+   "lib12 vowel ɝ 72 (heard ɝ), θ 72 (heard s), swap r>w, cons 1/72, word 69"
+  ]
+ },
+ "smirb": {
+  "ref": "smirb",
+  "ipa": "smɝb",
+  "pattern": "ir",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "smɝ": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 72 (heard oʊ), sm 72/38 (m->ɝ), cons 72/38, word 78",
+   "lib12 vowel ɝ 94 (heard ɝ), sm 77/80 (m->w), cons 77/80, word 90"
+  ]
+ },
+ "jurn": {
+  "ref": "jurn",
+  "ipa": "dʒɝn",
+  "pattern": "ur",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dʒɝn": 3
+  },
+  "notes": []
+ },
+ "plerk": {
+  "ref": "plerk",
+  "ipa": "plɝk",
+  "pattern": "er",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "plɝk": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 53 (heard ɪ), pl 49/38 (lead f) (heard f), swap l>f, cons 49/38/52, word 60",
+   "lib12 vowel ɝ 58 (heard ɑ), pl 61/32 (heard ɑ), cons 61/32/84, word 72"
+  ]
+ },
+ "virf": {
+  "ref": "virf",
+  "ipa": "vɝf",
+  "pattern": "ir",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "vɝf": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 90 (heard ɝ), swap v>b, cons 41/86, word 83",
+   "lib300 vowel ɝ 78 (heard ɝ), swap f>r, cons 80/47, word 78",
+   "lib12 vowel ɝ 84 (heard ɝ), swap f>r, cons 100/41, word 79"
+  ]
+ },
+ "drurt": {
+  "ref": "drurt",
+  "ipa": "dɹɝt",
+  "pattern": "ur",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dɹɝt": 2,
+   "dɹʊɹ": 1
+  },
+  "notes": [
+   "lib203 vowel ɝ 86 (heard ɝ), dr 46/0 (lead p) (heard ɝ), cons 46/0/82, word 78",
+   "lib12 vowel ɝ 89 (heard ɝ), dr 83/25 (lead dʒ) (heard ɝ), cons 83/25/97, word 91"
+  ]
+ },
+ "sterd": {
+  "ref": "sterd",
+  "ipa": "stɝd",
+  "pattern": "er",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "stɚd": 3
+  },
+  "notes": [
+   "lib300 vowel ɝ 84 (heard ɝ), st 77/100, swap d>r, cons 77/100/22, word 78",
+   "lib12 vowel ɝ 57 (heard ɝ), st 93/100, swap d>r, cons 93/100/26, word 77"
+  ]
+ },
+ "pirth": {
+  "ref": "pirth",
+  "ipa": "pɝθ",
+  "pattern": "ir",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "pɝθ": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 100 (heard ə), θ 52 (heard f), swap th>f, cons 100/52, word 79",
+   "lib300 vowel ɝ 79 (heard ə), θ 32 (heard f), cons 96/32, word 74"
+  ]
+ },
+ "turch": {
+  "ref": "turch",
+  "ipa": "tɝtʃ",
+  "pattern": "ur",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "tɝtʃ": 3
+  },
+  "notes": [
+   "lib300 vowel ɝ 64 (heard ɝ), tʃ 100 (heard tʃ), swap t>ch, cons 26/100, word 80"
+  ]
+ },
+ "frerf": {
+  "ref": "frerf",
+  "ipa": "fɹɝf",
+  "pattern": "er",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "fɹɝf": 3
+  },
+  "notes": [
+   "lib300 vowel ɝ 92 (heard ɝ), fr 46/0 (heard ɝ), cons 46/0/94, word 86",
+   "lib203 vowel ɝ 86 (heard ɝ), fr 49/50 (heard ɝ), cons 49/50/66, word 75",
+   "lib12 vowel ɝ 82 (heard ɝ), fr 66/31 (heard ɝ), cons 66/31/64, word 78"
+  ]
+ },
+ "flirb": {
+  "ref": "flirb",
+  "ipa": "flɝb",
+  "pattern": "ir",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "flɝ": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 85 (heard ə), fl 72/54 (heard ɔ), cons 72/54, word 84",
+   "lib300 vowel ɝ 82 (heard ɝ), fl 81/69 (heard ɝ), cons 81/69, word 85",
+   "lib12 vowel ɝ 80 (heard ə), fl 73/63 (heard ɝ), cons 73/63, word 83"
+  ]
+ },
+ "rurd": {
+  "ref": "rurd",
+  "ipa": "ɹɝd",
+  "pattern": "ur",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "ɹɝd": 1,
+   "ɹɚd": 2
+  },
+  "notes": [
+   "lib203 vowel ɝ 73 (heard ɝ), swap r>w, cons 7/87, word 78",
+   "lib300 vowel ɝ 56 (heard ɝ), swap r>b, cons 0/52, word 51",
+   "lib12 vowel ɝ 57 (heard ɛ), swap r>w, cons 18/57, word 56"
+  ]
+ },
+ "flerth": {
+  "ref": "flerth",
+  "ipa": "flɝθ",
+  "pattern": "er",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "flɝθ": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 68 (heard ɔ), θ 100 (heard θ), fl 59/0 (heard ɔ), cons 59/0/100, word 84",
+   "lib300 vowel ɝ 48 (heard ɔ), θ 100 (heard θ), fl 61/2 (heard ɔ), cons 61/2/100, word 75",
+   "lib12 vowel ɝ 79 (heard ɝ), θ 71 (heard s), fl 66/21 (heard ɝ), cons 66/21/71, word 78"
+  ]
+ },
+ "blirt": {
+  "ref": "blirt",
+  "ipa": "blɝt",
+  "pattern": "ir",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "blɝt": 3
+  },
+  "notes": [
+   "lib300 vowel ɝ 99 (heard ɝ), bl 76/80 (heard ɔ), cons 76/80/90, word 91"
+  ]
+ },
+ "crurch": {
+  "ref": "crurch",
+  "ipa": "kɹɝtʃ",
+  "pattern": "ur",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "kɹɝtʃ": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 77 (heard ʌ), tʃ 100 (heard tʃ), cr 79/18 (lead g) (heard g), cons 79/18/100, word 90",
+   "lib300 vowel ɝ 85 (heard ɝ), tʃ 100 (heard tʃ), cr 33/49 (lead p) (heard ɝ), swap k>p, cons 33/49/100, word 86",
+   "lib12 vowel ɝ 91 (heard ɝ), tʃ 100 (heard tʃ), cr 71/52 (heard ɝ), cons 71/52/100, word 92"
+  ]
+ },
+ "sherl": {
+  "ref": "sherl",
+  "ipa": "ʃɝl",
+  "pattern": "er",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ʃɝl": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 60 (heard ɑ), ʃ 77 (heard tʃ), cons 77/83, word 82"
+  ]
+ },
+ "grirp": {
+  "ref": "grirp",
+  "ipa": "gɹɝp",
+  "pattern": "ir",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "gɹɝp": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 57 (heard ɪ), gr 100/100 (heard ɹ), cons 100/100/69, word 84",
+   "lib12 vowel ɝ 76 (heard ɝ), gr 20/0 (lead b) (heard ɝ), swap g>b, cons 20/0/71, word 72",
+   "lib300 vowel ɝ 71 (heard ɝ), gr 0/0 (lead p) (heard p), swap g>p, cons 0/0/79, word 74"
+  ]
+ },
+ "grurth": {
+  "ref": "grurth",
+  "ipa": "gɹɝθ",
+  "pattern": "ur",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "gɹɝθ": 3
+  },
+  "notes": [
+   "lib12 vowel ɝ 62 (heard ɪ), θ 42 (heard s), swap th>s, cons 83/68/42, word 67",
+   "lib203 vowel ɝ 16 (heard ɪ), θ 52 (heard f), gr 100/100 (heard ɹ), swap th>f, cons 100/100/52, word 74",
+   "lib300 vowel ɝ 93 (heard ɝ), θ 93 (heard s), gr 64/31 (lead k) (heard ɝ), cons 64/31/93, word 86"
+  ]
+ },
+ "trert": {
+  "ref": "trert",
+  "ipa": "tɹɝt",
+  "pattern": "er",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "tɹʌɹt": 1,
+   "tɹɝt": 1,
+   "tɹɚt": 1
+  },
+  "notes": [
+   "lib203 vowel ʌ 0 (heard ʌ), tr 96/100 (lead tʃ) (heard ɹ), cons 96/100/78/64, word 80",
+   "lib12 vowel ɝ 68 (heard ɑ), tr 63/26 (lead tʃ) (heard ɑ), cons 63/26/100, word 85",
+   "lib300 vowel ɝ 58 (heard ɛ), tr 77/64 (lead f) (heard ɝ), swap t>r, cons 77/64/35, word 66"
+  ]
+ },
+ "plore": {
+  "ref": "plore",
+  "ipa": "plɔɹ",
+  "pattern": "ore",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "plɔɹ": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 85 (heard ɔ), pl 0/0 (lead ɔ) (heard ɔ), cons 0/0, word 80",
+   "lib12 vowel ɔ 84 (heard ɔ), pl 30/25 (lead f) (heard ɔ), cons 30/25, word 79",
+   "lib300 vowel ɔ 88 (heard ɔ), pl 37/46 (lead f) (heard b), swap l>b, cons 37/46, word 81"
+  ]
+ },
+ "floard": {
+  "ref": "floard",
+  "ipa": "flɔɹd",
+  "pattern": "oar",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "flɔɹd": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 97 (heard ɑ), fl 77/89 (heard ɔ), cons 77/89/99, word 95",
+   "lib12 vowel ɔ 87 (heard ɔ), fl 67/57 (heard ɔ), cons 67/57/85, word 85",
+   "lib300 vowel ɔ 72 (heard ɔ), fl 91/100 (heard ɔ), swap d>r, cons 91/100/57, word 80"
+  ]
+ },
+ "jore": {
+  "ref": "jore",
+  "ipa": "dʒɔɹ",
+  "pattern": "ore",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dʒɔɹ": 3
+  },
+  "notes": []
+ },
+ "grore": {
+  "ref": "grore",
+  "ipa": "gɹɔɹ",
+  "pattern": "ore",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "gɹɔɹ": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 79 (heard ɔ), gr 28/0 (lead b) (heard b), swap g>b, cons 28/0, word 70",
+   "lib300 vowel ɔ 89 (heard ɔ), gr 62/46 (lead k) (heard ɔ), cons 62/46, word 86",
+   "lib12 vowel ɔ 84 (heard ɔ), gr 92/75 (heard ɔ), cons 92/75, word 88"
+  ]
+ },
+ "stoard": {
+  "ref": "stoard",
+  "ipa": "stɔɹd",
+  "pattern": "oar",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "stɔɹd": 3
+  },
+  "notes": []
+ },
+ "gloarl": {
+  "ref": "gloarl",
+  "ipa": "glɔɹl",
+  "pattern": "oar",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "glɔɹl": 3
+  },
+  "notes": [
+   "lib12 vowel ɔ 80 (heard ɔ), gl 30/64 (lead f) (heard l), swap g>f, cons 30/64/57, word 72"
+  ]
+ },
+ "brore": {
+  "ref": "brore",
+  "ipa": "bɹɔɹ",
+  "pattern": "ore",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "bɹɔɹ": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 75 (heard ɔ), br 53/43 (heard b), swap r>b, cons 53/43, word 77",
+   "lib300 vowel ɔ 81 (heard ɔ), br 37/9 (heard ɔ), cons 37/9, word 78",
+   "lib12 vowel ɔ 85 (heard ɔ), br 70/51 (heard ɔ), cons 70/51, word 86"
+  ]
+ },
+ "froarl": {
+  "ref": "froarl",
+  "ipa": "fɹɔɹl",
+  "pattern": "oar",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "fɹɔɑɹl": 1,
+   "fɹɔɹl": 2
+  },
+  "notes": [
+   "lib203 vowel ɔ 55 (heard ɔɪ), fr 48/21 (heard ɔ), cons 48/21/25/81, word 71",
+   "lib12 vowel ɔ 50 (heard ɔ), fr 44/15 (heard ɔ), cons 44/15/71, word 69",
+   "lib300 vowel ɔ 48 (heard ɔ), fr 44/4 (heard ɔ), cons 44/4/74, word 70"
+  ]
+ },
+ "zore": {
+  "ref": "zore",
+  "ipa": "zɔɹ",
+  "pattern": "ore",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "zɔɹ": 3
+  },
+  "notes": []
+ },
+ "hoart": {
+  "ref": "hoart",
+  "ipa": "hɔɹt",
+  "pattern": "oar",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "hɔɹt": 3
+  },
+  "notes": [
+   "lib300 vowel ɔ 82 (heard ɔ), swap t>r, cons 94/52, word 80"
+  ]
+ },
+ "trore": {
+  "ref": "trore",
+  "ipa": "tɹɔɹ",
+  "pattern": "ore",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "tɹɔɹ": 3
+  },
+  "notes": [
+   "lib300 vowel ɔ 58 (heard ɔ), tr 25/4 (lead p) (heard ɔ), cons 25/4, word 52",
+   "lib203 vowel ɔ 73 (heard ɔ), tr 21/20 (lead f) (heard ɔ), swap t>f, cons 21/20, word 71",
+   "lib12 vowel ɔ 79 (heard ɔ), tr 27/3 (heard t), swap r>t, cons 27/3, word 74"
+  ]
+ },
+ "doard": {
+  "ref": "doard",
+  "ipa": "dɔɹd",
+  "pattern": "oar",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dɔɹd": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 53 (heard ɔ), swap d>b, cons 30/40, word 52",
+   "lib12 vowel ɔ 69 (heard ɔ), swap d>r, cons 76/51, word 74"
+  ]
+ },
+ "slore": {
+  "ref": "slore",
+  "ipa": "slɔɹ",
+  "pattern": "ore",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "slɔɹ": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 76 (heard ɔ), sl 42/30 (heard ɔ), cons 42/30, word 74"
+  ]
+ },
+ "drore": {
+  "ref": "drore",
+  "ipa": "dɹɔɹ",
+  "pattern": "ore",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "dɹɔɹ": 2,
+   "dɹɔ": 1
+  },
+  "notes": [
+   "lib12 vowel ɔ 89 (heard ɔ), dr 92/91 (lead dʒ) (heard ɔ), cons 92/91, word 92"
+  ]
+ },
+ "shoarl": {
+  "ref": "shoarl",
+  "ipa": "ʃɔɹl",
+  "pattern": "oar",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ʃɔɹl": 3
+  },
+  "notes": [
+   "lib300 vowel ɔ 59 (heard ɔ), ʃ 42 (heard t), cons 42/66, word 67",
+   "lib12 vowel ɔ 88 (heard ɑ), ʃ 80 (heard tʃ), cons 80/85, word 89"
+  ]
+ },
+ "troart": {
+  "ref": "troart",
+  "ipa": "tɹɔɹt",
+  "pattern": "oar",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "tɹɔɹt": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 72 (heard ɔ), tr 60/48 (heard t), swap r>t, cons 60/48/99, word 84",
+   "lib300 vowel ɔ 54 (heard ɔ), tr 40/6 (lead f) (heard ɔ), swap t>r, cons 40/6/46, word 54",
+   "lib12 vowel ɔ 66 (heard ɔ), tr 54/42 (heard t), swap r>t, cons 54/42/71, word 72"
+  ]
+ },
+ "prore": {
+  "ref": "prore",
+  "ipa": "pɹɔɹ",
+  "pattern": "ore",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "pɹɔɹ": 3
+  },
+  "notes": [
+   "lib300 vowel ɔ 59 (heard oʊ), pr 69/42 (lead f) (heard oʊ), cons 69/42, word 70",
+   "lib12 vowel ɔ 82 (heard ɔ), pr 48/19 (lead b) (heard b), swap r>b, cons 48/19, word 80",
+   "lib203 vowel ɔ 83 (heard ɔ), pr 75/56 (lead f) (heard ɔ), cons 75/56, word 85"
+  ]
+ },
+ "joarf": {
+  "ref": "joarf",
+  "ipa": "dʒɔɹf",
+  "pattern": "oar",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dʒɑɔɹf": 3
+  },
+  "notes": []
+ },
+ "smore": {
+  "ref": "smore",
+  "ipa": "smɔɹ",
+  "pattern": "ore",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "smɔɹ": 3
+  },
+  "notes": []
+ },
+ "thoarth": {
+  "ref": "thoarth",
+  "ipa": "θɔɹθ",
+  "pattern": "oar",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "θoʊɑɹθ": 3
+  },
+  "notes": [
+   "lib203 vowel oʊ 0 (heard ɔ), θ 87 (heard θ), swap th>f, cons 20/60/87, word 67",
+   "lib300 vowel oʊ 0 (heard ɔ), θ 95 (heard θ), swap th>f, cons 9/49/95, word 72",
+   "lib12 vowel oʊ 0 (heard ɔ), θ 94 (heard θ), swap th>f, cons 23/56/94, word 71"
+  ]
+ },
+ "shoard": {
+  "ref": "shoard",
+  "ipa": "ʃɔɹd",
+  "pattern": "oar",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ʃɔɹd": 3
+  },
+  "notes": [
+   "lib203 vowel ɔ 93 (heard ɔ), ʃ 97 (heard tʃ), swap d>r, cons 97/59, word 87",
+   "lib12 vowel ɔ 100 (heard ɔ), ʃ 69 (heard tʃ), cons 69/92, word 92"
+  ]
+ },
+ "troarsh": {
+  "ref": "troarsh",
+  "ipa": "tɹɔɹʃ",
+  "pattern": "oar",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "tɹɑɹʃ": 1,
+   "tɹɔɹʃ": 2
+  },
+  "notes": [
+   "lib203 vowel ɑ 76 (heard ɑ), ʃ 100 (heard ʃ), tr 0/8 (lead f) (heard ɑ), swap t>f, cons 0/8/100, word 81",
+   "lib12 vowel ɔ 93 (heard ɔ), ʃ 100 (heard ʃ), tr 61/67 (lead f) (heard ɔ), cons 61/67/100, word 92"
+  ]
+ },
+ "ploarch": {
+  "ref": "ploarch",
+  "ipa": "plɔɹtʃ",
+  "pattern": "oar",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "plɑɹtʃ": 2,
+   "plʌɑɹtʃ": 1
+  },
+  "notes": [
+   "lib203 vowel ɑ 8 (heard ɔ), tʃ 100 (heard tʃ), pl 46/0 (heard ɔ), cons 46/0/100, word 78",
+   "lib300 vowel ʌ 3 (heard ɔ), tʃ 100 (heard tʃ), pl 34/0 (lead h) (heard h), swap l>h, cons 34/0/37/100, word 78",
+   "lib12 vowel ɑ 26 (heard ɔ), tʃ 100 (heard tʃ), pl 57/24 (heard ɔ), cons 57/24/100, word 80"
+  ]
+ },
+ "pairf": {
+  "ref": "pairf",
+  "ipa": "pɛɹf",
+  "pattern": "air",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "pɛɹf": 3
+  },
+  "notes": [
+   "lib300 vowel ɛ 82 (heard ɝ), swap p>b, cons 44/69, word 77",
+   "lib12 vowel ɛ 66 (heard ɛ), swap f>sh, cons 95/34, word 72"
+  ]
+ },
+ "slare": {
+  "ref": "slare",
+  "ipa": "slɛɹ",
+  "pattern": "are",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "slɚ": 1,
+   "slɛɹ": 2
+  },
+  "notes": [
+   "lib203 vowel ɚ 82 (heard ɝ), sl 74/100 (lead f) (heard l) (lead unsure), cons 74/100, word 88"
+  ]
+ },
+ "cheerf": {
+  "ref": "cheerf",
+  "ipa": "tʃɪɹf",
+  "pattern": "eer",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "tʃɪɹf": 3
+  },
+  "notes": [
+   "lib203 vowel ɪ 97 (heard ɪ), tʃ 60 (heard dʒ), cons 60/94, word 91"
+  ]
+ },
+ "glairl": {
+  "ref": "glairl",
+  "ipa": "glɛɹl",
+  "pattern": "air",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "glɛɹl": 3
+  },
+  "notes": [
+   "lib300 vowel ɛ 85 (heard ɛ), gl 47/36 (lead k) (heard l), cons 47/36/75, word 76",
+   "lib12 vowel ɛ 82 (heard ɛ), gl 60/36 (lead w) (heard w), swap l>w, cons 60/36/83, word 81"
+  ]
+ },
+ "crare": {
+  "ref": "crare",
+  "ipa": "kɹɛɹ",
+  "pattern": "are",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "kɹɛɹ": 3
+  },
+  "notes": []
+ },
+ "steern": {
+  "ref": "steern",
+  "ipa": "stɪɹn",
+  "pattern": "eer",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "stɛɝn": 2,
+   "stɪɹn": 1
+  },
+  "notes": [
+   "lib203 vowel ɛ 0 (heard ɝ), st 79/93, cons 79/93/87/100, word 90",
+   "lib300 vowel ɛ 0 (heard ɝ), st 83/81, cons 83/81/48/61, word 73"
+  ]
+ },
+ "pairp": {
+  "ref": "pairp",
+  "ipa": "pɛɹp",
+  "pattern": "air",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "pɛɹ": 3
+  },
+  "notes": []
+ },
+ "plare": {
+  "ref": "plare",
+  "ipa": "plɛɹ",
+  "pattern": "are",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "plɛɹ": 3
+  },
+  "notes": [
+   "lib203 vowel ɛ 95 (heard ɛ), pl 71/76 (lead f) (heard l), cons 71/76, word 92"
+  ]
+ },
+ "smeerk": {
+  "ref": "smeerk",
+  "ipa": "smɪɹk",
+  "pattern": "eer",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "smɝk": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 100 (heard ɝ), sm 100/100, cons 100/100/100, word 100"
+  ]
+ },
+ "thairt": {
+  "ref": "thairt",
+  "ipa": "θɛɹt",
+  "pattern": "air",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "θɛɹt": 3
+  },
+  "notes": [
+   "lib300 vowel ɛ 74 (heard ɛ), θ 80 (heard f), swap t>r, cons 80/26, word 72",
+   "lib12 vowel ɛ 81 (heard ɛ), θ 83 (heard θ), swap t>sh, cons 83/37, word 73"
+  ]
+ },
+ "smare": {
+  "ref": "smare",
+  "ipa": "smɛɹ",
+  "pattern": "are",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "smɛɹ": 2,
+   "smɚ": 1
+  },
+  "notes": [
+   "lib300 vowel ɚ 69 (heard ɝ), sm 59/0 (m->ɝ), cons 59/0, word 72"
+  ]
+ },
+ "pleerb": {
+  "ref": "pleerb",
+  "ipa": "plɪɹb",
+  "pattern": "eer",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "pliɝb": 3
+  },
+  "notes": [
+   "lib203 vowel i 83 (heard i), pl 92/100 (heard l), swap b>r, cons 92/100/52/45, word 79",
+   "lib300 vowel i 82 (heard i), pl 86/100 (lead k) (heard l), swap ɝ>r, cons 86/100/29/0, word 70",
+   "lib12 vowel i 86 (heard i), pl 58/96 (lead f) (heard l), swap b>r, cons 58/96/61/15, word 72"
+  ]
+ },
+ "snairp": {
+  "ref": "snairp",
+  "ipa": "snɛɹp",
+  "pattern": "air",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "snɛɹp": 3
+  },
+  "notes": [
+   "lib203 vowel ɛ 90 (heard ə), sn 32/17 (s->θ) (n->ɛ), swap s>th, cons 32/17/82, word 80",
+   "lib12 vowel ɛ 82 (heard ɛ), sn 91/100, swap p>r, cons 91/100/24, word 80"
+  ]
+ },
+ "trare": {
+  "ref": "trare",
+  "ipa": "tɹɛɹ",
+  "pattern": "are",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "tɹɛɹ": 3
+  },
+  "notes": []
+ },
+ "reerm": {
+  "ref": "reerm",
+  "ipa": "ɹɪɹm",
+  "pattern": "eer",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ɹɪɝm": 2,
+   "ɹiɝm": 1
+  },
+  "notes": [
+   "lib203 vowel ɪ 52 (heard ɛ), swap ɝ>r, cons 75/51/74, word 77"
+  ]
+ },
+ "shairt": {
+  "ref": "shairt",
+  "ipa": "ʃɛɹt",
+  "pattern": "air",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ʃɛɹt": 3
+  },
+  "notes": [
+   "lib300 vowel ɛ 88 (heard ɛ), ʃ 100 (heard ʃ), swap t>r, cons 100/48, word 86"
+  ]
+ },
+ "frare": {
+  "ref": "frare",
+  "ipa": "fɹɛɹ",
+  "pattern": "are",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "fɹɛɹ": 3
+  },
+  "notes": []
+ },
+ "veersh": {
+  "ref": "veersh",
+  "ipa": "vɪɹʃ",
+  "pattern": "eer",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "viɝʃ": 1,
+   "vɪɹʃ": 2
+  },
+  "notes": []
+ },
+ "crairch": {
+  "ref": "crairch",
+  "ipa": "kɹɛɹtʃ",
+  "pattern": "air",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "kɹæɝtʃ": 2,
+   "kɹɛɹtʃ": 1
+  },
+  "notes": [
+   "lib203 vowel æ 0 (heard ʌ), tʃ 92 (heard tʃ), cr 54/30 (lead g) (heard ɹ), cons 54/30/80/92, word 81",
+   "lib12 vowel æ 0 (heard ɝ), tʃ 100 (heard tʃ), cr 83/0 (heard w), cons 83/0/100/100, word 93"
+  ]
+ },
+ "grare": {
+  "ref": "grare",
+  "ipa": "gɹɛɹ",
+  "pattern": "are",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "gɹɛɹ": 3
+  },
+  "notes": [
+   "lib300 vowel ɛ 95 (heard ɛ), gr 62/41 (lead k) (heard w), cons 62/41, word 88",
+   "lib12 vowel ɛ 87 (heard ɛ), gr 55/29 (lead ɔ) (heard ɹ), cons 55/29, word 85"
+  ]
+ },
+ "keern": {
+  "ref": "keern",
+  "ipa": "kɪɹn",
+  "pattern": "eer",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "kɝn": 3
+  },
+  "notes": [
+   "lib203 vowel ɝ 71 (heard ɑ), swap n>r, cons 74/47, word 72",
+   "lib300 vowel ɝ 100 (heard ɝ), cons 84/79, word 90",
+   "lib12 vowel ɝ 97 (heard ɝ), cons 66/100, word 95"
+  ]
+ },
+ "fairm": {
+  "ref": "fairm",
+  "ipa": "fɛɹm",
+  "pattern": "air",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "fɛɹm": 3
+  },
+  "notes": [
+   "lib203 vowel ɛ 73 (heard ɛ), swap m>r, cons 100/36, word 78"
+  ]
+ },
+ "thare": {
+  "ref": "thare",
+  "ipa": "θɛɹ",
+  "pattern": "are",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "θɛɹ": 3
+  },
+  "notes": [
+   "lib300 vowel ɛ 96 (heard ɛ), θ 56 (heard t), cons 56, word 90"
+  ]
+ },
+ "sheerd": {
+  "ref": "sheerd",
+  "ipa": "ʃɪɹd",
+  "pattern": "eer",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ʃɪɹt": 1,
+   "ʃɪɹd": 2
+  },
+  "notes": [
+   "lib203 vowel ɪ 39 (heard ʊ), ʃ 82 (heard ʃ), swap t>r, cons 82/40, word 68",
+   "lib12 vowel ɪ 43 (heard ɛ), ʃ 49 (heard dʒ), cons 49/53, word 57"
+  ]
+ },
+ "hupjen": {
+  "ref": "hupjen",
+  "ipa": "ˈhʌpdʒɛn",
+  "pattern": "vccv",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "hʌpdʒən": 1,
+   "hʌpdʒɛn": 2
+  },
+  "notes": [
+   "lib203 two parts 46/66 word 72, swap dʒ>t 52"
+  ]
+ },
+ "vumfom": {
+  "ref": "vumfom",
+  "ipa": "ˈvʌmfɑm",
+  "pattern": "vccv",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "vʌmfɑm": 1,
+   "vʌmfɔm": 2
+  },
+  "notes": [
+   "lib300 two parts 69/72 word 80, swap m>ŋ 47",
+   "lib12 two parts 46/68 word 65, swap m>n 51"
+  ]
+ },
+ "rinfup": {
+  "ref": "rinfup",
+  "ipa": "ˈɹɪnfʌp",
+  "pattern": "vccv",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ɹɪnfʌp": 3
+  },
+  "notes": [
+   "lib300 two parts 45/57 word 61, swap ɹ>h 18",
+   "lib12 two parts 62/49 word 55, swap p>t 28"
+  ]
+ },
+ "jundig": {
+  "ref": "jundig",
+  "ipa": "ˈdʒʌndɪɡ",
+  "pattern": "vccv",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dʒəndɪg": 3
+  },
+  "notes": [
+   "lib203 two parts 50/100 word 85, swap dʒ>ʃ 0",
+   "lib12 two parts 47/83 word 82, swap dʒ>ʒ 10"
+  ]
+ },
+ "bibvig": {
+  "ref": "bibvig",
+  "ipa": "ˈbɪbvɪɡ",
+  "pattern": "vccv",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "bɪbvɪg": 2,
+   "baɪvɪg": 1
+  },
+  "notes": [
+   "lib203 two parts 29/52 word 67",
+   "lib300 two parts 39/33 word 53 (second part missing)",
+   "lib12 two parts 0/76 word 68"
+  ]
+ },
+ "natfop": {
+  "ref": "natfop",
+  "ipa": "ˈnætfɑp",
+  "pattern": "vccv",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "nətfɑp": 3
+  },
+  "notes": []
+ },
+ "rigmin": {
+  "ref": "rigmin",
+  "ipa": "ˈɹɪɡmɪn",
+  "pattern": "vccv",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ɹɪgmən": 3
+  },
+  "notes": [
+   "lib300 two parts 11/81 word 60"
+  ]
+ },
+ "kagteb": {
+  "ref": "kagteb",
+  "ipa": "ˈkæɡtɛb",
+  "pattern": "vccv",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "kægtɛb": 3
+  },
+  "notes": [
+   "lib300 two parts 34/73 word 71",
+   "lib12 two parts 9/37 word 20",
+   "lib203 two parts 1/55 word 35"
+  ]
+ },
+ "dopshob": {
+  "ref": "dopshob",
+  "ipa": "ˈdɑpʃɑb",
+  "pattern": "vccv",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "dɑpʃɑb": 3
+  },
+  "notes": [
+   "lib300 two parts 50/90 word 90, swap d>n 0"
+  ]
+ },
+ "leddond": {
+  "ref": "leddond",
+  "ipa": "ˈlɛddɑnd",
+  "pattern": "vccv",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "lɛdɑnd": 2,
+   "əldənd": 1
+  },
+  "notes": [
+   "lib203 two parts 16/69 word 73",
+   "lib300 two parts 22/83 word 78"
+  ]
+ },
+ "chetchen": {
+  "ref": "chetchen",
+  "ipa": "ˈtʃɛttʃɛn",
+  "pattern": "vccv",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "tʃɛtʃən": 3
+  },
+  "notes": [
+   "lib203 two parts 25/74 word 71",
+   "lib300 two parts 9/78 word 69",
+   "lib12 two parts 19/83 word 73"
+  ]
+ },
+ "fitsheg": {
+  "ref": "fitsheg",
+  "ipa": "ˈfɪt.ʃɛɡ",
+  "pattern": "vccv",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "fɪtʃɛg": 3
+  },
+  "notes": [
+   "lib12 two parts 86/86 word 97, swap ʃ>tʃ 71"
+  ]
+ },
+ "prufeg": {
+  "ref": "prufeg",
+  "ipa": "ˈpɹufɛɡ",
+  "pattern": "open",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "pɹufeɪg": 1,
+   "pɹʌfɛg": 2
+  },
+  "notes": [
+   "lib300 two parts 33/66 word 62",
+   "lib12 two parts 2/59 word 35"
+  ]
+ },
+ "glachab": {
+  "ref": "glachab",
+  "ipa": "ˈɡleɪtʃæb",
+  "pattern": "open",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "glɑtʃæb": 2,
+   "glætʃæb": 1
+  },
+  "notes": [
+   "lib203 two parts 9/74 word 57",
+   "lib300 two parts 14/66 word 65",
+   "lib12 two parts 21/66 word 71"
+  ]
+ },
+ "smojod": {
+  "ref": "smojod",
+  "ipa": "ˈsmoʊdʒɑd",
+  "pattern": "open",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "smoʊdʒoʊd": 3
+  },
+  "notes": [
+   "lib300 two parts 66/71 word 68, swap oʊ>ɑ 42",
+   "lib203 two parts 83/38 word 56, swap oʊ>ɑ 0",
+   "lib12 two parts 52/60 word 53, swap oʊ>ɑ 18"
+  ]
+ },
+ "plirimp": {
+  "ref": "plirimp",
+  "ipa": "ˈplaɪɹɪmp",
+  "pattern": "open",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "plaɪɹɪmp": 2,
+   "plɪɹɪmp": 1
+  },
+  "notes": [
+   "lib203 two parts 100/100 word 53, swap ɪɹ>ɛɹ 58",
+   "lib12 two parts 45/54 word 62, swap aɪ>ɛ 57"
+  ]
+ },
+ "lichib": {
+  "ref": "lichib",
+  "ipa": "ˈlaɪtʃɪb",
+  "pattern": "open",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "laɪkɪb": 2,
+   "lɪtʃib": 1
+  },
+  "notes": [
+   "lib203 two parts 30/27 word 52",
+   "lib300 two parts 16/68 word 56",
+   "lib12 two parts 12/47 word 56"
+  ]
+ },
+ "vidramp": {
+  "ref": "vidramp",
+  "ipa": "ˈvaɪdɹæmp",
+  "pattern": "open",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "vaɪdɹæmp": 3
+  },
+  "notes": []
+ },
+ "zumep": {
+  "ref": "zumep",
+  "ipa": "ˈzumɛp",
+  "pattern": "open",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "zumɛp": 2,
+   "zuməp": 1
+  },
+  "notes": [
+   "lib300 two parts 2/58 word 25",
+   "lib203 two parts 33/50 word 56",
+   "lib12 two parts 6/58 word 41"
+  ]
+ },
+ "frodib": {
+  "ref": "frodib",
+  "ipa": "ˈfɹoʊdɪb",
+  "pattern": "open",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "fɹoʊdɪb": 3
+  },
+  "notes": []
+ },
+ "gly": {
+  "ref": "gly",
+  "ipa": "ɡlaɪ",
+  "pattern": "y_i",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "glaɪ": 3
+  },
+  "notes": [
+   "lib203 vowel aɪ 79 (heard aɪ), gl 33/43 (lead ə) (heard l), cons 33/43, word 72",
+   "lib300 vowel aɪ 55 (heard aɪ), gl 13/0 (lead w) (heard w), swap g>w, cons 13/0, word 45",
+   "lib12 vowel aɪ 64 (heard ɔɪ), gl 1/0 (lead ɔɪ) (heard ɔɪ), cons 1/0, word 50"
+  ]
+ },
+ "bly": {
+  "ref": "bly",
+  "ipa": "blaɪ",
+  "pattern": "y_i",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "blaɪ": 3
+  },
+  "notes": [
+   "lib203 vowel aɪ 38 (heard aɪ), bl 13/1 (lead aɪ) (heard aɪ), cons 13/1, word 34",
+   "lib12 vowel aɪ 85 (heard aɪ), bl 59/23 (heard b), swap l>b, cons 59/23, word 77",
+   "lib300 vowel aɪ 90 (heard aɪ), bl 40/27 (heard b), swap l>b, cons 40/27, word 78"
+  ]
+ },
+ "sny": {
+  "ref": "sny",
+  "ipa": "snaɪ",
+  "pattern": "y_i",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "snaɪ": 3
+  },
+  "notes": []
+ },
+ "smy": {
+  "ref": "smy",
+  "ipa": "smaɪ",
+  "pattern": "y_i",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "smaɪ": 3
+  },
+  "notes": []
+ },
+ "blupple": {
+  "ref": "blupple",
+  "ipa": "ˈblʌpəl",
+  "pattern": "cle",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "blʌpəl": 3
+  },
+  "notes": [
+   "lib203 two parts 27/73 word 60",
+   "lib12 two parts 25/77 word 68",
+   "lib300 two parts 21/80 word 67"
+  ]
+ },
+ "pruggle": {
+  "ref": "pruggle",
+  "ipa": "ˈpɹʌɡəl",
+  "pattern": "cle",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "pɹʌgəl": 3
+  },
+  "notes": [
+   "lib203 two parts 58/89 word 73, swap ʌ>oʊ 45"
+  ]
+ },
+ "plapple": {
+  "ref": "plapple",
+  "ipa": "ˈplæpəl",
+  "pattern": "cle",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "plæpəl": 2,
+   "pleɪpəl": 1
+  },
+  "notes": [
+   "lib300 two parts 24/46 word 50",
+   "lib12 two parts 18/86 word 86"
+  ]
+ },
+ "fluddle": {
+  "ref": "fluddle",
+  "ipa": "ˈflʌdəl",
+  "pattern": "cle",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "flʌdəl": 3
+  },
+  "notes": []
+ },
+ "blibble": {
+  "ref": "blibble",
+  "ipa": "ˈblɪbəl",
+  "pattern": "cle",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "blɪbəl": 1,
+   "bləbəl": 2
+  },
+  "notes": [
+   "lib203 two parts 0/75 word 75",
+   "lib300 two parts 26/84 word 70"
+  ]
+ },
+ "fladle": {
+  "ref": "fladle",
+  "ipa": "ˈfleɪdəl",
+  "pattern": "cle",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "fleɪdəl": 3
+  },
+  "notes": []
+ },
+ "smible": {
+  "ref": "smible",
+  "ipa": "ˈsmaɪbəl",
+  "pattern": "cle",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "smɪbəl": 3
+  },
+  "notes": [
+   "lib300 two parts 83/90 word 89, swap ɪ>aɪ 48",
+   "lib12 two parts 89/82 word 88, swap ɪ>aɪ 27"
+  ]
+ },
+ "temfrop": {
+  "ref": "temfrop",
+  "ipa": "ˈtɛmfɹɑp",
+  "pattern": "vcccv",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "təmfɹɑp": 1,
+   "tɛmfɹɔp": 1,
+   "tɛmfɹɑp": 1
+  },
+  "notes": []
+ },
+ "snindrid": {
+  "ref": "snindrid",
+  "ipa": "ˈsnɪndɹɪd",
+  "pattern": "vcccv",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "snɪndɹɪd": 3
+  },
+  "notes": [
+   "lib203 two parts 44/44 word 57, swap d>g 53"
+  ]
+ },
+ "trilstot": {
+  "ref": "trilstot",
+  "ipa": "ˈtɹɪlstɑt",
+  "pattern": "vcccv",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "tɹɪlstɑt": 3
+  },
+  "notes": [
+   "lib203 two parts 32/95 word 84",
+   "lib12 two parts 33/92 word 83",
+   "lib300 two parts 33/83 word 73"
+  ]
+ },
+ "crunblen": {
+  "ref": "crunblen",
+  "ipa": "ˈkɹʌnblɛn",
+  "pattern": "vcccv",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "kɹʌnblɛn": 2,
+   "kɹʌnblɪn": 1
+  },
+  "notes": []
+ },
+ "minplim": {
+  "ref": "minplim",
+  "ipa": "ˈmɪnplɪm",
+  "pattern": "vcccv",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "mɪnplaɪm": 1,
+   "mɪnplɪm": 2
+  },
+  "notes": []
+ },
+ "blinfatep": {
+  "ref": "blinfatep",
+  "ipa": "ˈblɪnfeɪtɛp",
+  "pattern": "multi3",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "blɪnfətɛp": 3
+  },
+  "notes": []
+ },
+ "mostivun": {
+  "ref": "mostivun",
+  "ipa": "ˈmɑstaɪvʌn",
+  "pattern": "multi3",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "moʊstaɪvʌn": 3
+  },
+  "notes": [
+   "lib203 3 parts 38/100/95 word 83, swap oʊ>ʌ 65",
+   "lib12 3 parts 54/58/38 word 68, swap v>l 6"
+  ]
+ },
+ "fradmulesh": {
+  "ref": "fradmulesh",
+  "ipa": "ˈfɹædmjulɛʃ",
+  "pattern": "multi3",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "fɹədmjəlɛʃ": 3
+  },
+  "notes": []
+ },
+ "zinkodeb": {
+  "ref": "zinkodeb",
+  "ipa": "ˈzɪnkoʊdɛb",
+  "pattern": "multi3",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "zɪŋkoʊdɛb": 3
+  },
+  "notes": [
+   "lib203 3 parts 16/97/77 word 72",
+   "lib12 3 parts 34/100/80 word 69",
+   "lib300 3 parts 37/100/75 word 66, swap ŋ>n 58"
+  ]
+ },
+ "trelbazom": {
+  "ref": "trelbazom",
+  "ipa": "ˈtɹɛlbeɪzɑm",
+  "pattern": "multi3",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "tɹɛlbəzəm": 2,
+   "tɹɛlbəzɑm": 1
+  },
+  "notes": [
+   "lib203 3 parts 30/47/81 word 67",
+   "lib300 3 parts 28/76/70 word 67",
+   "lib12 3 parts 34/61/83 word 79"
+  ]
+ },
+ "crundofesp": {
+  "ref": "crundofesp",
+  "ipa": "ˈkɹʌndoʊfɛsp",
+  "pattern": "multi3",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "kɹʌndoʊfɛsp": 3
+  },
+  "notes": [
+   "lib203 3 parts 52/100/73 word 74, swap ʌ>ɛ 37",
+   "lib12 3 parts 65/100/51 word 74, swap p>z 15"
+  ]
+ },
+ "skentivap": {
+  "ref": "skentivap",
+  "ipa": "ˈskɛntaɪvæp",
+  "pattern": "multi3",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "skɪntaɪvæp": 3
+  },
+  "notes": []
+ },
+ "plomperist": {
+  "ref": "plomperist",
+  "ipa": "ˈplɑmpiɹɪst",
+  "pattern": "multi3",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "plʌmpəɹɪst": 3
+  },
+  "notes": [
+   "lib203 3 parts 62/0/74 word 76 (part 2 missing)"
+  ]
+ },
+ "voem": {
+  "ref": "voem",
+  "ipa": "ˈvoʊəm",
+  "pattern": "v_v",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "voʊəm": 2,
+   "voʊm": 1
+  },
+  "notes": [
+   "lib300 2 parts 15/74 word 72"
+  ]
+ },
+ "fliad": {
+  "ref": "fliad",
+  "ipa": "ˈflaɪæd",
+  "pattern": "v_v",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "flaɪæd": 3
+  },
+  "notes": []
+ },
+ "griom": {
+  "ref": "griom",
+  "ipa": "ˈɡɹaɪɑm",
+  "pattern": "v_v",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "gɹaɪəm": 1,
+   "gɹaɪoʊm": 1,
+   "gɹaɪɑm": 1
+  },
+  "notes": [
+   "lib203 2 parts 24/83 word 83",
+   "lib300 2 parts 13/57 word 73",
+   "lib12 2 parts 10/48 word 56"
+  ]
+ },
+ "druen": {
+  "ref": "druen",
+  "ipa": "ˈdɹuɛn",
+  "pattern": "v_v",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dɹuɛn": 3
+  },
+  "notes": [
+   "lib300 2 parts 15/12 word 35",
+   "lib12 2 parts 12/74 word 59"
+  ]
+ },
+ "zumps": {
+  "ref": "zumps",
+  "ipa": "zʌmps",
+  "pattern": "s_es",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "zʌmps": 3
+  },
+  "notes": [
+   "lib300 base zump [vowel ʌ 51 (heard ʌ), -mp 72/83 (m->b) (p->b), cons 56/72/83, word 80], ending s 82, word 80"
+  ]
+ },
+ "clugs": {
+  "ref": "clugs",
+  "ipa": "klʌgz",
+  "pattern": "s_es",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "klʌgz": 3
+  },
+  "notes": [
+   "lib12 base clug [vowel ʌ 100 (heard ʌ), cl 57/100 (lead p) (heard l), cons 57/100/86, word 80], ending z 68, word 80"
+  ]
+ },
+ "plishes": {
+  "ref": "plishes",
+  "ipa": "ˈplɪʃɪz",
+  "pattern": "s_es",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "plɪʃəz": 2,
+   "plɪʃɪz": 1
+  },
+  "notes": [
+   "lib203 base plish [vowel ɪ 100 (heard ɪ), ʃ 100 (heard ʃ), pl 8/100 (heard l), cons 8/100/100, word 81], ending iz 100/79, word 81",
+   "lib300 base plish [vowel ɪ 100 (heard ɪ), ʃ 100 (heard ʃ), pl 0/31 (lead b) (heard l), swap p>b, cons 0/31/100, word 86], ending iz 100/88, word 86",
+   "lib12 base plish [vowel ɪ 100 (heard ɪ), ʃ 100 (heard ʃ), pl 0/100 (heard l), cons 0/100/100, word 86], ending iz 100/79, word 86"
+  ]
+ },
+ "flotches": {
+  "ref": "flotches",
+  "ipa": "ˈflɑtʃɪz",
+  "pattern": "s_es",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "flɑtʃɪz": 3
+  },
+  "notes": [
+   "lib203 base flotch [vowel ɑ 100 (heard ɑ), tʃ 100 (heard tʃ), fl 0/100 (lead ɹ) (heard l), swap f>r, cons 0/100/100, word 81], ending iz 100/91, word 81",
+   "lib300 base flotch [vowel ɑ 62 (heard aʊ), tʃ 100 (heard tʃ), fl 20/100 (lead ə) (heard l), cons 20/100/100, word 80], ending iz 100/85, word 80",
+   "lib12 base flotch [vowel ɑ 100 (heard ɑ), tʃ 100 (heard tʃ), fl 4/100 (lead ə) (heard f), cons 4/100/100, word 80], ending iz 100/84, word 80"
+  ]
+ },
+ "vumped": {
+  "ref": "vumped",
+  "ipa": "vʌmpt",
+  "pattern": "ed",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "vʌmpt": 3
+  },
+  "notes": [
+   "lib203 base vump [vowel ʌ 99 (heard ʌ), -mp 100/100, swap v>p, cons 39/100/100, word 92], ending t 93, word 92",
+   "lib300 base vump [vowel ʌ 23 (heard ʌ), -mp 66/96 (m->ʌ), swap v>n, cons 0/66/96, word 68], ending t 83, word 68",
+   "lib12 base vump [vowel ʌ 79 (heard ʌ), -mp 100/100, swap v>b, cons 11/100/100, word 89], ending t 95, word 89"
+  ]
+ },
+ "chibbed": {
+  "ref": "chibbed",
+  "ipa": "tʃɪbd",
+  "pattern": "ed",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "tʃəbd": 3
+  },
+  "notes": [
+   "lib12 base chib [vowel ə 0 (heard ɛ), tʃ 97 (heard tʃ), swap b>d, cons 97/3, word 74], ending d 70, word 74"
+  ]
+ },
+ "jeshed": {
+  "ref": "jeshed",
+  "ipa": "dʒɛʃt",
+  "pattern": "ed",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dʒɛʃt": 3
+  },
+  "notes": []
+ },
+ "spoited": {
+  "ref": "spoited",
+  "ipa": "ˈspɔɪtɪd",
+  "pattern": "ed",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "spɔɪtɪd": 3
+  },
+  "notes": [
+   "lib300 base spoit [vowel ɔɪ 100 (heard ɔɪ), sp 35/100 (s->ə), cons 35/100/73, word 86], ending id 100/92, word 86",
+   "lib203 base spoit [vowel ɔɪ 75 (heard i), sp 77/88, swap t>k, cons 77/88/52, word 81], ending id 84/71, word 81",
+   "lib12 base spoit [vowel ɔɪ 80 (heard i), sp 50/74 (s->ə), cons 50/74/100, word 80], ending id 100/82, word 80"
+  ]
+ },
+ "shogging": {
+  "ref": "shogging",
+  "ipa": "ˈʃɑgɪŋ",
+  "pattern": "ing",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ʃɑgɪŋ": 3
+  },
+  "notes": [
+   "lib300 base shog [vowel ɑ 56 (heard ɑ), ʃ 52 (heard tʃ), swap g>v, cons 52/8, word 68], ending ing 44/79, word 68"
+  ]
+ },
+ "blapping": {
+  "ref": "blapping",
+  "ipa": "ˈblæpɪŋ",
+  "pattern": "ing",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "blæpɪŋ": 3
+  },
+  "notes": [
+   "lib300 base blap [vowel æ 54 (heard ɑ), bl 0/81 (lead ə) (heard l), cons 0/81/52, word 64], ending ing 100/67, word 64",
+   "lib203 base blap [vowel æ 67 (heard ɑ), bl 44/16 (heard l), cons 44/16/97, word 71], ending ing 100/79, word 71",
+   "lib12 base blap [vowel æ 100 (heard æ), bl 22/100 (heard l), cons 22/100/100, word 81], ending ing 100/91, word 81"
+  ]
+ },
+ "flimping": {
+  "ref": "flimping",
+  "ipa": "ˈflɪmpɪŋ",
+  "pattern": "ing",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "flɪmpɪŋ": 3
+  },
+  "notes": [
+   "lib203 base flimp [vowel ɪ 74 (heard ʌ), fl 0/80 (heard f), cons 0/80/100/100, word 75], ending ing 100/83, word 75",
+   "lib300 base flimp [vowel ɪ 27 (heard ʌ), fl 0/41 (lead h) (heard ɔ), swap f>h, cons 0/41/68/67, word 51], ending ing 38/50, word 51",
+   "lib12 base flimp [vowel ɪ 36 (heard ʌ), fl 7/70 (lead ə) (heard l), swap p>b, cons 7/70/24/24, word 56], ending ing 41/81, word 56"
+  ]
+ },
+ "zocking": {
+  "ref": "zocking",
+  "ipa": "ˈzɑkɪŋ",
+  "pattern": "ing",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "zɑkɪŋ": 3
+  },
+  "notes": []
+ },
+ "zumpest": {
+  "ref": "zumpest",
+  "ipa": "ˈzʌmpəst",
+  "pattern": "er_est",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "zumpɛst": 1,
+   "zumpɪst": 1,
+   "zʌmpɛst": 1
+  },
+  "notes": [
+   "lib203 base zump [vowel u 7 (heard ɪ), -mp 100/88 (p->b), cons 13/100/88, word 78], ending est 93/100/88, word 78",
+   "lib300 base zump [vowel u 0 (heard ə), -mp 64/46 (m->t) (p->f), swap p>f, cons 0/64/46, word 73], ending est 74/96/94, word 73",
+   "lib12 base zump [vowel ʌ 91 (heard ʌ), -mp 100/100, cons 0/100/100, word 76], ending est 86/90/83, word 76"
+  ]
+ },
+ "flimper": {
+  "ref": "flimper",
+  "ipa": "ˈflɪmpɚ",
+  "pattern": "er_est",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "flɪmpɚ": 3
+  },
+  "notes": [
+   "lib300 base flimp [vowel ɪ 100 (heard ɪ), fl 5/100 (lead ɛ) (heard l), cons 5/100/100/100, word 74], ending er 88, word 74"
+  ]
+ },
+ "cluggest": {
+  "ref": "cluggest",
+  "ipa": "ˈklʌɡəst",
+  "pattern": "er_est",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "klʌgɪst": 3
+  },
+  "notes": [
+   "lib300 base clug [vowel ʌ 70 (heard ʌ), cl 0/26 (lead f) (heard w), swap k>f, cons 0/26/0, word 53], ending est 23/62/52, word 53",
+   "lib203 base clug [vowel ʌ 100 (heard ʌ), cl 26/79 (lead f) (heard l), swap k>f, cons 26/79/100, word 88], ending est 85/95/92, word 88",
+   "lib12 base clug [vowel ʌ 100 (heard ʌ), cl 9/100 (lead p) (heard l), cons 9/100/100, word 88], ending est 100/85/70, word 88"
+  ]
+ },
+ "shogly": {
+  "ref": "shogly",
+  "ipa": "ˈʃɑɡli",
+  "pattern": "ly",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ʃɑgli": 3
+  },
+  "notes": [
+   "lib203 base shog [vowel ɑ 56 (heard ʌ), ʃ 36 (heard ʃ), swap g>b, cons 36/33, word 74], ending ly 97/96, word 74"
+  ]
+ },
+ "zockly": {
+  "ref": "zockly",
+  "ipa": "ˈzɑkli",
+  "pattern": "ly",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "zɑkli": 3
+  },
+  "notes": [
+   "lib203 base zock [vowel ɑ 74 (heard ʌ), k 97 (heard k), cons 3/97, word 80], ending ly 100/96, word 80",
+   "lib12 base zock [vowel ɑ 100 (heard ɑ), k 100 (heard k), cons 0/100, word 82], ending ly 100/100, word 82"
+  ]
+ },
+ "craimly": {
+  "ref": "craimly",
+  "ipa": "ˈkɹeɪmli",
+  "pattern": "ly",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "kɹeɪmli": 1,
+   "kɹæmli": 2
+  },
+  "notes": [
+   "lib300 base craim [vowel eɪ 100 (heard eɪ), cr 12/100 (heard ɹ), cons 12/100/100, word 86], ending ly 100/100, word 86",
+   "lib203 base craim [vowel æ 100 (heard ɛ), cr 33/100 (lead ə) (heard ɹ), cons 33/100/100, word 85], ending ly 100/100, word 85",
+   "lib12 base craim [vowel æ 100 (heard ɪ), cr 15/100 (heard ɹ), cons 15/100/100, word 86], ending ly 100/100, word 86"
+  ]
+ },
+ "vumpful": {
+  "ref": "vumpful",
+  "ipa": "ˈvʌmpfəl",
+  "pattern": "ful_less",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "vʌmpfəl": 2,
+   "vʌmpfʊl": 1
+  },
+  "notes": [
+   "lib203 base vump [vowel ʌ 49 (heard ʌ), -mp 100/100, cons 0/100/100, word 81], ending ful 100/100/85, word 81",
+   "lib300 base vump [vowel ʌ 28 (heard ə), -mp 71/76 (m->n) (p->n), cons 0/71/76, word 79], ending ful 100/100/96, word 79",
+   "lib12 base vump [vowel ʌ 29 (heard ʌ), -mp 45/89 (m->n) (p->f), cons 0/45/89, word 72], ending ful 96/100/76, word 72"
+  ]
+ },
+ "snoadless": {
+  "ref": "snoadless",
+  "ipa": "ˈsnoʊdləs",
+  "pattern": "ful_less",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "snoʊdləs": 3
+  },
+  "notes": [
+   "lib203 base snoad [vowel oʊ 47 (heard oʊ), sn 11/100 (s->ə), swap d>b, cons 11/100/41, word 74], ending less 73/99/80, word 74",
+   "lib300 base snoad [vowel oʊ 63 (heard oʊ), sn 0/100 (s->ʌ), swap d>b, cons 0/100/36, word 72], ending less 48/94/78, word 72",
+   "lib12 base snoad [vowel oʊ 64 (heard oʊ), sn 16/100 (s->ə), swap d>b, cons 16/100/53, word 75], ending less 81/88/79, word 75"
+  ]
+ },
+ "blapful": {
+  "ref": "blapful",
+  "ipa": "ˈblæpfəl",
+  "pattern": "ful_less",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "blɑpfəl": 3
+  },
+  "notes": [
+   "lib300 base blap [vowel ɑ 96 (heard ɑ), bl 0/68 (heard b), cons 0/68/100, word 77], ending ful 100/100/75, word 77",
+   "lib12 base blap [vowel ɑ 97 (heard ɔ), bl 0/100 (lead æ) (heard l), cons 0/100/83, word 78], ending ful 100/100/86, word 78"
+  ]
+ },
+ "chibness": {
+  "ref": "chibness",
+  "ipa": "ˈtʃɪbnəs",
+  "pattern": "ness_ment",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "tʃəbnəs": 3
+  },
+  "notes": [
+   "lib203 base chib [vowel ə 23 (heard ɪ), tʃ 0 (heard b), cons 0/100, word 78], ending ness 100/100/96, word 78",
+   "lib300 base chib [vowel ə 66 (heard ɪ), tʃ 0 (heard ɛ), cons 0/100, word 76], ending ness 100/100/81, word 76",
+   "lib12 base chib [vowel ə 94 (heard ɪ), tʃ 0 (heard ʃ), cons 0/0, word 53], ending ness 54/47/60, word 53"
+  ]
+ },
+ "ploonment": {
+  "ref": "ploonment",
+  "ipa": "ˈplunmənt",
+  "pattern": "ness_ment",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "plənmənt": 2,
+   "ploʊnmənt": 1
+  },
+  "notes": [
+   "lib12 base ploon [vowel ə 52 (heard u), pl 18/100 (heard l), cons 18/100/69, word 64], ending ment 91/100/82/50, word 64",
+   "lib300 base ploon [vowel oʊ 50 (heard u), pl 2/98 (lead ə) (heard l), cons 2/98/53, word 54], ending ment 48/82/92/50, word 54",
+   "lib203 base ploon [vowel ə 74 (heard ɪ), pl 14/100 (lead ə) (heard l), cons 14/100/100, word 81], ending ment 100/100/100/96, word 81"
+  ]
+ },
+ "spoitment": {
+  "ref": "spoitment",
+  "ipa": "ˈspɔɪtmənt",
+  "pattern": "ness_ment",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "spɔɪtmənt": 3
+  },
+  "notes": [
+   "lib12 base spoit [vowel ɔɪ 100 (heard ɔɪ), sp 36/100 (s->ə), cons 36/100/100, word 87], ending ment 100/100/100/100, word 87"
+  ]
+ },
+ "unzump": {
+  "ref": "unzump",
+  "ipa": "ʌnˈzʌmp",
+  "pattern": "un",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ʌnzəmp": 2,
+   "ʌnzʌmp": 1
+  },
+  "notes": []
+ },
+ "unshog": {
+  "ref": "unshog",
+  "ipa": "ʌnˈʃɑɡ",
+  "pattern": "un",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ʌnʃɑg": 3
+  },
+  "notes": []
+ },
+ "unblap": {
+  "ref": "unblap",
+  "ipa": "ʌnˈblæp",
+  "pattern": "un",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "ʌnbləp": 3
+  },
+  "notes": [
+   "lib12 2 parts 0/81 word 76",
+   "lib203 2 parts 14/57 word 72",
+   "lib300 2 parts 0/69 word 70"
+  ]
+ },
+ "reflimp": {
+  "ref": "reflimp",
+  "ipa": "ɹiˈflɪmp",
+  "pattern": "re",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ɹiflɪmp": 3
+  },
+  "notes": []
+ },
+ "rezock": {
+  "ref": "rezock",
+  "ipa": "ɹiˈzɑk",
+  "pattern": "re",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ɹizɑk": 3
+  },
+  "notes": []
+ },
+ "rechib": {
+  "ref": "rechib",
+  "ipa": "ɹiˈtʃɪb",
+  "pattern": "re",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ɹitʃəb": 3
+  },
+  "notes": [
+   "lib300 2 parts 100/69 word 92, swap b>p 38"
+  ]
+ },
+ "prevump": {
+  "ref": "prevump",
+  "ipa": "pɹiˈvʌmp",
+  "pattern": "pre",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "pɹivəmp": 2,
+   "pɹivʌmp": 1
+  },
+  "notes": [
+   "lib300 2 parts 100/5 word 65 (part 2 missing)"
+  ]
+ },
+ "precraim": {
+  "ref": "precraim",
+  "ipa": "pɹiˈkɹeɪm",
+  "pattern": "pre",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "pɹikɹeɪm": 3
+  },
+  "notes": []
+ },
+ "preploon": {
+  "ref": "preploon",
+  "ipa": "pɹiˈplun",
+  "pattern": "pre",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "pɹiplun": 3
+  },
+  "notes": []
+ },
+ "disclug": {
+  "ref": "disclug",
+  "ipa": "dɪsˈklʌɡ",
+  "pattern": "dis_mis",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "dɪsklʌg": 3
+  },
+  "notes": [
+   "lib12 2 parts 78/39 word 62, swap g>d 37"
+  ]
+ },
+ "misplish": {
+  "ref": "misplish",
+  "ipa": "mɪsˈplɪʃ",
+  "pattern": "dis_mis",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "mɪsplɪʃ": 3
+  },
+  "notes": [
+   "lib12 2 parts 50/70 word 85, swap p>k 11"
+  ]
+ },
+ "zumption": {
+  "ref": "zumption",
+  "ipa": "ˈzʌmpʃən",
+  "pattern": "tion_sion",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "zʌmpʃən": 3
+  },
+  "notes": [
+   "lib300 first part [1 parts 67 word 71], ending shun 100/100/84, word 78, lost z, miss before the ending, tile 1"
+  ]
+ },
+ "disflotch": {
+  "ref": "disflotch",
+  "ipa": "dɪsˈflɑtʃ",
+  "pattern": "dis_mis",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dɪsflɑtʃ": 3
+  },
+  "notes": []
+ },
+ "flimption": {
+  "ref": "flimption",
+  "ipa": "ˈflɪmpʃən",
+  "pattern": "tion_sion",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "flɪmpʃən": 3
+  },
+  "notes": [
+   "lib203 first part [1 parts 43 word 34], ending shun 100/100/87, word 71, miss before the ending, tile 1"
+  ]
+ },
+ "blaption": {
+  "ref": "blaption",
+  "ipa": "ˈblæpʃən",
+  "pattern": "tion_sion",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "bəlæpʃən": 1,
+   "blæpʃən": 2
+  },
+  "notes": [
+   "lib203 first part [2 parts 0/60 word 30], ending shun 100/100/85, word 74, miss before the ending, tile 1"
+  ]
+ },
+ "zockture": {
+  "ref": "zockture",
+  "ipa": "ˈzɑktʃɚ",
+  "pattern": "ture",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "zɑktʃɚ": 3
+  },
+  "notes": []
+ },
+ "vumpture": {
+  "ref": "vumpture",
+  "ipa": "ˈvʌmptʃɚ",
+  "pattern": "ture",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "vʌmptʃɚ": 2,
+   "vʌmptʃʊɹ": 1
+  },
+  "notes": []
+ },
+ "shogture": {
+  "ref": "shogture",
+  "ipa": "ˈʃɑɡtʃɚ",
+  "pattern": "ture",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "ʃɑgtʃɚ": 3
+  },
+  "notes": [
+   "lib203 first part [1 parts 51 word 56, swap g>p 2], ending cher 76/88, word 85, miss before the ending, tile 1",
+   "lib12 first part [1 parts 41 word 49, swap g>p 11], ending cher 90/88, word 79, miss before the ending, tile 1",
+   "lib300 first part [1 parts 44 word 55, swap g>ɹ 38], ending cher 97/87, word 78, miss before the ending, tile 1"
+  ]
+ },
+ "zumpable": {
+  "ref": "zumpable",
+  "ipa": "ˈzʌmpəbəl",
+  "pattern": "able",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "zəmpəbəl": 2,
+   "zʌmpəbəl": 1
+  },
+  "notes": []
+ },
+ "zockable": {
+  "ref": "zockable",
+  "ipa": "ˈzɑkəbəl",
+  "pattern": "able",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "zɑkəbəl": 2,
+   "zəkəbəl": 1
+  },
+  "notes": []
+ },
+ "plishible": {
+  "ref": "plishible",
+  "ipa": "ˈplɪʃəbəl",
+  "pattern": "able",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "plɪʃəbəl": 3
+  },
+  "notes": [
+   "lib12 first part [1 parts 52 word 64, swap p>t 0], ending able 100/100/100/88, word 90, miss before the ending, tile 1"
+  ]
+ },
+ "prestruct": {
+  "ref": "prestruct",
+  "ipa": "pɹiˈstɹʌkt",
+  "pattern": "roots",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "pɹistɹʌkt": 3
+  },
+  "notes": [
+   "lib203 2 parts 42/75 word 67, swap ɹ>b 0"
+  ]
+ },
+ "misrupt": {
+  "ref": "misrupt",
+  "ipa": "mɪsˈɹʌpt",
+  "pattern": "roots",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "mɪsɹʌpt": 2,
+   "mɪsɹʌp": 1
+  },
+  "notes": []
+ },
+ "unject": {
+  "ref": "unject",
+  "ipa": "ʌnˈdʒɛkt",
+  "pattern": "roots",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "ʌndʒɛkt": 3
+  },
+  "notes": [
+   "lib203 2 parts 2/70 word 80",
+   "lib300 2 parts 16/62 word 64",
+   "lib12 2 parts 1/94 word 82"
+  ]
+ },
+ "conflimp": {
+  "ref": "conflimp",
+  "ipa": "kɑnˈflɪmp",
+  "pattern": "con_com",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "kɑnflɪmp": 3
+  },
+  "notes": [
+   "lib203 prefix con 48/55/7 (prefix not heard), base [1 parts 78 word 82], word 65",
+   "lib300 prefix con 73/94/29 (prefix not heard), base [1 parts 79 word 82], word 76",
+   "lib12 prefix con 23/22/0 (prefix not heard), base [1 parts 89 word 84], word 64"
+  ]
+ },
+ "comblap": {
+  "ref": "comblap",
+  "ipa": "kɑmˈblæp",
+  "pattern": "con_com",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "kɑmblæp": 2,
+   "koʊmblæp": 1
+  },
+  "notes": [
+   "lib300 prefix com 40/16/61 (prefix not heard), base [1 parts 67 word 69, swap æ>ɑ 77], word 71",
+   "lib12 2 parts 0/77 word 63"
+  ]
+ },
+ "convump": {
+  "ref": "convump",
+  "ipa": "kɑnˈvʌmp",
+  "pattern": "con_com",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "kɑnvəmp": 1,
+   "kɑnvʌmp": 2
+  },
+  "notes": [
+   "lib300 prefix con 26/36/0 (prefix not heard), base [1 parts 26 word 20], word 25",
+   "lib12 prefix con 16/0/0 (prefix not heard), base [1 parts 50 word 42], word 40"
+  ]
+ },
+ "inshog": {
+  "ref": "inshog",
+  "ipa": "ɪnˈʃɑɡ",
+  "pattern": "in_im",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ɪnʃɑg": 2,
+   "ɪnʃɔg": 1
+  },
+  "notes": []
+ },
+ "implish": {
+  "ref": "implish",
+  "ipa": "ɪmˈplɪʃ",
+  "pattern": "in_im",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ɪmplɪʃ": 3
+  },
+  "notes": [
+   "lib203 prefix im 100/0 (prefix not heard), base [1 parts 96 word 97], word 90",
+   "lib300 prefix im 100/2 (prefix not heard), base [1 parts 98 word 99], word 90"
+  ]
+ },
+ "inchib": {
+  "ref": "inchib",
+  "ipa": "ɪnˈtʃɪb",
+  "pattern": "in_im",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ɪntʃɪb": 2,
+   "ɪntʃəb": 1
+  },
+  "notes": [
+   "lib300 prefix in 70/0 (prefix not heard), base [1 parts 84 word 89], word 75"
+  ]
+ },
+ "exclug": {
+  "ref": "exclug",
+  "ipa": "ɛksˈklʌɡ",
+  "pattern": "ex_sub",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ɛksklʌg": 1,
+   "ɪksklʌg": 2
+  },
+  "notes": [
+   "lib300 prefix ex 96/89/27, base [1 parts 30 word 31], word 59"
+  ]
+ },
+ "subflotch": {
+  "ref": "subflotch",
+  "ipa": "sʌbˈflɑtʃ",
+  "pattern": "ex_sub",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "səbflɑtʃ": 3
+  },
+  "notes": [
+   "lib203 prefix sub 84/100/2 (prefix not heard), base [1 parts 98 word 99], word 87",
+   "lib300 prefix sub 73/38/0 (prefix not heard), base [1 parts 83 word 87], word 81",
+   "lib12 prefix sub 82/100/1 (prefix not heard), base [1 parts 99 word 100], word 87"
+  ]
+ },
+ "exvump": {
+  "ref": "exvump",
+  "ipa": "ɛksˈvʌmp",
+  "pattern": "ex_sub",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "ɛksvʌmp": 2,
+   "ɪksvʌmp": 1
+  },
+  "notes": [
+   "lib203 prefix ex 92/94/70, base [1 parts 64 word 66], word 84, swap v>b 32",
+   "lib300 prefix ex 98/100/32, base [1 parts 51 word 45, swap v>l 0], word 72",
+   "lib12 prefix ex 98/100/48, base [1 parts 52 word 53, swap v>s 0], word 79"
+  ]
+ },
+ "interzump": {
+  "ref": "interzump",
+  "ipa": "ɪntɚˈzʌmp",
+  "pattern": "inter_trans",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ɪntɚzəmp": 3
+  },
+  "notes": []
+ },
+ "transblap": {
+  "ref": "transblap",
+  "ipa": "tɹænsˈblæp",
+  "pattern": "inter_trans",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "tɹænzblæp": 3
+  },
+  "notes": [
+   "lib12 prefix trans 100/100/100/66/0, base [1 parts 32 word 38], word 64"
+  ]
+ },
+ "interflimp": {
+  "ref": "interflimp",
+  "ipa": "ɪntɚˈflɪmp",
+  "pattern": "inter_trans",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ɪntɚflɪmp": 3
+  },
+  "notes": []
+ },
+ "teleflimp": {
+  "ref": "teleflimp",
+  "ipa": "tɛləˈflɪmp",
+  "pattern": "tele_auto",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "tɛləflɪmp": 3
+  },
+  "notes": []
+ },
+ "autoblap": {
+  "ref": "autoblap",
+  "ipa": "ɔtoʊˈblæp",
+  "pattern": "tele_auto",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ɔtoʊbləp": 3
+  },
+  "notes": [
+   "lib203 greek auto [3 parts 76/45/63 word 74, swap b>d 8]",
+   "lib12 greek auto [3 parts 55/57/64 word 61, swap ɔ>aɪ 55]"
+  ]
+ },
+ "televump": {
+  "ref": "televump",
+  "ipa": "tɛləˈvʌmp",
+  "pattern": "tele_auto",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "tɛləvʌmp": 2,
+   "tɛləvəmp": 1
+  },
+  "notes": []
+ },
+ "photoshog": {
+  "ref": "photoshog",
+  "ipa": "foʊtoʊˈʃɑg",
+  "pattern": "photo_micro",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "foʊtoʊʃɑg": 2,
+   "foʊtoʊʃɔg": 1
+  },
+  "notes": [
+   "lib203 greek photo [3 parts 28/37/80 word 69]",
+   "lib12 greek photo [3 parts 94/100/66 word 77, swap g>p 31]"
+  ]
+ },
+ "microplish": {
+  "ref": "microplish",
+  "ipa": "maɪkɹoʊˈplɪʃ",
+  "pattern": "photo_micro",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "maɪkɹoʊplɪʃ": 3
+  },
+  "notes": []
+ },
+ "photozump": {
+  "ref": "photozump",
+  "ipa": "foʊtoʊˈzʌmp",
+  "pattern": "photo_micro",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "foʊtoʊzəmp": 3
+  },
+  "notes": []
+ },
+ "bioclug": {
+  "ref": "bioclug",
+  "ipa": "baɪoʊˈklʌg",
+  "pattern": "bio_geo",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "baɪoʊklʌg": 3
+  },
+  "notes": [
+   "lib12 greek bio [3 parts 100/30/81 word 81 (part 2 missing)]"
+  ]
+ },
+ "geoflimp": {
+  "ref": "geoflimp",
+  "ipa": "dʒioʊˈflɪmp",
+  "pattern": "bio_geo",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "dʒioʊflɪmp": 3
+  },
+  "notes": [
+   "lib12 greek geo [3 parts 82/6/72 word 60 (part 2 missing)]",
+   "lib203 greek geo [3 parts 0/51/99 word 83]"
+  ]
+ },
+ "biovump": {
+  "ref": "biovump",
+  "ipa": "baɪoʊˈvʌmp",
+  "pattern": "bio_geo",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "baɪoʊvəmp": 1,
+   "baɪoʊvʌmp": 2
+  },
+  "notes": [
+   "lib300 greek bio [3 parts 100/27/39 word 72 (part 2 missing)]",
+   "lib12 greek bio [3 parts 100/44/49 word 76, swap v>l 59]"
+  ]
+ },
+ "blapgraph": {
+  "ref": "blapgraph",
+  "ipa": "ˈblæpgɹæf",
+  "pattern": "graph_meter",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "blɑpgɹæf": 3
+  },
+  "notes": []
+ },
+ "clugmeter": {
+  "ref": "clugmeter",
+  "ipa": "ˈklʌgmitɚ",
+  "pattern": "graph_meter",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "klʌgmitɚ": 3
+  },
+  "notes": [
+   "lib203 greek meter [3 parts 19/100/89 word 84]",
+   "lib300 greek meter [3 parts 18/100/83 word 69]",
+   "lib12 greek meter [3 parts 12/100/60 word 74]"
+  ]
+ },
+ "zumpgraph": {
+  "ref": "zumpgraph",
+  "ipa": "ˈzʌmpgɹæf",
+  "pattern": "graph_meter",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "zəmpgɹæf": 2,
+   "zʌmgɹæf": 1
+  },
+  "notes": [
+   "lib12 greek graph [2 parts 45/39 word 70], lost z",
+   "lib203 greek graph [2 parts 53/48 word 84], lost g"
+  ]
+ },
+ "conshog": {
+  "ref": "conshog",
+  "ipa": "kɑnˈʃɑg",
+  "pattern": "con_com",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "kɑnʃɑg": 3
+  },
+  "notes": [
+   "lib203 prefix con 59/62/8 (prefix not heard), base [1 parts 86 word 91], word 79",
+   "lib12 prefix con 5/17/20 (sounded like p), base [1 parts 87 word 82], word 65",
+   "lib300 prefix con 97/100/35, base [1 parts 56 word 53, swap g>n 11], word 70"
+  ]
+ },
+ "imflotch": {
+  "ref": "imflotch",
+  "ipa": "ɪmˈflɑtʃ",
+  "pattern": "in_im",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ɪmflɑtʃ": 3
+  },
+  "notes": [
+   "lib300 prefix im 100/30 (prefix not heard), base [1 parts 98 word 99], word 91",
+   "lib12 prefix im 94/0 (prefix not heard), base [1 parts 99 word 99], word 88"
+  ]
+ },
+ "inzump": {
+  "ref": "inzump",
+  "ipa": "ɪnˈzʌmp",
+  "pattern": "in_im",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ɪnzəmp": 2,
+   "ɪnzʌmp": 1
+  },
+  "notes": []
+ },
+ "exflimp": {
+  "ref": "exflimp",
+  "ipa": "ɛksˈflɪmp",
+  "pattern": "ex_sub",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "ɛksflɪmp": 1,
+   "ɪksflɪmp": 2
+  },
+  "notes": [
+   "lib203 prefix ex 97/100/100, base [1 parts 59 word 60, swap m>n 17], word 86"
+  ]
+ },
+ "subshog": {
+  "ref": "subshog",
+  "ipa": "sʌbˈʃɑg",
+  "pattern": "ex_sub",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "səbʃɔg": 1,
+   "səbʃɑg": 2
+  },
+  "notes": []
+ },
+ "transclug": {
+  "ref": "transclug",
+  "ipa": "tɹænsˈklʌg",
+  "pattern": "inter_trans",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "tɹænzklʌg": 2,
+   "tɹænslʌg": 1
+  },
+  "notes": [
+   "lib300 prefix trans 92/98/78/71/0, base [1 parts 56 word 60, swap k>p 0], word 70",
+   "lib203 prefix trans 100/93/84/43/0, base [1 parts 55 word 66, swap k>p 10], word 65"
+  ]
+ },
+ "telezump": {
+  "ref": "telezump",
+  "ipa": "tɛləˈzʌmp",
+  "pattern": "tele_auto",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "tɛləzəmp": 3
+  },
+  "notes": []
+ },
+ "autoclug": {
+  "ref": "autoclug",
+  "ipa": "ɔtoʊˈklʌg",
+  "pattern": "tele_auto",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "ɔtoʊklug": 1,
+   "ɔtoʊklʌg": 1,
+   "ɔtəklʌg": 1
+  },
+  "notes": [
+   "lib203 greek auto [3 parts 78/63/43 word 57, swap u>ɪ 19]",
+   "lib12 greek auto [3 parts 66/66/42 word 53, swap g>n 21]",
+   "lib300 greek auto [3 parts 80/51/66 word 64, swap t>w 13]"
+  ]
+ },
+ "microvump": {
+  "ref": "microvump",
+  "ipa": "maɪkɹoʊˈvʌmp",
+  "pattern": "photo_micro",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "maɪkɹoʊvəmp": 1,
+   "maɪkɹoʊvʌmp": 2
+  },
+  "notes": []
+ },
+ "geoshog": {
+  "ref": "geoshog",
+  "ipa": "dʒioʊˈʃɑg",
+  "pattern": "bio_geo",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "dʒioʊʃɑg": 3
+  },
+  "notes": []
+ },
+ "bioplish": {
+  "ref": "bioplish",
+  "ipa": "baɪoʊˈplɪʃ",
+  "pattern": "bio_geo",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "baɪoʊplɪʃ": 3
+  },
+  "notes": []
+ },
+ "flimpmeter": {
+  "ref": "flimpmeter",
+  "ipa": "ˈflɪmpmitɚ",
+  "pattern": "graph_meter",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "flɪmpmitɚ": 3
+  },
+  "notes": [
+   "lib300 greek meter [3 parts 31/64/87 word 66]",
+   "lib12 greek meter [3 parts 44/63/84 word 78, swap m>t 7]"
+  ]
+ },
+ "comzump": {
+  "ref": "comzump",
+  "ipa": "kɑmˈzʌmp",
+  "pattern": "con_com",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "kɑmzəmp": 2,
+   "kɑmzʌmp": 1
+  },
+  "notes": []
+ },
+ "teleclug": {
+  "ref": "teleclug",
+  "ipa": "tɛləˈklʌg",
+  "pattern": "tele_auto",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "tɛləklʌg": 2,
+   "tɛlɪklʌg": 1
+  },
+  "notes": [
+   "lib12 greek tele [3 parts 81/81/42 word 70, swap g>t 25]"
+  ]
+ },
+ "autoflimp": {
+  "ref": "autoflimp",
+  "ipa": "ɔtoʊˈflɪmp",
+  "pattern": "tele_auto",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "ɔtɔflɪmp": 3
+  },
+  "notes": [
+   "lib203 greek auto [3 parts 43/99/55 word 79, swap ɔ>æ 43]",
+   "lib300 greek auto [3 parts 62/43/39 word 40, swap f>θ 24]"
+  ]
+ },
+ "imvump": {
+  "ref": "imvump",
+  "ipa": "ɪmˈvʌmp",
+  "pattern": "in_im",
+  "pass": 0,
+  "miss": 3,
+  "exp": {
+   "ɪmvʌmp": 3
+  },
+  "notes": [
+   "lib300 prefix im 97/0, base [1 parts 56 word 56], word 74, lost v",
+   "lib203 prefix im 89/13, base [1 parts 60 word 62], word 77, lost v",
+   "lib12 prefix im 75/0 (prefix not heard), base [1 parts 24 word 33], word 55"
+  ]
+ },
+ "photoclug": {
+  "ref": "photoclug",
+  "ipa": "foʊtoʊˈklʌg",
+  "pattern": "photo_micro",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "foʊtoʊklug": 1,
+   "foʊtoʊklʌg": 2
+  },
+  "notes": [
+   "lib203 greek photo [3 parts 100/100/62 word 86, swap u>ə 38]"
+  ]
+ },
+ "microzump": {
+  "ref": "microzump",
+  "ipa": "maɪkɹoʊˈzʌmp",
+  "pattern": "photo_micro",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "maɪkɹoʊzəmp": 3
+  },
+  "notes": []
+ },
+ "exshog": {
+  "ref": "exshog",
+  "ipa": "ɛksˈʃɑg",
+  "pattern": "ex_sub",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ɛksʃɑg": 2,
+   "ɪksʃɑg": 1
+  },
+  "notes": []
+ },
+ "subplish": {
+  "ref": "subplish",
+  "ipa": "sʌbˈplɪʃ",
+  "pattern": "ex_sub",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "səbplɪʃ": 2,
+   "sʌbplɪʃ": 1
+  },
+  "notes": []
+ },
+ "geovump": {
+  "ref": "geovump",
+  "ipa": "dʒioʊˈvʌmp",
+  "pattern": "bio_geo",
+  "pass": 2,
+  "miss": 1,
+  "exp": {
+   "dʒioʊvəmp": 3
+  },
+  "notes": [
+   "lib12 greek geo [3 parts 100/45/34 word 72 (part 3 missing)]"
+  ]
+ },
+ "interclug": {
+  "ref": "interclug",
+  "ipa": "ɪntɚˈklʌg",
+  "pattern": "inter_trans",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "ɪntɚklʌg": 3
+  },
+  "notes": []
+ },
+ "transvump": {
+  "ref": "transvump",
+  "ipa": "tɹænsˈvʌmp",
+  "pattern": "inter_trans",
+  "pass": 3,
+  "miss": 0,
+  "exp": {
+   "tɹænsvəmp": 3
+  },
+  "notes": []
+ },
+ "plishmeter": {
+  "ref": "plishmeter",
+  "ipa": "ˈplɪʃmitɚ",
+  "pattern": "graph_meter",
+  "pass": 1,
+  "miss": 2,
+  "exp": {
+   "plɪʃmitɚ": 3
+  },
+  "notes": [
+   "lib203 greek meter [3 parts 49/100/79 word 87, swap p>b 0]",
+   "lib12 greek meter [3 parts 67/100/83 word 80, swap p>t 0]"
+  ]
+ }
+}

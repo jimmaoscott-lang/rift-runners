@@ -12,6 +12,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] L4. (Done Dec 27, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's three batches are written.
 - [x] L5. (Done Dec 27, all three pass, [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-500, S-501 and S-502.
 - [ ] L5a. Run **S-510** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt). It fixes the Rift Seal and Rift Scan mic and uses no voice time. Do not sync yet.
+- [ ] L5a2. Run **S-511** (same page, now the first prompt). It fixes the mic for five made-up words (houn, thoab and three more), uses no voice time and needs no check from you beyond lint and build. Do not sync yet.
 - [ ] L5b. Run **S-503** again. None of its clips were saved the first time. It now saves as it goes, so if your voice time runs out, sync and say "Run S-503" again later. Sync.
 - [ ] L5c. Run **S-504** the same way, then sync. Then tell Claude.
 - [ ] L6. **Batch B, World** (same page): run S-505, S-506 and S-507, then sync. Run S-508, then sync. It uses no voice time, so do it first if your voice time is used up. Then tell Claude.
@@ -28,6 +29,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 - [x] M1. (Done Dec 27, passes, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-488.
 - [ ] M2. In World 2 Level 5 with the mic on, read blast and blend a few times in a normal voice. Each should be accepted or show the Sound check. Tell Claude only if one is refused.
+- [ ] M2a. On the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html), use Find a word and say **praif** five times and **glooch** three times in your normal voice, then send Claude Copy my list. The game refused your praif 5 times in 6 and Claude cannot tell why without your readings ([Test 229](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 - [ ] M3. After S-510 is in: on a Rift Seal, press the mic button and start reading at once, and tap Next as you say the last word. Tell Claude only if a first or last word is marked wrong.
 
 ## World 8 Level 3, Hydra Pools (closed Dec 27)
