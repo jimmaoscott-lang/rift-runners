@@ -1,0 +1,163 @@
+{
+ "_note": "S-513: World 5 real words that take the place of made-up words, and their new tap choices. ipa = how it sounds; say = a hint for the voice. Words first, then tap choices.",
+ "sparse": {
+  "ipa": "spɑɹs",
+  "kind": "real word"
+ },
+ "starve": {
+  "ipa": "stɑɹv",
+  "kind": "real word"
+ },
+ "barge": {
+  "ipa": "bɑɹdʒ",
+  "kind": "real word"
+ },
+ "yarn": {
+  "ipa": "jɑɹn",
+  "kind": "real word"
+ },
+ "ford": {
+  "ipa": "fɔɹd",
+  "kind": "real word"
+ },
+ "verge": {
+  "ipa": "vɝdʒ",
+  "kind": "real word"
+ },
+ "terse": {
+  "ipa": "tɝs",
+  "kind": "real word"
+ },
+ "girth": {
+  "ipa": "gɝθ",
+  "kind": "real word"
+ },
+ "quirk": {
+  "ipa": "kwɝk",
+  "kind": "real word"
+ },
+ "mirth": {
+  "ipa": "mɝθ",
+  "kind": "real word"
+ },
+ "purge": {
+  "ipa": "pɝdʒ",
+  "kind": "real word"
+ },
+ "lurch": {
+  "ipa": "lɝtʃ",
+  "kind": "real word"
+ },
+ "blurt": {
+  "ipa": "blɝt",
+  "kind": "real word"
+ },
+ "urn": {
+  "ipa": "ɝn",
+  "kind": "real word"
+ },
+ "spurn": {
+  "ipa": "spɝn",
+  "kind": "real word"
+ },
+ "pore": {
+  "ipa": "pɔɹ",
+  "kind": "real word"
+ },
+ "fore": {
+  "ipa": "fɔɹ",
+  "kind": "real word"
+ },
+ "hoarse": {
+  "ipa": "hɔɹs",
+  "kind": "real word"
+ },
+ "blare": {
+  "ipa": "blɛɹ",
+  "kind": "real word"
+ },
+ "rear": {
+  "ipa": "ɹɪɹ",
+  "kind": "real word"
+ },
+ "sporse": {
+  "ipa": "spɔɹs",
+  "kind": "tap choice",
+  "say": "rhymes with \"horse\""
+ },
+ "spurse": {
+  "ipa": "spɝs",
+  "kind": "tap choice",
+  "say": "rhymes with \"nurse\""
+ },
+ "storve": {
+  "ipa": "stɔɹv",
+  "kind": "tap choice",
+  "say": "STOR as in \"store\", then v"
+ },
+ "borge": {
+  "ipa": "bɔɹdʒ",
+  "kind": "tap choice",
+  "say": "rhymes with \"forge\""
+ },
+ "burge": {
+  "ipa": "bɝdʒ",
+  "kind": "tap choice",
+  "say": "rhymes with \"urge\""
+ },
+ "varge": {
+  "ipa": "vɑɹdʒ",
+  "kind": "tap choice",
+  "say": "rhymes with \"large\""
+ },
+ "vorge": {
+  "ipa": "vɔɹdʒ",
+  "kind": "tap choice",
+  "say": "rhymes with \"forge\""
+ },
+ "tarse": {
+  "ipa": "tɑɹs",
+  "kind": "tap choice",
+  "say": "rhymes with \"sparse\""
+ },
+ "torse": {
+  "ipa": "tɔɹs",
+  "kind": "tap choice",
+  "say": "rhymes with \"horse\""
+ },
+ "garth": {
+  "ipa": "gɑɹθ",
+  "kind": "tap choice",
+  "say": "GAR as in \"garden\", then th as in \"thin\""
+ },
+ "gorth": {
+  "ipa": "gɔɹθ",
+  "kind": "tap choice",
+  "say": "rhymes with \"north\""
+ },
+ "quark": {
+  "ipa": "kwɑɹk",
+  "kind": "tap choice",
+  "say": "rhymes with \"park\""
+ },
+ "quork": {
+  "ipa": "kwɔɹk",
+  "kind": "tap choice",
+  "say": "rhymes with \"fork\""
+ },
+ "parge": {
+  "ipa": "pɑɹdʒ",
+  "kind": "tap choice",
+  "say": "rhymes with \"large\""
+ },
+ "larch": {
+  "ipa": "lɑɹtʃ",
+  "kind": "tap choice",
+  "say": "rhymes with \"march\""
+ },
+ "lorch": {
+  "ipa": "lɔɹtʃ",
+  "kind": "tap choice",
+  "say": "rhymes with \"porch\""
+ }
+}

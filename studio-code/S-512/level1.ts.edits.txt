@@ -1,0 +1,343 @@
+EDITS FOR src/data/level1.ts  (29 edits)
+Written and tested by Claude on Studio commit b586a85. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all the edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 29 (near line 10589) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'larm', kind: 'rune', pattern: 'ar', tiles: ['l', 'ar', 'm'], targetTileIdx: 1, options: ['lorm', 'lurm'], azureRef: 'larm', vowelSound: 'ar' },
+  { w: 'blorsh', kind: 'rune', pattern: 'or', tiles: ['bl', 'or', 'sh'], targetTileIdx: 1, options: ['blarsh', 'blursh'], azureRef: 'blorsh', vowelSound: 'or' },
+  { w: 'jarth', kind: 'rune', pattern: 'ar', tiles: ['j', 'ar', 'th'], targetTileIdx: 1, options: ['jorth', 'jurth'], azureRef: 'jarth', vowelSound: 'ar' },
+  { w: 'brorf', kind: 'rune', pattern: 'or', tiles: ['br', 'or', 'f'], targetTileIdx: 1, options: ['brarf', 'brurf'], azureRef: 'brorf', vowelSound: 'or' },
+  { w: 'crart', kind: 'rune', pattern: 'ar', tiles: ['cr', 'ar', 't'], targetTileIdx: 1, options: ['crort', 'crurt'], azureRef: 'crart', vowelSound: 'ar' },
+  { w: 'grorch', kind: 'rune', pattern: 'or', tiles: ['gr', 'or', 'ch'], targetTileIdx: 1, options: ['grorsh', 'grurch'], azureRef: 'grorch', vowelSound: 'or' },
+  { w: 'drarp', kind: 'rune', pattern: 'ar', tiles: ['dr', 'ar', 'p'], targetTileIdx: 1, options: ['drorp', 'drurp'], azureRef: 'drarp', vowelSound: 'ar' },
+  { w: 'prorl', kind: 'rune', pattern: 'or', tiles: ['pr', 'or', 'l'], targetTileIdx: 1, options: ['prarl', 'prurl'], azureRef: 'prorl', vowelSound: 'or' },
+  { w: 'grarch', kind: 'rune', pattern: 'ar', tiles: ['gr', 'ar', 'ch'], targetTileIdx: 1, options: ['grarsh', 'grurch'], azureRef: 'grarch', vowelSound: 'ar' },
+
+----- REPLACE it with this exact text -----
+  { w: 'larm', kind: 'rune', pattern: 'ar', tiles: ['l', 'ar', 'm'], targetTileIdx: 1, options: ['lorm', 'lurm'], azureRef: 'larm', vowelSound: 'ar' },
+
+----- END EDIT -----
+
+===== EDIT 2 of 29 (near line 10598) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'shork', kind: 'rune', pattern: 'or', tiles: ['sh', 'or', 'k'], targetTileIdx: 1, options: ['chork', 'shurk'], azureRef: 'shork', vowelSound: 'or' },
+  { w: 'plarth', kind: 'rune', pattern: 'ar', tiles: ['pl', 'ar', 'th'], targetTileIdx: 1, options: ['plorth', 'plurth'], azureRef: 'plarth', vowelSound: 'ar' },
+
+----- REPLACE it with this exact text -----
+  { w: 'shork', kind: 'rune', pattern: 'or', tiles: ['sh', 'or', 'k'], targetTileIdx: 1, options: ['chork', 'shurk'], azureRef: 'shork', vowelSound: 'or' },
+
+----- END EDIT -----
+
+===== EDIT 3 of 29 (near line 10601) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'slarb', kind: 'rune', pattern: 'ar', tiles: ['sl', 'ar', 'b'], targetTileIdx: 1, options: ['slorb', 'slurb'], azureRef: 'slarb', vowelSound: 'ar' },
+  { w: 'thorch', kind: 'rune', pattern: 'or', tiles: ['th', 'or', 'ch'], targetTileIdx: 1, options: ['tharch', 'thurch'], azureRef: 'thorch', vowelSound: 'or' },
+  { w: 'slarsh', kind: 'rune', pattern: 'ar', tiles: ['sl', 'ar', 'sh'], targetTileIdx: 1, options: ['slorsh', 'slursh'], azureRef: 'slarsh', vowelSound: 'ar' },
+  { w: 'grort', kind: 'rune', pattern: 'or', tiles: ['gr', 'or', 't'], targetTileIdx: 1, options: ['grart', 'grurt'], azureRef: 'grort', vowelSound: 'or' },
+  { w: 'drarf', kind: 'rune', pattern: 'ar', tiles: ['dr', 'ar', 'f'], targetTileIdx: 1, options: ['drorf', 'drurf'], azureRef: 'drarf', vowelSound: 'ar' },
+  { w: 'thorth', kind: 'rune', pattern: 'or', tiles: ['th', 'or', 'th'], targetTileIdx: 1, options: ['tharth', 'thurth'], azureRef: 'thorth', vowelSound: 'or' },
+
+----- REPLACE it with this exact text -----
+  { w: 'slarb', kind: 'rune', pattern: 'ar', tiles: ['sl', 'ar', 'b'], targetTileIdx: 1, options: ['slorb', 'slurb'], azureRef: 'slarb', vowelSound: 'ar' },
+
+----- END EDIT -----
+
+===== EDIT 4 of 29 (near line 10788) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  vowels: ['ar', 'or'],
+  runeRate: 0.25,
+
+----- REPLACE it with this exact text -----
+  vowels: ['ar', 'or'],
+  runeRate: 0.15,
+
+----- END EDIT -----
+
+===== EDIT 5 of 29 (near line 10825) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  balance: { easy: 0.08, normal: 0.17, hard: 0.26, expert: 0.29 }, // S-238: smart plans on the traced map (Dec 15)
+
+----- REPLACE it with this exact text -----
+  balance: { easy: 0.08, normal: 0.17, hard: 0.247, expert: 0.275 }, // S-512: Hard and Expert 5% lower, fewer made-up words pay less. S-238: smart plans on the traced map (Dec 15)
+
+----- END EDIT -----
+
+===== EDIT 6 of 29 (near line 10898) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'sherb', kind: 'rune', pattern: 'er', tiles: ['sh', 'er', 'b'], targetTileIdx: 1, options: ['sharb', 'sheb'], azureRef: 'sherb', vowelSound: 'er' },
+  { w: 'grirn', kind: 'rune', pattern: 'ir', tiles: ['gr', 'ir', 'n'], targetTileIdx: 1, options: ['grarn', 'grin'], azureRef: 'grirn', vowelSound: 'er' },
+
+----- REPLACE it with this exact text -----
+  { w: 'sherb', kind: 'rune', pattern: 'er', tiles: ['sh', 'er', 'b'], targetTileIdx: 1, options: ['sharb', 'sheb'], azureRef: 'sherb', vowelSound: 'er' },
+
+----- END EDIT -----
+
+===== EDIT 7 of 29 (near line 10900) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'blurp', kind: 'rune', pattern: 'ur', tiles: ['bl', 'ur', 'p'], targetTileIdx: 1, options: ['blarp', 'blup'], azureRef: 'blurp', vowelSound: 'er' },
+  { w: 'rerth', kind: 'rune', pattern: 'er', tiles: ['r', 'er', 'th'], targetTileIdx: 1, options: ['rarth', 'reth'], azureRef: 'rerth', vowelSound: 'er' },
+
+----- REPLACE it with this exact text -----
+  { w: 'blurp', kind: 'rune', pattern: 'ur', tiles: ['bl', 'ur', 'p'], targetTileIdx: 1, options: ['blarp', 'blup'], azureRef: 'blurp', vowelSound: 'er' },
+
+----- END EDIT -----
+
+===== EDIT 8 of 29 (near line 10905) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'virf', kind: 'rune', pattern: 'ir', tiles: ['v', 'ir', 'f'], targetTileIdx: 1, options: ['varf', 'vif'], azureRef: 'virf', vowelSound: 'er' },
+  { w: 'drurt', kind: 'rune', pattern: 'ur', tiles: ['dr', 'ur', 't'], targetTileIdx: 1, options: ['drart', 'drut'], azureRef: 'drurt', vowelSound: 'er' },
+  { w: 'sterd', kind: 'rune', pattern: 'er', tiles: ['st', 'er', 'd'], targetTileIdx: 1, options: ['stard', 'sted'], azureRef: 'sterd', vowelSound: 'er' },
+  { w: 'pirth', kind: 'rune', pattern: 'ir', tiles: ['p', 'ir', 'th'], targetTileIdx: 1, options: ['parth', 'pith'], azureRef: 'pirth', vowelSound: 'er' },
+
+----- REPLACE it with this exact text -----
+  { w: 'virf', kind: 'rune', pattern: 'ir', tiles: ['v', 'ir', 'f'], targetTileIdx: 1, options: ['varf', 'vif'], azureRef: 'virf', vowelSound: 'er' },
+
+----- END EDIT -----
+
+===== EDIT 9 of 29 (near line 10909) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'turch', kind: 'rune', pattern: 'ur', tiles: ['t', 'ur', 'ch'], targetTileIdx: 1, options: ['tarch', 'tuch'], azureRef: 'turch', vowelSound: 'er' },
+  { w: 'frerf', kind: 'rune', pattern: 'er', tiles: ['fr', 'er', 'f'], targetTileIdx: 1, options: ['frarf', 'fref'], azureRef: 'frerf', vowelSound: 'er' },
+  { w: 'flirb', kind: 'rune', pattern: 'ir', tiles: ['fl', 'ir', 'b'], targetTileIdx: 1, options: ['flarb', 'flib'], azureRef: 'flirb', vowelSound: 'er' },
+  { w: 'rurd', kind: 'rune', pattern: 'ur', tiles: ['r', 'ur', 'd'], targetTileIdx: 1, options: ['rard', 'rud'], azureRef: 'rurd', vowelSound: 'er' },
+  { w: 'flerth', kind: 'rune', pattern: 'er', tiles: ['fl', 'er', 'th'], targetTileIdx: 1, options: ['flarth', 'fleth'], azureRef: 'flerth', vowelSound: 'er' },
+  { w: 'blirt', kind: 'rune', pattern: 'ir', tiles: ['bl', 'ir', 't'], targetTileIdx: 1, options: ['blart', 'blit'], azureRef: 'blirt', vowelSound: 'er' },
+  { w: 'crurch', kind: 'rune', pattern: 'ur', tiles: ['cr', 'ur', 'ch'], targetTileIdx: 1, options: ['crarch', 'cruch'], azureRef: 'crurch', vowelSound: 'er' },
+  { w: 'sherl', kind: 'rune', pattern: 'er', tiles: ['sh', 'er', 'l'], targetTileIdx: 1, options: ['sharl', 'shell'], azureRef: 'sherl', vowelSound: 'er' },
+  { w: 'grirp', kind: 'rune', pattern: 'ir', tiles: ['gr', 'ir', 'p'], targetTileIdx: 1, options: ['grarp', 'grip'], azureRef: 'grirp', vowelSound: 'er' },
+  { w: 'grurth', kind: 'rune', pattern: 'ur', tiles: ['gr', 'ur', 'th'], targetTileIdx: 1, options: ['grarth', 'gruth'], azureRef: 'grurth', vowelSound: 'er' },
+  { w: 'trert', kind: 'rune', pattern: 'er', tiles: ['tr', 'er', 't'], targetTileIdx: 1, options: ['trart', 'tret'], azureRef: 'trert', vowelSound: 'er' },
+
+----- REPLACE it with this exact text -----
+  { w: 'turch', kind: 'rune', pattern: 'ur', tiles: ['t', 'ur', 'ch'], targetTileIdx: 1, options: ['tarch', 'tuch'], azureRef: 'turch', vowelSound: 'er' },
+
+----- END EDIT -----
+
+===== EDIT 10 of 29 (near line 11051) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'plore', kind: 'rune', pattern: 'ore', tiles: ['pl', 'ore'], targetTileIdx: 1, options: ['plar', 'plee'], azureRef: 'plore', vowelSound: 'or' },
+  { w: 'floard', kind: 'rune', pattern: 'oar', tiles: ['fl', 'oar', 'd'], targetTileIdx: 1, options: ['flard', 'fleed'], azureRef: 'floard', vowelSound: 'or' },
+
+----- REPLACE it with this exact text -----
+  { w: 'plore', kind: 'rune', pattern: 'ore', tiles: ['pl', 'ore'], targetTileIdx: 1, options: ['plar', 'plee'], azureRef: 'plore', vowelSound: 'or' },
+
+----- END EDIT -----
+
+===== EDIT 11 of 29 (near line 11053) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'jore', kind: 'rune', pattern: 'ore', tiles: ['j', 'ore'], targetTileIdx: 1, options: ['jar', 'jee'], azureRef: 'jore', vowelSound: 'or' },
+  { w: 'stoard', kind: 'rune', pattern: 'oar', tiles: ['st', 'oar', 'd'], targetTileIdx: 1, options: ['stard', 'steed'], azureRef: 'stoard', vowelSound: 'or' },
+  { w: 'grore', kind: 'rune', pattern: 'ore', tiles: ['gr', 'ore'], targetTileIdx: 1, options: ['grar', 'gree'], azureRef: 'grore', vowelSound: 'or' },
+  { w: 'gloarl', kind: 'rune', pattern: 'oar', tiles: ['gl', 'oar', 'l'], targetTileIdx: 1, options: ['glarl', 'gleel'], azureRef: 'gloarl', vowelSound: 'or' },
+  { w: 'brore', kind: 'rune', pattern: 'ore', tiles: ['br', 'ore'], targetTileIdx: 1, options: ['brar', 'bree'], azureRef: 'brore', vowelSound: 'or' },
+  { w: 'froarl', kind: 'rune', pattern: 'oar', tiles: ['fr', 'oar', 'l'], targetTileIdx: 1, options: ['frarl', 'freel'], azureRef: 'froarl', vowelSound: 'or' },
+
+----- REPLACE it with this exact text -----
+  { w: 'jore', kind: 'rune', pattern: 'ore', tiles: ['j', 'ore'], targetTileIdx: 1, options: ['jar', 'jee'], azureRef: 'jore', vowelSound: 'or' },
+
+----- END EDIT -----
+
+===== EDIT 12 of 29 (near line 11059) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'zore', kind: 'rune', pattern: 'ore', tiles: ['z', 'ore'], targetTileIdx: 1, options: ['zar', 'zee'], azureRef: 'zore', vowelSound: 'or' },
+  { w: 'hoart', kind: 'rune', pattern: 'oar', tiles: ['h', 'oar', 't'], targetTileIdx: 1, options: ['hart', 'heet'], azureRef: 'hoart', vowelSound: 'or' },
+  { w: 'trore', kind: 'rune', pattern: 'ore', tiles: ['tr', 'ore'], targetTileIdx: 1, options: ['trar', 'tree'], azureRef: 'trore', vowelSound: 'or' },
+  { w: 'doard', kind: 'rune', pattern: 'oar', tiles: ['d', 'oar', 'd'], targetTileIdx: 1, options: ['dard', 'deed'], azureRef: 'doard', vowelSound: 'or' },
+
+----- REPLACE it with this exact text -----
+  { w: 'zore', kind: 'rune', pattern: 'ore', tiles: ['z', 'ore'], targetTileIdx: 1, options: ['zar', 'zee'], azureRef: 'zore', vowelSound: 'or' },
+
+----- END EDIT -----
+
+===== EDIT 13 of 29 (near line 11063) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'slore', kind: 'rune', pattern: 'ore', tiles: ['sl', 'ore'], targetTileIdx: 1, options: ['slar', 'slee'], azureRef: 'slore', vowelSound: 'or' },
+  { w: 'shoarl', kind: 'rune', pattern: 'oar', tiles: ['sh', 'oar', 'l'], targetTileIdx: 1, options: ['sharl', 'sheel'], azureRef: 'shoarl', vowelSound: 'or' },
+  { w: 'drore', kind: 'rune', pattern: 'ore', tiles: ['dr', 'ore'], targetTileIdx: 1, options: ['drar', 'dree'], azureRef: 'drore', vowelSound: 'or' },
+  { w: 'troart', kind: 'rune', pattern: 'oar', tiles: ['tr', 'oar', 't'], targetTileIdx: 1, options: ['trart', 'treet'], azureRef: 'troart', vowelSound: 'or' },
+  { w: 'prore', kind: 'rune', pattern: 'ore', tiles: ['pr', 'ore'], targetTileIdx: 1, options: ['prar', 'pree'], azureRef: 'prore', vowelSound: 'or' },
+  { w: 'joarf', kind: 'rune', pattern: 'oar', tiles: ['j', 'oar', 'f'], targetTileIdx: 1, options: ['jarf', 'jeef'], azureRef: 'joarf', vowelSound: 'or' },
+
+----- REPLACE it with this exact text -----
+  { w: 'slore', kind: 'rune', pattern: 'ore', tiles: ['sl', 'ore'], targetTileIdx: 1, options: ['slar', 'slee'], azureRef: 'slore', vowelSound: 'or' },
+
+----- END EDIT -----
+
+===== EDIT 14 of 29 (near line 11069) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'smore', kind: 'rune', pattern: 'ore', tiles: ['sm', 'ore'], targetTileIdx: 1, options: ['smar', 'smee'], azureRef: 'smore', vowelSound: 'or' },
+  { w: 'thoarth', kind: 'rune', pattern: 'oar', tiles: ['th', 'oar', 'th'], targetTileIdx: 1, options: ['tharth', 'theeth'], azureRef: 'thoarth', vowelSound: 'or' },
+  { w: 'shoard', kind: 'rune', pattern: 'oar', tiles: ['sh', 'oar', 'd'], targetTileIdx: 1, options: ['shard', 'sheed'], azureRef: 'shoard', vowelSound: 'or' },
+  { w: 'troarsh', kind: 'rune', pattern: 'oar', tiles: ['tr', 'oar', 'sh'], targetTileIdx: 1, options: ['trarsh', 'treesh'], azureRef: 'troarsh', vowelSound: 'or' },
+  { w: 'ploarch', kind: 'rune', pattern: 'oar', tiles: ['pl', 'oar', 'ch'], targetTileIdx: 1, options: ['plarch', 'pleech'], azureRef: 'ploarch', vowelSound: 'or' },
+
+----- REPLACE it with this exact text -----
+  { w: 'smore', kind: 'rune', pattern: 'ore', tiles: ['sm', 'ore'], targetTileIdx: 1, options: ['smar', 'smee'], azureRef: 'smore', vowelSound: 'or' },
+
+----- END EDIT -----
+
+===== EDIT 15 of 29 (near line 11270) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  vowels: ['er', 'ir', 'ur'],
+  runeRate: 0.28,
+
+----- REPLACE it with this exact text -----
+  vowels: ['er', 'ir', 'ur'],
+  runeRate: 0.15,
+
+----- END EDIT -----
+
+===== EDIT 16 of 29 (near line 11304) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  balance: { easy: 0.16, normal: 0.22, hard: 0.34, expert: 0.34 }, // S-251: smart plans on the traced map (Dec 15)
+
+----- REPLACE it with this exact text -----
+  balance: { easy: 0.16, normal: 0.22, hard: 0.323, expert: 0.323 }, // S-512: Hard and Expert 5% lower. S-251: smart plans on the traced map (Dec 15)
+
+----- END EDIT -----
+
+===== EDIT 17 of 29 (near line 11490) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export const W5_L4_RUNES: WordEntry[] = [
+  { w: 'pairf', kind: 'rune', pattern: 'air', tiles: ['p', 'air', 'f'], targetTileIdx: 1, options: ['peerf', 'parf'], azureRef: 'pairf', vowelSound: 'air' },
+
+----- REPLACE it with this exact text -----
+export const W5_L4_RUNES: WordEntry[] = [
+
+----- END EDIT -----
+
+===== EDIT 18 of 29 (near line 11492) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'slare', kind: 'rune', pattern: 'are', tiles: ['sl', 'are'], targetTileIdx: 1, options: ['sleer', 'slar'], azureRef: 'slare', vowelSound: 'air' },
+  { w: 'cheerf', kind: 'rune', pattern: 'eer', tiles: ['ch', 'eer', 'f'], targetTileIdx: 1, options: ['chairf', 'charf'], azureRef: 'cheerf', vowelSound: 'ear' },
+  { w: 'glairl', kind: 'rune', pattern: 'air', tiles: ['gl', 'air', 'l'], targetTileIdx: 1, options: ['gleerl', 'glarl'], azureRef: 'glairl', vowelSound: 'air' },
+  { w: 'crare', kind: 'rune', pattern: 'are', tiles: ['cr', 'are'], targetTileIdx: 1, options: ['creer', 'crar'], azureRef: 'crare', vowelSound: 'air' },
+  { w: 'steern', kind: 'rune', pattern: 'eer', tiles: ['st', 'eer', 'n'], targetTileIdx: 1, options: ['stairn', 'starn'], azureRef: 'steern', vowelSound: 'ear' },
+  { w: 'pairp', kind: 'rune', pattern: 'air', tiles: ['p', 'air', 'p'], targetTileIdx: 1, options: ['peerp', 'parp'], azureRef: 'pairp', vowelSound: 'air' },
+
+----- REPLACE it with this exact text -----
+  { w: 'slare', kind: 'rune', pattern: 'are', tiles: ['sl', 'are'], targetTileIdx: 1, options: ['sleer', 'slar'], azureRef: 'slare', vowelSound: 'air' },
+
+----- END EDIT -----
+
+===== EDIT 19 of 29 (near line 11499) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'smeerk', kind: 'rune', pattern: 'eer', tiles: ['sm', 'eer', 'k'], targetTileIdx: 1, options: ['smairk', 'smark'], azureRef: 'smeerk', vowelSound: 'ear' },
+  { w: 'thairt', kind: 'rune', pattern: 'air', tiles: ['th', 'air', 't'], targetTileIdx: 1, options: ['theert', 'thart'], azureRef: 'thairt', vowelSound: 'air' },
+
+----- REPLACE it with this exact text -----
+  { w: 'smeerk', kind: 'rune', pattern: 'eer', tiles: ['sm', 'eer', 'k'], targetTileIdx: 1, options: ['smairk', 'smark'], azureRef: 'smeerk', vowelSound: 'ear' },
+
+----- END EDIT -----
+
+===== EDIT 20 of 29 (near line 11501) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'smare', kind: 'rune', pattern: 'are', tiles: ['sm', 'are'], targetTileIdx: 1, options: ['smeer', 'smar'], azureRef: 'smare', vowelSound: 'air' },
+  { w: 'pleerb', kind: 'rune', pattern: 'eer', tiles: ['pl', 'eer', 'b'], targetTileIdx: 1, options: ['plairb', 'plarb'], azureRef: 'pleerb', vowelSound: 'ear' },
+  { w: 'snairp', kind: 'rune', pattern: 'air', tiles: ['sn', 'air', 'p'], targetTileIdx: 1, options: ['sneerp', 'snarp'], azureRef: 'snairp', vowelSound: 'air' },
+  { w: 'trare', kind: 'rune', pattern: 'are', tiles: ['tr', 'are'], targetTileIdx: 1, options: ['treer', 'trar'], azureRef: 'trare', vowelSound: 'air' },
+  { w: 'reerm', kind: 'rune', pattern: 'eer', tiles: ['r', 'eer', 'm'], targetTileIdx: 1, options: ['rairm', 'rarm'], azureRef: 'reerm', vowelSound: 'ear' },
+  { w: 'shairt', kind: 'rune', pattern: 'air', tiles: ['sh', 'air', 't'], targetTileIdx: 1, options: ['sheert', 'shart'], azureRef: 'shairt', vowelSound: 'air' },
+  { w: 'frare', kind: 'rune', pattern: 'are', tiles: ['fr', 'are'], targetTileIdx: 1, options: ['freer', 'frar'], azureRef: 'frare', vowelSound: 'air' },
+
+----- REPLACE it with this exact text -----
+  { w: 'smare', kind: 'rune', pattern: 'are', tiles: ['sm', 'are'], targetTileIdx: 1, options: ['smeer', 'smar'], azureRef: 'smare', vowelSound: 'air' },
+
+----- END EDIT -----
+
+===== EDIT 21 of 29 (near line 11508) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'veersh', kind: 'rune', pattern: 'eer', tiles: ['v', 'eer', 'sh'], targetTileIdx: 1, options: ['vairsh', 'varsh'], azureRef: 'veersh', vowelSound: 'ear' },
+  { w: 'crairch', kind: 'rune', pattern: 'air', tiles: ['cr', 'air', 'ch'], targetTileIdx: 1, options: ['creerch', 'crarch'], azureRef: 'crairch', vowelSound: 'air' },
+  { w: 'grare', kind: 'rune', pattern: 'are', tiles: ['gr', 'are'], targetTileIdx: 1, options: ['greer', 'grar'], azureRef: 'grare', vowelSound: 'air' },
+  { w: 'keern', kind: 'rune', pattern: 'eer', tiles: ['k', 'eer', 'n'], targetTileIdx: 1, options: ['kairn', 'karn'], azureRef: 'keern', vowelSound: 'ear' },
+  { w: 'fairm', kind: 'rune', pattern: 'air', tiles: ['f', 'air', 'm'], targetTileIdx: 1, options: ['feerm', 'furm'], azureRef: 'fairm', vowelSound: 'air' },
+
+----- REPLACE it with this exact text -----
+  { w: 'veersh', kind: 'rune', pattern: 'eer', tiles: ['v', 'eer', 'sh'], targetTileIdx: 1, options: ['vairsh', 'varsh'], azureRef: 'veersh', vowelSound: 'ear' },
+
+----- END EDIT -----
+
+===== EDIT 22 of 29 (near line 11513) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'thare', kind: 'rune', pattern: 'are', tiles: ['th', 'are'], targetTileIdx: 1, options: ['theer', 'thar'], azureRef: 'thare', vowelSound: 'air' },
+  { w: 'sheerd', kind: 'rune', pattern: 'eer', tiles: ['sh', 'eer', 'd'], targetTileIdx: 1, options: ['shaird', 'shard'], azureRef: 'sheerd', vowelSound: 'ear' },
+
+----- REPLACE it with this exact text -----
+  { w: 'thare', kind: 'rune', pattern: 'are', tiles: ['th', 'are'], targetTileIdx: 1, options: ['theer', 'thar'], azureRef: 'thare', vowelSound: 'air' },
+
+----- END EDIT -----
+
+===== EDIT 23 of 29 (near line 11589) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  vowels: ['ore', 'oar', 'w_rule'],
+  runeRate: 0.3,
+
+----- REPLACE it with this exact text -----
+  vowels: ['ore', 'oar', 'w_rule'],
+  runeRate: 0.15,
+
+----- END EDIT -----
+
+===== EDIT 24 of 29 (near line 11627) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  balance: { easy: 0.12, normal: 0.22, hard: 0.25, expert: 0.27 }, // S-256: smart plans on the traced map (Dec 16)
+
+----- REPLACE it with this exact text -----
+  balance: { easy: 0.12, normal: 0.22, hard: 0.238, expert: 0.257 }, // S-512: Hard and Expert 5% lower. S-256: smart plans on the traced map (Dec 16)
+
+----- END EDIT -----
+
+===== EDIT 25 of 29 (near line 11757) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  vowels: ['air', 'are', 'ear', 'eer'],
+  runeRate: 0.32,
+
+----- REPLACE it with this exact text -----
+  vowels: ['air', 'are', 'ear', 'eer'],
+  runeRate: 0.15,
+
+----- END EDIT -----
+
+===== EDIT 26 of 29 (near line 11785) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  balance: { easy: 0.06, normal: 0.09, hard: 0.12, expert: 0.14 }, // S-270: smart plans on the traced map (Dec 17). S-284: Expert 0.14 with the trap retune (Dec 18; S-273's 0.17 was set while traps held the roads)
+
+----- REPLACE it with this exact text -----
+  balance: { easy: 0.06, normal: 0.09, hard: 0.114, expert: 0.133 }, // S-512: Hard and Expert 5% lower. S-270: smart plans on the traced map (Dec 17). S-284: Expert 0.14 with the trap retune (Dec 18; S-273's 0.17 was set while traps held the roads)
+
+----- END EDIT -----
+
+===== EDIT 27 of 29 (near line 11818) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'plarth', 'slarb', 'drarp', 'crart', 'flark', 'blorsh', 'grorch', 'prorl', 'plore', 'jore', 'stoard',
+  'sherb', 'plerk', 'frerf', 'smirb', 'flirb', 'blurp', 'drurt', 'pairf', 'glairl', 'slare', 'plare',
+
+----- REPLACE it with this exact text -----
+  'slarb', 'flark', 'larm', 'shork', 'clorb', 'thord', 'sherb', 'plerk', 'smirb', 'virf', 'blurp',
+  'jurn', 'turch', 'plore', 'jore', 'zore', 'slore', 'slare', 'plare', 'smare', 'smeerk', 'veersh',
+
+----- END EDIT -----
+
+===== EDIT 28 of 29 (near line 12024) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  balance: { easy: 0.11, normal: 0.23, hard: 0.19, expert: 0.2 }, // S-284: Expert 0.20 with the trap retune (Dec 18)
+
+----- REPLACE it with this exact text -----
+  balance: { easy: 0.11, normal: 0.23, hard: 0.18, expert: 0.19 }, // S-512: Hard and Expert 5% lower. S-284: Expert 0.20 with the trap retune (Dec 18)
+
+----- END EDIT -----
+
+===== EDIT 29 of 29 (near line 12028) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  lockGroups: { ore: 'or', oar: 'or', ir: 'er', ur: 'er', are: 'air' },
+  runeRate: 0.3,
+
+----- REPLACE it with this exact text -----
+  lockGroups: { ore: 'or', oar: 'or', ir: 'er', ur: 'er', are: 'air' },
+  runeRate: 0.15,
+
+----- END EDIT -----

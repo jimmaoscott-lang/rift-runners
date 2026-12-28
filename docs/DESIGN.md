@@ -1311,6 +1311,19 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **Names (Mr. Scott, Dec 27):** the level is Blackout Hollow and its creature the Gloom Moth. They were Leech Hollow and the Rift Leech; he found leeches gross. Cards say "the moth" and "a moth swarm".
 - **The game side:** the Gloom Moth jams the closest tower (reach 4.5, every 4 seconds, 2 seconds), and Hard needs a slow tower, so its Intel card says both: stand well back, and slow the pack so the blast can load.
 
+## 42. Made-up words must be easy to say (decided December 27, 2026, Mr. Scott and Claude)
+
+Mr. Scott played World 5 on the mic and could not say many of its made-up words (crurch, prorl, thoarth). Claude's checks had asked whether a made-up word was decodable, unique and not a real or rude word, and never whether a mouth can say it. A made-up word tests decoding only when saying it is easy once it is decoded.
+
+Rules for every new made-up word, from World 5 on (and good practice before it):
+- No r before an r-vowel in the same syllable (crurch, grort, trare).
+- No l and no th after an r-vowel (prorl, sherl, thorth).
+- At most one consonant pair in the word (blorsh and ploarch have two).
+- It must not sound like a rude word when said fast (shairt).
+- Claude says each one in a sentence frame ("I see a ___") before it goes in a list, and Mr. Scott's play is the final check.
+
+World 5 after S-512: 24 made-up words (was 89), drawn 15% of the time, the same rate as Worlds 6 to 8. In their place S-514 adds 24 one-syllable real words that students meet in science, social studies and literature (sparse, verge, purge, hoarse), each with a meaning in the tap-for-meaning table. Longer academic words start in World 6, where syllable division is taught.
+
 ## Word clip voices (Dec 21, 2026)
 
 Word clip voices (Mr. Scott, Dec 21; S-353): a word clip may use a voice other than Leda if it sounds good and is easy to understand. Claude's rule for reading: on one word card, the word and its tap choices use the same voice, so a student cannot pick the answer by the voice. A re-take of one choice therefore uses the voice of the word beside it (Leda for every clip recorded so far).

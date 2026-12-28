@@ -1,0 +1,81 @@
+EDITS FOR src/data/level1.ts  (5 edits)
+Written and tested by Claude on Studio commit b586a85 with S-512 in. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all the edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 5 (near line 10585) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'lord', kind: 'real', pattern: 'or', tiles: ['l', 'or', 'd'], targetTileIdx: 1, options: ['lard', 'lurd'], es: 'señor', vowelSound: 'or' },
+
+----- REPLACE it with this exact text -----
+  { w: 'lord', kind: 'real', pattern: 'or', tiles: ['l', 'or', 'd'], targetTileIdx: 1, options: ['lard', 'lurd'], es: 'señor', vowelSound: 'or' },
+  // S-514: real words in place of made-up words (Mr. Scott, Dec 27)
+  { w: 'sparse', kind: 'real', pattern: 'ar', tiles: ['sp', 'ar', 'se'], targetTileIdx: 1, options: ['sporse', 'spurse'], es: 'escaso o disperso', vowelSound: 'ar' },
+  { w: 'starve', kind: 'real', pattern: 'ar', tiles: ['st', 'ar', 've'], targetTileIdx: 1, options: ['stove', 'storve'], es: 'pasar hambre', vowelSound: 'ar' },
+  { w: 'shard', kind: 'real', pattern: 'ar', tiles: ['sh', 'ar', 'd'], targetTileIdx: 1, options: ['shed', 'shade'], es: 'fragmento filoso', vowelSound: 'ar' },
+  { w: 'barge', kind: 'real', pattern: 'ar', tiles: ['b', 'ar', 'ge'], targetTileIdx: 1, options: ['borge', 'burge'], es: 'barcaza', vowelSound: 'ar' },
+  { w: 'bark', kind: 'real', pattern: 'ar', tiles: ['b', 'ar', 'k'], targetTileIdx: 1, options: ['bake', 'book'], es: 'corteza o ladrar', vowelSound: 'ar' },
+  { w: 'yarn', kind: 'real', pattern: 'ar', tiles: ['y', 'ar', 'n'], targetTileIdx: 1, options: ['yane', 'yeen'], es: 'hilo o estambre', vowelSound: 'ar' },
+  { w: 'ford', kind: 'real', pattern: 'or', tiles: ['f', 'or', 'd'], targetTileIdx: 1, options: ['fed', 'food'], es: 'vado o cruzar un río', vowelSound: 'or' },
+
+----- END EDIT -----
+
+===== EDIT 2 of 5 (near line 10880) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'curt', kind: 'real', pattern: 'ur', tiles: ['c', 'ur', 't'], targetTileIdx: 1, options: ['cart', 'cut'], es: 'cortante o seco', sayAlso: ['kurt'], vowelSound: 'er' },
+
+----- REPLACE it with this exact text -----
+  { w: 'curt', kind: 'real', pattern: 'ur', tiles: ['c', 'ur', 't'], targetTileIdx: 1, options: ['cart', 'cut'], es: 'cortante o seco', sayAlso: ['kurt'], vowelSound: 'er' },
+  // S-514: real words in place of made-up words (Mr. Scott, Dec 27)
+  { w: 'verge', kind: 'real', pattern: 'er', tiles: ['v', 'er', 'ge'], targetTileIdx: 1, options: ['varge', 'vorge'], es: 'borde o límite', vowelSound: 'er' },
+  { w: 'terse', kind: 'real', pattern: 'er', tiles: ['t', 'er', 'se'], targetTileIdx: 1, options: ['tarse', 'torse'], es: 'breve y seco', vowelSound: 'er' },
+  { w: 'girth', kind: 'real', pattern: 'ir', tiles: ['g', 'ir', 'th'], targetTileIdx: 1, options: ['garth', 'gorth'], es: 'contorno o grosor', vowelSound: 'er' },
+  { w: 'quirk', kind: 'real', pattern: 'ir', tiles: ['qu', 'ir', 'k'], targetTileIdx: 1, options: ['quark', 'quork'], es: 'rareza o peculiaridad', vowelSound: 'er' },
+  { w: 'mirth', kind: 'real', pattern: 'ir', tiles: ['m', 'ir', 'th'], targetTileIdx: 1, options: ['math', 'moth'], es: 'alegría y risa', vowelSound: 'er' },
+  { w: 'purge', kind: 'real', pattern: 'ur', tiles: ['p', 'ur', 'ge'], targetTileIdx: 1, options: ['page', 'parge'], es: 'purgar o eliminar', cognate: true, vowelSound: 'er' },
+  { w: 'lurch', kind: 'real', pattern: 'ur', tiles: ['l', 'ur', 'ch'], targetTileIdx: 1, options: ['larch', 'lorch'], es: 'sacudida o tambalearse', vowelSound: 'er' },
+  { w: 'blurt', kind: 'real', pattern: 'ur', tiles: ['bl', 'ur', 't'], targetTileIdx: 1, options: ['blart', 'blot'], es: 'soltar sin pensar', vowelSound: 'er' },
+  { w: 'spurt', kind: 'real', pattern: 'ur', tiles: ['sp', 'ur', 't'], targetTileIdx: 1, options: ['spart', 'sport'], es: 'chorro o arranque', vowelSound: 'er' },
+  { w: 'urn', kind: 'real', pattern: 'ur', tiles: ['ur', 'n'], targetTileIdx: 0, options: ['on', 'own'], es: 'urna', cognate: true, sayAlso: ['earn'], vowelSound: 'er' },
+  { w: 'spurn', kind: 'real', pattern: 'ur', tiles: ['sp', 'ur', 'n'], targetTileIdx: 1, options: ['span', 'spoon'], es: 'rechazar con desprecio', vowelSound: 'er' },
+
+----- END EDIT -----
+
+===== EDIT 3 of 5 (near line 11018) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'tarp', kind: 'real', pattern: 'ar', tiles: ['t', 'ar', 'p'], targetTileIdx: 1, options: ['torp', 'tap'], es: 'lona', vowelSound: 'ar' },
+
+----- REPLACE it with this exact text -----
+  { w: 'tarp', kind: 'real', pattern: 'ar', tiles: ['t', 'ar', 'p'], targetTileIdx: 1, options: ['torp', 'tap'], es: 'lona', vowelSound: 'ar' },
+  // S-514: real words in place of made-up words (Mr. Scott, Dec 27)
+  { w: 'pore', kind: 'real', pattern: 'ore', tiles: ['p', 'ore'], targetTileIdx: 1, options: ['par', 'per'], es: 'poro', cognate: true, sayAlso: ['pour', 'poor'], vowelSound: 'or' },
+  { w: 'fore', kind: 'real', pattern: 'ore', tiles: ['f', 'ore'], targetTileIdx: 1, options: ['far', 'fur'], es: 'parte delantera', sayAlso: ['for', 'four'], vowelSound: 'or' },
+  { w: 'hoarse', kind: 'real', pattern: 'oar', tiles: ['h', 'oar', 'se'], targetTileIdx: 1, options: ['house', 'hurse'], es: 'ronco', sayAlso: ['horse'], vowelSound: 'or' },
+
+----- END EDIT -----
+
+===== EDIT 4 of 5 (near line 11440) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'score', kind: 'real', pattern: 'ore', tiles: ['sc', 'ore'], targetTileIdx: 1, options: ['scar', 'scone'], es: 'puntos o anotar', vowelSound: 'or' },
+];
+
+----- REPLACE it with this exact text -----
+  { w: 'score', kind: 'real', pattern: 'ore', tiles: ['sc', 'ore'], targetTileIdx: 1, options: ['scar', 'scone'], es: 'puntos o anotar', vowelSound: 'or' },
+  // S-514: real words in place of made-up words (Mr. Scott, Dec 27)
+  { w: 'blare', kind: 'real', pattern: 'are', tiles: ['bl', 'are'], targetTileIdx: 1, options: ['blar', 'blur'], es: 'sonar muy fuerte', vowelSound: 'air' },
+  { w: 'pare', kind: 'real', pattern: 'are', tiles: ['p', 'are'], targetTileIdx: 1, options: ['par', 'peer'], es: 'pelar o recortar', sayAlso: ['pair', 'pear'], vowelSound: 'air' },
+  { w: 'rear', kind: 'real', pattern: 'ear', tiles: ['r', 'ear'], targetTileIdx: 1, options: ['rare', 'roar'], es: 'parte de atrás o criar', vowelSound: 'ear' },
+];
+
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 11746) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'scare', 'square', 'glare', 'flare', 'stare', 'spare', 'near', 'clear', 'spear', 'steer', 'cheer', 'swarm',
+
+----- REPLACE it with this exact text -----
+  'scare', 'square', 'glare', 'flare', 'stare', 'spare', 'near', 'clear', 'spear', 'steer', 'cheer', 'swarm',
+  'sparse', 'starve', 'shard', 'ford', 'verge', 'girth', 'quirk', 'purge', 'lurch', 'blurt', 'hoarse', 'blare',
+
+----- END EDIT -----

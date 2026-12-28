@@ -1,0 +1,38 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edits)
+Written and tested by Claude on Studio commit b586a85. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all the edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2133) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  squirm: { es: 'retorcerse', enDef: 'To wiggle and twist.' },
+
+----- REPLACE it with this exact text -----
+  squirm: { es: 'retorcerse', enDef: 'To wiggle and twist.' },
+  sparse: { es: 'escaso o disperso', enDef: 'Thinly spread out. Not much of it.' },
+  starve: { es: 'pasar hambre', enDef: 'To suffer or die from having no food.' },
+  shard: { es: 'fragmento filoso', enDef: 'A sharp broken piece of glass, clay or stone.' },
+  barge: { es: 'barcaza', enDef: 'A long flat boat that carries heavy loads.' },
+  bark: { es: 'corteza o ladrar', enDef: 'The outer cover of a tree. Also the sound a dog makes.' },
+  yarn: { es: 'hilo o estambre', enDef: 'Thick thread used to knit or weave.' },
+  ford: { es: 'vado o cruzar un río', enDef: 'A shallow place to cross a river. Also to cross there.' },
+  verge: { es: 'borde o límite', enDef: 'The edge of something. The point just before a change.' },
+  terse: { es: 'breve y seco', enDef: 'Said in very few words.' },
+  girth: { es: 'contorno o grosor', enDef: 'The distance around something thick.' },
+  quirk: { es: 'rareza o peculiaridad', enDef: 'An odd habit or feature.' },
+  mirth: { es: 'alegría y risa', enDef: 'Joy and laughter.' },
+  purge: { es: 'purgar o eliminar', enDef: 'To clear out something that is not wanted.' },
+  lurch: { es: 'sacudida o tambalearse', enDef: 'To move with a sudden jerk.' },
+  blurt: { es: 'soltar sin pensar', enDef: 'To say something suddenly, without thinking.' },
+  spurt: { es: 'chorro o arranque', enDef: 'A sudden burst of liquid, speed or growth.' },
+  urn: { es: 'urna', enDef: 'A tall vase or container.' },
+  spurn: { es: 'rechazar con desprecio', enDef: 'To turn something down with scorn.' },
+  pore: { es: 'poro', enDef: 'A tiny opening in skin or a leaf.' },
+  fore: { es: 'parte delantera', enDef: 'The front part. Out in front.' },
+  hoarse: { es: 'ronco', enDef: 'Having a rough, weak voice.' },
+  blare: { es: 'sonar muy fuerte', enDef: 'To make a loud, harsh sound.' },
+  pare: { es: 'pelar o recortar', enDef: 'To cut away the outer part. To trim down.' },
+  rear: { es: 'parte de atrás o criar', enDef: 'The back part. Also to raise young.' },
+
+----- END EDIT -----

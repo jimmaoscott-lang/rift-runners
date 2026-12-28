@@ -4,6 +4,41 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 230: World 5 made-up words are too hard to say (Mr. Scott's play, December 27, night); prompts S-512, S-513 and S-514
+
+Mr. Scott played World 5 on the mic. His words: the made-up words "are just too damn hard for a human to say", and "some of them took anything, even just mumbled nonsense, as ok." Studio b586a85, unchanged. No Sheet row is in this repo.
+
+**Ranked**
+1. **(Rank 1, sure, fixed by S-512) 65 of World 5's 89 made-up words are too hard to say.** Claude's rule found 46: an r on both sides of the r-vowel (crurch, grort), an l after it (prorl), a th at the end (thorth), or a consonant pair at both ends (blorsh). Mr. Scott agreed with all 46 and named 19 more by ear; one of them, shairt, sounds rude when said fast. The cause is Claude's: the word checks asked if a made-up word was decodable and safe, and never if a mouth can say it. The new rule is [DESIGN section 42](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md).
+2. **(Rank 2, open, not tested) The mic accepts mumbled nonsense for some World 5 words.** He did not name them. Likely cause: the r-vowel takes up most of a short word, so a blur with an r in it scores well. It needs a wrong-reading voice test of the 24 made-up words that stay and a sample of the real words. S-512 removes most of the words he met it on.
+3. **(Rank 3, sure, S-513 and S-514) He asked for real words with academic value in their place.** 24 one-syllable words from science, social studies and literature, each with a meaning in the tap-for-meaning table. They need 36 clips.
+
+**What S-512 does to balance** (the Lab, smart plan A of each level, 64 word rolls, before and after on the same seeds)
+- A made-up word pays 25 crystals, a spoken real word 18, a tapped real word 12. At 15% made-up words a mic reader earns 2 to 4% less and a tap reader 4 to 12% less.
+- Mic reader: Hard does not move (64 of 64 on four levels, 64 to 62 on the boss). Expert drops on Lava Steps (64 to 59) and Titan Forge (53 to 48).
+- Tap reader: Hard drops on Lava Steps (57 to 49), Obsidian Hall (63 to 58) and Titan Forge (61 to 53). Expert drops on every level.
+- Normal: 64 of 64 before and after, except Titan Forge by tap, 63 to 61. No change made.
+- **Decided (Claude): Hard and Expert health go down 5% on all five levels.** With that, Expert by mic is back where it was (Lava Steps 64 of 64, Titan Forge 50 of 64 against 53). A tap reader on Hard and Expert is still a little worse off than before; a 10% cut would make the mic game too easy.
+- Not run: the robot in tap mode, and Easy. Files: `tools/studio-tests/s512/balance/SUMMARY.txt`.
+
+**Checks**
+
+| Check | Result |
+|---|---|
+| S-512 edit file gives exactly the tested file (29 blocks); lint and build | pass |
+| S-514 edit files give exactly the tested files (5 blocks and 1 block), on top of S-512; lint and build | pass |
+| 24 new words: decodable at their level, common enough, classroom safe | 0 flags (arc, parch and jeer were dropped by the check; herb, worn, sworn and scarce for an odd spelling or sound) |
+| 24 new words read right by nine computer voices to the live speech checker | 5 to 9 of 9 accepted on every word; 178 of 216 in all |
+| Tap choices | 32 of 48 use clips the game already has; 16 are new |
+
+**Words that stay (24):** larm, slarb, flark, shork, clorb, thord; sherb, plerk, smirb, virf, blurp, jurn, turch; plore, jore, zore, slore, smore; slare, plare, smare, thare, smeerk, veersh. He missed thord, smeerk and smare once each and did not ask to remove them.
+
+**Words that come in (24):** sparse, starve, shard, barge, bark, yarn, ford; verge, terse, girth, quirk, mirth, purge, lurch, blurt, spurt, urn, spurn; pore, fore, hoarse; blare, pare, rear.
+
+**Not tested:** a browser play of the changed levels (no screen changes; it is on the list for after the sync), a real mic, a student voice, a Chromebook, audio by ear. The Rift Scan has no World 5 group yet, so it is not touched. Worlds 1 to 4 and 6 to 8 were not screened with the easy-to-say rule.
+
+---
+
 ## Test 229: Mr. Scott's World 4 play on Hard, and every made-up word checked (Studio b586a85, December 27, night); prompt S-511
 
 Mr. Scott sent the Sheet rows of five World 4 battles. The Studio has not changed since Test 228, so S-510 is not in yet and nothing was built again. No Sheet row is in this repo.
@@ -13,7 +48,7 @@ Mr. Scott sent the Sheet rows of five World 4 battles. The Studio has not change
 **Ranked**
 1. **(Rank 2, cause proven with computer voices, fixed by S-511) The speech checker reads five made-up words the wrong way.** It gets a spelling for each made-up word and works out the sounds from it. It reads "houn" as "hoon" and "thoab" as "tho-ab", so a right reading is refused. He missed houn twice and thoab once. A sweep of all 476 made-up words found three more of the same kind in Worlds 2 and 4: grob, plaip and doip. S-511 gives the checker a spelling it reads right. On screen nothing changes.
 2. **(Rank 3, open, needs his voice) "praif" was refused 5 times in 6, and three times he gave up and tapped.** The checker expects the right sounds and seven of nine computer voices pass, so the cause is in how his reading scores, which only his own readings can show. "glooch" (2 misses) is the same. Ask: say each a few times on the [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html) and send Copy my list.
-3. **(Rank 3, sure, for a later session) The sweep flags single-syllable World 5 words the same way:** blorsh (read "blersh"), flirb and smirb (the b dropped), thoarth and joarf ("tho-arth"), keern and smeerk ("kern"), pleerb and reerm. Each needs the nine-voice test and a new spelling. Long made-up words of Worlds 6 to 8 show a weak middle vowel in the checker's reading; those levels had their own voice runs and rules, so they are a check and no proven fault.
+3. **(Rank 3, sure, for a later session) The sweep flags single-syllable World 5 words the same way:** blorsh (read "blersh"), flirb and smirb (the b dropped), thoarth and joarf ("tho-arth"), keern and smeerk ("kern"), pleerb and reerm. (Dec 27, later: S-512 removes all of these but smirb and smeerk.) Each needs the nine-voice test and a new spelling. Long made-up words of Worlds 6 to 8 show a weak middle vowel in the checker's reading; those levels had their own voice runs and rules, so they are a check and no proven fault.
 4. **(Rank 4, sure) The Sheet shows the word "true" as TRUE.** The Sheet turns the text into a yes or no value. The game's record is right. Fix it the next time the Sheet script is opened: write the Word column as plain text.
 
 **No fix needed**

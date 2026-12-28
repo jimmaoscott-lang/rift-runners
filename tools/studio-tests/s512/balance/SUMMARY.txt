@@ -1,0 +1,192 @@
+== Robot search (Lab main settings, speak): mean over Lab seeds of winAll% / random-plan win% / best plan win% , best Anchor% ; random plans' reading income
+w5-l1 expert after1 labseeds 4 winAll 6.3 rnd 0.6 bestWin 80 bestAnchor% 52 rndReadInc 752 bySeed [4, 0, 11, 10]
+w5-l1 expert after2 labseeds 2 winAll 2.1 rnd 0.5 bestWin 60 bestAnchor% 33 rndReadInc 734 bySeed [4, 0]
+w5-l1 expert before labseeds 4 winAll 12.4 rnd 0.9 bestWin 80 bestAnchor% 62 rndReadInc 830 bySeed [20, 0, 10, 19]
+w5-l1 hard   after1 labseeds 4 winAll 38.5 rnd 6.5 bestWin 100 bestAnchor% 99 rndReadInc 889 bySeed [34, 43, 44, 33]
+w5-l1 hard   after2 labseeds 2 winAll 31.6 rnd 6.5 bestWin 100 bestAnchor% 97 rndReadInc 877 bySeed [24, 39]
+w5-l1 hard   before labseeds 4 winAll 37.7 rnd 9.6 bestWin 100 bestAnchor% 98 rndReadInc 870 bySeed [32, 38, 47, 35]
+w5-l2 expert after2 labseeds 2 winAll 17.8 rnd 2.2 bestWin 100 bestAnchor% 100 rndReadInc 882 bySeed [25, 11]
+w5-l2 expert before labseeds 2 winAll 15.5 rnd 1.0 bestWin 100 bestAnchor% 89 rndReadInc 1101 bySeed [21, 11]
+w5-l2 hard   after1 labseeds 2 winAll 33.2 rnd 5.0 bestWin 100 bestAnchor% 99 rndReadInc 834 bySeed [28, 38]
+w5-l2 hard   after2 labseeds 2 winAll 33.2 rnd 5.0 bestWin 100 bestAnchor% 99 rndReadInc 834 bySeed [28, 38]
+w5-l2 hard   before labseeds 2 winAll 33.6 rnd 9.0 bestWin 100 bestAnchor% 82 rndReadInc 993 bySeed [19, 48]
+w5-l3 expert after2 labseeds 2 winAll 4.3 rnd 0.0 bestWin 60 bestAnchor% 36 rndReadInc 886 bySeed [0, 9]
+w5-l3 expert before labseeds 2 winAll 18.0 rnd 1.2 bestWin 100 bestAnchor% 76 rndReadInc 933 bySeed [19, 17]
+w5-l3 hard   after2 labseeds 2 winAll 14.1 rnd 7.0 bestWin 100 bestAnchor% 80 rndReadInc 880 bySeed [2, 27]
+w5-l3 hard   before labseeds 2 winAll 26.6 rnd 4.8 bestWin 100 bestAnchor% 87 rndReadInc 964 bySeed [10, 43]
+w5-l4 expert after2 labseeds 2 winAll 0.9 rnd 0.2 bestWin 40 bestAnchor% 24 rndReadInc 556 bySeed [0, 2]
+w5-l4 expert before labseeds 2 winAll 0.5 rnd 0.2 bestWin 80 bestAnchor% 46 rndReadInc 620 bySeed [0, 1]
+w5-l4 hard   after2 labseeds 2 winAll 31.2 rnd 5.0 bestWin 100 bestAnchor% 84 rndReadInc 878 bySeed [30, 32]
+w5-l4 hard   before labseeds 2 winAll 25.1 rnd 5.0 bestWin 100 bestAnchor% 94 rndReadInc 879 bySeed [35, 16]
+w5-l5 expert after2 labseeds 2 winAll 11.6 rnd 1.5 bestWin 100 bestAnchor% 78 rndReadInc 1220 bySeed [10, 13]
+w5-l5 expert before labseeds 2 winAll 11.7 rnd 1.0 bestWin 90 bestAnchor% 78 rndReadInc 1224 bySeed [7, 16]
+w5-l5 hard   after2 labseeds 2 winAll 33.9 rnd 6.5 bestWin 100 bestAnchor% 97 rndReadInc 1354 bySeed [24, 44]
+w5-l5 hard   before labseeds 2 winAll 27.5 rnd 8.2 bestWin 100 bestAnchor% 77 rndReadInc 1445 bySeed [9, 46]
+
+== Smart plan A (wins/n, mean Anchor of 20, reading+lock crystals, total income, waves run)
+w5-l1 expert speak n= 8 smartA | before: 8/8 A13.6 read2224 tot2840 w7.00 | after1: 8/8 A13.8 read2124 tot2740 w7.00 | after2: 8/8 A9.8 read2102 tot2718 w7.00
+w5-l1 expert speak n=64 smartA | before: 62/64 A12.1 read2162 tot2776 w7.00 | after1: 63/64 A11.5 read2137 tot2752 w7.00 | after2: 63/64 A11.5 read2131 tot2746 w7.00
+w5-l1 expert tap   n= 8 smartA | before: 8/8 A9.4 read1886 tot2502 w7.00 | after1: 5/8 A3.8 read1750 tot2347 w7.00 | after2: 5/8 A3.8 read1735 tot2332 w7.00
+w5-l1 expert tap   n=64 smartA | before: 50/64 A6.3 read1828 tot2433 w7.00 | after1: 38/64 A4.3 read1763 tot2359 w7.00 | after2: 34/64 A4.8 read1757 tot2350 w7.00
+w5-l1 hard   speak n= 8 smartA | before: 8/8 A20.0 read1991 tot2607 w7.00 | after1: 8/8 A19.9 read1990 tot2606 w7.00 | after2: 8/8 A19.9 read2002 tot2618 w7.00
+w5-l1 hard   speak n=64 smartA | before: 64/64 A20.0 read2060 tot2676 w7.00 | after1: 64/64 A19.9 read2016 tot2632 w7.00 | after2: 64/64 A20.0 read2010 tot2626 w7.00
+w5-l1 hard   tap   n= 8 smartA | before: 8/8 A19.5 read1679 tot2295 w7.00 | after1: 8/8 A19.0 read1641 tot2257 w7.00 | after2: 8/8 A20.0 read1649 tot2265 w7.00
+w5-l1 hard   tap   n=64 smartA | before: 64/64 A19.8 read1737 tot2353 w7.00 | after1: 64/64 A19.6 read1659 tot2275 w7.00 | after2: 64/64 A19.7 read1652 tot2268 w7.00
+w5-l1 normal speak n= 8 smartA | before: 8/8 A20.0 read1714 tot2413 w7.75 | after1: 8/8 A20.0 read1583 tot2241 w7.38 | after2: 8/8 A20.0 read1502 tot2145 w7.25
+w5-l1 normal speak n=64 smartA | before: 64/64 A20.0 read1672 tot2310 w7.20 | after1: 64/64 A20.0 read1648 tot2291 w7.25 | after2: 64/64 A20.0 read1648 tot2282 w7.17
+w5-l1 normal tap   n= 8 smartA | before: 8/8 A20.0 read1422 tot2121 w7.75 | after1: 8/8 A20.0 read1275 tot1933 w7.38 | after2: 8/8 A20.0 read1198 tot1841 w7.25
+w5-l1 normal tap   n=64 smartA | before: 64/64 A20.0 read1398 tot2036 w7.20 | after1: 64/64 A20.0 read1340 tot1983 w7.25 | after2: 64/64 A20.0 read1342 tot1977 w7.17
+w5-l2 expert speak n= 8 smartA | before: 8/8 A15.8 read2462 tot3077 w7.00 | after1: 8/8 A13.1 read2377 tot2992 w7.00 | after2: 8/8 A15.8 read2352 tot2967 w7.00
+w5-l2 expert speak n=64 smartA | before: 64/64 A16.5 read2472 tot3086 w7.00 | after1: 64/64 A15.4 read2395 tot3009 w7.00 | after2: 59/64 A14.0 read2373 tot2981 w6.97
+w5-l2 expert tap   n= 8 smartA | before: 4/8 A5.1 read2057 tot2623 w6.75 | after1: 2/8 A3.0 read1934 tot2487 w6.75 | after2: 3/8 A1.5 read1923 tot2482 w6.75
+w5-l2 expert tap   n=64 smartA | before: 38/64 A6.1 read2069 tot2641 w6.78 | after1: 18/64 A1.8 read1879 tot2410 w6.52 | after2: 14/64 A1.4 read1825 tot2341 w6.38
+w5-l2 hard   speak n= 8 smartA | before: 8/8 A17.3 read2295 tot2907 w7.00 | after1: 8/8 A17.8 read2268 tot2880 w7.00 | after2: 8/8 A18.8 read2237 tot2849 w7.00
+w5-l2 hard   speak n=64 smartA | before: 64/64 A15.5 read2301 tot2920 w7.06 | after1: 63/64 A15.2 read2219 tot2829 w6.98 | after2: 61/64 A15.2 read2222 tot2827 w6.95
+w5-l2 hard   tap   n= 8 smartA | before: 8/8 A9.6 read1959 tot2571 w7.00 | after1: 7/8 A10.0 read1888 tot2494 w7.00 | after2: 5/8 A6.9 read1789 tot2357 w6.75
+w5-l2 hard   tap   n=64 smartA | before: 57/64 A11.1 read1931 tot2529 w6.91 | after1: 48/64 A8.0 read1763 tot2335 w6.72 | after2: 49/64 A8.0 read1770 tot2344 w6.72
+w5-l2 normal speak n= 8 smartA | before: 8/8 A20.0 read2130 tot2839 w7.88 | after1: 8/8 A20.0 read2111 tot2834 w8.00 | after2: 8/8 A20.0 read2111 tot2834 w8.00
+w5-l2 normal speak n=64 smartA | before: 64/64 A20.0 read2171 tot2904 w8.09 | after1: 64/64 A20.0 read2088 tot2817 w8.06 | after2: 64/64 A20.0 read2088 tot2817 w8.06
+w5-l2 normal tap   n= 8 smartA | before: 8/8 A20.0 read1814 tot2523 w7.88 | after1: 8/8 A20.0 read1750 tot2473 w8.00 | after2: 8/8 A20.0 read1750 tot2473 w8.00
+w5-l2 normal tap   n=64 smartA | before: 64/64 A20.0 read1851 tot2584 w8.09 | after1: 64/64 A20.0 read1721 tot2451 w8.06 | after2: 64/64 A20.0 read1721 tot2451 w8.06
+w5-l3 expert speak n= 8 smartA | before: 7/8 A13.0 read2292 tot2867 w6.75 | after1: 7/8 A16.9 read2259 tot2822 w6.63 | after2: 7/8 A16.9 read2259 tot2822 w6.63
+w5-l3 expert speak n=64 smartA | before: 58/64 A14.1 read2398 tot2986 w6.88 | after1: 56/64 A15.2 read2270 tot2844 w6.73 | after2: 56/64 A15.2 read2270 tot2844 w6.73
+w5-l3 expert tap   n= 8 smartA | before: 4/8 A6.5 read1667 tot2143 w5.88 | after1: 4/8 A3.5 read1975 tot2554 w7.00 | after2: 4/8 A3.5 read1975 tot2554 w7.00
+w5-l3 expert tap   n=64 smartA | before: 32/64 A5.7 read1711 tot2187 w5.89 | after1: 25/64 A4.3 read1666 tot2152 w6.05 | after2: 25/64 A4.3 read1666 tot2152 w6.05
+w5-l3 hard   speak n= 8 smartA | before: 8/8 A19.8 read2365 tot2968 w7.00 | after1: 8/8 A19.6 read2303 tot2933 w7.25 | after2: 8/8 A19.6 read2303 tot2933 w7.25
+w5-l3 hard   speak n=64 smartA | before: 64/64 A19.3 read2332 tot2940 w7.05 | after1: 64/64 A19.3 read2276 tot2894 w7.14 | after2: 64/64 A19.3 read2276 tot2894 w7.14
+w5-l3 hard   tap   n= 8 smartA | before: 8/8 A18.5 read2047 tot2650 w7.00 | after1: 8/8 A15.8 read1919 tot2549 w7.25 | after2: 8/8 A15.8 read1919 tot2549 w7.25
+w5-l3 hard   tap   n=64 smartA | before: 63/64 A17.8 read2002 tot2606 w7.02 | after1: 58/64 A14.4 read1845 tot2444 w7.00 | after2: 58/64 A14.4 read1845 tot2444 w7.00
+w5-l3 normal speak n= 8 smartA | before: 8/8 A20.0 read2310 tot3080 w8.50 | after1: 8/8 A19.8 read2123 tot2851 w8.13 | after2: 8/8 A19.8 read2123 tot2851 w8.13
+w5-l3 normal speak n=64 smartA | before: 64/64 A19.9 read2250 tot2999 w8.31 | after1: 64/64 A19.9 read2164 tot2922 w8.39 | after2: 64/64 A19.9 read2164 tot2922 w8.39
+w5-l3 normal tap   n= 8 smartA | before: 8/8 A19.8 read1982 tot2752 w8.50 | after1: 8/8 A18.8 read1747 tot2475 w8.13 | after2: 8/8 A18.8 read1747 tot2475 w8.13
+w5-l3 normal tap   n=64 smartA | before: 64/64 A19.8 read1929 tot2678 w8.31 | after1: 64/64 A19.3 read1787 tot2545 w8.39 | after2: 64/64 A19.3 read1787 tot2545 w8.39
+w5-l4 expert speak n= 8 smartA | before: 8/8 A15.1 read2808 tot3535 w8.00 | after1: 7/8 A14.5 read2798 tot3543 w8.25 | after2: 7/8 A14.5 read2798 tot3543 w8.25
+w5-l4 expert speak n=64 smartA | before: 60/64 A14.7 read2878 tot3617 w8.16 | after1: 61/64 A14.7 read2777 tot3507 w8.06 | after2: 61/64 A14.7 read2777 tot3507 w8.06
+w5-l4 expert tap   n= 8 smartA | before: 6/8 A10.3 read2144 tot2778 w7.25 | after1: 4/8 A3.3 read2173 tot2833 w7.63 | after2: 4/8 A3.3 read2173 tot2833 w7.63
+w5-l4 expert tap   n=64 smartA | before: 44/64 A8.0 read2388 tot3080 w7.84 | after1: 34/64 A5.0 read2114 tot2760 w7.47 | after2: 34/64 A5.0 read2114 tot2760 w7.47
+w5-l4 hard   speak n= 8 smartA | before: 8/8 A20.0 read2796 tot3549 w8.25 | after1: 8/8 A18.3 read2773 tot3570 w8.63 | after2: 8/8 A18.3 read2773 tot3570 w8.63
+w5-l4 hard   speak n=64 smartA | before: 64/64 A17.0 read2831 tot3590 w8.30 | after1: 64/64 A15.2 read2754 tot3525 w8.41 | after2: 64/64 A15.2 read2754 tot3525 w8.41
+w5-l4 hard   tap   n= 8 smartA | before: 8/8 A17.0 read2429 tot3181 w8.25 | after1: 8/8 A14.3 read2318 tot3114 w8.63 | after2: 8/8 A14.3 read2318 tot3114 w8.63
+w5-l4 hard   tap   n=64 smartA | before: 64/64 A13.0 read2471 tot3230 w8.30 | after1: 62/64 A10.7 read2321 tot3090 w8.41 | after2: 62/64 A10.7 read2321 tot3090 w8.41
+w5-l4 normal speak n= 8 smartA | before: 8/8 A19.5 read2731 tot3676 w9.88 | after1: 8/8 A19.3 read2651 tot3643 w10.25 | after2: 8/8 A19.3 read2651 tot3643 w10.25
+w5-l4 normal speak n=64 smartA | before: 64/64 A19.4 read2806 tot3766 w10.02 | after1: 64/64 A19.3 read2722 tot3675 w9.97 | after2: 64/64 A19.3 read2722 tot3675 w9.97
+w5-l4 normal tap   n= 8 smartA | before: 8/8 A18.6 read2370 tot3314 w9.88 | after1: 8/8 A17.1 read2188 tot3180 w10.25 | after2: 8/8 A17.1 read2188 tot3180 w10.25
+w5-l4 normal tap   n=64 smartA | before: 64/64 A18.8 read2430 tot3390 w10.02 | after1: 64/64 A18.3 read2266 tot3220 w9.97 | after2: 64/64 A18.3 read2266 tot3220 w9.97
+w5-l5 expert speak n= 8 smartA | before: 7/8 A6.8 read2809 tot3431 w7.13 | after1: 6/8 A1.9 read2638 tot3241 w7.00 | after2: 6/8 A1.9 read2638 tot3241 w7.00
+w5-l5 expert speak n=64 smartA | before: 53/64 A5.7 read2824 tot3458 w7.25 | after1: 48/64 A3.4 read2752 tot3377 w7.20 | after2: 48/64 A3.4 read2752 tot3377 w7.20
+w5-l5 expert tap   n= 8 smartA | before: 5/8 A1.1 read2419 tot3029 w7.13 | after1: 2/8 A0.3 read2189 tot2768 w7.00 | after2: 2/8 A0.3 read2189 tot2768 w7.00
+w5-l5 expert tap   n=64 smartA | before: 27/64 A0.8 read2431 tot3045 w7.25 | after1: 19/64 A0.4 read2300 tot2902 w7.20 | after2: 19/64 A0.4 read2300 tot2902 w7.20
+w5-l5 hard   speak n= 8 smartA | before: 8/8 A18.9 read2655 tot3312 w7.38 | after1: 8/8 A18.0 read2680 tot3365 w7.63 | after2: 8/8 A18.0 read2680 tot3365 w7.63
+w5-l5 hard   speak n=64 smartA | before: 64/64 A19.0 read2743 tot3398 w7.36 | after1: 62/64 A17.9 read2728 tot3418 w7.69 | after2: 62/64 A17.9 read2728 tot3418 w7.69
+w5-l5 hard   tap   n= 8 smartA | before: 7/8 A14.3 read2253 tot2903 w7.38 | after1: 7/8 A14.5 read2222 tot2899 w7.63 | after2: 7/8 A14.5 read2222 tot2899 w7.63
+w5-l5 hard   tap   n=64 smartA | before: 61/64 A17.0 read2357 tot3010 w7.36 | after1: 53/64 A14.5 read2271 tot2953 w7.69 | after2: 53/64 A14.5 read2271 tot2953 w7.69
+w5-l5 normal speak n= 8 smartA | before: 8/8 A19.0 read2769 tot3623 w9.13 | after1: 8/8 A19.5 read2691 tot3561 w9.25 | after2: 8/8 A19.5 read2691 tot3561 w9.25
+w5-l5 normal speak n=64 smartA | before: 64/64 A19.2 read2814 tot3697 w9.38 | after1: 64/64 A18.9 read2693 tot3567 w9.30 | after2: 64/64 A18.9 read2693 tot3567 w9.30
+w5-l5 normal tap   n= 8 smartA | before: 8/8 A19.5 read2356 tot3210 w9.13 | after1: 8/8 A16.9 read2213 tot3083 w9.25 | after2: 8/8 A16.9 read2213 tot3083 w9.25
+w5-l5 normal tap   n=64 smartA | before: 63/64 A18.1 read2398 tot3280 w9.38 | after1: 61/64 A17.6 read2217 tot3088 w9.30 | after2: 61/64 A17.6 read2217 tot3088 w9.30
+
+== Robot's best BEFORE plans (Lab seeds 101+202 pooled) replayed, 64 word rolls each
+w5-l1 expert speak n=64 robotB | before: 65/128 A8.8 read2150 tot2732 w6.96 | after2: 65/128 A8.7 read2126 tot2709 w6.98
+w5-l1 expert tap   n=64 robotB | before: 63/128 A7.3 read1753 tot2308 w6.71 | after2: 62/128 A6.7 read1650 tot2192 w6.54
+w5-l1 hard   speak n=64 robotB | before: 128/128 A19.4 read2060 tot2676 w7.00 | after2: 128/128 A19.3 read2010 tot2626 w7.00
+w5-l1 hard   tap   n=64 robotB | before: 128/128 A19.0 read1737 tot2353 w7.00 | after2: 128/128 A19.0 read1652 tot2268 w7.00
+w5-l2 expert speak n=64 robotB | before: 121/128 A13.1 read2459 tot3068 w6.97 | after2: 117/128 A11.5 read2360 tot2964 w6.94
+w5-l2 expert tap   n=64 robotB | before: 79/128 A5.5 read2020 tot2577 w6.61 | after2: 37/128 A1.5 read1768 tot2268 w6.18
+w5-l2 hard   speak n=64 robotB | before: 127/128 A17.6 read2301 tot2920 w7.06 | after2: 125/128 A16.6 read2242 tot2852 w7.01
+w5-l2 hard   tap   n=64 robotB | before: 118/128 A13.1 read1950 tot2556 w6.98 | after2: 110/128 A11.7 read1777 tot2356 w6.73
+w5-l3 expert speak n=64 robotB | before: 120/128 A13.1 read2457 tot3060 w7.02 | after2: 113/128 A11.3 read2391 tot2993 w7.03
+w5-l3 expert tap   n=64 robotB | before: 72/128 A4.8 read2104 tot2681 w6.95 | after2: 40/128 A2.6 read1966 tot2530 w6.93
+w5-l3 hard   speak n=64 robotB | before: 127/128 A17.5 read2332 tot2940 w7.05 | after2: 122/128 A16.0 read2276 tot2891 w7.14
+w5-l3 hard   tap   n=64 robotB | before: 114/128 A11.9 read2000 tot2599 w7.02 | after2: 96/128 A9.1 read1826 tot2410 w6.93
+w5-l4 expert speak n=64 robotB | before: 72/128 A7.0 read2824 tot3524 w8.03 | after2: 71/128 A7.0 read2685 tot3364 w7.84
+w5-l4 expert tap   n=64 robotB | before: 42/128 A2.4 read2288 tot2928 w7.57 | after2: 18/128 A0.8 read1916 tot2483 w6.94
+w5-l4 hard   speak n=64 robotB | before: 128/128 A17.5 read2831 tot3590 w8.30 | after2: 126/128 A17.1 read2754 tot3524 w8.41
+w5-l4 hard   tap   n=64 robotB | before: 124/128 A14.6 read2471 tot3228 w8.30 | after2: 116/128 A12.8 read2316 tot3079 w8.39
+w5-l5 expert speak n=64 robotB | before: 13/128 A0.4 read2809 tot3404 w7.22 | after2: 16/128 A0.5 read2741 tot3332 w7.19
+w5-l5 expert tap   n=64 robotB | before: 1/128 A0.0 read2335 tot2908 w7.04 | after2: 0/128 A0.0 read2104 tot2654 w6.82
+w5-l5 hard   speak n=64 robotB | before: 111/128 A13.1 read2743 tot3390 w7.36 | after2: 100/128 A11.4 read2728 tot3407 w7.69
+w5-l5 hard   tap   n=64 robotB | before: 86/128 A6.4 read2338 tot2972 w7.32 | after2: 54/128 A3.5 read2216 tot2863 w7.56
+
+== Robot best plans: BEFORE plans on before / on after2 / robot's own after2 plans on after2
+w5-l1 expert speak n=64 robotB | before: 65/128 A8.8 read2150 tot2732 w6.96 | after2: 65/128 A8.7 read2126 tot2709 w6.98 | after2own: 68/128 A7.9 read2112 tot2698 w6.95
+w5-l1 expert tap   n=64 robotB | before: 63/128 A7.3 read1753 tot2308 w6.71 | after2: 62/128 A6.7 read1650 tot2192 w6.54 | after2own: 36/128 A2.6 read1546 tot2042 w6.17
+w5-l1 hard   speak n=64 robotB | before: 128/128 A19.4 read2060 tot2676 w7.00 | after2: 128/128 A19.3 read2010 tot2626 w7.00 | after2own: 128/128 A19.1 read2010 tot2626 w7.00
+w5-l1 hard   tap   n=64 robotB | before: 128/128 A19.0 read1737 tot2353 w7.00 | after2: 128/128 A19.0 read1652 tot2268 w7.00 | after2own: 121/128 A13.7 read1652 tot2265 w7.00
+w5-l2 expert speak n=64 robotB | before: 121/128 A13.1 read2459 tot3068 w6.97 | after2: 117/128 A11.5 read2360 tot2964 w6.94 | after2own: 125/128 A18.8 read2376 tot2989 w6.98
+w5-l2 expert tap   n=64 robotB | before: 79/128 A5.5 read2020 tot2577 w6.61 | after2: 37/128 A1.5 read1768 tot2268 w6.18 | after2own: 105/128 A12.3 read1972 tot2571 w6.92
+w5-l2 hard   speak n=64 robotB | before: 127/128 A17.6 read2301 tot2920 w7.06 | after2: 125/128 A16.6 read2242 tot2852 w7.01 | after2own: 124/128 A17.4 read2254 tot2869 w7.05
+w5-l2 hard   tap   n=64 robotB | before: 118/128 A13.1 read1950 tot2556 w6.98 | after2: 110/128 A11.7 read1777 tot2356 w6.73 | after2own: 106/128 A12.2 read1846 tot2443 w6.95
+w5-l3 expert speak n=64 robotB | before: 120/128 A13.1 read2457 tot3060 w7.02 | after2: 113/128 A11.3 read2391 tot2993 w7.03 | after2own: 69/128 A7.4 read2372 tot2952 w6.99
+w5-l3 expert tap   n=64 robotB | before: 72/128 A4.8 read2104 tot2681 w6.95 | after2: 40/128 A2.6 read1966 tot2530 w6.93 | after2own: 54/128 A4.5 read1867 tot2408 w6.63
+w5-l3 hard   speak n=64 robotB | before: 127/128 A17.5 read2332 tot2940 w7.05 | after2: 122/128 A16.0 read2276 tot2891 w7.14 | after2own: 125/128 A15.5 read2272 tot2888 w7.13
+w5-l3 hard   tap   n=64 robotB | before: 114/128 A11.9 read2000 tot2599 w7.02 | after2: 96/128 A9.1 read1826 tot2410 w6.93 | after2own: 104/128 A9.8 read1854 tot2451 w7.03
+w5-l4 expert speak n=64 robotB | before: 72/128 A7.0 read2824 tot3524 w8.03 | after2: 71/128 A7.0 read2685 tot3364 w7.84 | after2own: 29/128 A2.0 read2605 tot3250 w7.66
+w5-l4 expert tap   n=64 robotB | before: 42/128 A2.4 read2288 tot2928 w7.57 | after2: 18/128 A0.8 read1916 tot2483 w6.94 | after2own: 6/128 A0.2 read2038 tot2628 w7.24
+w5-l4 hard   speak n=64 robotB | before: 128/128 A17.5 read2831 tot3590 w8.30 | after2: 126/128 A17.1 read2754 tot3524 w8.41 | after2own: 112/128 A11.8 read2754 tot3517 w8.41
+w5-l4 hard   tap   n=64 robotB | before: 124/128 A14.6 read2471 tot3228 w8.30 | after2: 116/128 A12.8 read2316 tot3079 w8.39 | after2own: 77/128 A5.5 read2160 tot2858 w7.95
+w5-l5 expert speak n=64 robotB | before: 13/128 A0.4 read2809 tot3404 w7.22 | after2: 16/128 A0.5 read2741 tot3332 w7.19 | after2own: 107/128 A10.1 read2752 tot3381 w7.20
+w5-l5 expert tap   n=64 robotB | before: 1/128 A0.0 read2335 tot2908 w7.04 | after2: 0/128 A0.0 read2104 tot2654 w6.82 | after2own: 35/128 A2.9 read2259 tot2852 w7.11
+w5-l5 hard   speak n=64 robotB | before: 111/128 A13.1 read2743 tot3390 w7.36 | after2: 100/128 A11.4 read2728 tot3407 w7.69 | after2own: 113/128 A16.9 read2728 tot3412 w7.69
+w5-l5 hard   tap   n=64 robotB | before: 86/128 A6.4 read2338 tot2972 w7.32 | after2: 54/128 A3.5 read2216 tot2863 w7.56 | after2own: 98/128 A13.1 read2271 tot2950 w7.69
+
+== Health sweep on after2, smart plan A, 64 rolls
+w5-l1 expert speak h 0.29 wins 63/64 A11.5
+w5-l1 expert speak h 0.2755 wins 64/64 A17.1
+w5-l1 expert speak h 0.261 wins 64/64 A19.8
+w5-l1 expert speak h 0.2465 wins 64/64 A20
+w5-l1 expert tap   h 0.29 wins 34/64 A4.8
+w5-l1 expert tap   h 0.2755 wins 49/64 A8.7
+w5-l1 expert tap   h 0.261 wins 59/64 A13.3
+w5-l1 expert tap   h 0.2465 wins 64/64 A18.1
+w5-l1 hard   tap   h 0.26 wins 64/64 A19.7
+w5-l1 hard   tap   h 0.247 wins 64/64 A20
+w5-l1 hard   tap   h 0.234 wins 64/64 A20
+w5-l1 hard   tap   h 0.221 wins 64/64 A20
+w5-l2 expert speak h 0.34 wins 59/64 A14
+w5-l2 expert speak h 0.323 wins 64/64 A17
+w5-l2 expert speak h 0.306 wins 64/64 A19
+w5-l2 expert speak h 0.289 wins 64/64 A19.4
+w5-l2 expert tap   h 0.34 wins 14/64 A1.4
+w5-l2 expert tap   h 0.323 wins 37/64 A5
+w5-l2 expert tap   h 0.306 wins 55/64 A10.5
+w5-l2 expert tap   h 0.289 wins 60/64 A14.2
+w5-l2 hard   tap   h 0.34 wins 49/64 A8
+w5-l2 hard   tap   h 0.323 wins 52/64 A9.8
+w5-l2 hard   tap   h 0.306 wins 54/64 A12.4
+w5-l2 hard   tap   h 0.289 wins 55/64 A13.8
+w5-l3 expert speak h 0.27 wins 56/64 A15.2
+w5-l3 expert speak h 0.2565 wins 59/64 A16.7
+w5-l3 expert speak h 0.243 wins 62/64 A17.7
+w5-l3 expert speak h 0.2295 wins 63/64 A18.2
+w5-l3 expert tap   h 0.27 wins 25/64 A4.3
+w5-l3 expert tap   h 0.2565 wins 36/64 A7
+w5-l3 expert tap   h 0.243 wins 49/64 A10.3
+w5-l3 expert tap   h 0.2295 wins 60/64 A13.7
+w5-l3 hard   tap   h 0.25 wins 58/64 A14.4
+w5-l3 hard   tap   h 0.2375 wins 60/64 A16.6
+w5-l3 hard   tap   h 0.225 wins 62/64 A17.9
+w5-l3 hard   tap   h 0.2125 wins 63/64 A18.7
+w5-l4 expert speak h 0.14 wins 61/64 A14.7
+w5-l4 expert speak h 0.133 wins 62/64 A15.9
+w5-l4 expert speak h 0.126 wins 62/64 A17.1
+w5-l4 expert speak h 0.119 wins 63/64 A17.8
+w5-l4 expert tap   h 0.14 wins 34/64 A5
+w5-l4 expert tap   h 0.133 wins 42/64 A7.1
+w5-l4 expert tap   h 0.126 wins 50/64 A9.6
+w5-l4 expert tap   h 0.119 wins 57/64 A11.3
+w5-l4 hard   tap   h 0.12 wins 62/64 A10.7
+w5-l4 hard   tap   h 0.114 wins 63/64 A11.7
+w5-l4 hard   tap   h 0.108 wins 64/64 A12.2
+w5-l4 hard   tap   h 0.102 wins 64/64 A13.2
+w5-l5 expert speak h 0.2 wins 48/64 A3.4
+w5-l5 expert speak h 0.19 wins 50/64 A6.9
+w5-l5 expert speak h 0.18 wins 63/64 A11.9
+w5-l5 expert speak h 0.17 wins 63/64 A16.1
+w5-l5 expert tap   h 0.2 wins 19/64 A0.4
+w5-l5 expert tap   h 0.19 wins 22/64 A0.8
+w5-l5 expert tap   h 0.18 wins 38/64 A2.1
+w5-l5 expert tap   h 0.17 wins 45/64 A5.1
+w5-l5 hard   tap   h 0.19 wins 53/64 A14.5
+w5-l5 hard   tap   h 0.1805 wins 60/64 A16
+w5-l5 hard   tap   h 0.171 wins 60/64 A16.8
+w5-l5 hard   tap   h 0.1615 wins 60/64 A17.9

@@ -28,6 +28,118 @@ CLAUDE TESTS AFTER:
 
 ---
 
+# World 5: made-up words that are too hard to say (Mr. Scott, Dec 27)
+
+Three prompts, in this order. S-512 uses no voice time and fixes the problem alone. S-513 and S-514 add the 24 real words; run S-514 only when S-513 has all 36 clips in. Report: [Test 230](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+## S-512: World 5 loses 65 made-up words
+
+Status: ready
+Prewritten code: yes, [studio-code/S-512](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-512)
+Goes with: [Test 230](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Uses no voice credits. No sync of its own: it goes with the next sync.
+
+Why: You could not say crurch, prorl and 63 more. They come out of the game.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-512: World 5 loses 65 made-up words. Do only this task.
+
+This is prewritten code: copy studio-code/S-512 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. level1.ts.edits.txt lists 29 FIND and REPLACE blocks for src/data/level1.ts; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+What the blocks do: remove 65 lines from W5_L1_RUNES, W5_L2_RUNES, W5_L3_RUNES and W5_L4_RUNES, give W5_L5_RUNES a new list of 22 names, set runeRate to 0.15 on the five World 5 levels, and lower the hard and expert numbers in the balance line of each of those levels by 5%.
+Leave alone: every other file and every other line. Do not delete any sound clip. Do not add made-up words. Real words, tap choices, waves, towers, Easy and Normal health, speech checking, Tap only mode, Spanish supports and save data must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 5 has 24 made-up words, down from 89: the rest were too hard to say out loud. Made-up words are 15% of the words in World 5, as in Worlds 6 to 8. (Mr. Scott, Dec 27, S-512)
+- World 5 creature health on Hard and Expert is 5% lower on all five levels, because fewer made-up words pay fewer crystals: W5-L1 0.247 and 0.275, W5-L2 0.323 and 0.323, W5-L3 0.238 and 0.257, W5-L4 0.114 and 0.133, W5-L5 0.18 and 0.19. (Claude, Dec 27, S-512)
+- A made-up word must be easy to say. From World 5 on: no r before an r-vowel, no l and no th after it, at most one consonant pair in the word, and it must not sound like a rude word. Claude writes and checks every made-up word; do not add one. (Mr. Scott and Claude, Dec 27, S-512)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-512: 65 made-up words removed from World 5; made-up words are 15% there (studio-code/S-512)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Cinder Gate (World 5 Level 1) for a minute or two. A made-up word comes up now and then, and it is one of larm, slarb, flark, shork, clorb, thord.
+3. No sync yet if you go on to S-510, S-511 or S-503; it goes with the next sync.
+
+Claude tests after: `src/data/level1.ts` equals the tested file; a browser play of all five World 5 levels at both sizes; the listening and mic test pages rebuilt.
+
+---
+
+## S-513: Record 36 clips for the new World 5 real words
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: S-514. **Sync now.** Uses voice credits: 36 clips. Run it after S-503 and S-504 if your voice time is short; Blackout Hollow comes first.
+
+Why: The 24 real words that take the place of the made-up words need the recorded voice. Four have clips already.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-513: record the clips that are missing from a list of 36, into words2. Audio only: change no code. Do only this task.
+
+How to spend the voice time. Do this before anything else, because the time may run out:
+- First look in the manifest. A key on this list that is already there is done: skip it.
+- Order: the 20 real words first, then the 16 tap choices.
+- Save as you go. After every 6 clips that pass, clean them, add them to the end of the sound file and the manifest, and check that the file still loads. Never hold more than 6 finished clips that are not packed.
+- One pass over the whole list first, at most 2 tries a key. Then go back to the ones that failed, up to 5 tries.
+- If the voice limit stops you, stop there. Leave the packed files whole, run steps 2 and 3, and tell Mr. Scott how many keys are done and the names of the keys that are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda for every clip, American English, one word, normal speed. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/w5-swap-word-ipa.json in the rift-runners repo (36 keys). Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound; "say" is a hint.
+   Watch these:
+   - Every one is a single beat with an r-vowel.
+   - hoarse sounds the same as "horse". fore sounds the same as "four". pore sounds the same as "pour". urn sounds the same as "earn".
+   - rear rhymes with "near".
+   - The 16 tap choices are made-up, except quark and larch. Give the voice the "say" hint as coaching, never the spelling alone. sporse and torse rhyme with "horse". spurse rhymes with "nurse". borge and vorge rhyme with "forge". burge rhymes with "urge". varge and parge rhyme with "large". tarse rhymes with "sparse". gorth rhymes with "north". quark rhymes with "park". quork rhymes with "fork". larch rhymes with "march". lorch rhymes with "porch". storve is "store" with a v at the end. garth is "gar" as in "garden" with the th of "thin".
+2. Run npm run check:audio and report the count of "en" clips in words2 before and after.
+3. Add a docs/SESSION-LOG.md entry: "S-513: N of 36 clips for the new World 5 real words" with the names of any keys left.
+```
+
+Done when (Mr. Scott checks):
+1. AI Studio says how many of the 36 are in and names any that are left.
+2. Sync now. If some are left, say "Run S-513" again when you have voice time.
+
+Claude tests after: every key is in the manifest once; the listening page is rebuilt with a "Changed only" list for you.
+
+---
+
+## S-514: 24 real words take the place of the World 5 made-up words
+
+Status: ready (run only when S-512 is in and S-513 has all 36 clips)
+Prewritten code: yes, [studio-code/S-514](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-514)
+Goes with: [Test 230](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Uses no voice credits. Sync after it.
+
+Why: You asked for real words with academic value where the made-up words were.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-514: 24 real words take the place of the World 5 made-up words. Do only this task. S-512 must already be built, and all 36 clips of S-513 must be in the words2 manifest. If either is missing, stop and tell Mr. Scott.
+
+This is prewritten code: copy studio-code/S-514 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Apply the FIND and REPLACE blocks in order; each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: level1.ts.edits.txt, 5 blocks. They add 24 real words to W5_L1_REAL_WORDS, W5_L2_REAL_WORDS, W5_L3_REAL_WORDS and W5_L4_REAL_WORDS and 12 names to W5_L5_REAL_WORDS.
+- src/data/ellSpanish.ts: ellSpanish.ts.edits.txt, 1 block. It adds the 24 meanings.
+Leave alone: every other file and line, every clip. Do not change a word, a tap choice or a meaning. Speech checking, Tap only mode, Spanish supports and save data must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 5 has 24 more real words with school value (sparse, verge, purge, hoarse and others) in place of made-up words. (Mr. Scott, Dec 27, S-514)
+
+Then run npm run lint, npm run build and npm run check:audio. Add a docs/SESSION-LOG.md entry: "S-514: 24 real words added to World 5 (studio-code/S-514)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass, and check:audio names none of the 24 words or their tap choices as missing.
+2. Sync.
+
+Claude tests after: both files equal the tested files; a browser play of the five levels at both sizes, mic and tap; the listening, mic test and learning card pages rebuilt.
+
+---
+
 ## S-511: The speech checker's spelling for five made-up words
 
 Status: ready

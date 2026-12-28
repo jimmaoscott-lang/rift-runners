@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (fourteenth session, later): World 5 made-up words too hard to say; S-512, S-513, S-514
+
+Studio b586a85, read only. [Test 230](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [DESIGN 42](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md).
+
+- **Mr. Scott's play of World 5:** the made-up words are too hard to say, and the mic took mumbles on some. He removed everything on Claude's hard list (46) and 19 more, and asked for real words with academic value.
+- **S-512** (prewritten): 65 made-up words out, 24 stay, made-up share 0.15 on the five levels, Hard and Expert health 5% lower. **S-513:** 36 clips. **S-514** (prewritten): 24 real words and their meanings.
+- **Balance:** a helper session ran the Lab before and after (smart plan A, 64 rolls; robot searches). Mic readers lose 2 to 4% of crystals, tap readers 4 to 12%. Results in `tools/studio-tests/s512/balance/`.
+- **Decided (Claude):** the easy-to-say rule for made-up words; 15% made-up words in World 5; the 5% health cut; the 24 words.
+- **Tools:** `tools/studio-tests/s512/mk_edits.py` writes a FIND and REPLACE edit file from two versions of a file and proves it gives the new one. Voice answers for the new words are in `tools/robot-voice-test/2026-12-27-w4-sheet/`.
+- **Not done:** `docs/word-plan.json`, `docs/WORD-PLAN.md` and `docs/word-ipa.json` still list the old World 5 words; update them when S-514 is synced. The browser play. The mumble problem. The other worlds are not screened.
+
+**Start here next (Sonnet):** check whichever of S-510, S-511, S-512, S-503, S-504 are synced; play the five World 5 levels in the browser if S-512 is in; then Blackout Hollow stage 4.
+
+---
+
 ## Dec 27, 2026 (fourteenth session, night): his World 4 play; five made-up words the checker misreads (S-511)
 
 Studio b586a85, unchanged, read only; no build or browser run. [Test 229](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
