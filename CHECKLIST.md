@@ -254,6 +254,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Spanish teacher, with the next batch: the S-521 lines "El mismo texto", "Pronto lo leerás una vez más.", "Hiciste las 3 lecturas."
   - [ ] Mr. Scott: S-520 (photocopies has its f back; no voice time), sync, then hear photocopies and `syl:thy` ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [x] (Done Dec 28, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: check S-518 and S-519, write the re-record, save the golden plans
+  - [ ] **(Rank 2)** Hard at Blackout Hollow: Mr. Scott lost the last wave about five times ([Test 242](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). He tries [the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-hard-plan.jpg). If he still loses: Claude (Opus) looks at his board, then health or a clearer Nova and Chrono hint. Do not close the level before this is settled
   - [ ] Claude (Sonnet): check S-520 and S-521 and close W8-L4 once Mr. Scott has reported Hard and Expert
   - [ ] Mr. Scott: play Blackout Hollow on Hard and Expert, and read one passage three times on the real mic, "telepathy" and "subtotal" too. S-509 (Hard 0.54) only if Hard is too hard
   - [ ] Claude, in the W8-L5 brief: words2/sprite.mp3 is near its 20 MB limit, so the boss level needs a third word pack (words3): new pack in WORD_PACKS in audio.ts and in scripts/check-audio.mjs, words2 closed

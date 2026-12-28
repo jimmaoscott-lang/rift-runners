@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 242: Mr. Scott lost Blackout Hollow on Hard about five times, each time in the last wave (Studio 7ab8eef, December 28)
+
+He asked for the plan that wins. [The plan, drawn on the map with a shopping list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-hard-plan.jpg): 12 towers in one fixed order, cut down from the Lab's 27.
+
+**Ranked**
+1. **(Rank 2, open) An experienced player loses Hard in the last wave.** Hard is not locked. His board is not known yet, so the cause is a guess: too few or no Nova Bombs. This plan without its Novas loses almost all of its Anchor in the last waves (28 of 40, and 8 of 20 left on the Anchor, against 39 of 40 and 19).
+2. **S-509 (Hard 0.56 to 0.54) is not the answer by itself.** With this plan it moves a 70% reader from 75 to 76 of 80 and a 60% reader from 53 to 58. If he loses with the plan on the picture, Claude looks for a bigger change (health, or a clearer hint for the Nova Bomb and the Chrono Tower).
+
+| The 12-tower plan on Hard 0.56 | Wins |
+|---|---|
+| **The real game in the browser,** four battles, no hero powers, no reading during waves | **4 of 4, Anchor 20 of 20 each time** |
+| Lab, readers at 90%, 80%, 70% and 60% | 40, 39, 37 and 26 of 40 |
+| Lab, 80% reader, tap answers only | 39 of 40 |
+| Lab, no hero powers; buying only between waves | 39 and 39 of 40 |
+| Lab, every tower a little off its spot, six tries | 39 or 40 of 40 |
+| Lab, two Novas; one Nova; no Nova | 39; 37 or 38; 28 of 40 |
+| Lab, no Chrono Tower | 0 of 40 |
+| The real game with no Nova (a few upgrades missing) | 3 of 4 with 10 left on the Anchor; every loss is in the last wave |
+
+Tools: `tools/power-plan/step9w8l4/short/` ([README](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/power-plan/step9w8l4/short/README.md)).
+
+---
+
 ## Test 241: Mr. Scott clicked past a second or third read by accident (Studio 7ab8eef, December 28); prompt S-521
 
 Found in his play of Blackout Hollow: twice he clicked past the second or third read of a passage without meaning to.

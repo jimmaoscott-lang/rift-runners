@@ -8,7 +8,8 @@ Updated December 28, 2026. Newest Studio commit: 7ab8eef (S-518, S-519). Hydra P
 - Built: 40 of 41 levels. Worlds 1 to 7 are closed, and so are Rift Edge, Null Field and Hydra Pools in World 8. Blackout Hollow (Level 4) is built and waits for his play. One is left to build: the World 8 boss level.
 
 ## Latest news
-- Dec 28 (newest), **a passage read could be clicked past by accident** (his play). S-521 fixes it: a gold "Read it again" card before reads 2 and 3 ([Test 241](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
+- Dec 28 (newest), **Hard at Blackout Hollow is not settled:** he lost the last wave about five times. [A 12-tower plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-hard-plan.jpg) wins 4 of 4 in the real game ([Test 242](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)); he tries it next.
+- Dec 28, **a passage read could be clicked past by accident** (his play). S-521 fixes it: a gold "Read it again" card before reads 2 and 3 ([Test 241](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 - Dec 28, **S-518 and S-519 pass; his listening is done.** All passages and card lines are OK. One clip of 74 is wrong: "photocopies" lost its f. S-520 fixes it with no voice time ([Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Golden plans are saved. The level closes when he reports Hard and Expert.
 - Dec 28, **Blackout Hollow passes stage 6; health stays 0.30 / 0.40 / 0.56 / 0.58** ([Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 - Dec 28, **his sound-alike list: all sounds pass.** The World 5 to 7 choices, gly, sny and Blackout Hollow's made-up words are closed ([Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).

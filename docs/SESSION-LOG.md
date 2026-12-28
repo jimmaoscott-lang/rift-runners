@@ -18,7 +18,9 @@ Studio 7ab8eef, read only. [Test 240](https://github.com/jimmaoscott-lang/rift-r
 
 - **Then his play note ([Test 241](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)):** he twice clicked past a second or third read by accident. S-521 is prewritten and tested: "Read it again" before reads 2 and 3, and a 0.9 second guard against leftover taps. Decision in DESIGN 41.
 
-**Start here next (Sonnet):** take his Hard and Expert report, check S-520 and S-521, close W8-L4 (workflow row, checklist, status). Then Opus for the W8-L5 brief, which starts the third word sound file, words3.
+- **Then: he lost Hard in the last wave about five times ([Test 242](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).** A 12-tower plan is drawn for him ([the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-hard-plan.jpg)); it wins 4 of 4 in the real game. Hard is not locked, and S-509 alone would change little.
+
+**Start here next (Opus if he still loses Hard, else Sonnet):** take his Hard and Expert report, check S-520 and S-521, close W8-L4 (workflow row, checklist, status). Then Opus for the W8-L5 brief, which starts the third word sound file, words3.
 
 ---
 

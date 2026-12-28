@@ -1,0 +1,263 @@
+[
+ {
+  "id": "T1",
+  "type": "tesla",
+  "position": {
+   "u": 0.7383566642267683,
+   "v": 0.3241092027353309
+  },
+  "buyBeforeWave": 1,
+  "order": 1,
+  "targetMode": "first",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 1,
+    "order": 5
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 1,
+    "order": 6
+   },
+   {
+    "spec": "a",
+    "buyBeforeWave": 4,
+    "order": 15
+   }
+  ]
+ },
+ {
+  "id": "T2",
+  "type": "tesla",
+  "position": {
+   "u": 0.7,
+   "v": 0.3111
+  },
+  "buyBeforeWave": 1,
+  "order": 2,
+  "targetMode": "first",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 1,
+    "order": 8
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 5,
+    "order": 20
+   }
+  ]
+ },
+ {
+  "id": "CH",
+  "type": "chrono",
+  "position": {
+   "u": 0.7007,
+   "v": 0.3964
+  },
+  "buyBeforeWave": 1,
+  "order": 3,
+  "targetMode": "last",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 1,
+    "order": 7
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 5,
+    "order": 18
+   },
+   {
+    "spec": "a",
+    "buyBeforeWave": 5,
+    "order": 19
+   }
+  ]
+ },
+ {
+  "id": "MO",
+  "type": "mortar",
+  "position": {
+   "u": 0.7375,
+   "v": 0.4889
+  },
+  "buyBeforeWave": 1,
+  "order": 4,
+  "targetMode": "first",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 6,
+    "order": 22
+   }
+  ]
+ },
+ {
+  "id": "PS",
+  "type": "photonspire",
+  "position": {
+   "u": 0.65,
+   "v": 0.3111
+  },
+  "buyBeforeWave": 2,
+  "order": 9,
+  "targetMode": "first",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 6,
+    "order": 25
+   }
+  ]
+ },
+ {
+  "id": "SO",
+  "type": "sonic",
+  "position": {
+   "u": 0.8,
+   "v": 0.4444
+  },
+  "buyBeforeWave": 2,
+  "order": 10,
+  "targetMode": "last",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 4,
+    "order": 16
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 6,
+    "order": 23
+   },
+   {
+    "spec": "a",
+    "buyBeforeWave": 6,
+    "order": 24
+   }
+  ]
+ },
+ {
+  "id": "RA",
+  "type": "radar",
+  "position": {
+   "u": 0.6046310978160848,
+   "v": 0.3245862844008435
+  },
+  "buyBeforeWave": 2,
+  "order": 11,
+  "targetMode": "first",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 3,
+    "order": 13
+   }
+  ]
+ },
+ {
+  "id": "N1",
+  "type": "nova",
+  "position": {
+   "u": 0.4829,
+   "v": 0.3966
+  },
+  "buyBeforeWave": 3,
+  "order": 12,
+  "targetMode": "first",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 7,
+    "order": 26
+   }
+  ]
+ },
+ {
+  "id": "N2",
+  "type": "nova",
+  "position": {
+   "u": 0.7596,
+   "v": 0.6633
+  },
+  "buyBeforeWave": 4,
+  "order": 14,
+  "targetMode": "last",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 8,
+    "order": 32
+   }
+  ]
+ },
+ {
+  "id": "N3",
+  "type": "nova",
+  "position": {
+   "u": 0.925,
+   "v": 0.1778
+  },
+  "buyBeforeWave": 5,
+  "order": 17,
+  "targetMode": "first",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 8,
+    "order": 33
+   }
+  ]
+ },
+ {
+  "id": "GO",
+  "type": "golem",
+  "position": {
+   "u": 0.5375,
+   "v": 0.4667
+  },
+  "buyBeforeWave": 6,
+  "order": 21,
+  "targetMode": "last",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 7,
+    "order": 28
+   },
+   {
+    "level": 3,
+    "buyBeforeWave": 7,
+    "order": 29
+   },
+   {
+    "spec": "b",
+    "buyBeforeWave": 7,
+    "order": 30
+   }
+  ]
+ },
+ {
+  "id": "MI",
+  "type": "missile",
+  "position": {
+   "u": 0.15,
+   "v": 0.2
+  },
+  "buyBeforeWave": 7,
+  "order": 27,
+  "targetMode": "first",
+  "upgrades": [
+   {
+    "level": 2,
+    "buyBeforeWave": 8,
+    "order": 31
+   }
+  ]
+ }
+]
