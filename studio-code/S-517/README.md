@@ -1,12 +1,12 @@
-# S-517: 31 new wrong choices for made-up words of Worlds 6 and 7
+# S-517: 29 new wrong choices for made-up words of Worlds 6 and 7
 
-Written and tested by Claude (Dec 28, 2026) on a scratch copy of Studio b586a85. Run it only when S-516 has recorded all 29 new choice clips.
+Written and tested by Claude (Dec 28, 2026) on a scratch copy of Studio b586a85. Changed Dec 28 after S-516: the voice could not make mistivun and fridmulesh in 5 tries, so those two swaps wait for a later prompt. mostivun keeps mastivun for now and fradmulesh keeps fradnulesh. Every other new choice has its clip (Studio 5dd4ae0).
 
 ## Why
 Mr. Scott listened to every made-up word of Worlds 5 to 8 with its two wrong choices (the sound-alike page, Dec 28). In Worlds 6 and 7, 31 wrong choices sounded the same as the right word to him. These words are tap only, so a choice nobody can hear apart is a coin flip.
 
 ## What it changes (src/data/level1.ts only)
-Only `options` on 24 made-up words. The word, its tiles and its clip stay. Each new choice changes the vowel of the loud beat to a far-off vowel, or the first consonant of the word.
+Only `options` on 23 made-up words. The word, its tiles and its clip stay. Each new choice changes the vowel of the loud beat to a far-off vowel, or the first consonant of the word.
 
 | Word | Was | Now |
 |---|---|---|
@@ -25,8 +25,7 @@ Only `options` on 24 made-up words. The word, its tiles and its clip stay. Each 
 | blibble | bliddle | blubble (clip exists) |
 | temfrop | tamfrop | tumfrop |
 | blinfatep | blinpatep | slinfatep |
-| mostivun | mastivun, mospivun | mistivun, dostivun |
-| fradmulesh | fradnulesh | fridmulesh |
+| mostivun | mospivun | dostivun (mastivun stays for now) |
 | trelbazom | trolbazom | trulbazom |
 | skentivap | skantivap | skontivap |
 | plomperist | plamperist, plomkerist | plimperist, slomperist |

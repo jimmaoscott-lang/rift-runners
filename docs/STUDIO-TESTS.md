@@ -4,6 +4,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 237: S-516 is in, 29 of 31 clips; S-517 changed to fit (Studio 5dd4ae0, December 28)
+
+1. **(Pass) 29 of 31 keys are in words2, each once:** gly and sny (new takes, old keys gone from the first sound file) and 27 of the 29 new choices.
+2. **(Rank 3, open) mistivun and fridmulesh failed after 5 tries.** S-517 no longer waits for them: mostivun gets dostivun and keeps mastivun for now; fradmulesh keeps both old choices. So 2 of his 49 pairs stay open (mostivun and mastivun, fradmulesh and fradnulesh). Next: new spellings to say for the voice, or other choices, in a later voice sitting.
+3. **words2 is at 19.07 of 20 MB.** Start words3 before any more word clips beyond a handful.
+4. The clip check names the 29 new keys as "extra key not in docs/word-ipa.json": the Studio's own list has not been told about them. Harmless; clear it when the word lists are brought in line.
+
+**S-517 after the change:** 29 choices in 23 words; the edit file gives exactly the tested file on 5dd4ae0; lint and build pass; every choice of every made-up word has a clip.
+
+Not tested: by ear by Claude.
+
+---
+
 ## Test 236: S-504 is in, all 60 clips (Studio ff25af9, December 28)
 
 Quick check while S-516 runs. Only the two sound files, their manifests and the Studio log changed.

@@ -1,5 +1,5 @@
 EDITS FOR src/data/level1.ts  (14 edits)
-Written and tested by Claude on Studio commit b586a85. Apply the edits in order. Each one says: find this text
+Written and tested by Claude on Studio commit 5dd4ae0 (level1.ts is unchanged since b586a85). Apply the edits in order. Each one says: find this text
 (it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
 reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all the edits to the file at that
 commit gives exactly the file Claude tested.
@@ -92,12 +92,10 @@ commit gives exactly the file Claude tested.
 ----- FIND this exact text (it appears once; keep every space) -----
   { w: 'blinfatep', kind: 'rune', pattern: 'multi3', tiles: ['blin', 'fa', 'tep'], targetTileIdx: 1, options: ['blanfatep', 'blinpatep'], azureRef: 'blinfatep', noSpeak: true },
   { w: 'mostivun', kind: 'rune', pattern: 'multi3', tiles: ['mos', 'ti', 'vun'], targetTileIdx: 1, options: ['mastivun', 'mospivun'], azureRef: 'mostivun', noSpeak: true },
-  { w: 'fradmulesh', kind: 'rune', pattern: 'multi3', tiles: ['frad', 'mu', 'lesh'], targetTileIdx: 1, options: ['fredmulesh', 'fradnulesh'], azureRef: 'fradmulesh', noSpeak: true },
 
 ----- REPLACE it with this exact text -----
   { w: 'blinfatep', kind: 'rune', pattern: 'multi3', tiles: ['blin', 'fa', 'tep'], targetTileIdx: 1, options: ['blanfatep', 'slinfatep'], azureRef: 'blinfatep', noSpeak: true },
-  { w: 'mostivun', kind: 'rune', pattern: 'multi3', tiles: ['mos', 'ti', 'vun'], targetTileIdx: 1, options: ['mistivun', 'dostivun'], azureRef: 'mostivun', noSpeak: true },
-  { w: 'fradmulesh', kind: 'rune', pattern: 'multi3', tiles: ['frad', 'mu', 'lesh'], targetTileIdx: 1, options: ['fredmulesh', 'fridmulesh'], azureRef: 'fradmulesh', noSpeak: true },
+  { w: 'mostivun', kind: 'rune', pattern: 'multi3', tiles: ['mos', 'ti', 'vun'], targetTileIdx: 1, options: ['mastivun', 'dostivun'], azureRef: 'mostivun', noSpeak: true },
 
 ----- END EDIT -----
 

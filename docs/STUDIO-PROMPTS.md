@@ -70,7 +70,7 @@ Two prompts. S-516 records, S-517 swaps the choices in. Run S-517 only when S-51
 
 ## S-516: Record 29 new wrong choices and 2 new takes
 
-Status: ready
+Status: built, tested Dec 28 (29 of 31 clips; mistivun and fridmulesh failed 5 tries, Test 237)
 Prewritten code: no (audio only)
 Goes with: S-517. **Sync now.** Uses voice credits: 31 clips. Blackout Hollow (S-503, S-504) comes first if your voice time is short.
 
@@ -110,9 +110,9 @@ Claude tests after: every key is in one manifest once; gly and sny have new leng
 
 ---
 
-## S-517: 31 new wrong choices for made-up words of Worlds 6 and 7
+## S-517: 29 new wrong choices for made-up words of Worlds 6 and 7
 
-Status: ready (run only when S-516 has all 29 new choices in)
+Status: ready (changed Dec 28: it no longer needs mistivun or fridmulesh)
 Prewritten code: yes, [studio-code/S-517](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-517)
 Goes with: [Test 234](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Uses no voice credits. Sync after it.
 
@@ -121,21 +121,21 @@ Why: The choices you could not tell apart are swapped for ones with a clearer di
 PASTE INTO AI STUDIO:
 
 ```
-Task S-517: 31 new wrong choices for made-up words of Worlds 6 and 7. Do only this task. All 29 new choice clips of S-516 must be in the words2 manifest. If one is missing, stop and tell Mr. Scott its name.
+Task S-517: 29 new wrong choices for made-up words of Worlds 6 and 7. Do only this task. S-516 must be in (27 new choice clips; mistivun and fridmulesh are not needed here).
 
 This is prewritten code: copy studio-code/S-517 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. level1.ts.edits.txt lists 14 FIND and REPLACE blocks for src/data/level1.ts; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-What the blocks do: change one or both names in the options list of 24 made-up words. Nothing else on those lines changes.
+What the blocks do: change one or both names in the options list of 23 made-up words. Nothing else on those lines changes.
 Leave alone: every other file and line, every clip (the old choice clips stay in the sound files). Speech checking, Tap only mode, Spanish supports and save data must work as before.
 
 Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- 31 wrong choices of made-up words in Worlds 6 and 7 were swapped because Mr. Scott could not tell them from the right word by ear. A wrong choice changes the vowel of the loud beat to a far-off vowel or the first consonant of the word. Claude writes every choice and Mr. Scott checks it by ear. (Mr. Scott and Claude, Dec 28, S-517)
+- 29 wrong choices of made-up words in Worlds 6 and 7 were swapped because Mr. Scott could not tell them from the right word by ear. A wrong choice changes the vowel of the loud beat to a far-off vowel or the first consonant of the word. Claude writes every choice and Mr. Scott checks it by ear. (Mr. Scott and Claude, Dec 28, S-517)
 
-Then run npm run lint, npm run build and npm run check:audio. Add a docs/SESSION-LOG.md entry: "S-517: 31 new wrong choices in Worlds 6 and 7 (studio-code/S-517)."
+Then run npm run lint, npm run build and npm run check:audio. Add a docs/SESSION-LOG.md entry: "S-517: 29 new wrong choices in Worlds 6 and 7 (studio-code/S-517)."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Sync, then tell Claude. Claude rebuilds the sound-alike page and you listen to the 24 changed rows.
+2. Sync, then tell Claude. Claude rebuilds the sound-alike page and you listen to the 23 changed rows.
 
 Claude tests after: `src/data/level1.ts` equals the tested file; every choice has a clip; the sound-alike page rebuilt; a browser play of one level of each world.
 
