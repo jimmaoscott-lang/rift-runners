@@ -8,7 +8,8 @@ Newest entry at the top. Each session adds one entry.
 
 - Mr. Scott will say the 144 made-up words of Worlds 6 to 8 himself (all are tap only). List given in chat.
 - [Test 231](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): the game's own clips of each word and its wrong choices went to the speech checker. 15 pairs for him to listen to. Tool: `tools/robot-voice-test/2026-12-28-choice-clips/` (`cut_send.py`, `score.mts`).
-- No prompt written. Next: his two lists, then new words or choices and their clips in one batch.
+- New page for him: the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html), built by `tools/sound-alike-check/build.py`, on the bookmark page and in the deploy list.
+- No prompt written. Next: his list from that page, then new words or choices and their clips in one batch.
 
 ---
 

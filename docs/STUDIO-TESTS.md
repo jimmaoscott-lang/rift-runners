@@ -16,7 +16,7 @@ Mr. Scott: on fitsheg he could not tell which of two choices was right, and ledd
 3. **(Rank 4, weak) Ten more vowel pairs are accepted by the checker** (vumfom and vimfom, jundig and jondig, natfop and notfop, vidramp and vodramp, blibble and blobble, smible and smoble, snindrid and snondrid, minplim and monplim, clugs and clogs, blapping and blopping). The checker is known to be easy on short vowels, so a person will likely hear these apart.
 4. **(Note) The checker refuses the game's own clip of prufeg, glachab, lichib, smible and precraim.** These were on the Test 229 list of spellings the checker reads another way; the words are tap only, so no student meets it.
 
-**Next:** Mr. Scott listens to the 15 pairs of problems 1 and 2 on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html). Claude then writes new wrong choices (a clear vowel change in the stressed part, never a consonant inside a cluster) for the ones he cannot tell apart. New choices need new clips.
+**Next (changed Dec 28, Mr. Scott):** saying the words is no longer the question, since students only hear and tap them. He listens to all 144 words and their choices on the new [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) (`tools/sound-alike-check/`; tested in headless Chrome at 1366 x 768 and 1093 x 614: 144 rows, clips play, marks and Copy my list work) and marks the pairs he cannot tell apart. Claude then writes new wrong choices (a clear vowel change in the stressed part, never a consonant inside a cluster) for the ones he cannot tell apart. New choices need new clips.
 
 **Not tested:** by ear. A machine score is a hint about what a person hears, no more.
 

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Rift Runners: sound-alike check</title>
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url('assets/fonts/lexend-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:Lexend;font-weight:700;src:url('assets/fonts/lexend-latin-700-normal.woff2') format('woff2')}
+body{margin:0;background:#0b0e24;color:#fff;font-family:Lexend,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 80px}
+h1{color:#ffd76a;margin:0 0 6px;font-size:28px}h2{color:#7fe3ff;margin:28px 0 8px;font-size:20px}
+p,li{color:#cfd6ff;line-height:1.5}
+.bar{position:sticky;top:0;background:#0b0e24ee;padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2;border-bottom:1px solid #2a3470}
+.row{display:flex;gap:8px;align-items:center;padding:8px 10px;margin-bottom:6px;background:#141a33;border-radius:10px;flex-wrap:wrap}
+.row.clear{opacity:.55}
+.clip{display:flex;align-items:center;gap:6px;background:#1d2550;border:2px solid #3a4590;border-radius:10px;padding:4px 6px}
+.clip.target{border-color:#ffd76a}.clip.target span{font-size:20px;font-weight:700}
+.clip.alike{border-color:#ff6b6b;background:#4a1d2a}
+.clip span{font-size:17px;min-width:60px;text-align:center}
+button{font:700 15px Lexend,sans-serif;border-radius:8px;border:0;padding:6px 10px;cursor:pointer}
+.play{background:#2bb3c9;color:#fff}.same{background:#2a3470;color:#ffd0d0}.alike .same{background:#ff6b6b;color:#200}
+.fine{background:#1e4a2e;color:#c8ffd8}.clear .fine{background:#3ddc84;color:#032}
+.big{background:#ffd76a;color:#201800;font-size:17px;padding:10px 16px}
+.tag{font-size:12px;color:#201800;background:#ffd76a;border-radius:6px;padding:2px 6px}
+#out{width:100%;height:120px;margin-top:8px;background:#141a33;color:#fff;font:14px monospace;border-radius:8px}
+.note{color:#ff9a9a}.now{outline:3px solid #fff}
+</style></head><body><main>
+<h1>Sound-alike check</h1>
+<p>Every made-up word of Worlds 6 to 8 (144 words) with its two wrong choices. Students never say these words; they hear them and tap. So the question is only: <b>can you hear which one is the right word?</b> These are the real game sounds.</p>
+<ol><li>Press <b>Play row</b>. You hear the right word (gold), then each wrong choice.</li>
+<li>If a wrong choice sounds the same as the right word, or too close to be sure, press <b>Sounds alike</b> on it (it turns red).</li>
+<li>If both choices are easy to tell apart, press <b>All clear</b>. The row fades.</li>
+<li>A gold <b>check first</b> tag marks a choice the computer could not tell from the right word.</li>
+<li>When done, press <b>Copy my list</b> and paste it to Claude. Marks are saved on this computer.</li></ol>
+<p class="note" id="status">Loading the game sounds...</p>
+<div class="bar"><button class="big" onclick="copyList()">Copy my list</button><span id="count"></span>
+<label><input type="checkbox" id="firstOnly" onchange="render()"> Check first only</label>
+<label><input type="checkbox" id="hideClear" onchange="render()"> Hide rows marked All clear</label><button class="play" onclick="seq++">Stop</button></div>
+<textarea id="out" readonly placeholder="Your list shows here after you press Copy my list."></textarea>
+<div id="list"></div></main>
+<script>
+const LEVELS=[["w6-l1", "Skyport Docks", [["hupjen", ["hipjen", 0], ["hupken", 0]], ["vumfom", ["vimfom", 1], ["vumtom", 0]], ["rinfup", ["ranfup", 0], ["rindup", 0]], ["jundig", ["jondig", 1], ["junbig", 0]], ["bibvig", ["babvig", 0], ["bibdig", 0]], ["natfop", ["notfop", 1], ["natpop", 0]], ["kagteb", ["kogteb", 0], ["kagleb", 0]], ["rigmin", ["ragmin", 0], ["rigpin", 0]], ["dopshob", ["dapshob", 0], ["dopchob", 0]], ["leddond", ["laddond", 0], ["legdond", 1]], ["chetchen", ["chatchen", 0], ["chetjen", 0]], ["fitsheg", ["fatsheg", 0], ["fitseg", 1]]]], ["w6-l2", "Hangar Nine", [["prufeg", ["profeg", 0], ["prumeg", 0]], ["glachab", ["glechab", 0], ["glapab", 0]], ["smojod", ["smajod", 0], ["smobod", 0]], ["plirimp", ["plarimp", 1], ["plilimp", 0]], ["lichib", ["lochib", 0], ["lipib", 0]], ["vidramp", ["vodramp", 1], ["vibramp", 0]], ["zumep", ["zimep", 0], ["zunep", 0]], ["frodib", ["fridib", 0], ["fromib", 0]], ["gly", ["glee", 0], ["gry", 0]], ["sny", ["snee", 0], ["sty", 0]], ["bly", ["blee", 0], ["bry", 0]], ["smy", ["smee", 0], ["swy", 0]]]], ["w6-l3", "Cloud Deck", [["blupple", ["blapple", 0], ["blubble", 0]], ["pruggle", ["praggle", 0], ["pruddle", 0]], ["plapple", ["plipple", 0], ["plabble", 0]], ["fluddle", ["fliddle", 0], ["flubble", 0]], ["blibble", ["blobble", 1], ["bliddle", 0]], ["fladle", ["flidle", 0], ["flable", 0]], ["smible", ["smoble", 1], ["smidle", 0]], ["temfrop", ["tamfrop", 1], ["temprop", 0]], ["snindrid", ["snondrid", 1], ["sninbrid", 0]], ["trilstot", ["tralstot", 1], ["trilspot", 0]], ["crunblen", ["cranblen", 0], ["crunflen", 0]], ["minplim", ["monplim", 1], ["minclim", 0]]]], ["w6-l4", "Storm Gantry", [["blinfatep", ["blanfatep", 0], ["blinpatep", 0]], ["mostivun", ["mastivun", 0], ["mospivun", 0]], ["fradmulesh", ["fredmulesh", 1], ["fradnulesh", 0]], ["zinkodeb", ["zankodeb", 0], ["zintodeb", 0]], ["trelbazom", ["trolbazom", 0], ["trelfazom", 0]], ["crundofesp", ["crandofesp", 0], ["crunlofesp", 0]], ["skentivap", ["skantivap", 0], ["skenlivap", 0]], ["plomperist", ["plamperist", 0], ["plomkerist", 0]], ["voem", ["vom", 0], ["voen", 0]], ["fliad", ["flid", 0], ["fliab", 1]], ["griom", ["grom", 1], ["griop", 0]], ["druen", ["dren", 1], ["druet", 0]]]], ["w7-l1", "Vault Gate", [["zumps", ["zamps", 0], ["zump", 0]], ["clugs", ["clogs", 1], ["clug", 1]], ["plishes", ["plashes", 0], ["plish", 0]], ["flotches", ["flatches", 0], ["flotch", 0]], ["vumped", ["vemped", 0], ["vumpid", 0]], ["jeshed", ["jashed", 0], ["jeshid", 0]], ["chibbed", ["chabbed", 0], ["chibid", 1]], ["spoited", ["spouted", 0], ["spoit", 0]], ["shogging", ["shugging", 0], ["shog", 0]], ["blapping", ["blopping", 1], ["blap", 0]], ["flimping", ["flumping", 0], ["flimp", 0]], ["zocking", ["zacking", 0], ["zock", 0]]]], ["w7-l2", "Rune Hall", [["zumpest", ["zampest", 0], ["zump", 0]], ["flimper", ["flumper", 0], ["flimp", 0]], ["cluggest", ["cloggest", 0], ["clug", 0]], ["shogly", ["shugly", 0], ["shog", 0]], ["zockly", ["zocking", 0], ["zock", 0]], ["craimly", ["croamly", 0], ["craim", 0]], ["vumpful", ["vempful", 0], ["vump", 0]], ["snoadless", ["snaidless", 0], ["snoad", 0]], ["blapful", ["blopful", 1], ["blap", 0]], ["chibness", ["chabness", 0], ["chib", 0]], ["ploonment", ["plainment", 0], ["ploon", 0]], ["spoitment", ["spoutment", 0], ["spoit", 0]]]], ["w7-l3", "Gilded Crypt", [["unzump", ["rezump", 0], ["unshog", 0]], ["unshog", ["reshog", 0], ["unblap", 0]], ["unblap", ["preblap", 0], ["unzump", 0]], ["reflimp", ["unflimp", 0], ["rezock", 0]], ["rezock", ["prezock", 0], ["rechib", 0]], ["rechib", ["unchib", 0], ["reflimp", 0]], ["prevump", ["disvump", 0], ["precraim", 0]], ["precraim", ["recraim", 1], ["preploon", 0]], ["preploon", ["unploon", 0], ["prevump", 0]], ["disclug", ["misclug", 0], ["disflotch", 0]], ["misplish", ["displish", 0], ["misclug", 0]], ["disflotch", ["misflotch", 0], ["disclug", 0]]]], ["w7-l4", "Shifting Sands", [["zumption", ["zumpable", 0], ["flimption", 0]], ["flimption", ["flimpture", 0], ["blaption", 0]], ["blaption", ["blapture", 0], ["zumption", 0]], ["zockture", ["zockable", 0], ["vumpture", 0]], ["vumpture", ["vumption", 0], ["shogture", 0]], ["shogture", ["shogment", 0], ["zockture", 0]], ["zumpable", ["zumption", 0], ["zockable", 0]], ["zockable", ["zockture", 0], ["plishible", 0]], ["plishible", ["plishture", 0], ["zumpable", 0]], ["prestruct", ["preject", 0], ["unstruct", 0]], ["misrupt", ["misject", 0], ["unrupt", 0]], ["unject", ["unrupt", 0], ["misject", 0]]]], ["w8-l1", "Rift Edge", [["conflimp", ["reflimp", 0], ["convump", 0]], ["comblap", ["unblap", 0], ["convump", 0]], ["convump", ["prevump", 0], ["conflimp", 0]], ["inshog", ["unshog", 1], ["inchib", 0]], ["implish", ["misplish", 0], ["inshog", 0]], ["inchib", ["rechib", 0], ["inshog", 0]], ["exclug", ["disclug", 0], ["exvump", 0]], ["subflotch", ["disflotch", 0], ["exclug", 0]], ["exvump", ["prevump", 0], ["exclug", 0]], ["interzump", ["unzump", 0], ["interflimp", 0]], ["transblap", ["unblap", 0], ["interzump", 0]], ["interflimp", ["reflimp", 0], ["interzump", 0]]]], ["w8-l2", "Null Field", [["teleflimp", ["geoflimp", 0], ["televump", 0]], ["autoblap", ["unblap", 0], ["autograph", 0]], ["televump", ["biovump", 0], ["teleflimp", 0]], ["photoshog", ["unshog", 0], ["photozump", 0]], ["microplish", ["misplish", 0], ["microchip", 0]], ["photozump", ["unzump", 0], ["photoshog", 0]], ["bioclug", ["disclug", 0], ["biovump", 0]], ["geoflimp", ["teleflimp", 0], ["geothermal", 0]], ["biovump", ["televump", 0], ["bioclug", 0]], ["blapgraph", ["zumpgraph", 0], ["clugmeter", 0]], ["clugmeter", ["meter", 0], ["blapgraph", 0]], ["zumpgraph", ["blapgraph", 0], ["clugmeter", 0]]]], ["w8-l3", "Hydra Pools", [["conshog", ["unshog", 0], ["conflimp", 0]], ["imflotch", ["misflotch", 0], ["implish", 0]], ["inzump", ["unzump", 1], ["inshog", 0]], ["exflimp", ["reflimp", 0], ["exclug", 0]], ["subshog", ["reshog", 0], ["subflotch", 0]], ["transclug", ["disclug", 0], ["transblap", 0]], ["telezump", ["photozump", 0], ["televump", 0]], ["autoclug", ["bioclug", 0], ["autoblap", 0]], ["microvump", ["biovump", 0], ["microplish", 0]], ["geoshog", ["photoshog", 0], ["geoflimp", 0]], ["bioplish", ["microplish", 0], ["bioclug", 0]], ["flimpmeter", ["clugmeter", 0], ["blapgraph", 0]]]], ["w8-l4", "Blackout Hollow", [["comzump", ["inzump", 0], ["comblap", 0]], ["teleclug", ["autoclug", 0], ["teleflimp", 0]], ["autoflimp", ["geoflimp", 0], ["autoblap", 0]], ["imvump", ["exvump", 0], ["imflotch", 0]], ["photoclug", ["bioclug", 0], ["photoshog", 0]], ["microzump", ["telezump", 0], ["microplish", 0]], ["exshog", ["inshog", 0], ["exflimp", 0]], ["subplish", ["implish", 0], ["subshog", 0]], ["geovump", ["biovump", 0], ["geoshog", 0]], ["interclug", ["transclug", 0], ["interflimp", 0]], ["transvump", ["convump", 0], ["transblap", 0]], ["plishmeter", ["clugmeter", 0], ["zumpgraph", 0]]]]];
+const BASE='https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/words/';
+let ctx,buf,buf2=null,man={},seq=0,marks={};
+try{marks=JSON.parse(localStorage.getItem('sacMarks')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('sacMarks',JSON.stringify(marks))}catch(e){}}
+async function load(){
+  try{
+    man=(await (await fetch(BASE+'manifest.json',{cache:'no-store'})).json()).en;
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    buf=await ctx.decodeAudioData(await (await fetch(BASE+'sprite.mp3',{cache:'no-store'})).arrayBuffer());
+    try{const B2=BASE.replace(/words\/$/,'words2/');const m2=(await (await fetch(B2+'manifest.json',{cache:'no-store'})).json()).en;
+      buf2=await ctx.decodeAudioData(await (await fetch(B2+'sprite.mp3',{cache:'no-store'})).arrayBuffer());
+      for(const [k,v] of Object.entries(m2))man[k]=[v[0],v[1],2];}catch(e){}
+    document.getElementById('status').textContent='Ready. Press Play row on the first word.';
+  }catch(e){document.getElementById('status').textContent='Could not load the game sounds: '+e;}
+  render();
+}
+function play(w){return new Promise(res=>{const m=man[w];if(!m||!buf){res();return;}if(ctx.state==='suspended')ctx.resume();
+  const s=ctx.createBufferSource();s.buffer=m[2]===2?buf2:buf;s.connect(ctx.destination);s.onended=res;s.start(0,m[0],m[1]);});}
+async function playRow(t){const my=++seq;const row=document.querySelector('.row[data-t="'+t+'"]');
+  for(const el of row.querySelectorAll('.clip')){if(my!==seq)break;document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));el.classList.add('now');await play(el.dataset.w);await new Promise(r=>setTimeout(r,450));}
+  document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));}
+function alike(t,o){const k=t+'|'+o;if(marks[k])delete marks[k];else{marks[k]=1;delete marks[t];}save();render();}
+function clearRow(t,os){if(marks[t])delete marks[t];else{marks[t]=1;for(const o of os)delete marks[t+'|'+o];}save();render();}
+function render(){
+  const fo=document.getElementById('firstOnly').checked,hc=document.getElementById('hideClear').checked;let h='',nA=0,nC=0,nT=0;
+  for(const [id,name,rows] of LEVELS){let part='';
+    for(const [t,...opts] of rows){nT++;const cl=!!marks[t];if(cl)nC++;
+      for(const [o] of opts)if(marks[t+'|'+o])nA++;
+      if(fo&&!opts.some(o=>o[1]))continue;if(hc&&cl)continue;
+      const miss=w=>man[w]||!buf?'':' (no sound yet)';
+      part+='<div class="row'+(cl?' clear':'')+'" data-t="'+t+'"><button class="big" onclick="playRow(\''+t+'\')">Play row</button>'
+        +'<div class="clip target" data-w="'+t+'"><button class="play" onclick="play(\''+t+'\')">&#9654;</button><span>'+t+miss(t)+'</span></div>'
+        +opts.map(([o,f])=>'<div class="clip'+(marks[t+'|'+o]?' alike':'')+'" data-w="'+o+'"><button class="play" onclick="play(\''+o+'\')">&#9654;</button><span>'+o+miss(o)+'</span>'+(f?'<span class="tag">check first</span>':'')+'<button class="same" onclick="alike(\''+t+'\',\''+o+'\')">Sounds alike</button></div>').join('')
+        +'<button class="fine" onclick="clearRow(\''+t+'\',['+opts.map(o=>"'"+o[0]+"'").join(',')+'])">All clear</button></div>';}
+    if(part)h+='<h2>'+id.toUpperCase().replace('-',' ')+': '+name+'</h2>'+part;}
+  document.getElementById('list').innerHTML=h||'<p>Nothing to show with these boxes ticked.</p>';
+  const touched=new Set(Object.keys(marks).map(k=>k.split('|')[0])).size;
+  document.getElementById('count').textContent=nA+' sound alike, '+nC+' rows clear, '+(nT-touched)+' rows left of '+nT;
+}
+function copyList(){let t='Sound-alike check\n',n=0,c=0;
+  for(const [id,name,rows] of LEVELS)for(const [w,...opts] of rows){if(marks[w])c++;for(const [o] of opts)if(marks[w+'|'+o]){n++;t+=id+': '+w+' sounds like '+o+'\n';}}
+  t+=n+' pairs sound alike. '+c+' rows marked all clear.';
+  const o=document.getElementById('out');o.value=t;o.select();try{navigator.clipboard.writeText(t);}catch(e){}}
+load();
+</script></body></html>

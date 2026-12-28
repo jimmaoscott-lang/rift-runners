@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Rift Runners: sound-alike check</title>
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url('assets/fonts/lexend-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:Lexend;font-weight:700;src:url('assets/fonts/lexend-latin-700-normal.woff2') format('woff2')}
+body{margin:0;background:#0b0e24;color:#fff;font-family:Lexend,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 80px}
+h1{color:#ffd76a;margin:0 0 6px;font-size:28px}h2{color:#7fe3ff;margin:28px 0 8px;font-size:20px}
+p,li{color:#cfd6ff;line-height:1.5}
+.bar{position:sticky;top:0;background:#0b0e24ee;padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2;border-bottom:1px solid #2a3470}
+.row{display:flex;gap:8px;align-items:center;padding:8px 10px;margin-bottom:6px;background:#141a33;border-radius:10px;flex-wrap:wrap}
+.row.clear{opacity:.55}
+.clip{display:flex;align-items:center;gap:6px;background:#1d2550;border:2px solid #3a4590;border-radius:10px;padding:4px 6px}
+.clip.target{border-color:#ffd76a}.clip.target span{font-size:20px;font-weight:700}
+.clip.alike{border-color:#ff6b6b;background:#4a1d2a}
+.clip span{font-size:17px;min-width:60px;text-align:center}
+button{font:700 15px Lexend,sans-serif;border-radius:8px;border:0;padding:6px 10px;cursor:pointer}
+.play{background:#2bb3c9;color:#fff}.same{background:#2a3470;color:#ffd0d0}.alike .same{background:#ff6b6b;color:#200}
+.fine{background:#1e4a2e;color:#c8ffd8}.clear .fine{background:#3ddc84;color:#032}
+.big{background:#ffd76a;color:#201800;font-size:17px;padding:10px 16px}
+.tag{font-size:12px;color:#201800;background:#ffd76a;border-radius:6px;padding:2px 6px}
+#out{width:100%;height:120px;margin-top:8px;background:#141a33;color:#fff;font:14px monospace;border-radius:8px}
+.note{color:#ff9a9a}.now{outline:3px solid #fff}
+</style></head><body><main>
+<h1>Sound-alike check</h1>
+<p>Every made-up word of Worlds 6 to 8 (__N__ words) with its two wrong choices. Students never say these words; they hear them and tap. So the question is only: <b>can you hear which one is the right word?</b> These are the real game sounds.</p>
+<ol><li>Press <b>Play row</b>. You hear the right word (gold), then each wrong choice.</li>
+<li>If a wrong choice sounds the same as the right word, or too close to be sure, press <b>Sounds alike</b> on it (it turns red).</li>
+<li>If both choices are easy to tell apart, press <b>All clear</b>. The row fades.</li>
+<li>A gold <b>check first</b> tag marks a choice the computer could not tell from the right word.</li>
+<li>When done, press <b>Copy my list</b> and paste it to Claude. Marks are saved on this computer.</li></ol>
+<p class="note" id="status">Loading the game sounds...</p>
+<div class="bar"><button class="big" onclick="copyList()">Copy my list</button><span id="count"></span>
+<label><input type="checkbox" id="firstOnly" onchange="render()"> Check first only</label>
+<label><input type="checkbox" id="hideClear" onchange="render()"> Hide rows marked All clear</label><button class="play" onclick="seq++">Stop</button></div>
+<textarea id="out" readonly placeholder="Your list shows here after you press Copy my list."></textarea>
+<div id="list"></div></main>
+<script>
+const LEVELS=/*LEVELS*/[];
+const BASE='https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/words/';
+let ctx,buf,buf2=null,man={},seq=0,marks={};
+try{marks=JSON.parse(localStorage.getItem('sacMarks')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('sacMarks',JSON.stringify(marks))}catch(e){}}
+async function load(){
+  try{
+    man=(await (await fetch(BASE+'manifest.json',{cache:'no-store'})).json()).en;
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    buf=await ctx.decodeAudioData(await (await fetch(BASE+'sprite.mp3',{cache:'no-store'})).arrayBuffer());
+    try{const B2=BASE.replace(/words\/$/,'words2/');const m2=(await (await fetch(B2+'manifest.json',{cache:'no-store'})).json()).en;
+      buf2=await ctx.decodeAudioData(await (await fetch(B2+'sprite.mp3',{cache:'no-store'})).arrayBuffer());
+      for(const [k,v] of Object.entries(m2))man[k]=[v[0],v[1],2];}catch(e){}
+    document.getElementById('status').textContent='Ready. Press Play row on the first word.';
+  }catch(e){document.getElementById('status').textContent='Could not load the game sounds: '+e;}
+  render();
+}
+function play(w){return new Promise(res=>{const m=man[w];if(!m||!buf){res();return;}if(ctx.state==='suspended')ctx.resume();
+  const s=ctx.createBufferSource();s.buffer=m[2]===2?buf2:buf;s.connect(ctx.destination);s.onended=res;s.start(0,m[0],m[1]);});}
+async function playRow(t){const my=++seq;const row=document.querySelector('.row[data-t="'+t+'"]');
+  for(const el of row.querySelectorAll('.clip')){if(my!==seq)break;document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));el.classList.add('now');await play(el.dataset.w);await new Promise(r=>setTimeout(r,450));}
+  document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));}
+function alike(t,o){const k=t+'|'+o;if(marks[k])delete marks[k];else{marks[k]=1;delete marks[t];}save();render();}
+function clearRow(t,os){if(marks[t])delete marks[t];else{marks[t]=1;for(const o of os)delete marks[t+'|'+o];}save();render();}
+function render(){
+  const fo=document.getElementById('firstOnly').checked,hc=document.getElementById('hideClear').checked;let h='',nA=0,nC=0,nT=0;
+  for(const [id,name,rows] of LEVELS){let part='';
+    for(const [t,...opts] of rows){nT++;const cl=!!marks[t];if(cl)nC++;
+      for(const [o] of opts)if(marks[t+'|'+o])nA++;
+      if(fo&&!opts.some(o=>o[1]))continue;if(hc&&cl)continue;
+      const miss=w=>man[w]||!buf?'':' (no sound yet)';
+      part+='<div class="row'+(cl?' clear':'')+'" data-t="'+t+'"><button class="big" onclick="playRow(\''+t+'\')">Play row</button>'
+        +'<div class="clip target" data-w="'+t+'"><button class="play" onclick="play(\''+t+'\')">&#9654;</button><span>'+t+miss(t)+'</span></div>'
+        +opts.map(([o,f])=>'<div class="clip'+(marks[t+'|'+o]?' alike':'')+'" data-w="'+o+'"><button class="play" onclick="play(\''+o+'\')">&#9654;</button><span>'+o+miss(o)+'</span>'+(f?'<span class="tag">check first</span>':'')+'<button class="same" onclick="alike(\''+t+'\',\''+o+'\')">Sounds alike</button></div>').join('')
+        +'<button class="fine" onclick="clearRow(\''+t+'\',['+opts.map(o=>"'"+o[0]+"'").join(',')+'])">All clear</button></div>';}
+    if(part)h+='<h2>'+id.toUpperCase().replace('-',' ')+': '+name+'</h2>'+part;}
+  document.getElementById('list').innerHTML=h||'<p>Nothing to show with these boxes ticked.</p>';
+  const touched=new Set(Object.keys(marks).map(k=>k.split('|')[0])).size;
+  document.getElementById('count').textContent=nA+' sound alike, '+nC+' rows clear, '+(nT-touched)+' rows left of '+nT;
+}
+function copyList(){let t='Sound-alike check\n',n=0,c=0;
+  for(const [id,name,rows] of LEVELS)for(const [w,...opts] of rows){if(marks[w])c++;for(const [o] of opts)if(marks[w+'|'+o]){n++;t+=id+': '+w+' sounds like '+o+'\n';}}
+  t+=n+' pairs sound alike. '+c+' rows marked all clear.';
+  const o=document.getElementById('out');o.value=t;o.select();try{navigator.clipboard.writeText(t);}catch(e){}}
+load();
+</script></body></html>
