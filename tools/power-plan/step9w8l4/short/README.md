@@ -7,3 +7,4 @@ Made because Mr. Scott lost Hard in the last wave about five times. `hard_play.j
 - `realgame.py PORT BUYS.json`: fights the plan in the real game in headless Chrome, wave by wave.
 - `legal.mts PLAN PREFIX N`: copies of a plan with each tower moved a little on legal ground.
 - `draw_plan.py STUDIO OUT.png`: the picture. `A12.json`: the 12 towers before the fixed order.
+- `swap.mts H TYPE N`: the plan with the Chrono Tower swapped for N other slow towers, best of 15 spots (Test 243).

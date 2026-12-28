@@ -12,15 +12,15 @@ Studio 7ab8eef, read only. [Test 240](https://github.com/jimmaoscott-lang/rift-r
 - **His lists:** 18 learning card lines OK (the two fast passages too), five vowel sounds OK, one wrong clip of 74: "photocopies", whose f is missing.
 - **S-520 written and tested on a scratch copy:** joins the photocopy and photocopies clips in the silence before the k. No voice credits.
 - **Golden set saved:** `golden_7ab8eef_w8l4`, with smart plans.
-- **Not closed:** he is still playing Hard and Expert. Health is not locked and S-509 stays on hold.
+- **Not closed:** Expert is not reported yet.
 - **Pages:** listening page and learning card page rebuilt. The mic test page did not need it (no speech code changed).
 - Not tested: audio by ear, a real mic, a Chromebook, a student.
 
 - **Then his play note ([Test 241](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)):** he twice clicked past a second or third read by accident. S-521 is prewritten and tested: "Read it again" before reads 2 and 3, and a 0.9 second guard against leftover taps. Decision in DESIGN 41.
 
-- **Then: he lost Hard in the last wave about five times ([Test 242](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).** A 12-tower plan is drawn for him ([the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-hard-plan.jpg)); it wins 4 of 4 in the real game. Hard is not locked, and S-509 alone would change little.
+- **Then: he lost Hard in the last wave about five times ([Test 242](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).** A 12-tower plan is drawn for him ([the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-hard-plan.jpg)); it wins 4 of 4 in the real game. Then he won Hard with 20 on the Anchor: he had been playing with no slow tower ([Test 243](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Hard is locked at 0.56, S-509 is cancelled, and a Frost Totem can stand in for the Chrono Tower.
 
-**Start here next (Opus if he still loses Hard, else Sonnet):** take his Hard and Expert report, check S-520 and S-521, close W8-L4 (workflow row, checklist, status). Then Opus for the W8-L5 brief, which starts the third word sound file, words3.
+**Start here next (Sonnet):** take his Expert report, check S-520 and S-521, close W8-L4 (workflow row, checklist, status). Then Opus for the W8-L5 brief, which starts the third word sound file, words3.
 
 ---
 

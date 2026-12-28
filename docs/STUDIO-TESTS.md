@@ -4,6 +4,28 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 243: Mr. Scott won Blackout Hollow on Hard, Anchor 20 of 20 (Studio 7ab8eef, December 28)
+
+[His board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-hard.jpg): three Nova Bombs, two Chrono Towers, four Harpoon Guns, a Radar Tower and what looks like one Tesla Spire. His words: "it was the chrono towers that i was not using, those made all the difference."
+
+- **Hard is locked at 0.56 (Claude). S-509 is cancelled.** The five losses came from no slowing. Test 242's first guess (too few Nova Bombs) was wrong.
+- **Does Hard hinge on one tower?** His rule of Nov 30 says Hard should not. Checked in the Lab: the 12-tower plan with the Chrono Tower swapped for one other slow tower, best of 15 spots.
+
+| Slow tower in place of the Chrono Tower | Wins on Hard, 80% reader |
+|---|---|
+| Frost Totem (80 crystals), same spot | **38 of 40** |
+| Two Frost Totems | 37 of 40 |
+| Gravity Snare | 10 of 40 |
+| Cryo Cannon | 0 of 40 |
+| None | 0 of 40 |
+
+- **The rule holds.** The level needs a tower that slows everything in a ring, and two towers do that. This answers the open question in the brief.
+- **(Rank 4, his choice) The hint is there but late.** The Gloom Moth card says "A tower that slows the swarm gives the blast time to load" in its fourth sentence, and the Tomb Swarm card says "Slow them down, then blast them." He decided on Nov 30: no hint button and no loss hints. Claude makes no change unless he asks to move the slow line to the front of the Gloom Moth card.
+
+Tool: `tools/power-plan/step9w8l4/short/swap.mts`. Left before closing: Expert, S-521, S-520.
+
+---
+
 ## Test 242: Mr. Scott lost Blackout Hollow on Hard about five times, each time in the last wave (Studio 7ab8eef, December 28)
 
 He asked for the plan that wins. [The plan, drawn on the map with a shopping list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-hard-plan.jpg): 12 towers in one fixed order, cut down from the Lab's 27.

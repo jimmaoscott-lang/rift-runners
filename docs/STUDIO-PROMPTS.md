@@ -4,9 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready, in this order:** S-521, S-520, then sync. If S-520 is already in, run S-521 and sync. No voice time is used. S-509 is ON HOLD.
+**Ready, in this order:** S-521, S-520, then sync. If S-520 is already in, run S-521 and sync. No voice time is used. S-509 is cancelled.
 
-S-478 to S-508, S-510, S-511 and S-515 to S-519 are built and tested (S-487 and S-512 to S-514 are cancelled, S-509 is on hold). Do not run them again.
+S-478 to S-508, S-510, S-511 and S-515 to S-519 are built and tested (S-487 and S-512 to S-514 are cancelled, S-509 is cancelled). Do not run them again.
 
 S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -30,7 +30,7 @@ CLAUDE TESTS AFTER:
 
 # Batch C, Fixes and balance: Blackout Hollow
 
-S-518 and S-519 are in and pass ([Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-521 is ready: "Read it again" before the second and third read of a passage. S-520 is ready: the one clip Mr. Scott marked Wrong. S-509 waits for his play on Hard.
+S-518 and S-519 are in and pass ([Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-521 is ready: "Read it again" before the second and third read of a passage. S-520 is ready: the one clip Mr. Scott marked Wrong. S-509 is cancelled: he won Hard.
 
 ## S-521: A passage says "Read it again" before reads 2 and 3
 
@@ -99,37 +99,6 @@ Done when (Mr. Scott checks):
 2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only. Two sounds show: photocopies (it starts with a clear f) and syl:thy (it says "thee" with the th of thin).
 
 Claude tests after: `clip_scan.py` against 7ab8eef (0 new clips, only photocopies changed); the speech checker on it (f 90 or better).
-
----
-
-## S-509: Blackout Hollow Hard health 0.56 to 0.54
-
-Status: ON HOLD. Do not run unless Mr. Scott plays Hard and finds it too hard
-Prewritten code: yes, [studio-code/S-509](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-509)
-Goes with: W8-L4 stage 7 (Build C). S-507 must be built.
-
-Why: 0.56 is the number the rule for strong players picks. 0.54 is the next step down and still inside that rule.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-509: Blackout Hollow Hard health 0.56 to 0.54. Do only this task. S-507 must already be built.
-
-This is prewritten code: copy studio-code/S-509 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/level1.ts: use the .edits.txt file with the same name.
-Do not copy S-509.patch.
-Leave alone: every other file and every other number.
-
-In "Mr. Scott's decisions" in BUILD.md, in the line that starts "Blackout Hollow health:", change "Hard 0.56" to "Hard 0.54".
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-509: Blackout Hollow Hard health 0.56 to 0.54 (studio-code/S-509)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Blackout Hollow on Hard feels hard and fair.
-
-Claude tests after: Studio equals studio-code/S-509; smart plans on Hard; no other level moved.
 
 ---
 

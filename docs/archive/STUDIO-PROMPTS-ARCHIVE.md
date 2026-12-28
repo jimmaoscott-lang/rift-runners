@@ -40,6 +40,37 @@ Report: [Test 233](https://github.com/jimmaoscott-lang/rift-runners/blob/main/do
 
 <!-- Moved December 28, 2026 (Test 240): S-518 and S-519, both tested. -->
 
+## S-509: Blackout Hollow Hard health 0.56 to 0.54
+
+Status: CANCELLED (Dec 28, Test 243: he won Hard)
+Prewritten code: yes, [studio-code/S-509](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-509)
+Goes with: W8-L4 stage 7 (Build C). S-507 must be built.
+
+Why: 0.56 is the number the rule for strong players picks. 0.54 is the next step down and still inside that rule.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-509: Blackout Hollow Hard health 0.56 to 0.54. Do only this task. S-507 must already be built.
+
+This is prewritten code: copy studio-code/S-509 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: use the .edits.txt file with the same name.
+Do not copy S-509.patch.
+Leave alone: every other file and every other number.
+
+In "Mr. Scott's decisions" in BUILD.md, in the line that starts "Blackout Hollow health:", change "Hard 0.56" to "Hard 0.54".
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-509: Blackout Hollow Hard health 0.56 to 0.54 (studio-code/S-509)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Blackout Hollow on Hard feels hard and fair.
+
+Claude tests after: Studio equals studio-code/S-509; smart plans on Hard; no other level moved.
+
+---
+
 ## S-518: See the Nova Bomb load, and a ring you can see in calm motion
 
 Status: tested (Dec 28, Studio 7ab8eef, Test 240)
