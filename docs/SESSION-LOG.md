@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 28, 2026 (fifteenth session, checks during his build day)
+
+Studio dc02442, read only. Tests [235 to 238](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **In and checked:** S-503 (38 of 39, `syl:thy` left), S-504 (60 of 60), S-516 (29 of 31; mistivun and fridmulesh failed), S-510, S-511, S-515, S-517 (all equal the tested code).
+- S-517 was changed to 29 choices so it did not wait for the two failed clips.
+- Sound-alike page rebuilt on dc02442 with "new" tags (`tools/sound-alike-check/new-2026-12-28.json`).
+- words2 is at 19.07 of 20 MB.
+- Not done: stage 4 pages (listening, mic test, learning card), a mic-on play of World 5, `docs/word-plan.json` and `docs/word-ipa.json` for the World 5 to 7 changes.
+
+**Start here next (Opus if Batch B is synced, for stage 6; else Sonnet):** stage 4 pages, then stage 6 of Blackout Hollow. Then the leftovers in Test 238.
+
+---
+
 ## Dec 28, 2026 (fifteenth session, later): S-516 and S-517, new wrong choices for Worlds 6 and 7
 
 - His bad-sound list: 10. [Test 234](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

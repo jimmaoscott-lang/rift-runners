@@ -34,7 +34,7 @@ Report: [Test 233](https://github.com/jimmaoscott-lang/rift-runners/blob/main/do
 
 ## S-515: World 5 made-up words are tap only
 
-Status: ready
+Status: built, tested Dec 28 (equals the tested code, Test 238)
 Prewritten code: yes, [studio-code/S-515](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-515)
 Goes with: [Test 234](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Uses no voice credits. No sync of its own: it goes with the next sync.
 
@@ -112,7 +112,7 @@ Claude tests after: every key is in one manifest once; gly and sny have new leng
 
 ## S-517: 29 new wrong choices for made-up words of Worlds 6 and 7
 
-Status: ready (changed Dec 28: it no longer needs mistivun or fridmulesh)
+Status: built, tested Dec 28 (equals the tested code, Test 238)
 Prewritten code: yes, [studio-code/S-517](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-517)
 Goes with: [Test 234](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Uses no voice credits. Sync after it.
 
@@ -255,7 +255,7 @@ Claude tests after: both files equal the tested files; a browser play of the fiv
 
 ## S-511: The speech checker's spelling for five made-up words
 
-Status: ready
+Status: built, tested Dec 28 (equals the tested code, Test 238)
 Prewritten code: yes, [studio-code/S-511](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-511)
 Goes with: [Test 229](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Uses no voice credits. No sync of its own: it goes with the next sync. Run it before or after S-510; they touch different files.
 
@@ -287,7 +287,7 @@ Claude tests after: `src/data/level1.ts` equals the tested file; the mic test pa
 
 ## S-510: The Rift Seal and the Rift Scan keep the first and last words
 
-Status: ready
+Status: built, tested Dec 28 (equals the tested code, Test 238)
 Prewritten code: yes, [studio-code/S-510](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-510)
 Goes with: [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Uses no voice credits. No sync of its own: it goes with the S-503 sync.
 

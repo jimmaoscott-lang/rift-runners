@@ -1,8 +1,8 @@
 """Builds sound-alike-check.html: every made-up word of Worlds 5 to 8 with its two wrong tap choices, to check by ear
 that the choices can be told apart (Mr. Scott, Dec 28). These words are tap only, so the clips are the whole test.
 Usage: python3 -I tools/sound-alike-check/build.py STUDIO_FOLDER [choices-scored.json]
-The optional file (tools/robot-voice-test/2026-12-28-choice-clips/choices-scored.json) puts a "check first" tag on the
-choices the speech checker heard as the right word. The page plays the live game's sounds."""
+The optional file puts a gold "new" tag on choices to listen to (a list of {target, opts: [{said, pass: true}]}; for
+example tools/sound-alike-check/new-2026-12-28.json, the choices S-517 changed and the Blackout Hollow rows). The page plays the live game's sounds."""
 import json, os, re, sys
 root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 S = sys.argv[1]; src = open(S + '/src/data/level1.ts', encoding='utf-8').read()

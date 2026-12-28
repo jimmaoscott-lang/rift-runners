@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 28, 2026. Newest Studio commit: 5dd4ae0 (S-516: 29 of 31 clips). Hydra Pools is closed. Blackout Hollow ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md)) has its words and passage cards in; its voice clips and its World batch are still to run. The World 5 cutscenes are finished except for the boss win scene. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 28, 2026. Newest Studio commit: dc02442 (S-510, S-511, S-515, S-517). Hydra Pools is closed. Blackout Hollow ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md)) has its words and passage cards in; its voice clips and its World batch are still to run. The World 5 cutscenes are finished except for the boss win scene. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
@@ -8,6 +8,7 @@ Updated December 28, 2026. Newest Studio commit: 5dd4ae0 (S-516: 29 of 31 clips)
 - Built: 39 of 41 levels. Worlds 1 to 7 are closed, and so are Rift Edge, Null Field and Hydra Pools in World 8. Two are left: World 8 Levels 4 and 5.
 
 ## Latest news
+- Dec 28 (latest), **S-510, S-511, S-515 and S-517 are in and equal the tested code** ([Test 238](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). World 5 made-up words are tap only; 29 wrong choices are swapped. The [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) is rebuilt with the changed rows tagged "new".
 - Dec 28 (latest), **S-516 is in: 29 of 31 clips.** mistivun and fridmulesh failed; S-517 is changed so it does not need them ([Test 237](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 - Dec 28 (latest), **S-504 is in: all 60 clips** ([Test 236](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Batch A of Blackout Hollow is done but for `syl:thy`. Stage 4 (the sound pages) is next.
 - Dec 28 (latest), **S-503 is in: 38 of 39 clips.** `syl:thy` is left. The words2 sound file is at 18.27 of 20 MB: start words3 before the last level ([Test 235](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
@@ -25,7 +26,7 @@ Updated December 28, 2026. Newest Studio commit: 5dd4ae0 (S-516: 29 of 31 clips)
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott:** run S-515, S-510 and S-511, then S-503, sync, then S-504, sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). No voice time left? Run Batch B, S-505 to S-508, first: it uses none. The rest is on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
+- **Mr. Scott:** Batch B (S-505, S-506, S-507, sync, S-508, sync), then the "New only" rows on the sound-alike page ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). No voice time left? Run Batch B, S-505 to S-508, first: it uses none. The rest is on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
 - **Claude (Sonnet), after Batch A is synced:** Blackout Hollow stage 4, the clips and the three sound pages.
 - **Claude (Opus), after Batch B is synced:** Blackout Hollow stage 6.
 - **Claude (Opus), a quiet session:** the Rift Scan's World 5, 6 and 7 groups and the unpracticed words for groups 1 to 12, then its prompts. It must be in before the first tracked student.

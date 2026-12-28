@@ -4,6 +4,29 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 238: S-510, S-511, S-515 and S-517 are in and match the tested code (Studio dc02442, December 28)
+
+Checked while Mr. Scott runs Batch B. Changed since b586a85 in the code: `sealReading.ts`, `RiftSealScreen.tsx`, `RiftScanScreen.tsx`, `level1.ts`. No other code file.
+
+| Prompt | Check | Result |
+|---|---|---|
+| S-510 | The three files equal the tested files, byte for byte | pass |
+| S-510 | Rift Scan story in the browser, `s510_scan_play.py`, 1366 x 768 and 1093 x 614 | 8 of 8 at each size |
+| S-510 | Rift Seal in the browser, `s298_s299.py` | 298 of 298 at 1366 x 768 and at 1093 x 614 |
+| S-511, S-515, S-517 | `level1.ts` equals b586a85 with the three edit files applied, byte for byte | pass |
+| S-515 | World 5 lists in the built data | 14, 18, 20 and 17 made-up words in Levels 1 to 4, 17 on the boss; every one tap only; every word and choice has a clip |
+| S-517 | Every wrong choice of every made-up word in Worlds 6 to 8 has a clip | pass |
+| All | Lint, build, the five decision lines in BUILD.md | pass |
+
+**Open**
+1. **(Rank 3) Not played: World 5 with the mic on.** The data says every made-up word is tap only, and Worlds 6 to 8 use the same switch. Mr. Scott's look: play Cinder Gate with the mic on; a made-up word must show tap choices and no mic.
+2. **(His ear) The new choices.** The [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) is rebuilt on this build: 213 words. A gold "new" tag marks the 23 rows with changed choices, gly and sny, and the 12 Blackout Hollow rows; "New only" shows just those.
+3. Still open from before: mistivun and fridmulesh (Test 237), `syl:thy` (Test 235), praif and glooch (Test 229), the r-vowel weakness on World 5 real words (Test 232).
+
+**Not tested:** a real mic, by ear, a Chromebook. The listening page, mic test page and learning card page are not rebuilt yet (stage 4, next session).
+
+---
+
 ## Test 237: S-516 is in, 29 of 31 clips; S-517 changed to fit (Studio 5dd4ae0, December 28)
 
 1. **(Pass) 29 of 31 keys are in words2, each once:** gly and sny (new takes, old keys gone from the first sound file) and 27 of the 29 new choices.

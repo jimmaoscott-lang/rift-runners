@@ -30,11 +30,11 @@ button{font:700 15px Lexend,sans-serif;border-radius:8px;border:0;padding:6px 10
 <li>If a wrong choice sounds the same as the right word, or too close to be sure, press <b>Sounds alike</b> on it (it turns red).</li>
 <li>If both choices are easy to tell apart, press <b>All clear</b>. The row fades.</li>
 <li>If a sound itself is wrong (cut off, an extra sound at the end, the wrong word), press <b>Bad sound</b> on it (it turns orange).</li>
-<li>A gold <b>check first</b> tag marks a choice the computer could not tell from the right word.</li>
+<li>A gold <b>new</b> tag marks a choice or row that changed since you last listened. Tick <b>New only</b> to see just those.</li>
 <li>When done, press <b>Copy my list</b> and paste it to Claude. Marks are saved on this computer.</li></ol>
 <p class="note" id="status">Loading the game sounds...</p>
 <div class="bar"><button class="big" onclick="copyList()">Copy my list</button><span id="count"></span>
-<label><input type="checkbox" id="firstOnly" onchange="render()"> Check first only</label>
+<label><input type="checkbox" id="firstOnly" onchange="render()"> New only</label>
 <label><input type="checkbox" id="hideClear" onchange="render()"> Hide rows marked All clear</label><button class="play" onclick="seq++">Stop</button></div>
 <textarea id="out" readonly placeholder="Your list shows here after you press Copy my list."></textarea>
 <div id="list"></div></main>
@@ -73,7 +73,7 @@ function render(){
       const miss=w=>man[w]||!buf?'':' (no sound yet)';
       part+='<div class="row'+(cl?' clear':'')+'" data-t="'+t+'"><button class="big" onclick="playRow(\''+t+'\')">Play row</button>'
         +'<div class="clip target'+(marks['bad:'+t]?' badclip':'')+'" data-w="'+t+'"><button class="play" onclick="play(\''+t+'\')">&#9654;</button><span>'+t+miss(t)+'</span><button class="wrong" onclick="bad(\''+t+'\')">Bad sound</button></div>'
-        +opts.map(([o,f])=>'<div class="clip'+(marks[t+'|'+o]?' alike':'')+(marks['bad:'+o]?' badclip':'')+'" data-w="'+o+'"><button class="play" onclick="play(\''+o+'\')">&#9654;</button><span>'+o+miss(o)+'</span>'+(f?'<span class="tag">check first</span>':'')+'<button class="same" onclick="alike(\''+t+'\',\''+o+'\')">Sounds alike</button><button class="wrong" onclick="bad(\''+o+'\')">Bad sound</button></div>').join('')
+        +opts.map(([o,f])=>'<div class="clip'+(marks[t+'|'+o]?' alike':'')+(marks['bad:'+o]?' badclip':'')+'" data-w="'+o+'"><button class="play" onclick="play(\''+o+'\')">&#9654;</button><span>'+o+miss(o)+'</span>'+(f?'<span class="tag">new</span>':'')+'<button class="same" onclick="alike(\''+t+'\',\''+o+'\')">Sounds alike</button><button class="wrong" onclick="bad(\''+o+'\')">Bad sound</button></div>').join('')
         +'<button class="fine" onclick="clearRow(\''+t+'\',['+opts.map(o=>"'"+o[0]+"'").join(',')+'])">All clear</button></div>';}
     if(part)h+='<h2>'+id.toUpperCase().replace('-',' ')+': '+name+'</h2>'+part;}
   document.getElementById('list').innerHTML=h||'<p>Nothing to show with these boxes ticked.</p>';

@@ -11,14 +11,16 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] L3. (Done Dec 27, all three match the art list) The three pictures: Nova Bomb, Gloom Moth, Prism Drake.
 - [x] L4. (Done Dec 27, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's three batches are written.
 - [x] L5. (Done Dec 27, all three pass, [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-500, S-501 and S-502.
-- [ ] W5a. Run **S-515** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt): World 5 made-up words become tap only, and 20 come out (sounded alike, rude, or a bad recording). No voice time. Do not sync yet. S-512, S-513 and S-514 are cancelled.
+- [x] W5a. (Done Dec 28, equals the tested code, [Test 238](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-515.
+- [ ] W5f. Play Cinder Gate (World 5 Level 1) for two minutes with the mic on. A made-up word must show tap choices and no mic. Tell Claude only if it asks you to say one.
 - [x] W5e. (Done Dec 28: 10 bad sounds, [Test 234](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The Bad sound marks.
 - [x] W6c. (Done Dec 28: 29 of 31 clips, [Test 237](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-516. Do not run it again: the two that failed need a new plan from Claude.
-- [ ] W6d. Run **S-517** now (it no longer needs the two missing clips), sync, and tell Claude. Claude rebuilds the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) and you listen to the 23 changed rows.
+- [x] W6d. (Done Dec 28, [Test 238](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-517.
+- [ ] W6e. On the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html), tick **New only** and listen to the 37 rows with a gold "new" tag (the changed choices, gly, sny and Blackout Hollow). Mark them and Copy my list.
 - [ ] W5d. If the mic takes a mumble on a real word in World 5, write the word down for Claude.
 - [x] W6a. (Done Dec 28: 49 pairs, [Test 233](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The sound-alike check of Worlds 5 to 8. Blackout Hollow is left until its clips are in.
 - [ ] W5d. Next time the mic takes a mumble in World 5, write down the word on screen. Three or four words are enough for Claude to find the cause.
-- [ ] L5a. Run **S-510** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt). It fixes the Rift Seal and Rift Scan mic and uses no voice time. Do not sync yet.
+- [x] L5a. (Done Dec 28, [Test 238](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-510 and S-511.
 - [ ] L5a2. Run **S-511** (same page, now the first prompt). It fixes the mic for five made-up words (houn, thoab and three more), uses no voice time and needs no check from you beyond lint and build. Do not sync yet.
 - [x] L5b. (Done Dec 28: 38 of 39 clips in, [Test 235](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-503.
 - [x] L5c. (Done Dec 28: all 60 clips in, [Test 236](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-504.
