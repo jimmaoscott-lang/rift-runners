@@ -4,6 +4,50 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 228: new Sheet data, the World 5 pictures, and S-500 to S-502 (Studio b586a85, December 27); prompt S-510
+
+Mr. Scott sent new rows from his teacher Sheet and synced twice. The rows up to 1:03 AM were in [Test 218](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) already; the 16 battles after them are new. No Sheet row and no code is in this repo.
+
+**Ranked**
+1. **(Rank 2, cause proven with computer voices, fixed by S-510) The Rift Seal and the Rift Scan lose the first and last words of a right read.** His first Seal record missed 4 of 40 words. All four fit one sentence: "**The last** troll fell at **the gate**." Two causes. After the mic opens, the game threw away half a second while it learned the room noise. And it stopped listening the moment Next was tapped. S-463 fixed the first one for sentence cards only. A student's fluency numbers come from these two screens, so eager readers would look worse than they are.
+2. **(Rank 3, sure) S-503 saved none of its 39 clips.** The voice time ran out before anything was packed. Nothing is harmed: the sound file is the same as before, byte for byte. S-503 and S-504 now save after every 6 clips, skip what is already in, and start with what matters most.
+3. **(Rank 4, open) "scan-mine", 44 of 52 words** (Test 218, problem 6). Problem 1 explains lost words at the start and end of a sentence, so it is a likely cause and not a proven one: the record does not name the words. Look at the next Scan after S-510.
+
+**S-510 on a scratch copy, six computer voices, the live speech checker**
+
+| One read of four sentences, 186 words | Today | With S-510 |
+|---|---|---|
+| Starts at once, taps Next a little early (0.2 seconds) | 135 right, last word lost 24 of 24 | 179 right, last word lost 1 of 24 |
+| Waits, taps Next early (0.3 seconds) | 133 right | 177 right |
+| Starts at once, taps early, no gap between sentences | 150 right | 177 right |
+| Waits, taps Next late (the careful way) | 179 right | 180 right |
+
+A single sentence read the moment the mic opens: first word lost 24 of 24 today, 2 of 24 when nothing is thrown away. It is no easier on wrong words: 18 of 24 wrong or missing words are marked, 17 of 24 today. The six it lets through are "fast" for last and "duck" for dock; today's build lets the same kinds through.
+
+| Check of S-510 | Result |
+|---|---|
+| Lint, build, edit files give exactly the tested files | pass |
+| Seal reading rules, `s153_seal_reading.mts` | 18 of 18 |
+| Mic opening and closing, `s463_mic.test.mts` | 9 of 9 |
+| Rift Seal in the browser, 1366 x 768 and 1093 x 614 | 298 of 298 at each size, the same as today |
+| Rift Scan story in the browser, both sizes | 8 of 8; it listens 0.05 seconds after the press (0.55 today) |
+| Blackout Hollow cards with S-510 in, 1093 x 614 | cards 38 of 38, tap 24 of 24, mic 21 of 21 |
+
+**What his Sheet shows (16 new battles)**
+- **The mic refuses far fewer right words: 4 of 485 spoken reads, against 39 of 826 before S-488.** The four are telethon, exclaim, strike and clidge. Each came once, so nothing changes. "thace" was missed by tap. No bl word came up in these levels, so blast and blend still need his quick try (M2 on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md)).
+- **All 92 sentence cards in Hydra Pools were right the first time.** A sentence counts as two words and one read, which is why the checker column adds up to less than the word column. Nothing is lost.
+- **Hydra Pools on Expert: 1 win in 13 tries, reading 470 of 472 right.** Seven of the 12 losses came by Wave 3. Four losses came after his win. The win shows 9 waves because it holds two bonus rounds. Expert 0.56 is locked by his word, so nothing changes.
+- **The Silver Crown on Hard:** a loss in Wave 6, then a win with the full Anchor. Stormspire Keep on Hard: a win with the full Anchor, 58 of 58 words.
+- Record numbers run 10 to 33 with none missing.
+
+**S-498 and S-499, the World 5 pictures: both pass.** Only the 14 picture lines changed. Ten pictures, 1280 x 720, 97 to 161 KB. Claude looked at each: the Warden and the Runner match, no letters, no extra people. Browser 85 of 85 at both sizes, and Titan Forge still plays its video.
+
+**S-500, S-501 and S-502: all pass.** Every edit block is in the Studio and the two whole files are the same. Rules 17 of 17. Lint and build pass. Browser at 1366 x 768: cards 38 of 38, tap 24 of 24, mic 21 of 21.
+
+**Not tested:** a real mic, a real student voice, a Chromebook, audio by ear. A very soft voice still loses words on both builds.
+
+---
+
 ## Test 227: S-496 and S-497 pass; Blackout Hollow stage 2, the code and three prompt batches (Studio 0f2983e, December 27); prompts S-500 to S-509
 
 Two things: a check of what was synced, and new code tested on Claude's own copy. Nothing of Blackout Hollow is in the Studio yet except its map and three pictures.

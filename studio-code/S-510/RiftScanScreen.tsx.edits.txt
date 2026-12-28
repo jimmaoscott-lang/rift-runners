@@ -1,0 +1,34 @@
+EDITS FOR src/components/RiftScanScreen.tsx  (2 edits)
+Written and tested by Claude on Studio commit b586a85. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 439) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const handleStartStoryAloud = () => {
+
+----- REPLACE it with this exact text -----
+  // S-510: the mic opens when the passage shows, so it is ready before the tap on Start.
+  useEffect(() => {
+    if (started && useAloudStory && storyStage === 'ready') speech.prepareMic();
+  }, [started, scan.passageIndex, useAloudStory, storyStage]);
+
+  const handleStartStoryAloud = () => {
+
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 486) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        setStoryMicFailed(true);
+        setStoryForceTap(true);
+      },
+    });
+
+----- REPLACE it with this exact text -----
+        setStoryMicFailed(true);
+        setStoryForceTap(true);
+      },
+    }, { phrase: true }); // S-510: keep the first word, as a phrase card does
+
+----- END EDIT -----

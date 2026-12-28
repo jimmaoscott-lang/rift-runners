@@ -4,9 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready, in this order:** S-498 and S-499 (the World 5 cutscene pictures), then Blackout Hollow: Batch A, Words (S-500 to S-504), then Batch B, World (S-505 to S-508). S-509 is ON HOLD. The World 5 pictures and Blackout Hollow do not depend on each other, so either may go first; finish and sync one before you start the other.
+**Ready, in this order:** S-510 (the Seal and Scan mic, no voice credits), S-503, sync, S-504, sync, then Batch B, World: S-505 to S-507, sync, S-508, sync. S-509 is ON HOLD. If the voice time is used up, skip S-503 and S-504 for now and run S-505 to S-508: they use no voice.
 
-S-495, S-496 and S-497 are built and tested. World 8 Level 3, Hydra Pools, is closed. S-478 to S-486 and S-488 to S-497 are built and tested. Do not run them again. S-487 is cancelled.
+S-498 to S-502 are built and tested. Do not run them again. S-495, S-496 and S-497 are built and tested. World 8 Level 3, Hydra Pools, is closed. S-478 to S-486 and S-488 to S-497 are built and tested. Do not run them again. S-487 is cancelled.
 
 S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -28,209 +28,42 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## World 5 cutscenes: S-498 and S-499 (run in this order)
-
-Mr. Scott, Dec 27: make the World 5 cutscenes in the style of the other worlds. The words (S-496) and the voice (S-497) are in. These two prompts paint the pictures. The words are in [the cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) (World 5 section). **The boss win scene is his:** he sends it later, and until then Titan Forge keeps the video it has now (S-283). No prompt here touches it.
-
-Sync after S-498 and after S-499.
-
----
-
-## S-498: World 5 cutscene pictures, part 1 (5 pictures). Sync now
+## S-510: The Rift Seal and the Rift Scan keep the first and last words
 
 Status: ready
-Prewritten code: no (art and five picture lines)
+Prewritten code: yes, [studio-code/S-510](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-510)
+Goes with: [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Uses no voice credits. No sync of its own: it goes with the S-503 sync.
+
+Why: A student who starts reading right away, or taps Next while saying the last word, lost right words on the Seal and the Scan. Your own Seal lost four.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-498: paint five World 5 cutscene pictures and put them in their scenes. Do only this task. Files: five new pictures in src/assets/images/, the five "image" lines named below in src/data/level1.ts, docs/SESSION-LOG.md.
+Task S-510: the Rift Seal and the Rift Scan keep the first and last words. Do only this task. The Studio must have S-502 or later.
 
-STYLE, the same for all five. Match the World 4 cutscene pictures. Pass these two pictures as references every time: src/assets/images/cutscene_opening_warden_1795457392314.jpg (the Warden) and src/assets/images/cutscene_w4_l1_open_v3_1797356894334.jpg (the style, the two people and how they stand).
-- Semi-realistic dark fantasy digital painting, smooth brushwork, cinematic light, rich depth. No black ink outlines, no cel shading, no cartoon look.
-- The Rift Warden: a woman with red hair tied back and a scar over her left eyebrow, steel shoulder plates, a long dark teal coat with crossed brown leather straps, a twisted wooden staff with a glowing cyan crystal.
-- The Runner: a teenager seen only from behind, dark hood up, dark backpack, dark gloves, a glowing cyan rune band on each wrist. No face and no bare hands.
-- World 5 is the inside of a volcano, the Ashfall Caldera: black cracked rock, glowing orange lava, drifting grey ash, dark smoky sky. Orange light from the lava, cyan light from the staff and bands, purple light from the rifts.
-- Wide picture, 16:9, saved as JPG at 1280 pixels wide, under 250 KB. No words, letters, numbers or buttons in the picture. No blood. Keep faces and important things out of the outer tenth of the picture, because the scene slowly zooms.
-- Copy each creature and tower from its game picture, named below, painted in this style.
-
-THE FIVE PICTURES
-1. cutscene_w5_l1_opening: Cinder Gate. The Warden and the Runner stand in front at the left, looking at a tall dark stone arch with an amber glow inside. Two stone roads cross on a bridge over a pool of lava. A purple rift glows in the rock on each side. Two Magma Slugs crawl on the road (sprite_magma_slug_1797305456277.jpg), a small flock of Ash Imps flies above (sprite_ash_imp_1797305663455.jpg), and a Cryo Cannon stands ready on the rock (sprite_cryo_cannon_1797305271622.jpg).
-2. cutscene_w5_l1_victory: the same arch, calm now, glowing cyan and amber. The rifts are closed cracks. Frost covers part of the road and one slug is a still lump of cold rock. The Warden and the Runner look past it, up to a long stone stair beside a fall of lava.
-3. cutscene_w5_l2_opening: Lava Steps. A long stone stair road comes down a cliff in stages and passes over a fall of lava on a small stone bridge. A purple rift glows at the top. One Lava Drake flies over the stair (sprite_lava_drake_1797364416877.jpg), a pack of Spark Mites pours down it (sprite_spark_mite_1797365397994.jpg), and a Rocket Launcher aims up from the rock (sprite_rocket_launcher_1797364207663.jpg). The two people stand at the bottom.
-4. cutscene_w5_l2_victory: the stairs are quiet, with a few thin trails of smoke in the sky. The Warden and the Runner face a huge dark doorway in the volcano wall. Inside it, tall pillars of black glass shine in faint orange light.
-5. cutscene_w5_l3_opening: Obsidian Hall. A great hall of black glass pillars with an empty dark throne at the end that has a tall amber crystal in it. Two Obsidian Knights with shields march in (sprite_obsidian_knight_1797436005229.jpg), and a Smoke Shade drifts between the pillars (sprite_smoke_shade_1797436651442.jpg). A Prism Tower splits one beam of light into three (sprite_prism_tower_1797435515243.jpg). The two people stand in front.
-
-PUT THEM IN. In src/data/level1.ts change only the "image" value of these beats to the new file's path. Change nothing else in the file:
-- w5-l01-open-v1-1 gets picture 1; w5-l01-vic-v1-1 gets picture 2
-- w5-l02-open-v1-1 gets picture 3; w5-l02-vic-v1-1 gets picture 4
-- w5-l03-open-v1-1 gets picture 5
-
-Leave alone: every other picture, the battle maps, the videos, src/data/cutsceneScripts.ts, the voice clips, the battle and the numbers. Do not delete any old picture.
-
-Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-498: World 5 cutscene pictures part 1 (Cinder Gate and Lava Steps opening and victory, Obsidian Hall opening) painted and wired in."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass. Sync now.
-2. The five pictures look like they belong with World 4's, and the Warden looks like herself.
-3. The Runner is always seen from behind with the hood up.
-4. No letters or extra people in any picture. If one is wrong, tell AI Studio which one to paint again.
-
-CLAUDE TESTS AFTER:
-Only the five image lines changed in level1.ts; sizes; Claude looks at each picture; `s496_w5_cutscenes.py` at both sizes.
-
----
-
-## S-499: World 5 cutscene pictures, part 2 (5 pictures). Sync now
-
-Status: ready (run after S-498)
-Prewritten code: no (art and nine picture lines)
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-499: paint the last five World 5 cutscene pictures and put them in their scenes. Do only this task. S-498 must already be built. Files: five new pictures in src/assets/images/, the nine "image" lines named below in src/data/level1.ts, docs/SESSION-LOG.md.
-
-STYLE: exactly the style, people and rules of Task S-498 (read it in docs/STUDIO-PROMPTS.md in the director's repo, jimmaoscott-lang/rift-runners, main). Pass these references every time: src/assets/images/cutscene_opening_warden_1795457392314.jpg and the new cutscene_w5_l1_opening picture from S-498.
-
-THE FIVE PICTURES
-1. cutscene_w5_l3_victory: Obsidian Hall is quiet. A cracked black shield lies on the floor and the amber crystal on the throne glows bright. Through a broken wall the Warden and the Runner see two dark ridges with a deep gorge between them and one signal fire burning at the end.
-2. cutscene_w5_l4_opening: Charger Ridge. Two stone roads run down two ridges with a deep smoking gorge between them. Both end at a signal fire in an iron basket on a pile of stones. A purple rift glows at the top of each road. A Rock Charger with a big horn runs down one road (sprite_rock_charger_1797476193174.jpg), three Ember Hounds run down the other (sprite_ember_hound_1797513833295.jpg), and a Shock Trap sparks on the road (sprite_shock_trap_1797476106988.jpg). The two people stand by the fire.
-3. cutscene_w5_l4_victory: the signal fire burns tall and the ridges are empty. The Warden and the Runner look down to the floor of the caldera, where a giant forge glows orange and white and a huge dark shape of stone and ash begins to rise in the smoke.
-4. cutscene_w5_l5_opening: the Titan Forge. A giant anvil of black iron beside a pool of white-hot metal, with a purple rift open in front of it. One stone road coils out from it. The Ashfall Titan stands behind the forge, huge, stone and ash with lava in its cracks (sprite_ash_titan_1797526822645.jpg). Two Fire Elementals burn on the road (sprite_fire_elemental_1797526916910.jpg) and a Plasma Cannon stands ready (sprite_plasma_cannon_1797526724037.jpg). The two people look small in front. Serious and tense, with no gore.
-5. cutscene_w5_defeat: a loss that is not hopeless. A signal fire has gone out and only smoke rises from it. Purple rift light spreads over the black rock and a few far creature shapes move past. The Warden kneels on one knee with one hand on the Runner's shoulder and her staff still glows cyan.
-
-PUT THEM IN. In src/data/level1.ts change only the "image" value of these beats. Change nothing else in the file:
-- w5-l03-vic-v1-1 gets picture 1
-- w5-l04-open-v1-1 gets picture 2; w5-l04-vic-v1-1 gets picture 3
-- w5-l05-open-v1-1 gets picture 4
-- w5-l01-def-v1-1, w5-l02-def-v1-1, w5-l03-def-v1-1, w5-l04-def-v1-1 and w5-l05-def-v1-1 all get picture 5
-
-Do not touch w5-l05-vic-v1-1 or public/assets/video/w5-boss-victory.mp4. Mr. Scott will provide the boss win scene later. Do not delete any old picture. Leave everything else alone.
-
-Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-499: World 5 cutscene pictures part 2 (Obsidian Hall victory, Charger Ridge opening and victory, Titan Forge opening, World 5 defeat) painted and wired in."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass. Sync now.
-2. The same picture checks as S-498.
-3. A loss on any World 5 level shows the new defeat picture.
-4. A win on Titan Forge still plays its video.
-
-CLAUDE TESTS AFTER:
-Only the nine image lines changed; `PICS=1 s496_w5_cutscenes.py` at both sizes (every scene uses a World 5 picture); the Titan Forge video still plays.
-
----
-
-# Batch A, Words: Blackout Hollow (World 8 Level 4)
-
-Run S-500, S-501, S-502 and S-503, then sync. Run S-504, then sync. All code is written and tested ([Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
-
-## S-500: Blackout Hollow word parts: new words
-
-Status: ready
-Prewritten code: yes, [studio-code/S-500](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-500)
-Goes with: W8-L4 stage 3 (Build A, Words). First in the batch. No sync.
-
-Why: Blackout Hollow teaches no new word part. It gives the parts of Rift Edge and Null Field 24 new words, and the tiles, cards and mic need to know them.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-500: Blackout Hollow word parts: new words. Do only this task. The Studio must have S-497 or later.
-
-This is prewritten code: copy studio-code/S-500 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/greekWords.ts, src/data/latinWords.ts, src/lib/speech.ts, src/lib/tapCheck.ts: use the .edits.txt file with the same name.
-Do not copy S-500.patch.
-Leave alone: every other file. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+This is prewritten code: copy studio-code/S-510 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/sealReading.ts, src/components/RiftSealScreen.tsx, src/components/RiftScanScreen.tsx: use the .edits.txt file with the same name.
+Do not copy S-510.patch.
+Leave alone: every other file. Speech checking, scoring, voice fits, Tap only mode, Spanish supports, save data, sentence cards and passage cards must work as before.
 
 Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The word telepathy starts with a weak beat (tuh-LEP-uh-thee), so on the mic its t may sound like d. (Claude, Dec 27, S-500)
+- The Rift Seal and the Rift Scan read with the Forge's mic, which opens when the passage shows. Nothing said after the press is thrown away, and after a tap on Next the mic keeps up to 0.45 seconds more for that sentence. Do not change this without Claude. (Claude, Dec 27, S-510)
 
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-500: Blackout Hollow word parts: new words (studio-code/S-500)."
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-510: the Rift Seal and the Rift Scan keep the first and last words (studio-code/S-510)."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Nothing new shows yet. Open Hydra Pools: one word works by tap and one on the mic.
-3. Do not sync yet. Run S-501.
+2. On a Rift Seal, press the mic button and start reading at once. Tap Next as you say the last word of each sentence. At the end, no first or last word is marked.
+3. Do not sync yet. Run S-503.
 
-Claude tests after: Studio equals studio-code/S-500; `s500_502.test.mts` after S-502; the mic replay gives the same answer on all saved readings.
+Claude tests after: Studio equals studio-code/S-510; `s298_s299.py` and `s510/s510_scan_play.py` at both sizes.
 
 ---
 
-## S-501: Passage cards
+# Batch A, Words: Blackout Hollow (World 8 Level 4), what is left
 
-Status: ready
-Prewritten code: yes, [studio-code/S-501](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-501)
-Goes with: W8-L4 stage 3 (Build A, Words). Run after S-500. No sync.
-
-Why: The sentence cards of Hydra Pools grow into short passages of three sentences, and each passage is read three times. Reading the same text again is the best supported way to build fluency.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-501: passage cards. Do only this task. S-500 must already be built.
-
-This is prewritten code: copy studio-code/S-501 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/PassageCard.tsx, src/data/passages.ts, src/lib/passageCard.ts: new files, copy them whole.
-- src/components/RuneForgePanel.tsx, src/lib/phraseCard.ts: use the .edits.txt file with the same name.
-Do not copy S-501.patch.
-Leave alone: every other file. The phrase cards of Rift Edge and Null Field and the sentence cards of Hydra Pools must look and work as before. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- A passage card is three sentences, read three times in a battle with 2 to 4 words between reads. Each read counts as three words and pays for three. The second and third reads pay the same as the first, and pay never depends on speed. (Mr. Scott and Claude, Dec 27, S-501)
-- A passage is read one sentence at a time on the mic, and 9 words in 10 is a right read. By tap the student reads, taps Done, and one sentence comes back with a word missing. (Claude, Dec 27, S-501)
-- "See my pace" shows a student their own words a minute for the three reads, side by side, only when they tap it after the third read. No goal, no clock and no rank, and a tap read never gets a number. (Mr. Scott, Dec 27, S-501)
-- Nothing on a passage card plays by itself. The recorded passage is one tap away. (Mr. Scott and Claude, Dec 27, S-501)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-501: passage cards (studio-code/S-501)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Open Hydra Pools and forge words until a sentence card comes. It looks and works as before.
-3. Do not sync yet. Run S-502.
-
-Claude tests after: Studio equals studio-code/S-501; `w8l4_words_play.py` tap and mic parts after S-502; `w8l3_words_play.py` tap and mic.
-
----
-
-## S-502: Blackout Hollow words, locks, battle orders and passages
-
-Status: ready
-Prewritten code: yes, [studio-code/S-502](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-502)
-Goes with: W8-L4 stage 3 (Build A, Words). Run after S-501. No sync.
-
-Why: The fourth World 8 level: its words, four mixed locks, scene captions, 48 battle orders and 8 passages.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-502: Blackout Hollow words, locks, battle orders and passages. Do only this task. S-501 must already be built.
-
-This is prewritten code: copy studio-code/S-502 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/battleOrders.ts, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/data/passages.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-502.patch or s500_502.test.mts.
-Leave alone: every other file. Do not change any picture. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- World 8 Level 4 is Blackout Hollow. Its new creature is the Gloom Moth (id gloommoth). The names Leech Hollow and Rift Leech are not used. (Mr. Scott, Dec 27, S-502)
-- Blackout Hollow has 64 real words and 12 made-up words from Claude's list only. Made-up words are tap only. No new word part: each of its four Rift Locks mixes one Latin pair of Rift Edge with one Greek pair of Null Field. (Claude, Dec 27, S-502)
-- Blackout Hollow cards say "the nova", "the moth" and "the glass drake", because bomb and prism can not be read yet. (Mr. Scott, Dec 27, S-502)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-502: Blackout Hollow words, locks, battle orders and passages (studio-code/S-502)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. World 8 on the title screen shows a fourth level, Blackout Hollow.
-3. Open it. It borrows the Hydra Pools map for now. The locks say con-, tele- and in-, photo- and ex-, bio- and inter-, -meter.
-4. Forge words until a passage card comes: three sentences, "read 1 of 3", and a line that says what this read is for. Read it aloud, one sentence at a time. A few words later the same passage comes back as read 2, and after a right read you see your own gain. It has no recorded voice yet.
-5. Do not sync yet. Run S-503.
-
-Claude tests after: Studio equals studio-code/S-502; `s500_502.test.mts` 17 of 17; `tools/studio-tests/w8l4/words_all.sh` at both sizes; `word_gate.mts`.
+S-500, S-501 and S-502 are in and pass ([Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The first try at S-503 ran out of voice time and saved none of its 39 clips. Both voice prompts now save after every few clips, so a stop never loses more than a few. If one stops partway, sync what you have and run the same prompt again later: it records only what is missing.
 
 ---
 
@@ -245,12 +78,19 @@ Why: The new words and tiles need the recorded voice.
 PASTE INTO AI STUDIO:
 
 ```
-Task S-503: record 39 new clips into words2. Audio only: change no code. Do only this task. S-502 must already be built. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+Task S-503: record the clips that are missing from a list of 39, into words2. Audio only: change no code. Do only this task. S-502 must already be built.
+
+How to spend the voice time. Do this before anything else, because the time may run out:
+- First look in the manifest. A key on this list that is already there is done: skip it. If good takes from an earlier try are still in your workspace, use them and do not record them again.
+- Order: the 20 real words, then the 12 made-up words, then the 7 word parts (syl:).
+- Save as you go. After every 6 clips that pass, clean them, add them to the end of the sound file and the manifest, and check that the file still loads. Never hold more than 6 finished clips that are not packed.
+- One pass over the whole list first, at most 2 tries a key. Then go back to the ones that failed, up to the number of tries given below.
+- If the voice limit stops you, stop there. Leave the packed files whole, run steps 5 and 6, and tell Mr. Scott how many keys are done and the names of the keys that are left.
 
 Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
 Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and rule clips.
 
-Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has (1589 is expected).
+Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has (1589 if none of the 39 is in yet).
 Voice Leda for every clip, American English, one word, normal speed, no pause in the middle. Record with the process in docs/VOICE-RECORDING.md.
 1. The list is docs/drafts/w8l4-word-ipa.json in the rift-runners repo (39 keys). Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound; "say" is a hint for how to say it.
    Watch these. Capital letters mark the loud part:
@@ -275,14 +115,14 @@ Voice Leda for every clip, American English, one word, normal speed, no pause in
 2. The blind check must match the "ipa" part by part: the same vowels, the same loud part, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/, /ʌ/ or /ɪ/. trans- may end in an s or a z sound. Up to 5 tries per key (8 for a made-up word); if a key still fails, leave it out, finish the rest and name it in your reply.
 3. Length check, before packing: a clip must be shorter than 2.2 seconds after cleaning. Throw away a longer take, or a take with any extra words.
 4. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB. Same settings as the rest of words2 (24,000 Hz, mono, 64 kbps constant bit rate). Append them to the end of public/assets/audio/words2/sprite.mp3 and add their entries to its manifest.json. Do not move any other clip.
-5. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 39 more "en" clips than before you started (1628). None of the 39 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-504 records.
+5. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 1628 "en" clips when all 39 are in, or fewer by exactly the number of keys you name as left. None of the 39 new keys may appear on a FAIL line. The only other new FAIL lines allowed are "missing from every words manifest" for keys that S-504 records.
 6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-503: Blackout Hollow clips 1: words, made-up words and word parts (words2)" with the check:audio summary, the size of words2/sprite.mp3 in bytes, and any key that needed more than 2 tries.
 
 Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
 ```
 
 Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says words2 has 39 more clips (1628) and words/ is closed. If it left any clip out, tell Claude which ones.
+1. Lint and build pass; AI Studio says words2 has 1628 clips and words/ is closed. If it stopped early, sync what it has, and say "Run S-503" again when your voice time is back.
 2. In Blackout Hollow, tap a new word such as telepathy: you hear the recorded voice.
 3. **Sync now.** Then run S-504.
 
@@ -301,12 +141,19 @@ Why: Students hear each tap choice, each word on a card, and the whole passage w
 PASTE INTO AI STUDIO:
 
 ```
-Task S-504: record 48 new clips into words2 and 12 into ui. Audio only: change no code. Do only this task. S-503 must already be synced. If the voice limit stops you partway, keep what you recorded and tell Mr. Scott which clips are left.
+Task S-504: record the clips that are missing from a list of 48 for words2 and 12 for ui. Audio only: change no code. Do only this task. S-503 must already be finished and synced.
+
+How to spend the voice time. Do this before anything else, because the time may run out:
+- First look in the manifest. A key on this list that is already there is done: skip it. If good takes from an earlier try are still in your workspace, use them and do not record them again.
+- Order: the eight passages (step 4), the four card lines (step 5), then the 14 tap choices, then the 34 card words. Pack each passage as soon as it passes.
+- Save as you go. After every 6 clips that pass, clean them, add them to the end of the sound file and the manifest, and check that the file still loads. Never hold more than 6 finished clips that are not packed.
+- One pass over the whole list first, at most 2 tries a key. Then go back to the ones that failed, up to the number of tries given below.
+- If the voice limit stops you, stop there. Leave the packed files whole, run steps 6 and 7, and tell Mr. Scott how many keys are done and the names of the keys that are left.
 
 Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
 Leave alone: everything in src/ and scripts/, every other clip, public/assets/audio/words/ (closed, S-337), the "es" Spanish audio, UI sounds and older rule clips.
 
-Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has. Count the "en" clips in ui/manifest.json too (190 is expected).
+Before you start, run npm run check:audio and write down how many "en" clips words2/sprite.mp3 has. Count the "en" clips in ui/manifest.json too (190 if none of the 12 is in yet).
 Voice Leda for every clip, American English, normal speed. Record with the process in docs/VOICE-RECORDING.md.
 1. Single words, 48, into words2. There are two lists in the rift-runners repo: docs/drafts/w8l4-choice-ipa.json (14 keys) and docs/drafts/w8l4-card-ipa.json (34 keys). Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound.
    Watch these:
@@ -331,14 +178,14 @@ Voice Leda for every clip, American English, normal speed. Record with the proce
    rule.passage_read2.v1: "Second read. Keep the words and follow the marks."
    rule.passage_read3.v1: "Third read. Make it sound like speaking."
    rule.read_again.v1: "Good readers go back. The first read is for the words. The next read is for the sense and the sound."
-6. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 48 more "en" clips than before you started (1676 when S-503 left none out) and must stay under 20 MB. ui/manifest.json must have 12 more "en" clips (202). None of the new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest", except a key S-503 left out.
+6. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 1676 "en" clips when all are in and must stay under 20 MB. ui/manifest.json must have 202. If you stopped early, each count is lower by exactly the number of keys you name as left. None of the new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest", except a key S-503 left out.
 7. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-504: Blackout Hollow clips 2: tap choices, card words (words2), eight passages and four card lines (ui)" with the check:audio summary, the sizes of words2/sprite.mp3 and ui/sprite.mp3 in bytes, and any key that needed more than 2 tries.
 
 Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
 ```
 
 Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says words2 has 48 more clips and ui has 12 more. If it left any clip out, tell Claude which ones.
+1. Lint and build pass; AI Studio says words2 has 1676 clips and ui has 202. If it stopped early, sync what it has, and say "Run S-504" again when your voice time is back.
 2. In Blackout Hollow, tap the speaker on a passage card: the whole passage plays, read smoothly, the way its marks ask.
 3. Tap the line under the passage ("First read. Get each word."): a recorded voice reads it.
 4. **Sync now.** Then tell Claude, so the listening page can be rebuilt.

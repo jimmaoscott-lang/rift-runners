@@ -1,0 +1,42 @@
+EDITS FOR src/components/RiftSealScreen.tsx  (3 edits)
+Written and tested by Claude on Studio commit b586a85. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 17) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { sound } from '../lib/audio';
+
+----- REPLACE it with this exact text -----
+import { sound } from '../lib/audio';
+import { speech } from '../lib/speech';
+
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 295) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        setStage('aloud-result');
+      },
+    });
+    readerRef.current = reader;
+----- REPLACE it with this exact text -----
+        setStage('aloud-result');
+      },
+    }, { phrase: true }); // S-510: keep the first word, as a phrase card does
+    readerRef.current = reader;
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 237) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const handleStartReadAloud = useCallback(() => {
+
+----- REPLACE it with this exact text -----
+  // S-510: the mic opens when the passage shows, so it is ready before the tap on Read it aloud.
+  useEffect(() => {
+    if (stage === 'ready' && canReadSealAloud()) speech.prepareMic();
+  }, [stage]);
+
+  const handleStartReadAloud = useCallback(() => {
+
+----- END EDIT -----

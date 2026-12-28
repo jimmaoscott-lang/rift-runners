@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 27, 2026 (thirteenth session, Opus): new Sheet data, the Seal and Scan mic fix (S-510), S-498 to S-502 pass
+
+Studio b586a85, read only. [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **Pass:** S-498 and S-499 (World 5 pictures), S-500, S-501 and S-502 (Blackout Hollow words and passage cards).
+- **S-503 is not done:** the voice time ran out and no clip was packed. S-503 and S-504 are rewritten to save every 6 clips and to run again safely.
+- **Found in his Sheet:** the Rift Seal and Rift Scan lose the first and last words of a sentence. **S-510** is prewritten and tested. It also goes ahead of passage cards, which use the same reader.
+- **Mic after S-488:** 4 right words refused of 485 spoken (39 of 826 before).
+- **Voice from Claude's side:** Google still refuses the saved Gemini key, so Claude cannot record clips.
+- **Tools:** `tools/studio-tests/s510/`. The old Scan browser test `s219_221.py` stopped working at S-261; use `s510_scan_play.py`.
+- Not tested: a real mic, a student, a Chromebook, audio by ear.
+
+**Start here next (Sonnet):** when S-510 and S-503 are synced, check that the Studio equals studio-code/S-510 and which clips are in. When S-504 is synced too, W8-L4 stage 4 as the entry below says. If Batch B is synced, stage 6 is Opus.
+
+---
+
 ## Dec 27, 2026 (twelfth session, Opus): Blackout Hollow stage 2, the passage cards, the Nova Bomb and three batches; S-496 and S-497 pass
 
 Studio 0f2983e, read only. [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [brief section 1c](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md).

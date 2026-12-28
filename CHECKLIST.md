@@ -240,7 +240,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27, [Test 226](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md); health 0.30 / 0.40 / 0.56 / 0.58, waves unchanged; Expert needs the Nova Bomb, and that is kept) Claude: W8-L4 stage 1b on the painted map
   - [x] (Done Dec 27, in S-502 and S-505; the planned id `riftleech` stays inside the Lab data) Claude, in W8-L4 stage 2: the Studio's planned data still says Leech Hollow and Rift Leech (`riftleech`). The prompts rename them to Blackout Hollow and Gloom Moth (`gloommoth`) and add the decision to the Studio BUILD.md
   - [x] (Done Dec 27, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude (Opus): W8-L4 stage 2: the passage card code (three reads, sentence by sentence on the mic, the line after a read, "Hear it", "See my pace", tap questions, the saved record), the Nova Bomb, and the three batches
-  - [ ] Mr. Scott: W8-L4 Batch A, Words: S-500 to S-503, sync, S-504, sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [x] (Done Dec 27, all pass, [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: W8-L4 S-500 to S-502
+  - [ ] Mr. Scott: S-510 (Seal and Scan mic), S-503, sync, S-504, sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). S-503 saved no clip on Dec 27; both voice prompts now save as they go
   - [ ] Claude (Sonnet): W8-L4 stage 4: check the clips; rebuild the listening page (with the eight passages, from the ui pack), the mic test page and the learning card page (Read it again and three read lines are new)
   - [ ] Mr. Scott: W8-L4 Batch B, World: S-505 to S-507, sync, S-508, sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [ ] Claude (Opus): W8-L4 stage 6 test; write the looks test for S-508 (loading glow, ring, falls)
@@ -284,7 +285,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [x] Test 119: Mountain Golem rebuild time and Firestorm burn stay as they are (Mr. Scott, Dec 16). Do not re-flag
   - [x] (Done Dec 27, S-496) World 5 cutscene scripts, all five levels ([scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md))
   - [x] (Done Dec 27, both pass, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-496 and S-497
-  - [ ] Mr. Scott: run S-498 and S-499, the World 5 cutscene pictures ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)); sync after each
+  - [x] (Done Dec 27, both pass, [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-498 and S-499, the World 5 cutscene pictures
   - [ ] Mr. Scott, later: the new World 5 boss win scene. Claude makes the finished video from his clips and replaces the Dec 18 one (S-283)
   - [ ] Worlds 6 to 8 still have caption-only stand-in scenes. Ask Mr. Scott when he wants them
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
@@ -334,7 +335,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Mr. Scott: (S-488 is in and passes, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) read blast and blend in W2-L5 in a normal voice ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
 - [ ] Claude (S-488 is tested and the mic test page rebuilt, Dec 27): ask Mr. Scott for a fresh Sheet download after a few levels and compare with 39 refused in 826
 - [ ] Claude: "whum" is refused 4 times in 5 for a right reading (w scores 39 to 45, limit 50; Test 218 problem 3). Take it out of W2-L2 or give it its own limit, after a word count check
-- [ ] Claude: read the Rift Scan passage "scan-mine" to the checker word by word; a perfect reader got 44 of 52 twice (Test 218 problem 6)
+- [ ] Claude: the Rift Scan passage "scan-mine" got 44 of 52 from a perfect reader twice (Test 218 problem 6). Likely cause: the first and last words were cut off, which S-510 fixes ([Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Check the next Scan after S-510; if it is still low, read it to the checker word by word
 - [ ] Claude, with the hub design: battle minutes stop while the tab is hidden (a Dec 25 record shows the 180 minute cap; Test 218 problem 5)
 - [ ] Ask Mr. Scott when he next reports mic trouble in a battle: parked mic fix 4, the teacher-only list of the last 20 mic results, would show whether room sound is the cause (Test 218 problem 4)
 - [ ] Watch: grace mode passes a swapped first letter (plack, vrog) at 84 or more; check real mic tries before changing (Test 52 problem 3)

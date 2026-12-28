@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 27, 2026. Newest Studio commit: 0f2983e (World 5 cutscene words and voice). Hydra Pools is closed. Blackout Hollow ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md)) is written and tested on Claude's copy; its prompts are ready to run. The World 5 cutscene pictures are ready to run too. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 27, 2026. Newest Studio commit: b586a85 (Blackout Hollow words, orders and passage cards). Hydra Pools is closed. Blackout Hollow ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md)) has its words and passage cards in; its voice clips and its World batch are still to run. The World 5 cutscenes are finished except for the boss win scene. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
@@ -8,15 +8,15 @@ Updated December 27, 2026. Newest Studio commit: 0f2983e (World 5 cutscene words
 - Built: 39 of 41 levels. Worlds 1 to 7 are closed, and so are Rift Edge, Null Field and Hydra Pools in World 8. Two are left: World 8 Levels 4 and 5.
 
 ## Latest news
-- Dec 27 (latest), **Blackout Hollow's code and prompts are written and tested** ([Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Batch A, Words: S-500 to S-504. Batch B, World: S-505 to S-508. S-509 (Hard 0.54) is on hold for his play. The passage card is new: three sentences, read three times.
-- Dec 27 (latest), **S-496 and S-497, the World 5 cutscene words and voice, pass** ([Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The pictures, S-498 and S-499, are still to run.
-- Dec 27, **the Blackout Hollow map is traced and its health is set** ([Test 226](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-traced.jpg)). It follows the sketch. Easy 0.30, Normal 0.40, Hard 0.56, Expert 0.58; waves unchanged. Expert needs the Nova Bomb, which is allowed.
-- Dec 27, **the World 5 cutscenes are written** ([scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md)): S-496 words, S-497 voice, S-498 and S-499 pictures ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Mr. Scott provides the boss win scene later; the Dec 18 video stays until then.
+- Dec 27 (latest), **the Rift Seal and Rift Scan drop the first and last words of a right read; S-510 fixes it** ([Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Found in Mr. Scott's Sheet data. Tested with computer voices.
+- Dec 27 (latest), **S-498 to S-502 pass** ([Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): the World 5 pictures, and Blackout Hollow's words, orders and passage cards. S-503 ran out of voice time with no clip saved; it is rewritten to save as it goes.
+- Dec 27 (latest), **the blend fix works in play:** 4 right words refused of 485, against 39 of 826 before ([Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
+- Dec 27, **Blackout Hollow's health is set on the painted map:** Easy 0.30, Normal 0.40, Hard 0.56, Expert 0.58 ([Test 226](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-509 (Hard 0.54) is on hold for his play.
 - Older news: [December 27](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-news-2026-12-27.md).
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott:** run S-498 and S-499, the World 5 pictures, then Batch A of Blackout Hollow, S-500 to S-504 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Sync where each prompt says so. Batch B, S-505 to S-508, can follow at once. The rest is on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
+- **Mr. Scott:** run S-510, then S-503, sync, then S-504, sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). No voice time left? Run Batch B, S-505 to S-508, first: it uses none. The rest is on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
 - **Claude (Sonnet), after Batch A is synced:** Blackout Hollow stage 4, the clips and the three sound pages.
 - **Claude (Opus), after Batch B is synced:** Blackout Hollow stage 6.
 - **Claude (Opus), a quiet session:** the Rift Scan's World 5, 6 and 7 groups and the unpracticed words for groups 1 to 12, then its prompts. It must be in before the first tracked student.
