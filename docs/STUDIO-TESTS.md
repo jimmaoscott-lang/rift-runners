@@ -4,6 +4,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 234: his bad-sound list; new wrong choices for Worlds 6 and 7 (Studio b586a85, December 28); prompts S-516 and S-517, S-515 updated
+
+Mr. Scott sent his list again from the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) with the Bad sound marks: the same 49 pairs, 176 rows clear, 10 bad sounds. He also heard no problem in the Blackout Hollow clips that are in.
+
+**Ranked**
+1. **(Rank 2, his ear, S-516 and S-517) Worlds 6 and 7: 31 wrong choices sound like the right word.** S-517 swaps each for a choice with a far-off vowel in the loud beat or a new first consonant (table in [studio-code/S-517](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-517)). 29 need a clip; blubble and chib have one. His list shows short vowels are easy to mix up in these recordings (fatsheg and fitsheg, chatchen and chetchen), so the new clips must be checked by ear before the level is called fixed.
+2. **(Rank 2, his ear, S-515 and S-516) Ten bad sounds.** Eight are World 5 choices or words: thurch, tharth (twice), theeth, turch, and the three shairt sounds. S-515 now also removes thorch, thorth, thoarth and turch, which costs no voice time; shairt was going already. gly and sny get new takes in S-516.
+3. **S-515 now:** 69 World 5 made-up words stay, all tap only; 20 are removed.
+
+**Checks:** S-515 (5 blocks) and S-517 (14 blocks) each give exactly the tested file on b586a85; lint and build pass on both. They touch different lines, so either order works. No new choice is a real word, a blocked word or already a word of the game.
+
+**Not tested:** by ear (the clips do not exist yet); a browser play.
+
+---
+
 ## Test 233: Mr. Scott's sound-alike list; S-515 is the World 5 fix (Studio b586a85, December 28)
 
 **Decided (Mr. Scott, Dec 28): from World 5 on, made-up words are tap only.** S-515 is the fix; S-512 to S-514 are cancelled.

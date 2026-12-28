@@ -1,0 +1,151 @@
+EDITS FOR src/data/level1.ts  (14 edits)
+Written and tested by Claude on Studio commit b586a85. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all the edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 14 (near line 12112) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'jundig', kind: 'rune', pattern: 'vccv', tiles: ['jun', 'dig'], targetTileIdx: 1, options: ['jondig', 'junbig'], azureRef: 'jundig', noSpeak: true },
+  { w: 'bibvig', kind: 'rune', pattern: 'vccv', tiles: ['bib', 'vig'], targetTileIdx: 1, options: ['babvig', 'bibdig'], azureRef: 'bibvig', noSpeak: true },
+  { w: 'natfop', kind: 'rune', pattern: 'vccv', tiles: ['nat', 'fop'], targetTileIdx: 1, options: ['notfop', 'natpop'], azureRef: 'natfop', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'jundig', kind: 'rune', pattern: 'vccv', tiles: ['jun', 'dig'], targetTileIdx: 1, options: ['jindig', 'junbig'], azureRef: 'jundig', noSpeak: true },
+  { w: 'bibvig', kind: 'rune', pattern: 'vccv', tiles: ['bib', 'vig'], targetTileIdx: 1, options: ['babvig', 'sibvig'], azureRef: 'bibvig', noSpeak: true },
+  { w: 'natfop', kind: 'rune', pattern: 'vccv', tiles: ['nat', 'fop'], targetTileIdx: 1, options: ['nitfop', 'satfop'], azureRef: 'natfop', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 2 of 14 (near line 12117) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'dopshob', kind: 'rune', pattern: 'vccv', tiles: ['dop', 'shob'], targetTileIdx: 1, options: ['dapshob', 'dopchob'], azureRef: 'dopshob', noSpeak: true },
+  { w: 'leddond', kind: 'rune', pattern: 'vccv', tiles: ['led', 'dond'], targetTileIdx: 1, options: ['laddond', 'legdond'], azureRef: 'leddond', noSpeak: true },
+  { w: 'chetchen', kind: 'rune', pattern: 'vccv', tiles: ['chet', 'chen'], targetTileIdx: 1, options: ['chatchen', 'chetjen'], azureRef: 'chetchen', noSpeak: true },
+  { w: 'fitsheg', kind: 'rune', pattern: 'vccv', tiles: ['fit', 'sheg'], targetTileIdx: 1, options: ['fatsheg', 'fitseg'], azureRef: 'fitsheg', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'dopshob', kind: 'rune', pattern: 'vccv', tiles: ['dop', 'shob'], targetTileIdx: 1, options: ['depshob', 'kopshob'], azureRef: 'dopshob', noSpeak: true },
+  { w: 'leddond', kind: 'rune', pattern: 'vccv', tiles: ['led', 'dond'], targetTileIdx: 1, options: ['loddond', 'beddond'], azureRef: 'leddond', noSpeak: true },
+  { w: 'chetchen', kind: 'rune', pattern: 'vccv', tiles: ['chet', 'chen'], targetTileIdx: 1, options: ['chotchen', 'metchen'], azureRef: 'chetchen', noSpeak: true },
+  { w: 'fitsheg', kind: 'rune', pattern: 'vccv', tiles: ['fit', 'sheg'], targetTileIdx: 1, options: ['futsheg', 'mitsheg'], azureRef: 'fitsheg', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 3 of 14 (near line 12569) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'prufeg', kind: 'rune', pattern: 'open', tiles: ['pru', 'feg'], targetTileIdx: 1, options: ['profeg', 'prumeg'], azureRef: 'prufeg', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'prufeg', kind: 'rune', pattern: 'open', tiles: ['pru', 'feg'], targetTileIdx: 1, options: ['prifeg', 'prumeg'], azureRef: 'prufeg', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 4 of 14 (near line 12572) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'plirimp', kind: 'rune', pattern: 'open', tiles: ['pli', 'rimp'], targetTileIdx: 1, options: ['plarimp', 'plilimp'], azureRef: 'plirimp', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'plirimp', kind: 'rune', pattern: 'open', tiles: ['pli', 'rimp'], targetTileIdx: 1, options: ['plarimp', 'plorimp'], azureRef: 'plirimp', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 5 of 14 (near line 12574) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'vidramp', kind: 'rune', pattern: 'open', tiles: ['vi', 'dramp'], targetTileIdx: 1, options: ['vodramp', 'vibramp'], azureRef: 'vidramp', noSpeak: true },
+  { w: 'zumep', kind: 'rune', pattern: 'open', tiles: ['zu', 'mep'], targetTileIdx: 1, options: ['zimep', 'zunep'], azureRef: 'zumep', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'vidramp', kind: 'rune', pattern: 'open', tiles: ['vi', 'dramp'], targetTileIdx: 1, options: ['vodramp', 'vadramp'], azureRef: 'vidramp', noSpeak: true },
+  { w: 'zumep', kind: 'rune', pattern: 'open', tiles: ['zu', 'mep'], targetTileIdx: 1, options: ['zimep', 'zamep'], azureRef: 'zumep', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 6 of 14 (near line 12947) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'plapple', kind: 'rune', pattern: 'cle', tiles: ['plap', 'ple'], targetTileIdx: 1, options: ['plipple', 'plabble'], azureRef: 'plapple', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'plapple', kind: 'rune', pattern: 'cle', tiles: ['plap', 'ple'], targetTileIdx: 1, options: ['plipple', 'plupple'], azureRef: 'plapple', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 7 of 14 (near line 12949) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'blibble', kind: 'rune', pattern: 'cle', tiles: ['blib', 'ble'], targetTileIdx: 1, options: ['blobble', 'bliddle'], azureRef: 'blibble', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'blibble', kind: 'rune', pattern: 'cle', tiles: ['blib', 'ble'], targetTileIdx: 1, options: ['blobble', 'blubble'], azureRef: 'blibble', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 8 of 14 (near line 12952) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'temfrop', kind: 'rune', pattern: 'vcccv', tiles: ['tem', 'frop'], targetTileIdx: 1, options: ['tamfrop', 'temprop'], azureRef: 'temfrop', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'temfrop', kind: 'rune', pattern: 'vcccv', tiles: ['tem', 'frop'], targetTileIdx: 1, options: ['tumfrop', 'temprop'], azureRef: 'temfrop', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 9 of 14 (near line 13325) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'blinfatep', kind: 'rune', pattern: 'multi3', tiles: ['blin', 'fa', 'tep'], targetTileIdx: 1, options: ['blanfatep', 'blinpatep'], azureRef: 'blinfatep', noSpeak: true },
+  { w: 'mostivun', kind: 'rune', pattern: 'multi3', tiles: ['mos', 'ti', 'vun'], targetTileIdx: 1, options: ['mastivun', 'mospivun'], azureRef: 'mostivun', noSpeak: true },
+  { w: 'fradmulesh', kind: 'rune', pattern: 'multi3', tiles: ['frad', 'mu', 'lesh'], targetTileIdx: 1, options: ['fredmulesh', 'fradnulesh'], azureRef: 'fradmulesh', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'blinfatep', kind: 'rune', pattern: 'multi3', tiles: ['blin', 'fa', 'tep'], targetTileIdx: 1, options: ['blanfatep', 'slinfatep'], azureRef: 'blinfatep', noSpeak: true },
+  { w: 'mostivun', kind: 'rune', pattern: 'multi3', tiles: ['mos', 'ti', 'vun'], targetTileIdx: 1, options: ['mistivun', 'dostivun'], azureRef: 'mostivun', noSpeak: true },
+  { w: 'fradmulesh', kind: 'rune', pattern: 'multi3', tiles: ['frad', 'mu', 'lesh'], targetTileIdx: 1, options: ['fredmulesh', 'fridmulesh'], azureRef: 'fradmulesh', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 10 of 14 (near line 13329) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'trelbazom', kind: 'rune', pattern: 'multi3', tiles: ['trel', 'ba', 'zom'], targetTileIdx: 1, options: ['trolbazom', 'trelfazom'], azureRef: 'trelbazom', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'trelbazom', kind: 'rune', pattern: 'multi3', tiles: ['trel', 'ba', 'zom'], targetTileIdx: 1, options: ['trulbazom', 'trelfazom'], azureRef: 'trelbazom', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 11 of 14 (near line 13331) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'skentivap', kind: 'rune', pattern: 'multi3', tiles: ['sken', 'ti', 'vap'], targetTileIdx: 1, options: ['skantivap', 'skenlivap'], azureRef: 'skentivap', noSpeak: true },
+  { w: 'plomperist', kind: 'rune', pattern: 'multi3', tiles: ['plom', 'pe', 'rist'], targetTileIdx: 1, options: ['plamperist', 'plomkerist'], azureRef: 'plomperist', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'skentivap', kind: 'rune', pattern: 'multi3', tiles: ['sken', 'ti', 'vap'], targetTileIdx: 1, options: ['skontivap', 'skenlivap'], azureRef: 'skentivap', noSpeak: true },
+  { w: 'plomperist', kind: 'rune', pattern: 'multi3', tiles: ['plom', 'pe', 'rist'], targetTileIdx: 1, options: ['plimperist', 'slomperist'], azureRef: 'plomperist', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 12 of 14 (near line 14023) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'jeshed', kind: 'rune', pattern: 'ed', tiles: ['jesh', 'ed'], targetTileIdx: 1, options: ['jashed', 'jeshid'], azureRef: 'jeshed', noSpeak: true },
+  { w: 'chibbed', kind: 'rune', pattern: 'ed', tiles: ['chibb', 'ed'], targetTileIdx: 1, options: ['chabbed', 'chibid'], azureRef: 'chibbed', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'jeshed', kind: 'rune', pattern: 'ed', tiles: ['jesh', 'ed'], targetTileIdx: 1, options: ['jushed', 'jeshid'], azureRef: 'jeshed', noSpeak: true },
+  { w: 'chibbed', kind: 'rune', pattern: 'ed', tiles: ['chibb', 'ed'], targetTileIdx: 1, options: ['chabbed', 'chib'], azureRef: 'chibbed', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 13 of 14 (near line 14414) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'cluggest', kind: 'rune', pattern: 'er_est', tiles: ['clugg', 'est'], targetTileIdx: 1, options: ['cloggest', 'clug'], azureRef: 'cluggest', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'cluggest', kind: 'rune', pattern: 'er_est', tiles: ['clugg', 'est'], targetTileIdx: 1, options: ['cliggest', 'clug'], azureRef: 'cluggest', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 14 of 14 (near line 14420) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  { w: 'blapful', kind: 'rune', pattern: 'ful_less', tiles: ['blap', 'ful'], targetTileIdx: 1, options: ['blopful', 'blap'], azureRef: 'blapful', noSpeak: true },
+
+----- REPLACE it with this exact text -----
+  { w: 'blapful', kind: 'rune', pattern: 'ful_less', tiles: ['blap', 'ful'], targetTileIdx: 1, options: ['blipful', 'blap'], azureRef: 'blapful', noSpeak: true },
+
+----- END EDIT -----

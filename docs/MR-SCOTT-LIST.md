@@ -11,8 +11,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] L3. (Done Dec 27, all three match the art list) The three pictures: Nova Bomb, Gloom Moth, Prism Drake.
 - [x] L4. (Done Dec 27, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude's three batches are written.
 - [x] L5. (Done Dec 27, all three pass, [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-500, S-501 and S-502.
-- [ ] W5a. Run **S-515** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt): World 5 made-up words become tap only, and the 16 that sounded alike or rude come out. No voice time. Do not sync yet. S-512, S-513 and S-514 are cancelled.
-- [ ] W5e. Open the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) again on the same computer. Your marks are still there. Press **Bad sound** on each sound that was cut off or had an extra sound, then **Copy my list** and paste it to Claude. The list now names the bad sounds and any row with no mark.
+- [ ] W5a. Run **S-515** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt): World 5 made-up words become tap only, and 20 come out (sounded alike, rude, or a bad recording). No voice time. Do not sync yet. S-512, S-513 and S-514 are cancelled.
+- [x] W5e. (Done Dec 28: 10 bad sounds, [Test 234](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The Bad sound marks.
+- [ ] W6c. After S-503 and S-504, with voice time: run **S-516** (31 clips: new wrong choices for Worlds 6 and 7, and gly and sny again), then sync. If it stops partway, sync and say "Run S-516" again later.
+- [ ] W6d. When S-516 says all are in: run **S-517**, sync, and tell Claude. Claude rebuilds the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) and you listen to the 24 changed rows.
 - [ ] W5d. If the mic takes a mumble on a real word in World 5, write the word down for Claude.
 - [x] W6a. (Done Dec 28: 49 pairs, [Test 233](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The sound-alike check of Worlds 5 to 8. Blackout Hollow is left until its clips are in.
 - [ ] W5d. Next time the mic takes a mumble in World 5, write down the word on screen. Three or four words are enough for Claude to find the cause.

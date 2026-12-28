@@ -36,7 +36,7 @@ Report: [Test 233](https://github.com/jimmaoscott-lang/rift-runners/blob/main/do
 
 Status: ready
 Prewritten code: yes, [studio-code/S-515](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-515)
-Goes with: [Test 233](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Uses no voice credits. No sync of its own: it goes with the next sync.
+Goes with: [Test 234](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Uses no voice credits. No sync of its own: it goes with the next sync.
 
 Why: You could not say many of the World 5 made-up words, and the mic could not tell their r-sounds apart. Tapping fixes both. It also drops the 15 words whose choices you could not tell apart.
 
@@ -46,14 +46,14 @@ PASTE INTO AI STUDIO:
 Task S-515: World 5 made-up words are tap only. Do only this task. S-512 must NOT be in the build; if it is, stop and tell Mr. Scott.
 
 This is prewritten code: copy studio-code/S-515 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. level1.ts.edits.txt lists 5 FIND and REPLACE blocks for src/data/level1.ts (W5_L1_RUNES, W5_L2_RUNES, W5_L3_RUNES, W5_L4_RUNES and the name list of W5_L5_RUNES); apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-What the blocks do: add noSpeak: true to 73 made-up words, remove 16 made-up words (shairt, crart, prorl, grort, drarf, frerf, crurch, sherl, shoarl, troarsh, slare, cheerf, glairl, thairt, pleerb, crairch), and take crart, prorl, frerf, glairl and slare out of the W5_L5_RUNES name list.
+What the blocks do: add noSpeak: true to 69 made-up words, remove 20 made-up words (shairt, crart, prorl, grort, drarf, frerf, crurch, sherl, shoarl, troarsh, slare, cheerf, glairl, thairt, pleerb, crairch, thorch, thorth, thoarth, turch), and take crart, prorl, frerf, glairl and slare out of the W5_L5_RUNES name list.
 Leave alone: every other file and every other line. No clip, rate, pay, health, real word or tap choice changes. Speech checking of real words, Tap only mode, Spanish supports and save data must work as before.
 
 Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
 - From World 5 on, made-up words are tap only (noSpeak): students hear them and pick by tapping, and the mic never asks for them. (Mr. Scott, Dec 28, S-515)
-- 16 made-up words are removed from World 5: shairt, and 15 whose tap choices Mr. Scott could not tell apart by ear. Every tap choice of a made-up word must be easy to tell from the right word by ear; Mr. Scott checks them on the sound-alike page. (Mr. Scott, Dec 28, S-515)
+- 20 made-up words are removed from World 5: shairt, 15 whose tap choices Mr. Scott could not tell apart by ear, and 4 with a bad recording. Every tap choice of a made-up word must be easy to tell from the right word by ear; Mr. Scott checks them on the sound-alike page. (Mr. Scott, Dec 28, S-515)
 
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-515: World 5 made-up words are tap only; 16 removed (studio-code/S-515)."
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-515: World 5 made-up words are tap only; 20 removed (studio-code/S-515)."
 ```
 
 Done when (Mr. Scott checks):
@@ -61,6 +61,83 @@ Done when (Mr. Scott checks):
 2. Play Cinder Gate with the mic on. When a made-up word comes, you get tap choices and no mic.
 
 Claude tests after: `src/data/level1.ts` equals the tested file; a browser play of World 5 with the mic on; the sound pages rebuilt.
+
+---
+
+# Worlds 6 and 7: wrong choices you can hear apart (Mr. Scott's sound-alike list, Dec 28)
+
+Two prompts. S-516 records, S-517 swaps the choices in. Run S-517 only when S-516 has all 29 new choices. Report: [Test 234](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+## S-516: Record 29 new wrong choices and 2 new takes
+
+Status: ready
+Prewritten code: no (audio only)
+Goes with: S-517. **Sync now.** Uses voice credits: 31 clips. Blackout Hollow (S-503, S-504) comes first if your voice time is short.
+
+Why: 31 wrong choices sounded the same as the right word to you, and gly and sny were bad takes.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-516: record 31 clips into words2. Audio only: change no code. Do only this task.
+
+How to spend the voice time. Do this before anything else, because the time may run out:
+- Order: gly and sny first, then the 29 tap choices in the order of the list.
+- gly and sny are in the words manifest already and are bad takes. Record them again: the new take goes into words2 and the old key comes out of public/assets/audio/words/manifest.json (a clip lives in one pack only; this is the one change allowed there). For the other 29, a key already in a manifest is done: skip it.
+- Save as you go. After every 6 clips that pass, clean them, add them to the end of the sound file and the manifest, and check that the file still loads. Never hold more than 6 finished clips that are not packed.
+- One pass over the whole list first, at most 2 tries a key. Then go back to the ones that failed, up to 5 tries.
+- If the voice limit stops you, stop there. Leave the packed files whole, run steps 2 and 3, and tell Mr. Scott how many keys are done and the names of the keys that are left.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, public/assets/audio/words/manifest.json (only to take out the old gly and sny keys), docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, every other clip, the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda for every clip, American English, normal speed. Every key is a made-up word: skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (coaching in systemInstruction).
+1. The list is docs/drafts/w6w7-choice-ipa.json in the rift-runners repo (31 keys). Record every key except _note, using the key exactly as the clip name. Give the voice ONLY the "say" text, never the key spelling. "ipa" is how it must sound, "hint" is coaching, and "not" names what it must NOT sound like.
+   The whole point of these clips: each one must be easy to tell by ear from the word in its "not" line. Say the first beat loud and clear, with its vowel held a little. If a take could be mistaken for a "not" word, throw it away.
+   - gly and sny: one beat, rhymes with "fly". Nothing after the vowel: no d, no t, no breath. The end must not be cut off.
+   - jushed is one beat and rhymes with "rushed".
+   - Three-beat words are loud on the first beat: SLIN-fay-tep, MISS-tie-vun, DOSS-tie-vun, FRID-myoo-lesh, TRUL-bay-zom, SKON-tie-vap, PLIM-pee-rist, SLOM-pee-rist.
+2. Run npm run check:audio and report the count of "en" clips in words2 before and after.
+3. Add a docs/SESSION-LOG.md entry: "S-516: N of 31 clips (new wrong choices for Worlds 6 and 7; gly and sny again)" with the names of any keys left.
+```
+
+Done when (Mr. Scott checks):
+1. AI Studio says how many of the 31 are in and names any that are left.
+2. Sync now. If some are left, say "Run S-516" again when you have voice time.
+3. gly and sny: after the sync, play them on the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html).
+
+Claude tests after: every key is in one manifest once; gly and sny have new lengths.
+
+---
+
+## S-517: 31 new wrong choices for made-up words of Worlds 6 and 7
+
+Status: ready (run only when S-516 has all 29 new choices in)
+Prewritten code: yes, [studio-code/S-517](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-517)
+Goes with: [Test 234](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Uses no voice credits. Sync after it.
+
+Why: The choices you could not tell apart are swapped for ones with a clearer difference.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-517: 31 new wrong choices for made-up words of Worlds 6 and 7. Do only this task. All 29 new choice clips of S-516 must be in the words2 manifest. If one is missing, stop and tell Mr. Scott its name.
+
+This is prewritten code: copy studio-code/S-517 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. level1.ts.edits.txt lists 14 FIND and REPLACE blocks for src/data/level1.ts; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+What the blocks do: change one or both names in the options list of 24 made-up words. Nothing else on those lines changes.
+Leave alone: every other file and line, every clip (the old choice clips stay in the sound files). Speech checking, Tap only mode, Spanish supports and save data must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- 31 wrong choices of made-up words in Worlds 6 and 7 were swapped because Mr. Scott could not tell them from the right word by ear. A wrong choice changes the vowel of the loud beat to a far-off vowel or the first consonant of the word. Claude writes every choice and Mr. Scott checks it by ear. (Mr. Scott and Claude, Dec 28, S-517)
+
+Then run npm run lint, npm run build and npm run check:audio. Add a docs/SESSION-LOG.md entry: "S-517: 31 new wrong choices in Worlds 6 and 7 (studio-code/S-517)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Sync, then tell Claude. Claude rebuilds the sound-alike page and you listen to the 24 changed rows.
+
+Claude tests after: `src/data/level1.ts` equals the tested file; every choice has a clip; the sound-alike page rebuilt; a browser play of one level of each world.
 
 ---
 

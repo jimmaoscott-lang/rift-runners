@@ -39,9 +39,7 @@ commit gives exactly the file Claude tested.
   { w: 'plarth', kind: 'rune', pattern: 'ar', tiles: ['pl', 'ar', 'th'], targetTileIdx: 1, options: ['plorth', 'plurth'], azureRef: 'plarth', vowelSound: 'ar', noSpeak: true },
   { w: 'clorb', kind: 'rune', pattern: 'or', tiles: ['cl', 'or', 'b'], targetTileIdx: 1, options: ['clarb', 'clurb'], azureRef: 'clorb', vowelSound: 'or', noSpeak: true },
   { w: 'slarb', kind: 'rune', pattern: 'ar', tiles: ['sl', 'ar', 'b'], targetTileIdx: 1, options: ['slorb', 'slurb'], azureRef: 'slarb', vowelSound: 'ar', noSpeak: true },
-  { w: 'thorch', kind: 'rune', pattern: 'or', tiles: ['th', 'or', 'ch'], targetTileIdx: 1, options: ['tharch', 'thurch'], azureRef: 'thorch', vowelSound: 'or', noSpeak: true },
   { w: 'slarsh', kind: 'rune', pattern: 'ar', tiles: ['sl', 'ar', 'sh'], targetTileIdx: 1, options: ['slorsh', 'slursh'], azureRef: 'slarsh', vowelSound: 'ar', noSpeak: true },
-  { w: 'thorth', kind: 'rune', pattern: 'or', tiles: ['th', 'or', 'th'], targetTileIdx: 1, options: ['tharth', 'thurth'], azureRef: 'thorth', vowelSound: 'or', noSpeak: true },
   { w: 'flark', kind: 'rune', pattern: 'ar', tiles: ['fl', 'ar', 'k'], targetTileIdx: 1, options: ['flork', 'flurk'], azureRef: 'flark', vowelSound: 'ar', noSpeak: true },
   { w: 'thord', kind: 'rune', pattern: 'or', tiles: ['th', 'or', 'd'], targetTileIdx: 1, options: ['thard', 'thurd'], azureRef: 'thord', vowelSound: 'or', noSpeak: true },
 
@@ -84,7 +82,6 @@ commit gives exactly the file Claude tested.
   { w: 'drurt', kind: 'rune', pattern: 'ur', tiles: ['dr', 'ur', 't'], targetTileIdx: 1, options: ['drart', 'drut'], azureRef: 'drurt', vowelSound: 'er', noSpeak: true },
   { w: 'sterd', kind: 'rune', pattern: 'er', tiles: ['st', 'er', 'd'], targetTileIdx: 1, options: ['stard', 'sted'], azureRef: 'sterd', vowelSound: 'er', noSpeak: true },
   { w: 'pirth', kind: 'rune', pattern: 'ir', tiles: ['p', 'ir', 'th'], targetTileIdx: 1, options: ['parth', 'pith'], azureRef: 'pirth', vowelSound: 'er', noSpeak: true },
-  { w: 'turch', kind: 'rune', pattern: 'ur', tiles: ['t', 'ur', 'ch'], targetTileIdx: 1, options: ['tarch', 'tuch'], azureRef: 'turch', vowelSound: 'er', noSpeak: true },
   { w: 'flirb', kind: 'rune', pattern: 'ir', tiles: ['fl', 'ir', 'b'], targetTileIdx: 1, options: ['flarb', 'flib'], azureRef: 'flirb', vowelSound: 'er', noSpeak: true },
   { w: 'rurd', kind: 'rune', pattern: 'ur', tiles: ['r', 'ur', 'd'], targetTileIdx: 1, options: ['rard', 'rud'], azureRef: 'rurd', vowelSound: 'er', noSpeak: true },
   { w: 'flerth', kind: 'rune', pattern: 'er', tiles: ['fl', 'er', 'th'], targetTileIdx: 1, options: ['flarth', 'fleth'], azureRef: 'flerth', vowelSound: 'er', noSpeak: true },
@@ -140,7 +137,6 @@ commit gives exactly the file Claude tested.
   { w: 'prore', kind: 'rune', pattern: 'ore', tiles: ['pr', 'ore'], targetTileIdx: 1, options: ['prar', 'pree'], azureRef: 'prore', vowelSound: 'or', noSpeak: true },
   { w: 'joarf', kind: 'rune', pattern: 'oar', tiles: ['j', 'oar', 'f'], targetTileIdx: 1, options: ['jarf', 'jeef'], azureRef: 'joarf', vowelSound: 'or', noSpeak: true },
   { w: 'smore', kind: 'rune', pattern: 'ore', tiles: ['sm', 'ore'], targetTileIdx: 1, options: ['smar', 'smee'], azureRef: 'smore', vowelSound: 'or', noSpeak: true },
-  { w: 'thoarth', kind: 'rune', pattern: 'oar', tiles: ['th', 'oar', 'th'], targetTileIdx: 1, options: ['tharth', 'theeth'], azureRef: 'thoarth', vowelSound: 'or', noSpeak: true },
   { w: 'shoard', kind: 'rune', pattern: 'oar', tiles: ['sh', 'oar', 'd'], targetTileIdx: 1, options: ['shard', 'sheed'], azureRef: 'shoard', vowelSound: 'or', noSpeak: true },
   { w: 'ploarch', kind: 'rune', pattern: 'oar', tiles: ['pl', 'oar', 'ch'], targetTileIdx: 1, options: ['plarch', 'pleech'], azureRef: 'ploarch', vowelSound: 'or', noSpeak: true },
 

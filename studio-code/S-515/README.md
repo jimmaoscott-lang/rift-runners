@@ -8,8 +8,8 @@ Mr. Scott, Dec 28: "it might be an easier fix just to remove the speak option on
 - The speech checker cannot tell the r-vowels apart on these words. Given the game's own clip of a wrong choice, it accepts it as the right word for 48 of the 89 (it hears "lurm" as larm). So the mic was no real check, and a tap between ar, or and ur is.
 
 ## What it changes (src/data/level1.ts only)
-- Adds `noSpeak: true` to 73 made-up words in `W5_L1_RUNES` to `W5_L4_RUNES`, the flag every made-up word of Worlds 6 to 8 already has. With the mic on, these words show their tap choices.
-- Removes 16 words. shairt sounds rude when the game says it. The other 15 have a wrong choice Mr. Scott could not tell from the right word by ear (his sound-alike list, Dec 28): crart, prorl, grort, drarf, frerf, crurch, sherl, shoarl, troarsh, slare, cheerf, glairl, thairt, pleerb, crairch.
+- Adds `noSpeak: true` to 69 made-up words in `W5_L1_RUNES` to `W5_L4_RUNES`, the flag every made-up word of Worlds 6 to 8 already has. With the mic on, these words show their tap choices.
+- Removes 20 words. shairt sounds rude when the game says it. The other 15 have a wrong choice Mr. Scott could not tell from the right word by ear (his sound-alike list, Dec 28): crart, prorl, grort, drarf, frerf, crurch, sherl, shoarl, troarsh, slare, cheerf, glairl, thairt, pleerb, crairch. Four more have a bad recording of the word or of a choice, and removing them costs no voice time: thorch, thorth, thoarth, turch.
 - `W5_L5_RUNES` (the boss level) drops the five of those it used: crart, prorl, frerf, glairl, slare. 17 names stay.
 - No rate, pay, health, clip, real word or tap choice changes. A made-up word still pays 25 crystals, so balance does not move.
 

@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 28, 2026 (fifteenth session, later): S-516 and S-517, new wrong choices for Worlds 6 and 7
+
+- His bad-sound list: 10. [Test 234](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+- **S-515** now removes 20 World 5 words (4 more with bad recordings) and flags 69 tap only.
+- **S-516:** 31 clips (`docs/drafts/w6w7-choice-ipa.json`). **S-517** (prewritten): 31 choices in 24 words.
+- Not done: the new choices are not voice-checked by machine; his ear is the check.
+
+**Start here next (Sonnet):** check what is synced (S-515, S-510, S-511, S-503, S-504, S-516, S-517). After S-517: rebuild the sound-alike page with `python3 -I tools/sound-alike-check/build.py <Studio folder>` and give him the 24 rows. After S-515: play World 5 with the mic on.
+
+---
+
 ## Dec 28, 2026 (fifteenth session): his sound-alike list; S-515 chosen
 
 Studio b586a85, read only. [Test 233](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

@@ -1,0 +1,220 @@
+{
+ "_note": "S-516: new wrong choices for made-up words of Worlds 6 and 7, and two new takes (gly, sny). ipa = how it sounds; say = the text to give the voice; hint = coaching; not = what it must NOT sound like.",
+ "jindig": {
+  "ipa": "ˈdʒɪndɪɡ",
+  "kind": "tap choice",
+  "say": "JIN-dig",
+  "hint": "JIN rhymes with \"pin\"",
+  "not": "jundig"
+ },
+ "sibvig": {
+  "ipa": "ˈsɪbvɪɡ",
+  "kind": "tap choice",
+  "say": "SIB-vig",
+  "hint": "starts with s",
+  "not": "bibvig"
+ },
+ "nitfop": {
+  "ipa": "ˈnɪtfɑp",
+  "kind": "tap choice",
+  "say": "NIT-fop",
+  "hint": "NIT as in \"knit\"",
+  "not": "natfop"
+ },
+ "satfop": {
+  "ipa": "ˈsætfɑp",
+  "kind": "tap choice",
+  "say": "SAT-fop",
+  "hint": "starts with s, SAT as in \"sat\"",
+  "not": "natfop"
+ },
+ "depshob": {
+  "ipa": "ˈdɛpʃɑb",
+  "kind": "tap choice",
+  "say": "DEP-shob",
+  "hint": "DEP as in \"depth\"",
+  "not": "dopshob, dapshob"
+ },
+ "kopshob": {
+  "ipa": "ˈkɑpʃɑb",
+  "kind": "tap choice",
+  "say": "KOP-shob",
+  "hint": "starts with k, KOP as in \"cop\"",
+  "not": "dopshob"
+ },
+ "loddond": {
+  "ipa": "ˈlɑdɑnd",
+  "kind": "tap choice",
+  "say": "LOD-dond",
+  "hint": "LOD rhymes with \"nod\"",
+  "not": "leddond"
+ },
+ "beddond": {
+  "ipa": "ˈbɛdɑnd",
+  "kind": "tap choice",
+  "say": "BED-dond",
+  "hint": "starts with b, BED as in \"bed\"",
+  "not": "leddond"
+ },
+ "chotchen": {
+  "ipa": "ˈtʃɑtʃɛn",
+  "kind": "tap choice",
+  "say": "CHOT-chen",
+  "hint": "CHOT rhymes with \"hot\"",
+  "not": "chetchen, chatchen"
+ },
+ "metchen": {
+  "ipa": "ˈmɛtʃɛn",
+  "kind": "tap choice",
+  "say": "MET-chen",
+  "hint": "starts with m, MET as in \"met\"",
+  "not": "chetchen"
+ },
+ "futsheg": {
+  "ipa": "ˈfʌtʃɛɡ",
+  "kind": "tap choice",
+  "say": "FUT-sheg",
+  "hint": "FUT rhymes with \"cut\"",
+  "not": "fitsheg, fatsheg"
+ },
+ "mitsheg": {
+  "ipa": "ˈmɪtʃɛɡ",
+  "kind": "tap choice",
+  "say": "MIT-sheg",
+  "hint": "starts with m, MIT as in \"mitt\"",
+  "not": "fitsheg"
+ },
+ "prifeg": {
+  "ipa": "ˈpɹaɪfɛɡ",
+  "kind": "tap choice",
+  "say": "PRY-feg",
+  "hint": "PRY as in \"pry\"",
+  "not": "prufeg, profeg"
+ },
+ "plorimp": {
+  "ipa": "ˈploʊɹɪmp",
+  "kind": "tap choice",
+  "say": "PLOH-rimp",
+  "hint": "PLOH rhymes with \"go\"",
+  "not": "plirimp"
+ },
+ "vadramp": {
+  "ipa": "ˈveɪdɹæmp",
+  "kind": "tap choice",
+  "say": "VAY-dramp",
+  "hint": "VAY rhymes with \"day\"",
+  "not": "vidramp"
+ },
+ "zamep": {
+  "ipa": "ˈzeɪmɛp",
+  "kind": "tap choice",
+  "say": "ZAY-mep",
+  "hint": "ZAY rhymes with \"day\"",
+  "not": "zumep"
+ },
+ "plupple": {
+  "ipa": "ˈplʌpəl",
+  "kind": "tap choice",
+  "say": "PLUP-ul",
+  "hint": "PLUP rhymes with \"cup\"",
+  "not": "plapple"
+ },
+ "tumfrop": {
+  "ipa": "ˈtʌmfɹɑp",
+  "kind": "tap choice",
+  "say": "TUM-frop",
+  "hint": "TUM as in \"tummy\"",
+  "not": "temfrop, tamfrop"
+ },
+ "slinfatep": {
+  "ipa": "ˈslɪnfeɪtɛp",
+  "kind": "tap choice",
+  "say": "SLIN-fay-tep",
+  "hint": "starts with sl",
+  "not": "blinfatep"
+ },
+ "mistivun": {
+  "ipa": "ˈmɪstaɪvʌn",
+  "kind": "tap choice",
+  "say": "MISS-tie-vun",
+  "hint": "MISS as in \"miss\"",
+  "not": "mostivun"
+ },
+ "dostivun": {
+  "ipa": "ˈdɑstaɪvʌn",
+  "kind": "tap choice",
+  "say": "DOSS-tie-vun",
+  "hint": "starts with d",
+  "not": "mostivun"
+ },
+ "fridmulesh": {
+  "ipa": "ˈfɹɪdmjulɛʃ",
+  "kind": "tap choice",
+  "say": "FRID-myoo-lesh",
+  "hint": "FRID rhymes with \"kid\"",
+  "not": "fradmulesh, fredmulesh"
+ },
+ "trulbazom": {
+  "ipa": "ˈtɹʌlbeɪzɑm",
+  "kind": "tap choice",
+  "say": "TRUL-bay-zom",
+  "hint": "TRUL rhymes with \"dull\"",
+  "not": "trelbazom"
+ },
+ "skontivap": {
+  "ipa": "ˈskɑntaɪvæp",
+  "kind": "tap choice",
+  "say": "SKON-tie-vap",
+  "hint": "SKON rhymes with \"on\"",
+  "not": "skentivap"
+ },
+ "plimperist": {
+  "ipa": "ˈplɪmpiɹɪst",
+  "kind": "tap choice",
+  "say": "PLIM-pee-rist",
+  "hint": "PLIM rhymes with \"him\"",
+  "not": "plomperist"
+ },
+ "slomperist": {
+  "ipa": "ˈslɑmpiɹɪst",
+  "kind": "tap choice",
+  "say": "SLOM-pee-rist",
+  "hint": "starts with sl",
+  "not": "plomperist"
+ },
+ "jushed": {
+  "ipa": "dʒʌʃt",
+  "kind": "tap choice",
+  "say": "JUSHT",
+  "hint": "one beat, rhymes with \"rushed\"",
+  "not": "jeshed, jashed"
+ },
+ "cliggest": {
+  "ipa": "ˈklɪɡəst",
+  "kind": "tap choice",
+  "say": "CLIG-ist",
+  "hint": "CLIG rhymes with \"dig\"",
+  "not": "cluggest, cloggest"
+ },
+ "blipful": {
+  "ipa": "ˈblɪpfəl",
+  "kind": "tap choice",
+  "say": "BLIP-ful",
+  "hint": "BLIP as in \"blip\"",
+  "not": "blapful, blopful"
+ },
+ "gly": {
+  "ipa": "ɡlaɪ",
+  "kind": "made-up word, new take",
+  "say": "GLY",
+  "hint": "rhymes with \"fly\", one beat, nothing after the vowel",
+  "not": "glee, glide, a cut-off end"
+ },
+ "sny": {
+  "ipa": "snaɪ",
+  "kind": "made-up word, new take",
+  "say": "SNY",
+  "hint": "rhymes with \"fly\", one beat, nothing after the vowel",
+  "not": "snee, snide, a cut-off end"
+ }
+}
