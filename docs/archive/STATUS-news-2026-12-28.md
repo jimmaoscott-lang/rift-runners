@@ -12,3 +12,9 @@
 - Dec 27 (latest), **the Rift Seal and Rift Scan drop the first and last words of a right read; S-510 fixes it** ([Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Found in Mr. Scott's Sheet data. Tested with computer voices.
 - Dec 27 (latest), **S-498 to S-502 pass** ([Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): the World 5 pictures, and Blackout Hollow's words, orders and passage cards. S-503 ran out of voice time with no clip saved; it is rewritten to save as it goes.
 - Dec 27, **Blackout Hollow's health is set on the painted map:** Easy 0.30, Normal 0.40, Hard 0.56, Expert 0.58 ([Test 226](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-509 (Hard 0.54) is on hold for his play.
+
+## Moved December 28 (Test 244)
+
+- Dec 28, **his sound-alike list: all sounds pass.** The World 5 to 7 choices, gly, sny and Blackout Hollow's made-up words are closed ([Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
+- Dec 28, **S-510, S-511, S-515 and S-517 are in and equal the tested code** ([Test 238](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). World 5 made-up words are tap only; 29 wrong choices are swapped. The [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) is rebuilt with the changed rows tagged "new".
+- Dec 27 (latest), **the blend fix works in play:** 4 right words refused of 485, against 39 of 826 before ([Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).

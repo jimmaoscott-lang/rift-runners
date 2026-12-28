@@ -4,9 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready, in this order:** S-521, S-520, then sync. If S-520 is already in, run S-521 and sync. No voice time is used. S-509 is cancelled.
+**Ready:** nothing. Blackout Hollow is closed ([Test 244](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The next prompts come with the last level (W8-L5).
 
-S-478 to S-508, S-510, S-511 and S-515 to S-519 are built and tested (S-487 and S-512 to S-514 are cancelled, S-509 is cancelled). Do not run them again.
+S-478 to S-508, S-510, S-511 and S-515 to S-521 are built and tested (S-487, S-509 and S-512 to S-514 are cancelled). Do not run them again.
 
 S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -25,80 +25,6 @@ PASTE INTO AI STUDIO:
 CLAUDE TESTS AFTER:
 <what Claude checks in the next session>
 ```
-
----
-
-# Batch C, Fixes and balance: Blackout Hollow
-
-S-518 and S-519 are in and pass ([Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-521 is ready: "Read it again" before the second and third read of a passage. S-520 is ready: the one clip Mr. Scott marked Wrong. S-509 is cancelled: he won Hard.
-
-## S-521: A passage says "Read it again" before reads 2 and 3
-
-Status: ready
-Prewritten code: yes, [studio-code/S-521](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-521)
-Goes with: W8-L4 stage 7 (Build C), [Test 241](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). See the [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/S-521-read-again.png).
-
-Why: Mr. Scott twice clicked past the second or third read by accident. The same text came back with only tiny print to say it was a new read, and the big button sat where the word buttons had been.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-521: a passage says "Read it again" before its second and third read. Do only this task. S-501 must already be built.
-
-This is prewritten code: copy studio-code/S-521 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/PassageCard.tsx: use the .edits.txt file with the same name (21 edits).
-- src/components/RuneForgePanel.tsx: use the .edits.txt file with the same name (2 edits).
-Do not copy S-521.patch.
-Leave alone: every other file. Record nothing. Pay, scoring, the mic, the tap questions, the passages, saved records and the number of words between reads must not change. Speech checking, voice fits, Spanish supports and save data must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The second and third read of a passage open on a gold "Read it again" card with the passage put away. The student taps "Start read 2" or "Start read 3" to begin. When a new part of the passage card shows, its big button waits 0.9 seconds, so a leftover tap does nothing. (Mr. Scott and Claude, Dec 28, S-521)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-521: Read it again before the second and third read of a passage (studio-code/S-521)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. In Blackout Hollow, when a passage comes back, a gold card says "Read it again" and the passage is hidden until you tap "Start read 2".
-3. The button then says "READ IT ALOUD AGAIN" (or "I read it again" in Tap only mode).
-4. Do not sync yet. Run S-520. If S-520 is already in, sync now.
-
-Claude tests after: Studio equals studio-code/S-521; `words_all.sh` all parts at 1366 x 768 and 1093 x 614.
-
----
-
-## S-520: "photocopies" with its first sound back
-
-Status: ready
-Prewritten code: no (audio only; a sample to hear is in [studio-code/S-520](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-520))
-Goes with: W8-L4 stage 7 (Build C), [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. **Sync now.** Uses no voice credits.
-
-Why: Mr. Scott marked "photocopies" Wrong. The clip lost its f, the very sound that ph teaches. The game's "photocopy" has a clean f, so the new clip takes "photo" from there and keeps its own "copies".
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-520: replace one clip, photocopies, in words2. Audio only: change no code. Record nothing and call no voice model. Do only this task.
-
-Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337), every other clip (photocopy too), the "es" Spanish audio, UI sounds and rule clips.
-
-1. Run this exact command from the project root:
-ffmpeg -y -i public/assets/audio/words2/sprite.mp3 -filter_complex "[0]asplit[x][y];[x]atrim=start=1770.8383:end=1771.2833,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.01,afade=t=out:st=0.437:d=0.008[a];[y]atrim=start=2357.7112:end=2358.5130,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.006[b];[a][b]concat=n=2:v=0:a=1,apad=pad_dur=0.12" -ar 24000 -ac 1 -c:a pcm_s16le /tmp/photocopies.wav
-The result is 1.37 seconds long. Do not trim it, clean it or change its loudness. Its key is photocopies.
-2. Append it to the end of public/assets/audio/words2/sprite.mp3 by Step 5 of docs/VOICE-RECORDING.md, and point the "photocopies" entry in "en" at it by Step 6. The first sound is a soft f: the entry must start before the f, about 0.18 seconds before the first vowel. The old take stays in the file, unused. Do not move any other clip.
-3. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must still show 1705 "en" clips. The new photocopies entry is about 1.25 seconds long. photocopies may not appear on a FAIL line.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-520: photocopies has its first sound back, made from photocopy and photocopies (words2)" with the check:audio summary.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says words2 still has 1705 clips.
-2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only. Two sounds show: photocopies (it starts with a clear f) and syl:thy (it says "thee" with the th of thin).
-
-Claude tests after: `clip_scan.py` against 7ab8eef (0 new clips, only photocopies changed); the speech checker on it (f 90 or better).
 
 ---
 

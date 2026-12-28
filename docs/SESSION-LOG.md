@@ -20,7 +20,9 @@ Studio 7ab8eef, read only. [Test 240](https://github.com/jimmaoscott-lang/rift-r
 
 - **Then: he lost Hard in the last wave about five times ([Test 242](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).** A 12-tower plan is drawn for him ([the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-hard-plan.jpg)); it wins 4 of 4 in the real game. Then he won Hard with 20 on the Anchor: he had been playing with no slow tower ([Test 243](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Hard is locked at 0.56, S-509 is cancelled, and a Frost Totem can stand in for the Chrono Tower.
 
-**Start here next (Sonnet):** take his Expert report, check S-520 and S-521, close W8-L4 (workflow row, checklist, status). Then Opus for the W8-L5 brief, which starts the third word sound file, words3.
+- **S-520 and S-521 pass, and Blackout Hollow is closed ([Test 244](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), Studio eabd3b4).** Mr. Scott closed it before finishing Expert. The slow tip on the Gloom Moth card stays as it is (his decision).
+
+**Start here next (Opus):** the W8-L5 brief, stage 1, the last level. Read the W8-BOSS row of WORD-PLAN.md, DESIGN sections 7, 38 and 41, the W7-L5 brief (the last boss brief), and RIFT-SCAN.md (the end scan comes after this boss). The brief must settle: words3 (words2 is closed at 19.09 MB), the story cards, the last Rift Seal at 150 words, which slow towers can win Hard, and the made-up word share of 0.10, tap only.
 
 ---
 

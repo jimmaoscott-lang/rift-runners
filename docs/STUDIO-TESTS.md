@@ -4,6 +4,26 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 244: S-521 and S-520 pass; Blackout Hollow (W8-L4) is closed (Studio eabd3b4, December 28)
+
+Mr. Scott closed the level. He has not finished Expert and will come back if there is a problem. No rank 1 or 2 problem is open.
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| S-521 against the tested copy | the whole `src` folder is the same, byte for byte |
+| Passage tests at 1366 x 768, all eight parts | pass (19, 19, 19, 5, 13, 8, 34 and 13) |
+| Passage tests at 1093 x 614, parts again and again2 | 34 of 34, 13 of 13 |
+| S-520, `clip_scan.py` against 7ab8eef | only photocopies changed; words2 has 1705 clips, 19.09 of 20 MB |
+| photocopies on the speech checker, from the synced file | f 100 (60 before), word 97 |
+| The published site | has the new photocopies clip |
+
+**Decided (Mr. Scott):** the slow tip on the Gloom Moth card stays where it is. Do not raise it again.
+
+**Open, not holding the level:** his Expert result (health 0.58, not confirmed by play; the Lab's best plan wins 38 of 40 with a 95% reader); photocopies and `syl:thy` by his ear; a read of one passage on the real mic.
+
+---
+
 ## Test 243: Mr. Scott won Blackout Hollow on Hard, Anchor 20 of 20 (Studio 7ab8eef, December 28)
 
 [His board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-hard.jpg): three Nova Bombs, two Chrono Towers, four Harpoon Guns, a Radar Tower and what looks like one Tesla Spire. His words: "it was the chrono towers that i was not using, those made all the difference."

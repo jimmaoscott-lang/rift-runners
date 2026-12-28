@@ -1,10 +1,10 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 28, 2026 (Studio 7ab8eef).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 28, 2026 (Studio eabd3b4).
 
-**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) passes Claude's test. Three steps are left: L7c, L7b and L8 below.
+**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) is closed. One level is left: the World 8 boss. Claude writes its brief next, then you answer its questions and paint the map.
 
-## World 8 Level 4, Blackout Hollow
+## World 8 Level 4, Blackout Hollow (closed Dec 28)
 
 - [x] L1. (Done Dec 27: yes to all, and the level is now Blackout Hollow with the Gloom Moth) Answer Claude's five questions at the end of the [Blackout Hollow brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md). "Yes to all" works.
 - [x] L2. (Done Dec 27, synced; it follows the sketch) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L4-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-map-sketch.png)), sync, and tell Claude.
@@ -27,10 +27,11 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] L6a. (Done Dec 28, both pass, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-518 and S-519.
 - [x] L7. (Done Dec 28: all 18 lines OK, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The passages and read lines on the learning card page.
 - [x] L7a. (Done Dec 28: only "photocopies" is wrong, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The 74 clips.
-- [ ] L7c. Run **S-521** first ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): a passage now says "Read it again" before reads 2 and 3 ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/S-521-read-again.png)). Then do L7b. If S-520 is already in, just run S-521 and sync.
-- [ ] L7b. Run **S-520** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. No voice time. Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick **Changed only** and hear two sounds: "photocopies" (a clear f at the start) and "thy" (says "thee" with the th of thin). Tell Claude only if one is wrong.
+- [x] L7c. (Done Dec 28, passes, [Test 244](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-521, "Read it again".
+- [x] L7b. (Done Dec 28, passes, [Test 244](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-520, the photocopies sound.
+- [ ] L7d. When convenient, on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick **Changed only** and hear two sounds: "photocopies" (a clear f) and "thy" ("thee" with the th of thin). Tell Claude only if one is wrong.
 - [x] L8a. (Done Dec 28: Hard won with 20 on the Anchor, [Test 243](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [his board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-hard.jpg)) Win Hard. Hard is locked.
-- [ ] L8. Play Blackout Hollow once on Expert. Slow towers matter there too. Tell Claude: won or lost, and what was left on the Anchor. This closes the level, once L7c and L7b are done.
+- [ ] L8. When convenient: finish Blackout Hollow on Expert. Tell Claude only if there is a problem.
 
 ## World 5 cutscenes (new, Dec 27)
 
