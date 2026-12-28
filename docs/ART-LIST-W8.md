@@ -386,7 +386,7 @@ Save as src/assets/images/map_w8_l5_heart_of_the_rift_<number>.jpg, 1400 x 782 J
 
 ### [ ] W8-L5-B. Photon Fortress (tower sprite)
 
-- **Where used:** the last new tower in the game (code id `fortress`, cost 360, one to a map). Tower bar, Loadout, Level Report, Intel and the map.
+- **Where used:** the last new tower in the game (code id `fortress`, cost 360). Tower bar, Loadout, Level Report, Intel and the map.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem, wider than on any other tower; on top, a small round fortress of dark steel and pale stone with four short battlements, and in its middle one tall lamp of white gold light behind thin steel ribs, like a lighthouse.
 - **Different from:** the Photon Cannon (short and wide with a round mouth), the Photon Spire (one tall thin mast), the Starfall Array (a low crown of five points), the Nova Bomb (a cradle with one glass shell): this one is a little castle with a lamp in the middle.
 - **Spec:** `src/assets/images/sprite_photon_fortress_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view, turned a little to the right. Fills about 88% of the square.

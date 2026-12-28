@@ -227,14 +227,14 @@ World 8 rule: each report leaves one thing unsaid and the question asks the stud
 
 - **The Heart of the Rift:** The beast that opens each rift. It comes up out of the pit in the final wave. It is huge and slow, and a thick shell stops most of each shot. When it is hurt, it sends for help: champions march out of the west rift and the east rift. A photon blast goes past the shell. Keep some towers on the last road for the champions.
 - **Rift Champion:** The strongest beast that fights for the heart. A slow ring gives each tower more time to hit it. It has a thick coat and a shell, so most shots do not hurt it much. A zap, a beam or a photon blast goes past the shell.
-- **Photon Fortress:** It can reach the whole road from one spot. It takes a long time to load, and then one wide blast lands on the leader. No coat and no shell can stop it. You can build just one, so pick the spot with care.
+- **Photon Fortress:** It can reach the whole road from one spot. It takes a long time to load, and then one wide blast lands on the leader. No coat and no shell can stop it. It takes a lot of cash to build one.
 - **Dawn Fortress (specialty):** A much wider blast, and it loads a bit faster.
 - **Final Light (specialty):** One huge blast on a tight spot. It hits the heart hard.
 
 <!-- check: w8-boss -->
 > The beast that opens each rift. It comes up out of the pit in the final wave. It is huge and slow, and a thick shell stops most of each shot. When it is hurt, it sends for help: champions march out of the west rift and the east rift. A photon blast goes past the shell. Keep some towers on the last road for the champions.
 > The strongest beast that fights for the heart. A slow ring gives each tower more time to hit it. It has a thick coat and a shell, so most shots do not hurt it much. A zap, a beam or a photon blast goes past the shell.
-> It can reach the whole road from one spot. It takes a long time to load, and then one wide blast lands on the leader. No coat and no shell can stop it. You can build just one, so pick the spot with care.
+> It can reach the whole road from one spot. It takes a long time to load, and then one wide blast lands on the leader. No coat and no shell can stop it. It takes a lot of cash to build one.
 > A much wider blast, and it loads a bit faster.
 > One huge blast on a tight spot. It hits the heart hard.
 <!-- end check -->

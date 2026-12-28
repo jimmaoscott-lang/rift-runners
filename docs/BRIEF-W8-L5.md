@@ -11,7 +11,7 @@ Heart of the Rift is the fifth level of World 8 and the last level of the game (
 | Level | W8-L5 Heart of the Rift, World 8: The Rift Core (last boss) |
 | Reading lesson | Story cards: "The Road So Far", eight parts, one question about meaning after each. Words: four locks, one for each way to read a long word. No new word |
 | Map | Own map, sketch below. **Two rifts, one last road, and a pit in the middle that takes no tower** |
-| New tower | Photon Fortress (reaches the whole map, slow, one wide blast; one to a map) |
+| New tower | Photon Fortress (reaches the whole map, slow, one wide blast) |
 | New creature | Rift Champion (armor and a shell) |
 | Boss | The Heart of the Rift. At two thirds and at one third of its health it calls a champion out of each side rift |
 | Waves | 7. **Waves 1 to 5 come from one rift each, and the scout report says which** |
@@ -57,7 +57,17 @@ Picture: [docs/W8-L5-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 | Final Light (specialty, 450) | | 583 | 30 | 0.12 | **5** (the plan said 4) |
 
 - **One wide blast about every eight seconds, anywhere on the map,** ground and air. It goes through armor and shells. In the Lab it is the Nova Bomb's code with a longer reach.
-- **One to a map (Decided, Claude).** It is the last tower and it should feel like one. Two or three would make the place a student builds stop mattering.
+- **No limit on how many (changed Dec 28 after Mr. Scott's answer).** The draft held it to one, on Claude's judgment and with no test. Mr. Scott's answer was yes "if that is what the balance shows". The test shows no need for it (`results/fortress_limit.txt`), so the limit is off:
+
+  | Plan | Wins of 40 |
+  |---|---|
+  | Best plan with one Fortress, Expert 0.39 | 38 |
+  | Best plan found with two, Expert 0.39 | 34 |
+  | Best plan found with three, Expert 0.39 | 37 |
+  | Three Fortresses, a Chrono Tower and every road trap, Expert 0.39 | 0 |
+  | Four Fortresses in a far corner and one Chrono Tower | Easy 37, Normal 0, Hard 0 |
+
+  More Fortresses do not win more, because one shot every eight seconds cannot stop a swarm. On Easy a stack of them does win from anywhere, as most plans do there. The robot and Rule 3 runs in this brief had the limit of one on; stage 1b repeats them without it, and a limit comes back only if a stack wins on the painted map.
 - **Final Light needed a fix.** With the plan's 4 wide blast it did less harm than the tower it is built on (4,680 against 6,873, one tower alone). With 5 it does 6,286, and it hits the Heart nearly twice as hard. It is the boss specialty; Dawn Fortress is the swarm one.
 - **What it is worth, one tower alone on Normal** (`results/solo_south.txt`): harm per crystal 7.2, level with the Arc Lance (7.4) and the Gamma Ray (7.0) on the south ground. On the west ground, where short towers see more road, it is an average buy.
 - **It helps and is never needed.** It deals 11% of plan A's damage on Expert. The best plan without one does just as well (section 9). That is right for a tower that arrives on the last level.
@@ -99,7 +109,7 @@ Normal, Hard and Expert list (Expert sends 10% more of each). `tools/power-plan/
 1. **Wave groups that name one rift.** Data only (`path` 0, 1 or 2).
 2. **The Heart's call** out of the two side rifts. Small new code in the game and the Lab. Lab version: `patch_heart.py`.
 3. **The open rift glows, the pit's light beats.** Drawing only.
-4. **One Photon Fortress to a map.** One line in the limit list that the game and the Lab share.
+4. (Dropped Dec 28: the limit of one Photon Fortress.)
 5. **The pit** is a no-build shape with its own message.
 6. **Story cards** (section 10).
 7. **words3** (section 11).
@@ -190,7 +200,7 @@ Damage in plan A on Expert: Nova Bomb 25%, Phase Sniper 19%, Starfall 17%, Fortr
 > **Part 4. The drowned coast.** At the coast, whole towns had sunk under the sea. The biologist watched the waves with a telescope each morning. One day a wave came up and did not go back down. Then it blinked.
 > What did the biologist see? It was not a wave. It was a **beast** (boat, storm).
 
-**All the reading text** is in [docs/W8-L5-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-ORDERS.md): 48 battle orders, the eight story parts, 7 scout report texts, card text, the Seal. `check_passages.py`: 0 flags, 449 distinct words. Built by `tools/battle-orders/w8l5_text.py`.
+**All the reading text** is in [docs/W8-L5-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-ORDERS.md): 48 battle orders, the eight story parts, 7 scout report texts, card text, the Seal. `check_passages.py`: 0 flags, 448 distinct words. Built by `tools/battle-orders/w8l5_text.py`.
 
 **Names on the cards:** "the heart", "the champion", "the photon fortress", "the pit", "the west rift", "the east rift", "the last road", "the intersection".
 
@@ -234,7 +244,7 @@ The 35: aimed, alive, asleep, began, blinked, boots, break, champion, champions,
 
 ## 14. Questions for Mr. Scott
 
-"Yes to all" works.
+**Mr. Scott answered Dec 28.** The map: ok. The boss rule: the helpers are good. Story cards: ok. One Photon Fortress: only if the balance shows it, and it does not, so there is no limit (section 3). The looks: yes. The questions below are as he was asked them.
 
 1. **The map.** Two rifts at the top, one road that winds round a deep pit, and the last boss coming up out of the pit ([sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-sketch.png)). Waves 1 to 5 each come from one side, and the scout report says which side is next. Good for the last level?
 2. **The boss rule.** My pick: when the Heart is hurt to two thirds and to one third, a champion steps out of each side rift to help it. The other way: no call, just the Heart, bigger and slower. Which one?

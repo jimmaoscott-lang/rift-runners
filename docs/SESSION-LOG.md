@@ -9,7 +9,7 @@ Newest entry at the top. Each session adds one entry.
 Studio eabd3b4, read only, unchanged since Test 244, so no build test this session. [Brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md).
 
 - **Map idea:** two rifts, one last road round a pit that takes no tower. Waves 1 to 5 come from one rift each and the scout report says which. Score 0.91. [Sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-sketch.png).
-- **Balance on the sketch:** Easy 0.22, Normal 0.32, Hard 0.36, Expert 0.39. The Heart 6,000 (plan 12,000), and it calls a champion out of each side rift twice. One Photon Fortress to a map; Final Light's blast 5 wide (the plan's 4 made it weaker than the tower it is built on).
+- **Balance on the sketch:** Easy 0.22, Normal 0.32, Hard 0.36, Expert 0.39. The Heart 6,000 (plan 12,000), and it calls a champion out of each side rift twice. Final Light's blast 5 wide (the plan's 4 made it weaker than the tower it is built on).
 - **Slow towers checked early, as asked:** Hard needs a Chrono Tower or a Frost Totem. Expert leans on the Chrono Tower.
 - **Checks:** 60 walls lose, Rule 3 passes for 15 towers (at Hard 0.26), Intel cards win Normal 7 of 8.
 - **Reading:** four locks, one for each way to read a long word (World 6 beats, World 7 endings and prefixes, World 8 Latin and Greek parts), 64 returning words and 8 made-up. Story cards "The Road So Far", eight parts with one meaning question each. 48 orders, 7 reports, the last Seal (61, 107, 149 words). [Text](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-ORDERS.md), 0 flags. DESIGN section 43.
@@ -17,7 +17,9 @@ Studio eabd3b4, read only, unchanged since Test 244, so no build test this sessi
 - **Art list:** four pieces with requests.
 - Not done: a browser, audio, the mic; the story card's code (stage 2); an Expert search without a Chrono Tower beyond a short one.
 
-**Start here next (Opus):** his answers, then stage 1b on the painted map (trace tools from `tools/placement/w8l4/`, Lab tools in `tools/power-plan/step9w8l5/`).
+- **His answers (same day):** yes to the map, the helpers, the story cards and the looks. One Photon Fortress "if that is what the balance shows": tested, and it does not (two or three win no more than one, stacks lose from Normal up), so the limit is off and the tower card's last line changed.
+
+**Start here next (Opus):** stage 1b on the painted map (trace tools from `tools/placement/w8l4/`, Lab tools in `tools/power-plan/step9w8l5/`).
 
 ---
 

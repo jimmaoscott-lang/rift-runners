@@ -4,7 +4,7 @@
 // Env: MAP (default ./map.json), EXCLUDE=a,b, FORT_JSON (dmgX, all, spec, rest), CHAMP_JSON, HEART_JSON, HEART_HP, LIMS='{"tower":n}'.
 import * as fs from 'fs';
 export const HEART_HP = 6000;
-export const FORT_LIMIT = 1;
+// No limit (Dec 28, after Mr. Scott's answer; results/fortress_limit.txt). Every run in the brief before that used 1: LIMS='{"fortress":1}'.
 export async function apply(root: string, wavesFile?: string) {
   const L: any = await import(`${root}/src/data/level1.ts`);
   const PD: any = await import(`${root}/src/balance/planned/plannedDefs.ts`);
@@ -13,7 +13,6 @@ export async function apply(root: string, wavesFile?: string) {
   if (!L.DEFENDERS.fortress) {
     const r = JSON.parse(JSON.stringify(PD.PLANNED_DEFENDERS.fortress)); delete r.reward; delete r.first; delete r.problem; r.spec.b.stats.splash = 5; L.DEFENDERS.fortress = r; // brief: Final Light's blast is 5 wide, the plan said 4 (weaker than the tower it is built on)
   }
-  S.DEFENDER_FIELD_LIMITS.fortress = FORT_LIMIT;
   if (process.env.LIMS) Object.assign(S.DEFENDER_FIELD_LIMITS, JSON.parse(process.env.LIMS));
   if (process.env.FORT_JSON) { const o = JSON.parse(process.env.FORT_JSON); const A = L.DEFENDERS.fortress; const all = [...A.levels, A.spec.a.stats, A.spec.b.stats];
     if (o.dmgX) { for (const x of all) x.dmg = +(x.dmg * o.dmgX).toFixed(1); delete o.dmgX; } if (o.all) { for (const x of all) Object.assign(x, o.all); delete o.all; }

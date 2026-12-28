@@ -8,7 +8,7 @@ Everything the Lab part of the [brief](https://github.com/jimmaoscott-lang/rift-
 2. `python3 patch_heart.py SCRATCH` adds the Heart's call (one Rift Champion out of each side rift under two thirds and one third of its health; env HEART_AT, HEART_N, HEART_CALL) and the Test Plans rows (`riftchampion: gammaray, arclance, nova`; `heartrift: fortress, phasesniper, arclance`; the Fortress's specialty b).
 3. `source ./env.sh` (set ROOT, TSX and TMPDIR to your folders). `draw.py` needs Pillow.
 
-`setup.mts` builds the scratch `w8-l5` at run time from the built `w8-l4`: its towers plus the planned Photon Fortress (one to a map; Final Light's blast 5 wide, the plan said 4), the Rift Champion, the Heart (6,000 health), start 940, chrono 0.4 and gammaray 0.5, Expert count scale 1.1. Env: MAP, EXCLUDE, FORT_JSON, CHAMP_JSON, HEART_JSON, HEART_HP, LIMS.
+`setup.mts` builds the scratch `w8-l5` at run time from the built `w8-l4`: its towers plus the planned Photon Fortress (no limit since Mr. Scott's answer of Dec 28; every run in the brief except `results/fortress_limit.txt` used one to a map, `LIMS='{"fortress":1}'`; Final Light's blast 5 wide, the plan said 4), the Rift Champion, the Heart (6,000 health), start 940, chrono 0.4 and gammaray 0.5, Expert count scale 1.1. Env: MAP, EXCLUDE, FORT_JSON, CHAMP_JSON, HEART_JSON, HEART_HP, LIMS.
 
 ## Files
 
