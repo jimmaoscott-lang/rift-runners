@@ -1,5 +1,2764 @@
 [
  {
+  "level": "w5-l1",
+  "target": "larm",
+  "ipa": "lɑɹm",
+  "own": {
+   "said": "larm",
+   "ipa": "lɑɹm",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "l100 ɑɹ100 m100"
+  },
+  "opts": [
+   {
+    "said": "lorm",
+    "ipa": "lɔɹm",
+    "pass": false,
+    "acc": 85,
+    "low": 59,
+    "ph": "l80 ɑɹ59 m100"
+   },
+   {
+    "said": "lurm",
+    "ipa": "lɝm",
+    "pass": true,
+    "acc": 90,
+    "low": 73,
+    "ph": "l86 ɑɹ73 m100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "blorsh",
+  "ipa": "blɔɹʃ",
+  "own": {
+   "said": "blorsh",
+   "ipa": "blɔɹʃ",
+   "pass": true,
+   "acc": 87,
+   "low": 58,
+   "ph": "b81 l69 ɚ58 ʃ100"
+  },
+  "opts": [
+   {
+    "said": "blarsh",
+    "ipa": "blɑɹʃ",
+    "pass": false,
+    "acc": 90,
+    "low": 61,
+    "ph": "b100 l80 ɚ61 ʃ100"
+   },
+   {
+    "said": "blursh",
+    "ipa": "blɝʃ",
+    "pass": false,
+    "acc": 96,
+    "low": 78,
+    "ph": "b100 l90 ɚ78 ʃ100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "jarth",
+  "ipa": "dʒɑɹθ",
+  "own": {
+   "said": "jarth",
+   "ipa": "dʒɑɹθ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "dʒ100 ɑɹ100 θ100"
+  },
+  "opts": [
+   {
+    "said": "jorth",
+    "ipa": "dʒɔɹθ",
+    "pass": true,
+    "acc": 91,
+    "low": 75,
+    "ph": "dʒ86 ɑɹ75 θ100"
+   },
+   {
+    "said": "jurth",
+    "ipa": "dʒɝθ",
+    "pass": true,
+    "acc": 87,
+    "low": 62,
+    "ph": "dʒ62 ɑɹ67 θ100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "brorf",
+  "ipa": "bɹɔɹf",
+  "own": {
+   "said": "brorf",
+   "ipa": "bɹɔɹf",
+   "pass": true,
+   "acc": 98,
+   "low": 93,
+   "ph": "b100 ɹ100 ɔɹ100 f93"
+  },
+  "opts": [
+   {
+    "said": "brarf",
+    "ipa": "bɹɑɹf",
+    "pass": true,
+    "acc": 96,
+    "low": 88,
+    "ph": "b100 ɹ100 ɔɹ94 f88"
+   },
+   {
+    "said": "brurf",
+    "ipa": "bɹɝf",
+    "pass": false,
+    "acc": 78,
+    "low": 30,
+    "ph": "b65 ɹ30 ɔɹ73 f75"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "crart",
+  "ipa": "kɹɑɹt",
+  "own": {
+   "said": "crart",
+   "ipa": "kɹɑɹt",
+   "pass": true,
+   "acc": 99,
+   "low": 96,
+   "ph": "k100 ɹ100 ɑɹ96 t100"
+  },
+  "opts": [
+   {
+    "said": "crort",
+    "ipa": "kɹɔɹt",
+    "pass": false,
+    "acc": 69,
+    "low": 0,
+    "ph": "k33 ɹ0 ɑɹ16 t100"
+   },
+   {
+    "said": "crurt",
+    "ipa": "kɹɝt",
+    "pass": false,
+    "acc": 88,
+    "low": 66,
+    "ph": "k87 ɹ66 ɝ88 t86"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "grorch",
+  "ipa": "gɹɔɹtʃ",
+  "own": {
+   "said": "grorch",
+   "ipa": "gɹɔɹtʃ",
+   "pass": true,
+   "acc": 99,
+   "low": 95,
+   "ph": "g100 ɹ100 ɔɹ95 tʃ100"
+  },
+  "opts": [
+   {
+    "said": "grorsh",
+    "ipa": "gɹɔɹʃ",
+    "pass": false,
+    "acc": 81,
+    "low": 57,
+    "ph": "g100 ɹ100 ɔɹ79 tʃ57"
+   },
+   {
+    "said": "grurch",
+    "ipa": "gɹɝtʃ",
+    "pass": false,
+    "acc": 87,
+    "low": 44,
+    "ph": "g80 ɹ64 ɔɹ44 tʃ100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "drarp",
+  "ipa": "dɹɑɹp",
+  "own": {
+   "said": "drarp",
+   "ipa": "dɹɑɹp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "d100 ɹ100 ɑɹ100 p100"
+  },
+  "opts": [
+   {
+    "said": "drorp",
+    "ipa": "dɹɔɹp",
+    "pass": true,
+    "acc": 98,
+    "low": 92,
+    "ph": "d100 ɹ100 ɑɹ92 p100"
+   },
+   {
+    "said": "drurp",
+    "ipa": "dɹɝp",
+    "pass": true,
+    "acc": 98,
+    "low": 89,
+    "ph": "d100 ɹ98 ɑɹ89 p100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "prorl",
+  "ipa": "pɹɔɹl",
+  "own": {
+   "said": "prorl",
+   "ipa": "pɹɔɹl",
+   "pass": true,
+   "acc": 89,
+   "low": 69,
+   "ph": "p100 ɹ100 ɔɹ86 l69"
+  },
+  "opts": [
+   {
+    "said": "prarl",
+    "ipa": "pɹɑɹl",
+    "pass": true,
+    "acc": 95,
+    "low": 87,
+    "ph": "p100 ɹ99 ɑɹ87 l89"
+   },
+   {
+    "said": "prurl",
+    "ipa": "pɹɝl",
+    "pass": false,
+    "acc": 93,
+    "low": 0,
+    "ph": "p100 ɹ88 oʊ0 ɝ93 l92"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "grarch",
+  "ipa": "gɹɑɹtʃ",
+  "own": {
+   "said": "grarch",
+   "ipa": "gɹɑɹtʃ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "g100 ɹ100 ɑɹ100 tʃ100"
+  },
+  "opts": [
+   {
+    "said": "grarsh",
+    "ipa": "gɹɑɹʃ",
+    "pass": false,
+    "acc": 76,
+    "low": 50,
+    "ph": "g75 ɹ100 ɑɹ80 tʃ50"
+   },
+   {
+    "said": "grurch",
+    "ipa": "gɹɝtʃ",
+    "pass": false,
+    "acc": 87,
+    "low": 44,
+    "ph": "g80 ɹ59 ɑɹ44 tʃ100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "shork",
+  "ipa": "ʃɔɹk",
+  "own": {
+   "said": "shork",
+   "ipa": "ʃɔɹk",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "ʃ100 ɔɹ100 k100"
+  },
+  "opts": [
+   {
+    "said": "chork",
+    "ipa": "tʃɔɹk",
+    "pass": true,
+    "acc": 91,
+    "low": 70,
+    "ph": "ʃ93 ɔɹ90 k70"
+   },
+   {
+    "said": "shurk",
+    "ipa": "ʃɝk",
+    "pass": false,
+    "acc": 89,
+    "low": 9,
+    "ph": "ʃ73 ʌ9 ɹ100 k100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "plarth",
+  "ipa": "plɑɹθ",
+  "own": {
+   "said": "plarth",
+   "ipa": "plɑɹθ",
+   "pass": true,
+   "acc": 87,
+   "low": 64,
+   "ph": "p92 l100 ɑɹ98 θ64"
+  },
+  "opts": [
+   {
+    "said": "plorth",
+    "ipa": "plɔɹθ",
+    "pass": true,
+    "acc": 93,
+    "low": 74,
+    "ph": "p85 l100 ɑɹ74 θ100"
+   },
+   {
+    "said": "plurth",
+    "ipa": "plɝθ",
+    "pass": false,
+    "acc": 84,
+    "low": 56,
+    "ph": "p63 l66 ɑɹ56 θ100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "clorb",
+  "ipa": "klɔɹb",
+  "own": {
+   "said": "clorb",
+   "ipa": "klɔɹb",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "k100 l100 ɔɹ100 b100"
+  },
+  "opts": [
+   {
+    "said": "clarb",
+    "ipa": "klɑɹb",
+    "pass": true,
+    "acc": 94,
+    "low": 79,
+    "ph": "k100 l100 ɔɹ79 b100"
+   },
+   {
+    "said": "clurb",
+    "ipa": "klɝb",
+    "pass": false,
+    "acc": 84,
+    "low": 43,
+    "ph": "k100 l82 ɔɹ43 b100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "slarb",
+  "ipa": "slɑɹb",
+  "own": {
+   "said": "slarb",
+   "ipa": "slɑɹb",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "s100 l100 ɑɹ100 b100"
+  },
+  "opts": [
+   {
+    "said": "slorb",
+    "ipa": "slɔɹb",
+    "pass": false,
+    "acc": 86,
+    "low": 53,
+    "ph": "s93 l87 ɑɹ53 b100"
+   },
+   {
+    "said": "slurb",
+    "ipa": "slɝb",
+    "pass": false,
+    "acc": 78,
+    "low": 21,
+    "ph": "s99 l85 ɑɹ21 b100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "thorch",
+  "ipa": "θɔɹtʃ",
+  "own": {
+   "said": "thorch",
+   "ipa": "θɔɹtʃ",
+   "pass": true,
+   "acc": 97,
+   "low": 87,
+   "ph": "θ87 ɔɹ97 tʃ100"
+  },
+  "opts": [
+   {
+    "said": "tharch",
+    "ipa": "θɑɹtʃ",
+    "pass": true,
+    "acc": 92,
+    "low": 67,
+    "ph": "θ88 ɔɹ67 tʃ100"
+   },
+   {
+    "said": "thurch",
+    "ipa": "θɝtʃ",
+    "pass": false,
+    "acc": 72,
+    "low": 27,
+    "ph": "θ93 ɔɹ27 tʃ47"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "slarsh",
+  "ipa": "slɑɹʃ",
+  "own": {
+   "said": "slarsh",
+   "ipa": "slɑɹʃ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "s100 l100 ɑɹ100 ʃ100"
+  },
+  "opts": [
+   {
+    "said": "slorsh",
+    "ipa": "slɔɹʃ",
+    "pass": true,
+    "acc": 94,
+    "low": 70,
+    "ph": "s96 l86 ɑɹ70 ʃ100"
+   },
+   {
+    "said": "slursh",
+    "ipa": "slɝʃ",
+    "pass": false,
+    "acc": 93,
+    "low": 70,
+    "ph": "s95 l96 ɚ70 ʃ100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "grort",
+  "ipa": "gɹɔɹt",
+  "own": {
+   "said": "grort",
+   "ipa": "gɹɔɹt",
+   "pass": true,
+   "acc": 98,
+   "low": 93,
+   "ph": "g100 ɹ100 ɔɹ93 t99"
+  },
+  "opts": [
+   {
+    "said": "grart",
+    "ipa": "gɹɑɹt",
+    "pass": false,
+    "acc": 92,
+    "low": 50,
+    "ph": "g100 ɹ100 ɔɹ50 t97"
+   },
+   {
+    "said": "grurt",
+    "ipa": "gɹɝt",
+    "pass": false,
+    "acc": 89,
+    "low": 58,
+    "ph": "g100 ɹ100 ɝ72 t58"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "drarf",
+  "ipa": "dɹɑɹf",
+  "own": {
+   "said": "drarf",
+   "ipa": "dɹɑɹf",
+   "pass": true,
+   "acc": 98,
+   "low": 90,
+   "ph": "d100 ɹ100 ɑɹ100 f90"
+  },
+  "opts": [
+   {
+    "said": "drorf",
+    "ipa": "dɹɔɹf",
+    "pass": false,
+    "acc": 100,
+    "low": 100,
+    "ph": "d100 ɹ100 ɔɹ100 f100"
+   },
+   {
+    "said": "drurf",
+    "ipa": "dɹɝf",
+    "pass": true,
+    "acc": 96,
+    "low": 81,
+    "ph": "d100 ɹ81 ɑɹ94 f94"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "thorth",
+  "ipa": "θɔɹθ",
+  "own": {
+   "said": "thorth",
+   "ipa": "θɔɹθ",
+   "pass": true,
+   "acc": 97,
+   "low": 89,
+   "ph": "θ89 ɔɹ100 θ100"
+  },
+  "opts": [
+   {
+    "said": "tharth",
+    "ipa": "θɑɹθ",
+    "pass": false,
+    "acc": 71,
+    "low": 42,
+    "ph": "θ64 ɔɹ66 θ42"
+   },
+   {
+    "said": "thurth",
+    "ipa": "θɝθ",
+    "pass": false,
+    "acc": 96,
+    "low": 84,
+    "ph": "θ84 ɝ100 θ100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "flark",
+  "ipa": "flɑɹk",
+  "own": {
+   "said": "flark",
+   "ipa": "flɑɹk",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "f100 l100 ɑɹ100 k100"
+  },
+  "opts": [
+   {
+    "said": "flork",
+    "ipa": "flɔɹk",
+    "pass": true,
+    "acc": 93,
+    "low": 66,
+    "ph": "f100 l83 ɑɹ66 k100"
+   },
+   {
+    "said": "flurk",
+    "ipa": "flɝk",
+    "pass": false,
+    "acc": 78,
+    "low": 23,
+    "ph": "f100 l90 ɚ23 k60"
+   }
+  ]
+ },
+ {
+  "level": "w5-l1",
+  "target": "thord",
+  "ipa": "θɔɹd",
+  "own": {
+   "said": "thord",
+   "ipa": "θɔɹd",
+   "pass": true,
+   "acc": 87,
+   "low": 65,
+   "ph": "θ89 ɚ65 d100"
+  },
+  "opts": [
+   {
+    "said": "thard",
+    "ipa": "θɑɹd",
+    "pass": false,
+    "acc": 84,
+    "low": 63,
+    "ph": "θ80 ɝ63 d100"
+   },
+   {
+    "said": "thurd",
+    "ipa": "θɝd",
+    "pass": false,
+    "acc": 98,
+    "low": 91,
+    "ph": "θ91 ɝ100 d100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "sherb",
+  "ipa": "ʃɝb",
+  "own": {
+   "said": "sherb",
+   "ipa": "ʃɝb",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "ʃ100 ɝ100 b100"
+  },
+  "opts": [
+   {
+    "said": "sharb",
+    "ipa": "ʃɑɹb",
+    "pass": false,
+    "acc": 84,
+    "low": 55,
+    "ph": "ʃ83 ɝ55 b100"
+   },
+   {
+    "said": "sheb",
+    "ipa": "ʃɛb",
+    "pass": false,
+    "acc": 79,
+    "low": 20,
+    "ph": "ʃ93 ɝ20 b96"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "grirn",
+  "ipa": "gɹɝn",
+  "own": {
+   "said": "grirn",
+   "ipa": "gɹɝn",
+   "pass": true,
+   "acc": 99,
+   "low": 98,
+   "ph": "g100 ɹ100 ɝ98 n100"
+  },
+  "opts": [
+   {
+    "said": "grarn",
+    "ipa": "gɹɑɹn",
+    "pass": false,
+    "acc": 89,
+    "low": 47,
+    "ph": "g95 ɹ100 aɪ47 ɹ59 n100"
+   },
+   {
+    "said": "grin",
+    "ipa": "gɹɪn",
+    "pass": false,
+    "acc": 72,
+    "low": 10,
+    "ph": "g100 ɹ84 ɝ10 n52"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "blurp",
+  "ipa": "blɝp",
+  "own": {
+   "said": "blurp",
+   "ipa": "blɝp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "b100 l100 ɝ100 p100"
+  },
+  "opts": [
+   {
+    "said": "blarp",
+    "ipa": "blɑɹp",
+    "pass": true,
+    "acc": 98,
+    "low": 91,
+    "ph": "b100 l100 ɝ91 p100"
+   },
+   {
+    "said": "blup",
+    "ipa": "blʌp",
+    "pass": false,
+    "acc": 82,
+    "low": 61,
+    "ph": "b77 l85 ɝ61 p81"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "rerth",
+  "ipa": "ɹɝθ",
+  "own": {
+   "said": "rerth",
+   "ipa": "ɹɝθ",
+   "pass": true,
+   "acc": 92,
+   "low": 63,
+   "ph": "ɹ63 ɝ100 θ100"
+  },
+  "opts": [
+   {
+    "said": "rarth",
+    "ipa": "ɹɑɹθ",
+    "pass": true,
+    "acc": 89,
+    "low": 63,
+    "ph": "ɹ63 ɝ80 θ100"
+   },
+   {
+    "said": "reth",
+    "ipa": "ɹɛθ",
+    "pass": false,
+    "acc": 76,
+    "low": 11,
+    "ph": "ɹ34 ə11 θ96"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "smirb",
+  "ipa": "smɝb",
+  "own": {
+   "said": "smirb",
+   "ipa": "smɝb",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "s100 m100 ɝ100 b100"
+  },
+  "opts": [
+   {
+    "said": "smarb",
+    "ipa": "smɑɹb",
+    "pass": true,
+    "acc": 91,
+    "low": 69,
+    "ph": "s100 m87 ɝ69 b100"
+   },
+   {
+    "said": "smib",
+    "ipa": "smɪb",
+    "pass": false,
+    "acc": 90,
+    "low": 38,
+    "ph": "s100 m100 ɪɹ38 b95"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "jurn",
+  "ipa": "dʒɝn",
+  "own": {
+   "said": "jurn",
+   "ipa": "dʒɝn",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "dʒ100 ɝ100 n100"
+  },
+  "opts": [
+   {
+    "said": "jarn",
+    "ipa": "dʒɑɹn",
+    "pass": true,
+    "acc": 85,
+    "low": 63,
+    "ph": "dʒ84 ɝ63 n100"
+   },
+   {
+    "said": "jun",
+    "ipa": "dʒʌn",
+    "pass": false,
+    "acc": 75,
+    "low": 54,
+    "ph": "dʒ88 ɝ54 n63"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "plerk",
+  "ipa": "plɝk",
+  "own": {
+   "said": "plerk",
+   "ipa": "plɝk",
+   "pass": true,
+   "acc": 97,
+   "low": 84,
+   "ph": "p84 l100 ɝ100 k100"
+  },
+  "opts": [
+   {
+    "said": "plark",
+    "ipa": "plɑɹk",
+    "pass": true,
+    "acc": 97,
+    "low": 87,
+    "ph": "p87 l100 ɝ97 k100"
+   },
+   {
+    "said": "pleck",
+    "ipa": "plɛk",
+    "pass": false,
+    "acc": 66,
+    "low": 16,
+    "ph": "p95 l56 ɝ16 k54"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "virf",
+  "ipa": "vɝf",
+  "own": {
+   "said": "virf",
+   "ipa": "vɝf",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "v100 ɝ100 f100"
+  },
+  "opts": [
+   {
+    "said": "varf",
+    "ipa": "vɑɹf",
+    "pass": true,
+    "acc": 96,
+    "low": 85,
+    "ph": "v99 ɝ85 f100"
+   },
+   {
+    "said": "vif",
+    "ipa": "vɪf",
+    "pass": false,
+    "acc": 83,
+    "low": 50,
+    "ph": "v85 ɪɹ50 f87"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "drurt",
+  "ipa": "dɹɝt",
+  "own": {
+   "said": "drurt",
+   "ipa": "dɹɝt",
+   "pass": true,
+   "acc": 98,
+   "low": 61,
+   "ph": "d100 ɹ61 ɝ100 t100"
+  },
+  "opts": [
+   {
+    "said": "drart",
+    "ipa": "dɹɑɹt",
+    "pass": false,
+    "acc": 84,
+    "low": 30,
+    "ph": "d100 ɹ43 ɝ30 t100"
+   },
+   {
+    "said": "drut",
+    "ipa": "dɹʌt",
+    "pass": false,
+    "acc": 79,
+    "low": 50,
+    "ph": "d100 ɹ56 ʊ50 t61"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "sterd",
+  "ipa": "stɝd",
+  "own": {
+   "said": "sterd",
+   "ipa": "stɝd",
+   "pass": true,
+   "acc": 98,
+   "low": 94,
+   "ph": "s94 t100 ɝ100 d100"
+  },
+  "opts": [
+   {
+    "said": "stard",
+    "ipa": "stɑɹd",
+    "pass": false,
+    "acc": 75,
+    "low": 36,
+    "ph": "s86 t38 ɚ36 d100"
+   },
+   {
+    "said": "sted",
+    "ipa": "stɛd",
+    "pass": false,
+    "acc": 98,
+    "low": 89,
+    "ph": "s89 t100 ɛ100 d100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "pirth",
+  "ipa": "pɝθ",
+  "own": {
+   "said": "pirth",
+   "ipa": "pɝθ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "p100 ɝ100 θ100"
+  },
+  "opts": [
+   {
+    "said": "parth",
+    "ipa": "pɑɹθ",
+    "pass": false,
+    "acc": 92,
+    "low": 31,
+    "ph": "p96 aɪ31 ɹ94 θ100"
+   },
+   {
+    "said": "pith",
+    "ipa": "pɪθ",
+    "pass": false,
+    "acc": 74,
+    "low": 11,
+    "ph": "p60 ɪɹ11 θ83"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "turch",
+  "ipa": "tɝtʃ",
+  "own": {
+   "said": "turch",
+   "ipa": "tɝtʃ",
+   "pass": false,
+   "acc": 90,
+   "low": 47,
+   "ph": "t100 ɝ94 tʃ47"
+  },
+  "opts": [
+   {
+    "said": "tarch",
+    "ipa": "tɑɹtʃ",
+    "pass": false,
+    "acc": 83,
+    "low": 42,
+    "ph": "t42 ɝ47 tʃ100"
+   },
+   {
+    "said": "tuch",
+    "ipa": "tʌtʃ",
+    "pass": false,
+    "acc": 77,
+    "low": 21,
+    "ph": "t76 ɝ21 tʃ86"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "frerf",
+  "ipa": "fɹɝf",
+  "own": {
+   "said": "frerf",
+   "ipa": "fɹɝf",
+   "pass": false,
+   "acc": 88,
+   "low": 62,
+   "ph": "f87 ɹ62 ɝ93 f82"
+  },
+  "opts": [
+   {
+    "said": "frarf",
+    "ipa": "fɹɑɹf",
+    "pass": true,
+    "acc": 95,
+    "low": 71,
+    "ph": "f100 ɹ71 ɝ86 f100"
+   },
+   {
+    "said": "fref",
+    "ipa": "fɹɛf",
+    "pass": false,
+    "acc": 87,
+    "low": 19,
+    "ph": "f93 ɹ100 ɛɹ19 f93"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "flirb",
+  "ipa": "flɝb",
+  "own": {
+   "said": "flirb",
+   "ipa": "flɝb",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "f100 l100 ɝ100 b100"
+  },
+  "opts": [
+   {
+    "said": "flarb",
+    "ipa": "flɑɹb",
+    "pass": true,
+    "acc": 99,
+    "low": 98,
+    "ph": "f100 l100 ɝ98 b100"
+   },
+   {
+    "said": "flib",
+    "ipa": "flɪb",
+    "pass": false,
+    "acc": 88,
+    "low": 1,
+    "ph": "f100 l99 ɚ1 b98"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "rurd",
+  "ipa": "ɹɝd",
+  "own": {
+   "said": "rurd",
+   "ipa": "ɹɝd",
+   "pass": true,
+   "acc": 90,
+   "low": 62,
+   "ph": "ɹ62 ɝ94 d100"
+  },
+  "opts": [
+   {
+    "said": "rard",
+    "ipa": "ɹɑɹd",
+    "pass": true,
+    "acc": 84,
+    "low": 65,
+    "ph": "ɹ72 ɝ65 d100"
+   },
+   {
+    "said": "rud",
+    "ipa": "ɹʌd",
+    "pass": false,
+    "acc": 100,
+    "low": 100,
+    "ph": "ɹ100 ʌ100 d100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "flerth",
+  "ipa": "flɝθ",
+  "own": {
+   "said": "flerth",
+   "ipa": "flɝθ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "f100 l100 ɝ100 θ100"
+  },
+  "opts": [
+   {
+    "said": "flarth",
+    "ipa": "flɑɹθ",
+    "pass": true,
+    "acc": 100,
+    "low": 100,
+    "ph": "f100 l100 ɝ100 θ100"
+   },
+   {
+    "said": "fleth",
+    "ipa": "flɛθ",
+    "pass": false,
+    "acc": 98,
+    "low": 91,
+    "ph": "f91 l100 ɛ100 θ100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "blirt",
+  "ipa": "blɝt",
+  "own": {
+   "said": "blirt",
+   "ipa": "blɝt",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "b100 l100 ɝ100 t100"
+  },
+  "opts": [
+   {
+    "said": "blart",
+    "ipa": "blɑɹt",
+    "pass": true,
+    "acc": 99,
+    "low": 97,
+    "ph": "b100 l100 ɝ97 t100"
+   },
+   {
+    "said": "blit",
+    "ipa": "blɪt",
+    "pass": false,
+    "acc": 59,
+    "low": 0,
+    "ph": "b100 l76 ɚ0 t9"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "crurch",
+  "ipa": "kɹɝtʃ",
+  "own": {
+   "said": "crurch",
+   "ipa": "kɹɝtʃ",
+   "pass": true,
+   "acc": 97,
+   "low": 79,
+   "ph": "k100 ɹ79 ɝ89 tʃ100"
+  },
+  "opts": [
+   {
+    "said": "crarch",
+    "ipa": "kɹɑɹtʃ",
+    "pass": false,
+    "acc": 89,
+    "low": 53,
+    "ph": "k100 ɹ67 ɝ53 tʃ100"
+   },
+   {
+    "said": "cruch",
+    "ipa": "kɹʌtʃ",
+    "pass": false,
+    "acc": 82,
+    "low": 7,
+    "ph": "k100 ɹ73 ɝ7 tʃ76"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "sherl",
+  "ipa": "ʃɝl",
+  "own": {
+   "said": "sherl",
+   "ipa": "ʃɝl",
+   "pass": true,
+   "acc": 99,
+   "low": 97,
+   "ph": "ʃ100 ɝ100 l97"
+  },
+  "opts": [
+   {
+    "said": "sharl",
+    "ipa": "ʃɑɹl",
+    "pass": false,
+    "acc": 83,
+    "low": 44,
+    "ph": "ʃ87 ɝ44 l92"
+   },
+   {
+    "said": "shell",
+    "ipa": "ʃɛl",
+    "pass": false,
+    "acc": 72,
+    "low": 0,
+    "ph": "ʃ84 ɝ0 l69"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "grirp",
+  "ipa": "gɹɝp",
+  "own": {
+   "said": "grirp",
+   "ipa": "gɹɝp",
+   "pass": true,
+   "acc": 93,
+   "low": 80,
+   "ph": "g100 ɹ100 ɝ80 p80"
+  },
+  "opts": [
+   {
+    "said": "grarp",
+    "ipa": "gɹɑɹp",
+    "pass": false,
+    "acc": 93,
+    "low": 58,
+    "ph": "g100 ɹ100 ɝ58 p100"
+   },
+   {
+    "said": "grip",
+    "ipa": "gɹɪp",
+    "pass": false,
+    "acc": 77,
+    "low": 23,
+    "ph": "g100 ɹ99 ɝ23 p58"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "grurth",
+  "ipa": "gɹɝθ",
+  "own": {
+   "said": "grurth",
+   "ipa": "gɹɝθ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "g100 ɹ100 ɝ100 θ100"
+  },
+  "opts": [
+   {
+    "said": "grarth",
+    "ipa": "gɹɑɹθ",
+    "pass": true,
+    "acc": 97,
+    "low": 85,
+    "ph": "g100 ɹ100 ɝ85 θ100"
+   },
+   {
+    "said": "gruth",
+    "ipa": "gɹʌθ",
+    "pass": false,
+    "acc": 92,
+    "low": 45,
+    "ph": "g100 ɹ94 ɝ45 θ97"
+   }
+  ]
+ },
+ {
+  "level": "w5-l2",
+  "target": "trert",
+  "ipa": "tɹɝt",
+  "own": {
+   "said": "trert",
+   "ipa": "tɹɝt",
+   "pass": false,
+   "acc": 92,
+   "low": 66,
+   "ph": "t95 ɹ66 ɝ86 t95"
+  },
+  "opts": [
+   {
+    "said": "trart",
+    "ipa": "tɹɑɹt",
+    "pass": false,
+    "acc": 96,
+    "low": 0,
+    "ph": "t100 ɹ85 ʌ0 ɹ100 t100"
+   },
+   {
+    "said": "tret",
+    "ipa": "tɹɛt",
+    "pass": false,
+    "acc": 75,
+    "low": 29,
+    "ph": "t100 ɹ29 ə37 t60"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "plore",
+  "ipa": "plɔɹ",
+  "own": {
+   "said": "plore",
+   "ipa": "plɔɹ",
+   "pass": true,
+   "acc": 90,
+   "low": 49,
+   "ph": "p49 l100 ɔɹ94"
+  },
+  "opts": [
+   {
+    "said": "plar",
+    "ipa": "plɑɹ",
+    "pass": true,
+    "acc": 86,
+    "low": 79,
+    "ph": "p82 l100 ɔɹ79"
+   },
+   {
+    "said": "plee",
+    "ipa": "pliː",
+    "pass": false,
+    "acc": 63,
+    "low": 0,
+    "ph": "p88 l26 ɔɹ0"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "floard",
+  "ipa": "flɔɹd",
+  "own": {
+   "said": "floard",
+   "ipa": "flɔɹd",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "f100 l100 ɔɹ100 d100"
+  },
+  "opts": [
+   {
+    "said": "flard",
+    "ipa": "flɑɹd",
+    "pass": true,
+    "acc": 96,
+    "low": 86,
+    "ph": "f100 l100 ɔɹ86 d100"
+   },
+   {
+    "said": "fleed",
+    "ipa": "fliːd",
+    "pass": false,
+    "acc": 60,
+    "low": 11,
+    "ph": "f100 l32 ɚ11 d53"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "jore",
+  "ipa": "dʒɔɹ",
+  "own": {
+   "said": "jore",
+   "ipa": "dʒɔɹ",
+   "pass": true,
+   "acc": 95,
+   "low": 90,
+   "ph": "dʒ100 ɔɹ90"
+  },
+  "opts": [
+   {
+    "said": "jar",
+    "ipa": "dʒɑɹ",
+    "pass": false,
+    "acc": 77,
+    "low": 56,
+    "ph": "dʒ100 ɔɹ56"
+   },
+   {
+    "said": "jee",
+    "ipa": "dʒiː",
+    "pass": false,
+    "acc": 45,
+    "low": 1,
+    "ph": "dʒ50 ɔɹ1"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "stoard",
+  "ipa": "stɔɹd",
+  "own": {
+   "said": "stoard",
+   "ipa": "stɔɹd",
+   "pass": true,
+   "acc": 98,
+   "low": 92,
+   "ph": "s92 t100 ɔɹ100 d100"
+  },
+  "opts": [
+   {
+    "said": "stard",
+    "ipa": "stɑɹd",
+    "pass": false,
+    "acc": 85,
+    "low": 0,
+    "ph": "s88 t53 oʊ0 ɑɹ78 d100"
+   },
+   {
+    "said": "steed",
+    "ipa": "stiːd",
+    "pass": false,
+    "acc": 53,
+    "low": 0,
+    "ph": "s90 t18 ɚ0 d49"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "grore",
+  "ipa": "gɹɔɹ",
+  "own": {
+   "said": "grore",
+   "ipa": "gɹɔɹ",
+   "pass": true,
+   "acc": 96,
+   "low": 92,
+   "ph": "g100 ɹ100 ɔɹ92"
+  },
+  "opts": [
+   {
+    "said": "grar",
+    "ipa": "gɹɑɹ",
+    "pass": true,
+    "acc": 90,
+    "low": 79,
+    "ph": "g100 ɹ100 ɔɹ79"
+   },
+   {
+    "said": "gree",
+    "ipa": "gɹi",
+    "pass": false,
+    "acc": 81,
+    "low": 0,
+    "ph": "g63 ɹ0 ɔɹ6 i91"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "gloarl",
+  "ipa": "glɔɹl",
+  "own": {
+   "said": "gloarl",
+   "ipa": "glɔɹl",
+   "pass": true,
+   "acc": 81,
+   "low": 51,
+   "ph": "g100 l100 ɔɹ82 l51"
+  },
+  "opts": [
+   {
+    "said": "glarl",
+    "ipa": "glɑɹl",
+    "pass": true,
+    "acc": 91,
+    "low": 81,
+    "ph": "g100 l100 ɔɹ81 l84"
+   },
+   {
+    "said": "gleel",
+    "ipa": "gliːl",
+    "pass": false,
+    "acc": 54,
+    "low": 0,
+    "ph": "g97 l10 ʌ0 ɑɹ0 l67"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "brore",
+  "ipa": "bɹɔɹ",
+  "own": {
+   "said": "brore",
+   "ipa": "bɹɔɹ",
+   "pass": true,
+   "acc": 95,
+   "low": 88,
+   "ph": "b88 ɹ94 ɔɹ94"
+  },
+  "opts": [
+   {
+    "said": "brar",
+    "ipa": "bɹɑɹ",
+    "pass": true,
+    "acc": 87,
+    "low": 80,
+    "ph": "b91 ɹ92 ɔɹ80"
+   },
+   {
+    "said": "bree",
+    "ipa": "bɹiː",
+    "pass": false,
+    "acc": 88,
+    "low": 0,
+    "ph": "b100 ɹ0 ɔɹ0 i97"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "froarl",
+  "ipa": "fɹɔɹl",
+  "own": {
+   "said": "froarl",
+   "ipa": "fɹɔɹl",
+   "pass": true,
+   "acc": 88,
+   "low": 69,
+   "ph": "f90 ɹ100 ɔɹ89 l69"
+  },
+  "opts": [
+   {
+    "said": "frarl",
+    "ipa": "fɹɑɹl",
+    "pass": true,
+    "acc": 87,
+    "low": 68,
+    "ph": "f95 ɹ100 ɔ92 ɑɹ80 l68"
+   },
+   {
+    "said": "freel",
+    "ipa": "fɹiːl",
+    "pass": false,
+    "acc": 55,
+    "low": 0,
+    "ph": "f100 ɹ24 ɑɹ0 l45"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "zore",
+  "ipa": "zɔɹ",
+  "own": {
+   "said": "zore",
+   "ipa": "zɔɹ",
+   "pass": true,
+   "acc": 98,
+   "low": 95,
+   "ph": "z100 ɔɹ95"
+  },
+  "opts": [
+   {
+    "said": "zar",
+    "ipa": "zɑɹ",
+    "pass": true,
+    "acc": 84,
+    "low": 70,
+    "ph": "z100 ɔɹ70"
+   },
+   {
+    "said": "zee",
+    "ipa": "ziː",
+    "pass": false,
+    "acc": 59,
+    "low": 0,
+    "ph": "z70 ɔɹ0 i32"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "hoart",
+  "ipa": "hɔɹt",
+  "own": {
+   "said": "hoart",
+   "ipa": "hɔɹt",
+   "pass": true,
+   "acc": 99,
+   "low": 97,
+   "ph": "h100 ɔɹ97 t100"
+  },
+  "opts": [
+   {
+    "said": "hart",
+    "ipa": "hɑɹt",
+    "pass": false,
+    "acc": 93,
+    "low": 58,
+    "ph": "h100 ɑɹ58 t100"
+   },
+   {
+    "said": "heet",
+    "ipa": "hiːt",
+    "pass": false,
+    "acc": 25,
+    "low": 0,
+    "ph": "h5 ɔɹ0 t34"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "trore",
+  "ipa": "tɹɔɹ",
+  "own": {
+   "said": "trore",
+   "ipa": "tɹɔɹ",
+   "pass": true,
+   "acc": 96,
+   "low": 93,
+   "ph": "t100 ɹ100 ɔɹ93"
+  },
+  "opts": [
+   {
+    "said": "trar",
+    "ipa": "tɹɑɹ",
+    "pass": true,
+    "acc": 85,
+    "low": 72,
+    "ph": "t100 ɹ100 ɔɹ72"
+   },
+   {
+    "said": "tree",
+    "ipa": "tɹiː",
+    "pass": false,
+    "acc": 91,
+    "low": 0,
+    "ph": "t100 ɹ0 ɔɹ8 i98"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "doard",
+  "ipa": "dɔɹd",
+  "own": {
+   "said": "doard",
+   "ipa": "dɔɹd",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "d100 ɔɹ100 d100"
+  },
+  "opts": [
+   {
+    "said": "dard",
+    "ipa": "dɑɹd",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "d56 oʊ0 ɑɹ88 d98"
+   },
+   {
+    "said": "deed",
+    "ipa": "diːd",
+    "pass": false,
+    "acc": 41,
+    "low": 2,
+    "ph": "d32 ɚ2 d51"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "slore",
+  "ipa": "slɔɹ",
+  "own": {
+   "said": "slore",
+   "ipa": "slɔɹ",
+   "pass": true,
+   "acc": 98,
+   "low": 97,
+   "ph": "s97 l100 ɔɹ97"
+  },
+  "opts": [
+   {
+    "said": "slar",
+    "ipa": "slɑɹ",
+    "pass": true,
+    "acc": 88,
+    "low": 74,
+    "ph": "s99 l100 ɔɹ74"
+   },
+   {
+    "said": "slee",
+    "ipa": "sliː",
+    "pass": false,
+    "acc": 62,
+    "low": 0,
+    "ph": "s92 l32 ɔɹ0 i43"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "shoarl",
+  "ipa": "ʃɔɹl",
+  "own": {
+   "said": "shoarl",
+   "ipa": "ʃɔɹl",
+   "pass": true,
+   "acc": 97,
+   "low": 90,
+   "ph": "ʃ100 ɔɹ99 l90"
+  },
+  "opts": [
+   {
+    "said": "sharl",
+    "ipa": "ʃɑɹl",
+    "pass": false,
+    "acc": 94,
+    "low": 82,
+    "ph": "ʃ100 ɑɹ82 l92"
+   },
+   {
+    "said": "sheel",
+    "ipa": "ʃil",
+    "pass": false,
+    "acc": 61,
+    "low": 0,
+    "ph": "ʃ79 u0 ɑɹ0 l65"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "drore",
+  "ipa": "dɹɔɹ",
+  "own": {
+   "said": "drore",
+   "ipa": "dɹɔɹ",
+   "pass": true,
+   "acc": 94,
+   "low": 89,
+   "ph": "d100 ɹ100 ɔɹ89"
+  },
+  "opts": [
+   {
+    "said": "drar",
+    "ipa": "dɹɑɹ",
+    "pass": true,
+    "acc": 88,
+    "low": 76,
+    "ph": "d100 ɹ100 ɔɹ76"
+   },
+   {
+    "said": "dree",
+    "ipa": "dɹiː",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "d100 ɹ0 ɔɹ0 i87"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "troart",
+  "ipa": "tɹɔɹt",
+  "own": {
+   "said": "troart",
+   "ipa": "tɹɔɹt",
+   "pass": true,
+   "acc": 99,
+   "low": 96,
+   "ph": "t100 ɹ100 ɔɹ96 t100"
+  },
+  "opts": [
+   {
+    "said": "trart",
+    "ipa": "tɹɑɹt",
+    "pass": false,
+    "acc": 97,
+    "low": 80,
+    "ph": "t100 ɹ100 ɑɹ80 t100"
+   },
+   {
+    "said": "treet",
+    "ipa": "tɹiːt",
+    "pass": false,
+    "acc": 55,
+    "low": 0,
+    "ph": "t100 ɹ0 ɔ0 t41"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "prore",
+  "ipa": "pɹɔɹ",
+  "own": {
+   "said": "prore",
+   "ipa": "pɹɔɹ",
+   "pass": true,
+   "acc": 94,
+   "low": 91,
+   "ph": "p91 ɹ95 ɔɹ92"
+  },
+  "opts": [
+   {
+    "said": "prar",
+    "ipa": "pɹɑɹ",
+    "pass": true,
+    "acc": 95,
+    "low": 90,
+    "ph": "p100 ɹ100 ɑɹ90"
+   },
+   {
+    "said": "pree",
+    "ipa": "pɹiː",
+    "pass": false,
+    "acc": 67,
+    "low": 0,
+    "ph": "p100 ɹ12 ɚ0"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "joarf",
+  "ipa": "dʒɔɹf",
+  "own": {
+   "said": "joarf",
+   "ipa": "dʒɔɹf",
+   "pass": true,
+   "acc": 95,
+   "low": 32,
+   "ph": "dʒ88 ɑ32 ɔɹ100 f100"
+  },
+  "opts": [
+   {
+    "said": "jarf",
+    "ipa": "dʒɑɹf",
+    "pass": false,
+    "acc": 97,
+    "low": 89,
+    "ph": "dʒ100 ɑɹ89 f99"
+   },
+   {
+    "said": "jeef",
+    "ipa": "dʒiːf",
+    "pass": false,
+    "acc": 71,
+    "low": 0,
+    "ph": "dʒ71 ɑ0 ɔɹ0 f89"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "smore",
+  "ipa": "smɔɹ",
+  "own": {
+   "said": "smore",
+   "ipa": "smɔɹ",
+   "pass": true,
+   "acc": 98,
+   "low": 96,
+   "ph": "s100 m100 ɔɹ96"
+  },
+  "opts": [
+   {
+    "said": "smar",
+    "ipa": "smɑɹ",
+    "pass": false,
+    "acc": 80,
+    "low": 57,
+    "ph": "s100 m99 ɔɹ57"
+   },
+   {
+    "said": "smee",
+    "ipa": "smi",
+    "pass": false,
+    "acc": 73,
+    "low": 0,
+    "ph": "s100 m5 ɔɹ0"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "thoarth",
+  "ipa": "θɔɹθ",
+  "own": {
+   "said": "thoarth",
+   "ipa": "θɔɹθ",
+   "pass": true,
+   "acc": 73,
+   "low": 2,
+   "ph": "θ51 oʊ2 ɑɹ59 θ90"
+  },
+  "opts": [
+   {
+    "said": "tharth",
+    "ipa": "θɑɹθ",
+    "pass": false,
+    "acc": 70,
+    "low": 0,
+    "ph": "θ61 ʌ0 ɑɹ77 θ42"
+   },
+   {
+    "said": "theeth",
+    "ipa": "θiːθ",
+    "pass": false,
+    "acc": 70,
+    "low": 0,
+    "ph": "θ61 ʌ0 ɑɹ0 θ70"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "shoard",
+  "ipa": "ʃɔɹd",
+  "own": {
+   "said": "shoard",
+   "ipa": "ʃɔɹd",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "ʃ100 ɔɹ100 d100"
+  },
+  "opts": [
+   {
+    "said": "shard",
+    "ipa": "ʃɑɹd",
+    "pass": true,
+    "acc": 94,
+    "low": 76,
+    "ph": "ʃ100 ɔɹ76 d100"
+   },
+   {
+    "said": "sheed",
+    "ipa": "ʃiːd",
+    "pass": false,
+    "acc": 53,
+    "low": 4,
+    "ph": "ʃ75 ɚ4 d58"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "troarsh",
+  "ipa": "tɹɔɹʃ",
+  "own": {
+   "said": "troarsh",
+   "ipa": "tɹɔɹʃ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "t100 ɹ100 ɔɹ100 ʃ100"
+  },
+  "opts": [
+   {
+    "said": "trarsh",
+    "ipa": "tɹɑɹʃ",
+    "pass": false,
+    "acc": 98,
+    "low": 94,
+    "ph": "t100 ɹ100 ɑɹ94 ʃ100"
+   },
+   {
+    "said": "treesh",
+    "ipa": "tɹiːʃ",
+    "pass": false,
+    "acc": 74,
+    "low": 8,
+    "ph": "t100 ɹ26 ə13 ɑɹ8 ʃ77"
+   }
+  ]
+ },
+ {
+  "level": "w5-l3",
+  "target": "ploarch",
+  "ipa": "plɔɹtʃ",
+  "own": {
+   "said": "ploarch",
+   "ipa": "plɔɹtʃ",
+   "pass": true,
+   "acc": 85,
+   "low": 51,
+   "ph": "p52 l100 ɑɹ51 tʃ100"
+  },
+  "opts": [
+   {
+    "said": "plarch",
+    "ipa": "plɑɹtʃ",
+    "pass": false,
+    "acc": 96,
+    "low": 74,
+    "ph": "p99 l100 ɑɹ74 tʃ100"
+   },
+   {
+    "said": "pleech",
+    "ipa": "pliːtʃ",
+    "pass": false,
+    "acc": 63,
+    "low": 0,
+    "ph": "p90 l55 ə0 ɑɹ0 tʃ54"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "pairf",
+  "ipa": "pɛɹf",
+  "own": {
+   "said": "pairf",
+   "ipa": "pɛɹf",
+   "pass": true,
+   "acc": 92,
+   "low": 72,
+   "ph": "p72 ɛɹ98 f88"
+  },
+  "opts": [
+   {
+    "said": "peerf",
+    "ipa": "pɪɹf",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "p21 aɪ0 ɪɹ93 f90"
+   },
+   {
+    "said": "parf",
+    "ipa": "pɑɹf",
+    "pass": false,
+    "acc": 74,
+    "low": 8,
+    "ph": "p64 aɪ8 ɪɹ29 f88"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "slare",
+  "ipa": "slɛɹ",
+  "own": {
+   "said": "slare",
+   "ipa": "slɛɹ",
+   "pass": true,
+   "acc": 97,
+   "low": 92,
+   "ph": "s92 l100 ɛɹ95"
+  },
+  "opts": [
+   {
+    "said": "sleer",
+    "ipa": "slɪɹ",
+    "pass": true,
+    "acc": 81,
+    "low": 62,
+    "ph": "s96 l85 ɛɹ62"
+   },
+   {
+    "said": "slar",
+    "ipa": "slɑɹ",
+    "pass": true,
+    "acc": 90,
+    "low": 76,
+    "ph": "s99 l100 ɛɹ76"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "cheerf",
+  "ipa": "tʃɪɹf",
+  "own": {
+   "said": "cheerf",
+   "ipa": "tʃɪɹf",
+   "pass": true,
+   "acc": 98,
+   "low": 94,
+   "ph": "tʃ98 ɪɹ100 f94"
+  },
+  "opts": [
+   {
+    "said": "chairf",
+    "ipa": "tʃɛɹf",
+    "pass": true,
+    "acc": 90,
+    "low": 83,
+    "ph": "tʃ91 ɪɹ87 f83"
+   },
+   {
+    "said": "charf",
+    "ipa": "tʃɑɹf",
+    "pass": false,
+    "acc": 75,
+    "low": 35,
+    "ph": "tʃ64 ɪɹ35 f100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "glairl",
+  "ipa": "glɛɹl",
+  "own": {
+   "said": "glairl",
+   "ipa": "glɛɹl",
+   "pass": true,
+   "acc": 88,
+   "low": 72,
+   "ph": "g90 l100 ɛɹ87 l72"
+  },
+  "opts": [
+   {
+    "said": "gleerl",
+    "ipa": "glɪɹl",
+    "pass": true,
+    "acc": 90,
+    "low": 79,
+    "ph": "g100 l100 ɛɹ80 l79"
+   },
+   {
+    "said": "glarl",
+    "ipa": "glɑɹl",
+    "pass": true,
+    "acc": 91,
+    "low": 81,
+    "ph": "g100 l100 ɛɹ87 l81"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "crare",
+  "ipa": "kɹɛɹ",
+  "own": {
+   "said": "crare",
+   "ipa": "kɹɛɹ",
+   "pass": true,
+   "acc": 98,
+   "low": 96,
+   "ph": "k100 ɹ100 ɛɹ96"
+  },
+  "opts": [
+   {
+    "said": "creer",
+    "ipa": "kɹɪɹ",
+    "pass": false,
+    "acc": 72,
+    "low": 41,
+    "ph": "k100 ɹ41 ɛɹ50"
+   },
+   {
+    "said": "crar",
+    "ipa": "kɹɑɹ",
+    "pass": false,
+    "acc": 94,
+    "low": 88,
+    "ph": "k100 ɹ100 ɑɹ88"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "steern",
+  "ipa": "stɪɹn",
+  "own": {
+   "said": "steern",
+   "ipa": "stɪɹn",
+   "pass": true,
+   "acc": 98,
+   "low": 91,
+   "ph": "s91 t100 ɪɹ98 n100"
+  },
+  "opts": [
+   {
+    "said": "stairn",
+    "ipa": "stɛɹn",
+    "pass": false,
+    "acc": 93,
+    "low": 76,
+    "ph": "s89 t100 ɛ83 ɚ76 n100"
+   },
+   {
+    "said": "starn",
+    "ipa": "stɑɹn",
+    "pass": false,
+    "acc": 81,
+    "low": 0,
+    "ph": "s89 t38 ɛ0 ɝ46 n100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "pairp",
+  "ipa": "pɛɹp",
+  "own": {
+   "said": "pairp",
+   "ipa": "pɛɹp",
+   "pass": true,
+   "acc": 97,
+   "low": 88,
+   "ph": "p88 ɛɹ100 p95"
+  },
+  "opts": [
+   {
+    "said": "peerp",
+    "ipa": "pɪɹp",
+    "pass": false,
+    "acc": 78,
+    "low": 0,
+    "ph": "p41 eɪ0 ɝ71 p100"
+   },
+   {
+    "said": "parp",
+    "ipa": "pɑɹp",
+    "pass": false,
+    "acc": 75,
+    "low": 0,
+    "ph": "p29 ə0 ɝ62 p100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "plare",
+  "ipa": "plɛɹ",
+  "own": {
+   "said": "plare",
+   "ipa": "plɛɹ",
+   "pass": true,
+   "acc": 96,
+   "low": 90,
+   "ph": "p90 l100 ɛɹ96"
+  },
+  "opts": [
+   {
+    "said": "pleer",
+    "ipa": "plɪɹ",
+    "pass": false,
+    "acc": 71,
+    "low": 46,
+    "ph": "p76 l46 ɛɹ59"
+   },
+   {
+    "said": "plar",
+    "ipa": "plɑɹ",
+    "pass": false,
+    "acc": 93,
+    "low": 82,
+    "ph": "p82 l100 ɑɹ91"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "smeerk",
+  "ipa": "smɪɹk",
+  "own": {
+   "said": "smeerk",
+   "ipa": "smɪɹk",
+   "pass": true,
+   "acc": 99,
+   "low": 96,
+   "ph": "s100 m100 ɪɹ96 k100"
+  },
+  "opts": [
+   {
+    "said": "smairk",
+    "ipa": "smɛɹk",
+    "pass": false,
+    "acc": 100,
+    "low": 100,
+    "ph": "s100 m100 ɝ100 k100"
+   },
+   {
+    "said": "smark",
+    "ipa": "smɑɹk",
+    "pass": false,
+    "acc": 94,
+    "low": 70,
+    "ph": "s100 m88 ɝ70 k100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "thairt",
+  "ipa": "θɛɹt",
+  "own": {
+   "said": "thairt",
+   "ipa": "θɛɹt",
+   "pass": true,
+   "acc": 94,
+   "low": 81,
+   "ph": "θ81 ɛɹ99 t93"
+  },
+  "opts": [
+   {
+    "said": "theert",
+    "ipa": "θɪɹt",
+    "pass": true,
+    "acc": 85,
+    "low": 64,
+    "ph": "θ75 ɛɹ64 t97"
+   },
+   {
+    "said": "thart",
+    "ipa": "θɑɹt",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "θ91 æ0 ɝ34 t100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "smare",
+  "ipa": "smɛɹ",
+  "own": {
+   "said": "smare",
+   "ipa": "smɛɹ",
+   "pass": true,
+   "acc": 99,
+   "low": 98,
+   "ph": "s100 m100 ɛɹ98"
+  },
+  "opts": [
+   {
+    "said": "smeer",
+    "ipa": "smɪɹ",
+    "pass": false,
+    "acc": 83,
+    "low": 59,
+    "ph": "s100 m100 ɛɹ59"
+   },
+   {
+    "said": "smar",
+    "ipa": "smɑɹ",
+    "pass": false,
+    "acc": 98,
+    "low": 97,
+    "ph": "s100 m100 ɑɹ97"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "pleerb",
+  "ipa": "plɪɹb",
+  "own": {
+   "said": "pleerb",
+   "ipa": "plɪɹb",
+   "pass": true,
+   "acc": 93,
+   "low": 65,
+   "ph": "p65 l100 i94 ɝ92 b100"
+  },
+  "opts": [
+   {
+    "said": "plairb",
+    "ipa": "plɛɹb",
+    "pass": false,
+    "acc": 98,
+    "low": 95,
+    "ph": "p95 l100 ɛ100 ɝ95 b100"
+   },
+   {
+    "said": "plarb",
+    "ipa": "plɑɹb",
+    "pass": false,
+    "acc": 96,
+    "low": 92,
+    "ph": "p93 l100 ɝ92 b100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "snairp",
+  "ipa": "snɛɹp",
+  "own": {
+   "said": "snairp",
+   "ipa": "snɛɹp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "s100 n100 ɛɹ100 p100"
+  },
+  "opts": [
+   {
+    "said": "sneerp",
+    "ipa": "snɪɹp",
+    "pass": true,
+    "acc": 100,
+    "low": 100,
+    "ph": "s100 n100 ɛɹ100 p100"
+   },
+   {
+    "said": "snarp",
+    "ipa": "snɑɹp",
+    "pass": true,
+    "acc": 92,
+    "low": 53,
+    "ph": "s100 n100 aɪɹ53 p99"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "trare",
+  "ipa": "tɹɛɹ",
+  "own": {
+   "said": "trare",
+   "ipa": "tɹɛɹ",
+   "pass": true,
+   "acc": 97,
+   "low": 94,
+   "ph": "t100 ɹ100 ɛɹ94"
+  },
+  "opts": [
+   {
+    "said": "treer",
+    "ipa": "tɹɪɹ",
+    "pass": true,
+    "acc": 81,
+    "low": 65,
+    "ph": "t100 ɹ65 ɛɹ66"
+   },
+   {
+    "said": "trar",
+    "ipa": "tɹɑɹ",
+    "pass": false,
+    "acc": 72,
+    "low": 51,
+    "ph": "t100 ɹ65 ɛɹ51"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "reerm",
+  "ipa": "ɹɪɹm",
+  "own": {
+   "said": "reerm",
+   "ipa": "ɹɪɹm",
+   "pass": true,
+   "acc": 100,
+   "low": 98,
+   "ph": "ɹ100 i100 ɝ98 m100"
+  },
+  "opts": [
+   {
+    "said": "rairm",
+    "ipa": "ɹɛɹm",
+    "pass": false,
+    "acc": 90,
+    "low": 38,
+    "ph": "ɹ100 ɛ38 ɝ73 m100"
+   },
+   {
+    "said": "rarm",
+    "ipa": "ɹɑɹm",
+    "pass": false,
+    "acc": 81,
+    "low": 18,
+    "ph": "ɹ71 ɛ18 ɝ60 m100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "shairt",
+  "ipa": "ʃɛɹt",
+  "own": {
+   "said": "shairt",
+   "ipa": "ʃɛɹt",
+   "pass": true,
+   "acc": 98,
+   "low": 96,
+   "ph": "ʃ100 ɛɹ100 t96"
+  },
+  "opts": [
+   {
+    "said": "sheert",
+    "ipa": "ʃɪɹt",
+    "pass": true,
+    "acc": 88,
+    "low": 61,
+    "ph": "ʃ90 ɛɹ61 t97"
+   },
+   {
+    "said": "shart",
+    "ipa": "ʃɑɹt",
+    "pass": false,
+    "acc": 92,
+    "low": 38,
+    "ph": "ʃ100 ɑ38 ɝ45 t100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "frare",
+  "ipa": "fɹɛɹ",
+  "own": {
+   "said": "frare",
+   "ipa": "fɹɛɹ",
+   "pass": true,
+   "acc": 95,
+   "low": 88,
+   "ph": "f88 ɹ100 ɛɹ95"
+  },
+  "opts": [
+   {
+    "said": "freer",
+    "ipa": "fɹɪɹ",
+    "pass": true,
+    "acc": 81,
+    "low": 63,
+    "ph": "f95 ɹ79 ɛɹ63"
+   },
+   {
+    "said": "frar",
+    "ipa": "fɹɑɹ",
+    "pass": false,
+    "acc": 98,
+    "low": 95,
+    "ph": "f100 ɹ100 ɑɹ95"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "veersh",
+  "ipa": "vɪɹʃ",
+  "own": {
+   "said": "veersh",
+   "ipa": "vɪɹʃ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "v100 ɪɹ100 ʃ100"
+  },
+  "opts": [
+   {
+    "said": "vairsh",
+    "ipa": "vɛɹʃ",
+    "pass": false,
+    "acc": 90,
+    "low": 7,
+    "ph": "v100 ɛ7 ɝ72 ʃ100"
+   },
+   {
+    "said": "varsh",
+    "ipa": "vɑɹʃ",
+    "pass": false,
+    "acc": 85,
+    "low": 0,
+    "ph": "v65 ɛ0 ɝ72 ʃ100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "crairch",
+  "ipa": "kɹɛɹtʃ",
+  "own": {
+   "said": "crairch",
+   "ipa": "kɹɛɹtʃ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "k100 ɹ100 ɛɹ100 tʃ100"
+  },
+  "opts": [
+   {
+    "said": "creerch",
+    "ipa": "kɹɪɹtʃ",
+    "pass": true,
+    "acc": 93,
+    "low": 55,
+    "ph": "k100 ɹ55 ɛɹ83 tʃ99"
+   },
+   {
+    "said": "crarch",
+    "ipa": "kɹɑɹtʃ",
+    "pass": false,
+    "acc": 89,
+    "low": 30,
+    "ph": "k100 ɹ74 æ30 ɝ55 tʃ100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "grare",
+  "ipa": "gɹɛɹ",
+  "own": {
+   "said": "grare",
+   "ipa": "gɹɛɹ",
+   "pass": true,
+   "acc": 98,
+   "low": 96,
+   "ph": "g100 ɹ100 ɛɹ96"
+  },
+  "opts": [
+   {
+    "said": "greer",
+    "ipa": "gɹɪɹ",
+    "pass": false,
+    "acc": 71,
+    "low": 44,
+    "ph": "g100 ɹ44 ɛɹ49"
+   },
+   {
+    "said": "grar",
+    "ipa": "gɹɑɹ",
+    "pass": true,
+    "acc": 82,
+    "low": 68,
+    "ph": "g100 ɹ71 ɛɹ68"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "keern",
+  "ipa": "kɪɹn",
+  "own": {
+   "said": "keern",
+   "ipa": "kɪɹn",
+   "pass": true,
+   "acc": 97,
+   "low": 88,
+   "ph": "k100 i88 ɝ91 n100"
+  },
+  "opts": [
+   {
+    "said": "kairn",
+    "ipa": "kɛɹn",
+    "pass": false,
+    "acc": 84,
+    "low": 37,
+    "ph": "k74 i37 ɝ65 n100"
+   },
+   {
+    "said": "karn",
+    "ipa": "kɑɹn",
+    "pass": false,
+    "acc": 88,
+    "low": 71,
+    "ph": "k71 ɝ73 n100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "fairm",
+  "ipa": "fɛɹm",
+  "own": {
+   "said": "fairm",
+   "ipa": "fɛɹm",
+   "pass": true,
+   "acc": 96,
+   "low": 83,
+   "ph": "f83 ɛɹ100 m100"
+  },
+  "opts": [
+   {
+    "said": "feerm",
+    "ipa": "fɪɹm",
+    "pass": true,
+    "acc": 87,
+    "low": 67,
+    "ph": "f84 ɛɹ67 m100"
+   },
+   {
+    "said": "furm",
+    "ipa": "fɝm",
+    "pass": false,
+    "acc": 66,
+    "low": 18,
+    "ph": "f43 ɛɹ18 m100"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "thare",
+  "ipa": "θɛɹ",
+  "own": {
+   "said": "thare",
+   "ipa": "θɛɹ",
+   "pass": true,
+   "acc": 92,
+   "low": 60,
+   "ph": "θ60 ɛɹ96"
+  },
+  "opts": [
+   {
+    "said": "theer",
+    "ipa": "θɪɹ",
+    "pass": false,
+    "acc": 72,
+    "low": 59,
+    "ph": "θ69 ɛɹ59"
+   },
+   {
+    "said": "thar",
+    "ipa": "θɑɹ",
+    "pass": false,
+    "acc": 92,
+    "low": 78,
+    "ph": "θ78 ɑɹ97"
+   }
+  ]
+ },
+ {
+  "level": "w5-l4",
+  "target": "sheerd",
+  "ipa": "ʃɪɹd",
+  "own": {
+   "said": "sheerd",
+   "ipa": "ʃɪɹd",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "ʃ100 ɪɹ100 d100"
+  },
+  "opts": [
+   {
+    "said": "shaird",
+    "ipa": "ʃɛɹd",
+    "pass": true,
+    "acc": 95,
+    "low": 85,
+    "ph": "ʃ85 ɪɹ95 d100"
+   },
+   {
+    "said": "shard",
+    "ipa": "ʃɑɹd",
+    "pass": false,
+    "acc": 80,
+    "low": 34,
+    "ph": "ʃ78 i34 ɚ68 d100"
+   }
+  ]
+ },
+ {
   "level": "w6-l1",
   "target": "hupjen",
   "ipa": "ˈhʌpdʒɛn",

@@ -4,6 +4,16 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 28, 2026 (fourteenth session, end): S-515, World 5 made-up words tap only
+
+- Mr. Scott's idea. [Test 232](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): the checker accepts a wrong choice as the right word on 48 of 89 World 5 made-up words, so the mic was no check. **S-515** (prewritten) flags 88 words tap only and removes shairt. S-512 to S-514 are on hold; he picks.
+- The sound-alike page now holds Worlds 5 to 8 (232 words).
+- Open: the same r-vowel weakness on World 5 real words (not tested).
+
+**Start here next (Sonnet):** see which World 5 prompt he ran. If S-515: check it, play World 5 with the mic on, move S-512 to S-514 to the archive or rebuild S-514 on S-515 if he wants the real words. Then his sound-alike list.
+
+---
+
 ## Dec 28, 2026 (fourteenth session, last part): the made-up words of Worlds 6 to 8 listed; tap choices checked by machine
 
 - Mr. Scott will say the 144 made-up words of Worlds 6 to 8 himself (all are tap only). List given in chat.

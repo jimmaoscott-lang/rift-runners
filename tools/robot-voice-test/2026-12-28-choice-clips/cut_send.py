@@ -9,7 +9,7 @@ packs = {p: json.load(open(f'{S}/public/assets/audio/{p}/manifest.json'))['en'] 
 ipa = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../docs/word-ipa.json')))
 cur = None; rows = []; seen = set()
 for l in src:
-    m = re.match(r'(?:export )?const (W[678]_L\d)_RUNES', l)
+    m = re.match(r'(?:export )?const (W[5678]_L\d)_RUNES', l)
     if m: cur = m.group(1).lower().replace('_', '-'); continue
     if cur and l.startswith(']'): cur = None
     m = cur and re.match(r"  \{ w: '([a-z]+)', kind: 'rune', pattern: '(\w+)', tiles: \[([^\]]*)\], targetTileIdx: (\d), options: \[([^\]]*)\], azureRef: '([a-z]+)'", l)

@@ -28,13 +28,49 @@ CLAUDE TESTS AFTER:
 
 ---
 
+# World 5, the simple fix: made-up words become tap only (Mr. Scott, Dec 28)
+
+**Pick one: S-515 here, or S-512 to S-514 below. Claude recommends S-515.** It needs no voice time and changes no balance. Report: [Test 232](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+## S-515: World 5 made-up words are tap only
+
+Status: ready (recommended; if you run it, do not run S-512, S-513 or S-514)
+Prewritten code: yes, [studio-code/S-515](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-515)
+Goes with: [Test 232](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Uses no voice credits. No sync of its own: it goes with the next sync.
+
+Why: You could not say many of the World 5 made-up words, and the mic could not tell their r-sounds apart. Tapping fixes both.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-515: World 5 made-up words are tap only. Do only this task. S-512 must NOT be in the build; if it is, stop and tell Mr. Scott.
+
+This is prewritten code: copy studio-code/S-515 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. level1.ts.edits.txt lists 4 FIND and REPLACE blocks for src/data/level1.ts, one for each of W5_L1_RUNES, W5_L2_RUNES, W5_L3_RUNES and W5_L4_RUNES; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+What the blocks do: add noSpeak: true to 88 made-up words and remove the one word shairt.
+Leave alone: every other file and every other line. No clip, rate, pay, health, real word or tap choice changes. Speech checking of real words, Tap only mode, Spanish supports and save data must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- From World 5 on, made-up words are tap only (noSpeak): students hear them and pick by tapping, and the mic never asks for them. (Mr. Scott, Dec 28, S-515)
+- The made-up word shairt is removed from World 5. (Mr. Scott, Dec 28, S-515)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-515: World 5 made-up words are tap only; shairt removed (studio-code/S-515)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Play Cinder Gate with the mic on. When a made-up word comes, you get tap choices and no mic.
+
+Claude tests after: `src/data/level1.ts` equals the tested file; a browser play of World 5 with the mic on; the sound pages rebuilt.
+
+---
+
 # World 5: made-up words that are too hard to say (Mr. Scott, Dec 27)
 
-Three prompts, in this order. S-512 uses no voice time and fixes the problem alone. S-513 and S-514 add the 24 real words; run S-514 only when S-513 has all 36 clips in. Report: [Test 230](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+**The bigger fix. Run these only if you do not run S-515.** Three prompts, in this order. S-512 uses no voice time and fixes the problem alone. S-513 and S-514 add the 24 real words; run S-514 only when S-513 has all 36 clips in. Report: [Test 230](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
 
 ## S-512: World 5 loses 65 made-up words
 
-Status: ready
+Status: ON HOLD (Dec 28: S-515 is the recommended fix; Mr. Scott picks one)
 Prewritten code: yes, [studio-code/S-512](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-512)
 Goes with: [Test 230](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Uses no voice credits. No sync of its own: it goes with the next sync.
 
@@ -68,7 +104,7 @@ Claude tests after: `src/data/level1.ts` equals the tested file; a browser play 
 
 ## S-513: Record 36 clips for the new World 5 real words
 
-Status: ready
+Status: ON HOLD (Dec 28: S-515 is the recommended fix; Mr. Scott picks one)
 Prewritten code: no (audio only)
 Goes with: S-514. **Sync now.** Uses voice credits: 36 clips. Run it after S-503 and S-504 if your voice time is short; Blackout Hollow comes first.
 
@@ -110,7 +146,7 @@ Claude tests after: every key is in the manifest once; the listening page is reb
 
 ## S-514: 24 real words take the place of the World 5 made-up words
 
-Status: ready (run only when S-512 is in and S-513 has all 36 clips)
+Status: ON HOLD (Dec 28: S-515 is the recommended fix; Mr. Scott picks one)
 Prewritten code: yes, [studio-code/S-514](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-514)
 Goes with: [Test 230](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Uses no voice credits. Sync after it.
 

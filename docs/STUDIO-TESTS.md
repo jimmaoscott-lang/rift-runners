@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 232: World 5, the simple fix: made-up words tap only (Studio b586a85, December 28); prompt S-515
+
+Mr. Scott: "it might be an easier fix just to remove the speak option on World 5 for the made-up words."
+
+**Ranked**
+1. **(Rank 1, sure, fixed by S-515) The mic cannot tell the r-vowels of World 5 made-up words apart.** Claude sent the game's own clip of each wrong choice to the speech checker with the right word as the reference. For 48 of the 89 words it accepted the wrong choice ("lurm" as larm, "plar" as plore, "sheert" as shairt). This is the cause of the mumbled readings he saw accepted. A tap between ar, or and ur is a real check; the mic was not.
+2. **(Rank 2, open) The same weakness likely reaches the real words of World 5** (part and port, far and fur). Not tested. It needs right and wrong readings by the computer voices, and maybe a stricter r-vowel rule.
+3. **(Rank 3, his ear decides) Whether a person can hear the World 5 choices apart.** World 5 is now on the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) (232 words in Worlds 5 to 8; 77 choices tagged check first).
+
+**Claude's pick: S-515 over S-512 to S-514.** No voice time, no balance change, one file, and it matches Worlds 6 to 8. It also fixes the mumble problem for made-up words, which removing words did not. S-512 to S-514 are on hold. The 24 real words can still be added later as extra words if he wants them; S-514 would need to be rebuilt on top of S-515.
+
+**Checks:** S-515 edit file gives exactly the tested file (4 blocks, 88 words flagged, shairt removed); lint and build pass. The sound-alike page with World 5: 232 rows at 1366 x 768 and 1093 x 614, clips play, marks and Copy my list work.
+
+**Not tested:** a browser play of World 5 with S-515 in (the flag is the one Worlds 6 to 8 use), a real mic, by ear.
+
+---
+
 ## Test 231: tap choices that sound too much like the right word, Worlds 6 to 8 (Studio b586a85, December 28)
 
 Mr. Scott: on fitsheg he could not tell which of two choices was right, and leddond was hard. Every made-up word of Worlds 6 to 8 is tap only, so the clips are the whole test. Claude cut the game's own clip of each of the 144 words and of its two wrong choices and sent all three to the speech checker with the right word as the reference (420 clips; the 12 Blackout Hollow words have no clips yet). Files: `tools/robot-voice-test/2026-12-28-choice-clips/`.
