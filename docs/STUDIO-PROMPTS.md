@@ -4,9 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready, in this order:** S-518, S-519, then sync. No voice time is used. S-509 is ON HOLD.
+**Ready:** S-520, then sync. No voice time is used. S-509 is ON HOLD.
 
-S-478 to S-508, S-510, S-511 and S-515 to S-517 are built and tested (S-487 and S-512 to S-514 are cancelled, S-509 is on hold). Do not run them again.
+S-478 to S-508, S-510, S-511 and S-515 to S-519 are built and tested (S-487 and S-512 to S-514 are cancelled, S-509 is on hold). Do not run them again.
 
 S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -30,73 +30,40 @@ CLAUDE TESTS AFTER:
 
 # Batch C, Fixes and balance: Blackout Hollow
 
-Stage 6 is done ([Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-518 and S-519 are ready. Any clip you mark Wrong on the listening page (stage 4) comes back here as one more prompt. S-509 waits for your play on Hard.
+S-518 and S-519 are in and pass ([Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-520 is ready: the one clip Mr. Scott marked Wrong. S-509 waits for his play on Hard.
 
-## S-518: See the Nova Bomb load, and a ring you can see in calm motion
+## S-520: "photocopies" with its first sound back
 
 Status: ready
-Prewritten code: yes, [studio-code/S-518](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-518)
-Goes with: W8-L4 stage 7 (Build C), [Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problems 1 and 2. No sync.
+Prewritten code: no (audio only; a sample to hear is in [studio-code/S-520](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-520))
+Goes with: W8-L4 stage 7 (Build C), [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. **Sync now.** Uses no voice credits.
 
-Why: The bomb takes six seconds to load, and a student should see when the next shot is near. The painted ball is bright all the time, so the glow can not be seen.
+Why: Mr. Scott marked "photocopies" Wrong. The clip lost its f, the very sound that ph teaches. The game's "photocopy" has a clean f, so the new clip takes "photo" from there and keeps its own "copies".
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-518: see the Nova Bomb load, and a ring you can see in calm motion. Do only this task. S-508 must already be built.
-
-This is prewritten code: copy studio-code/S-518 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts: use the .edits.txt file with the same name.
-Do not copy S-518.patch.
-Leave alone: every other file. Do not change any damage, range, timing, health, picture or sound. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The Nova Bomb's glass ball goes dark after a shot and slowly lights up as it loads, once, with no blink. In calm motion it does not change. (Claude, Dec 28, S-518)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-518: the Nova Bomb shows its loading; a wider ring in calm motion (studio-code/S-518)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Build a Nova Bomb in Blackout Hollow and start a wave: after each shot the ball is dark, then it slowly lights up. Nothing blinks.
-3. Do not sync yet. Run S-519.
-
-Claude tests after: Studio equals studio-code/S-518; `s508_looks.py` part n 20 of 20 and part g with S518=1.
-
----
-
-## S-519: The last missing Blackout Hollow clip, "thy"
-
-Status: ready
-Prewritten code: no (audio only; a sample to hear is in [studio-code/S-519](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-519))
-Goes with: W8-L4 stage 7 (Build C), [Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 3. Run after S-518. **Sync now.** Uses no voice credits.
-
-Why: The last tile of "telepathy" has no clip, so the computer's own voice says it. It can be cut from the game's own "telepathy".
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-519: add one clip, syl:thy, to words2. Audio only: change no code. Record nothing and call no voice model. Do only this task.
+Task S-520: replace one clip, photocopies, in words2. Audio only: change no code. Record nothing and call no voice model. Do only this task.
 
 Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337), every other clip, the "es" Spanish audio, UI sounds and rule clips.
+Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337), every other clip (photocopy too), the "es" Spanish audio, UI sounds and rule clips.
 
 1. Run this exact command from the project root:
-ffmpeg -y -i public/assets/audio/words2/sprite.mp3 -af "atrim=start=2351.6450:end=2352.0150,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.012,afade=t=out:st=0.32:d=0.05,volume=5dB,apad=pad_dur=0.12" -ar 24000 -ac 1 /tmp/syl_thy.wav
-The result is 0.49 seconds long. Do not trim it, clean it or change its loudness. Its key is syl:thy.
-2. Append it to the end of public/assets/audio/words2/sprite.mp3 by Step 5 of docs/VOICE-RECORDING.md, and add its entry to "en" in the manifest by Step 6. Do not move any other clip.
-3. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 1705 "en" clips (1704 before). syl:thy may not appear on a FAIL line.
+ffmpeg -y -i public/assets/audio/words2/sprite.mp3 -filter_complex "[0]asplit[x][y];[x]atrim=start=1770.8383:end=1771.2833,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.01,afade=t=out:st=0.437:d=0.008[a];[y]atrim=start=2357.7112:end=2358.5130,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.006[b];[a][b]concat=n=2:v=0:a=1,apad=pad_dur=0.12" -ar 24000 -ac 1 -c:a pcm_s16le /tmp/photocopies.wav
+The result is 1.37 seconds long. Do not trim it, clean it or change its loudness. Its key is photocopies.
+2. Append it to the end of public/assets/audio/words2/sprite.mp3 by Step 5 of docs/VOICE-RECORDING.md, and point the "photocopies" entry in "en" at it by Step 6. The first sound is a soft f: the entry must start before the f, about 0.18 seconds before the first vowel. The old take stays in the file, unused. Do not move any other clip.
+3. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must still show 1705 "en" clips. The new photocopies entry is about 1.25 seconds long. photocopies may not appear on a FAIL line.
 
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-519: the clip syl:thy, cut from telepathy (words2)" with the check:audio summary.
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-520: photocopies has its first sound back, made from photocopy and photocopies (words2)" with the check:audio summary.
 
 Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
 ```
 
 Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says words2 has 1705 clips.
-2. **Sync now.** Then find syl:thy on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): it should say "thee" with the th of thin.
+1. Lint and build pass; AI Studio says words2 still has 1705 clips.
+2. **Sync now.** Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick Changed only. Two sounds show: photocopies (it starts with a clear f) and syl:thy (it says "thee" with the th of thin).
 
-Claude tests after: `clip_scan.py` against a7ee3c8 (one new clip, none changed); `s500_502.test.mts` with CLIPS=1.
+Claude tests after: `clip_scan.py` against 7ab8eef (0 new clips, only photocopies changed); the speech checker on it (f 90 or better).
 
 ---
 

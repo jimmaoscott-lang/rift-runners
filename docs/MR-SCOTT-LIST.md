@@ -1,8 +1,8 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 28, 2026 (Studio a7ee3c8).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 28, 2026 (Studio 7ab8eef).
 
-**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) passes Claude's test. Your steps are L6a to L8 below, in that order.
+**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) passes Claude's test. Two steps are left: L7b and L8 below.
 
 ## World 8 Level 4, Blackout Hollow
 
@@ -24,10 +24,11 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] L5b. (Done Dec 28: 38 of 39 clips in, [Test 235](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-503.
 - [x] L5c. (Done Dec 28: all 60 clips in, [Test 236](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-504.
 - [x] L6. (Done Dec 28, all four pass, [Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch B, World: S-505 to S-508.
-- [ ] L6a. Run **S-518**, then **S-519**, then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). No voice time. S-518 lets you see the Nova Bomb load; S-519 adds the one missing sound.
-- [ ] L7. Hear the eight passages first: open the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html). It shows 12 lines: the passages, the three read lines and "Read it again". Each passage should sound like a good reader reading to a friend. Two may be too fast to follow: "A scout sent a plan" and "The camp trucks run". Mark them, then Copy my list.
-- [ ] L7a. On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick **Changed only**, press **Play changed** (74 clips), mark anything Wrong, then Copy my list.
-- [ ] L8. Play Blackout Hollow on Hard, and once on Expert. Read one passage all three times on the mic, and say "telepathy" and "subtotal" when they come. Tell Claude only what felt wrong. **S-509 is on hold:** run it only if Hard is too hard.
+- [x] L6a. (Done Dec 28, both pass, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-518 and S-519.
+- [x] L7. (Done Dec 28: all 18 lines OK, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The passages and read lines on the learning card page.
+- [x] L7a. (Done Dec 28: only "photocopies" is wrong, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The 74 clips.
+- [ ] L7b. Run **S-520** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. No voice time. Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick **Changed only** and hear two sounds: "photocopies" (a clear f at the start) and "thy" (says "thee" with the th of thin). Tell Claude only if one is wrong.
+- [ ] L8. (You are playing it now, Dec 28) Play Blackout Hollow on Hard, and once on Expert. Read one passage all three times on the mic, and say "telepathy" and "subtotal" when they come. Tell Claude in one line each: did you win Hard, did you win Expert, and what was left on the Anchor. Add anything that felt wrong. This closes the level. **S-509 is on hold:** run it only if Hard is too hard.
 
 ## World 5 cutscenes (new, Dec 27)
 

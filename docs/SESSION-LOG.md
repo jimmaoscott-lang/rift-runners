@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 28, 2026 (seventeenth session): S-518 and S-519 pass; S-520 for "photocopies"; Blackout Hollow waits for his play
+
+Studio 7ab8eef, read only. [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **S-518 and S-519 pass.** Both moved to the [prompts archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+- **His lists:** 18 learning card lines OK (the two fast passages too), five vowel sounds OK, one wrong clip of 74: "photocopies", whose f is missing.
+- **S-520 written and tested on a scratch copy:** joins the photocopy and photocopies clips in the silence before the k. No voice credits.
+- **Golden set saved:** `golden_7ab8eef_w8l4`, with smart plans.
+- **Not closed:** he is still playing Hard and Expert. Health is not locked and S-509 stays on hold.
+- **Pages:** listening page and learning card page rebuilt. The mic test page did not need it (no speech code changed).
+- Not tested: audio by ear, a real mic, a Chromebook, a student.
+
+**Start here next (Sonnet):** take his Hard and Expert report, check S-520, close W8-L4 (workflow row, checklist, status). Then Opus for the W8-L5 brief, which starts the third word sound file, words3.
+
+---
+
 ## Dec 28, 2026 (sixteenth session): Blackout Hollow stage 4 and stage 6
 
 Studio a7ee3c8, read only. [Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

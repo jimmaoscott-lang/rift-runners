@@ -159,4 +159,5 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `golden_7c82bbf_w8l1.json` and `.log` (Dec 26, W8-L1 close, Test 207): Rift Edge golden plans at the final health, the first set saved with robot v3.3. The older sets were saved with the Lab's old Mega Forge pay and will move in Worlds 4 to 7.
 - `w8l2/` (Dec 26, Test 210): the Null Field patches, tests and browser scripts ([README](w8l2/README.md)).
 - `golden_331c3d0_w8l3.json` and `golden_331c3d0_w8l2.json` with `.log` (Dec 27, W8-L3 close, Test 224): Hydra Pools and Null Field golden plans, robot v3.3, plus smart plans A and C (the robot wins 0 of 20 on Expert on both). A whole level saves in about a minute with four `DIFFS` runs at once.
+- `golden_7ab8eef_w8l4.json` and `.log` (Dec 28, Test 240): Blackout Hollow golden plans, robot v3.3, plus smart plans A, A hard, C and E. Save again only if his play changes the health.
 - `s510/` (Dec 27, Test 228): the first and last words of a Seal or Scan sentence, and the working Rift Scan browser test. See its README.

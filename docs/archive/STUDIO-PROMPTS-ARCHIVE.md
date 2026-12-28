@@ -38,6 +38,76 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 Report: [Test 233](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). No voice time, no balance change.
 
+<!-- Moved December 28, 2026 (Test 240): S-518 and S-519, both tested. -->
+
+## S-518: See the Nova Bomb load, and a ring you can see in calm motion
+
+Status: tested (Dec 28, Studio 7ab8eef, Test 240)
+Prewritten code: yes, [studio-code/S-518](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-518)
+Goes with: W8-L4 stage 7 (Build C), [Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problems 1 and 2. No sync.
+
+Why: The bomb takes six seconds to load, and a student should see when the next shot is near. The painted ball is bright all the time, so the glow can not be seen.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-518: see the Nova Bomb load, and a ring you can see in calm motion. Do only this task. S-508 must already be built.
+
+This is prewritten code: copy studio-code/S-518 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/game/CanvasBattleEngine.ts: use the .edits.txt file with the same name.
+Do not copy S-518.patch.
+Leave alone: every other file. Do not change any damage, range, timing, health, picture or sound. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Nova Bomb's glass ball goes dark after a shot and slowly lights up as it loads, once, with no blink. In calm motion it does not change. (Claude, Dec 28, S-518)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-518: the Nova Bomb shows its loading; a wider ring in calm motion (studio-code/S-518)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Build a Nova Bomb in Blackout Hollow and start a wave: after each shot the ball is dark, then it slowly lights up. Nothing blinks.
+3. Do not sync yet. Run S-519.
+
+Claude tests after: Studio equals studio-code/S-518; `s508_looks.py` part n 20 of 20 and part g with S518=1.
+
+---
+
+## S-519: The last missing Blackout Hollow clip, "thy"
+
+Status: tested (Dec 28, Studio 7ab8eef, Test 240)
+Prewritten code: no (audio only; a sample to hear is in [studio-code/S-519](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-519))
+Goes with: W8-L4 stage 7 (Build C), [Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 3. Run after S-518. **Sync now.** Uses no voice credits.
+
+Why: The last tile of "telepathy" has no clip, so the computer's own voice says it. It can be cut from the game's own "telepathy".
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-519: add one clip, syl:thy, to words2. Audio only: change no code. Record nothing and call no voice model. Do only this task.
+
+Files to change: public/assets/audio/words2/sprite.mp3, public/assets/audio/words2/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, public/assets/audio/words/ (closed, S-337), every other clip, the "es" Spanish audio, UI sounds and rule clips.
+
+1. Run this exact command from the project root:
+ffmpeg -y -i public/assets/audio/words2/sprite.mp3 -af "atrim=start=2351.6450:end=2352.0150,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.012,afade=t=out:st=0.32:d=0.05,volume=5dB,apad=pad_dur=0.12" -ar 24000 -ac 1 /tmp/syl_thy.wav
+The result is 0.49 seconds long. Do not trim it, clean it or change its loudness. Its key is syl:thy.
+2. Append it to the end of public/assets/audio/words2/sprite.mp3 by Step 5 of docs/VOICE-RECORDING.md, and add its entry to "en" in the manifest by Step 6. Do not move any other clip.
+3. Run npm run check:audio. words/ must still be closed at 33162477 bytes. words2/sprite.mp3 must show 1705 "en" clips (1704 before). syl:thy may not appear on a FAIL line.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-519: the clip syl:thy, cut from telepathy (words2)" with the check:audio summary.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words2 has 1705 clips.
+2. **Sync now.** Then find syl:thy on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): it should say "thee" with the th of thin.
+
+Claude tests after: `clip_scan.py` against a7ee3c8 (one new clip, none changed); `s500_502.test.mts` with CLIPS=1.
+
+---
+
 ## S-515: World 5 made-up words are tap only
 
 Status: tested (Test 238)

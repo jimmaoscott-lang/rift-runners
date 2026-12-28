@@ -4,6 +4,35 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 240: S-518 and S-519 pass; his listening lists; prompt S-520 (Studio 7ab8eef, December 28)
+
+Both prompts are in, and the published site has them. Mr. Scott's lists: all 18 learning card lines and passages are OK, the five vowel sounds are OK, and one of the 74 clips is wrong ("photocopies"). His play on Hard and Expert is still going, so **Blackout Hollow is not closed yet**. Limits: no audio by ear, no real mic, no Chromebook, no student.
+
+**Ranked**
+1. **(Rank 3, sure, fixed by S-520) "photocopies" lost its first sound.** The clip starts on the o. The speech checker hears a p (100) more than an f (60). It matters because this word is there to teach ph. S-520 joins "photo" from the photocopy clip to its own "copies" in the silence before the k; the f then scores 100. No voice credits.
+2. **(His play decides) Hard and Expert.** Health stays 0.30 / 0.40 / 0.56 / 0.58. S-509 (Hard 0.54) stays on hold.
+3. **(Rank 4, known) In a small window the calm ring is a little thin:** 2.1 for the plain bomb at 1093 x 614; the goal is 2.4. At 1366 x 768 every ring on the road passes. A real Chromebook at 125% draws as many pixels as the bigger one, so no change.
+
+**Closed by his ear:** the two fast passages ("A scout sent a plan", "The camp trucks run") are OK (Test 239, problem 5).
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| S-518 against studio-code | the whole `src` folder is the same, byte for byte |
+| `s508_looks.py` part n (S518=1) | 20 of 20 at 1366 x 768 and 1093 x 614; the ball goes from dark to bright once, and holds still in calm motion |
+| `s508_looks.py` part g | 1366 x 768 passes (road 2.5 to 3.9); 1093 x 614 reads 2.1 on one ring, as in Test 239 |
+| `w8l4_world_play.py` a, m, n, r at 1366 x 768 | 17, 5, 7 and 1, all pass |
+| S-519, `clip_scan.py` against a7ee3c8 | one new clip (`syl:thy`), no older clip changed; words2 has 1705 clips, 19.07 of 20 MB |
+| `s500_502.test.mts`; `s505_507.test.mts` | 16 of 17 (the clip line now passes; the "older levels" line still can not run cleanly, see Test 239); 8 of 8 |
+| Golden plans | saved: `golden_7ab8eef_w8l4`, 8 robot plans and 7 smart plans; the Hydra Pools set replays with 0 moved |
+| S-520 on a scratch copy | only photocopies changes; 1705 clips; no FAIL line for it |
+
+**Pages rebuilt:** the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html) (Changed only now shows `syl:thy`, and photocopies once S-520 is synced) and the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html) (nothing needs a check).
+
+**A trap for the next tester:** build into the normal `dist` folder. With `--outDir` the pictures are not copied, every tower is a plain circle, and the looks tests fail for no reason.
+
+---
+
 ## Test 239: Blackout Hollow stage 4 and stage 6 (Studio a7ee3c8, December 28); prompts S-518 and S-519
 
 S-505 to S-508 are synced and pass. Health does not change. No rank 1 or 2 problem is open. His sound-alike list ("all sounds pass") closes the tagged rows on the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html). Limits: no audio by ear, no real mic, no Chromebook, no student.
