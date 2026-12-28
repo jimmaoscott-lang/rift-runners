@@ -4,6 +4,28 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 233: Mr. Scott's sound-alike list; S-515 is the World 5 fix (Studio b586a85, December 28)
+
+**Decided (Mr. Scott, Dec 28): from World 5 on, made-up words are tap only.** S-515 is the fix; S-512 to S-514 are cancelled.
+
+He listened to every made-up word of Worlds 5 to 7 and W8-L1 to L3 on the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html): **49 pairs sound alike, 174 rows clear.** Rows he left with no mark had a bad sound (an extra d at the end, or cut off). The page could not name those rows, so it now has a Bad sound button and Copy my list names every row with no mark. His marks are still on his computer.
+
+**Ranked**
+1. **(Rank 2, his ear, fixed by S-515) World 5: 18 pairs in 15 words** (crart, prorl, grort, drarf, frerf, crurch, sherl, shoarl, troarsh, slare, cheerf, glairl, thairt, pleerb, crairch). All but slare were already on the hard-to-say list. S-515 now removes them with shairt: 73 made-up words stay, all tap only. No new clips.
+2. **(Rank 2, his ear, open) Worlds 6 and 7: 31 pairs in 23 words.** Seven words have both choices alike (natfop, dopshob, leddond, chetchen, fitsheg, mostivun, plomperist). The pattern: a consonant changed inside a cluster or between two beats (b and d, p and f, sh and ch, m and n, p and t) and short a against short o. Each needs a new wrong choice and a new clip. World 8 Levels 1 to 3: none.
+3. **(Rank 2, open, needs his list) Bad sounds.** About ten rows. Each needs a new take.
+4. **The machine check was a fair guide and no more:** it tagged 78 choices; he marked 49 pairs, and about half of his were tagged. It missed most consonant pairs he could not hear (bibdig, natpop, dopchob, chetjen).
+
+**New rule for tap choices of made-up words** ([DESIGN 42](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md)): change the vowel of the loud beat to one far from it (short i against short u or o, never short a against short o), or change the first consonant of the word. Never a consonant inside a cluster, and never an r-vowel for another r-vowel when r or l follows.
+
+**Next:** his Copy my list with the bad sounds. Then one voice prompt (new choices and new takes together) and one data prompt.
+
+**Checks:** S-515 edit file gives exactly the tested file (5 blocks: 73 flagged, 16 removed, the boss list); lint and build pass. The page at 1366 x 768 and 1093 x 614: old marks kept, Bad sound and the new list work, no error.
+
+**Not tested:** a browser play of World 5 with S-515 in; by ear.
+
+---
+
 ## Test 232: World 5, the simple fix: made-up words tap only (Studio b586a85, December 28); prompt S-515
 
 Mr. Scott: "it might be an easier fix just to remove the speak option on World 5 for the made-up words."

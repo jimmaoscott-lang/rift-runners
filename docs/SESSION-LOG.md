@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 28, 2026 (fifteenth session): his sound-alike list; S-515 chosen
+
+Studio b586a85, read only. [Test 233](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **Decided (Mr. Scott):** from World 5 on, made-up words are tap only. S-515 is the fix. S-512 to S-514 are cancelled.
+- **His list:** 49 pairs sound alike. S-515 now removes the 15 World 5 words on it (and shairt). Worlds 6 and 7: 31 pairs in 23 words, open.
+- **Page:** Bad sound button; Copy my list names bad sounds and rows with no mark.
+- **Rule (Claude):** how a tap choice of a made-up word must differ, DESIGN 42.
+
+**Start here next (Sonnet, or Opus for the choice design):** with his bad-sound list, write the new wrong choices for the 31 pairs by the DESIGN 42 rule, voice-check them with computer voices, then one voice prompt (new choices and new takes) and one prewritten data prompt. Check S-515 if synced.
+
+---
+
 ## Dec 28, 2026 (fourteenth session, end): S-515, World 5 made-up words tap only
 
 - Mr. Scott's idea. [Test 232](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): the checker accepts a wrong choice as the right word on 48 of 89 World 5 made-up words, so the mic was no check. **S-515** (prewritten) flags 88 words tap only and removes shairt. S-512 to S-514 are on hold; he picks.

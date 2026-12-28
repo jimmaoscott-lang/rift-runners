@@ -1,10 +1,10 @@
-EDITS FOR src/data/level1.ts  (4 edits)
+EDITS FOR src/data/level1.ts  (5 edits)
 Written and tested by Claude on Studio commit b586a85. Apply the edits in order. Each one says: find this text
 (it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
 reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all the edits to the file at that
 commit gives exactly the file Claude tested.
 
-===== EDIT 1 of 4 (near line 10589) =====
+===== EDIT 1 of 5 (near line 10589) =====
 ----- FIND this exact text (it appears once; keep every space) -----
   { w: 'larm', kind: 'rune', pattern: 'ar', tiles: ['l', 'ar', 'm'], targetTileIdx: 1, options: ['lorm', 'lurm'], azureRef: 'larm', vowelSound: 'ar' },
   { w: 'blorsh', kind: 'rune', pattern: 'or', tiles: ['bl', 'or', 'sh'], targetTileIdx: 1, options: ['blarsh', 'blursh'], azureRef: 'blorsh', vowelSound: 'or' },
@@ -32,10 +32,8 @@ commit gives exactly the file Claude tested.
   { w: 'blorsh', kind: 'rune', pattern: 'or', tiles: ['bl', 'or', 'sh'], targetTileIdx: 1, options: ['blarsh', 'blursh'], azureRef: 'blorsh', vowelSound: 'or', noSpeak: true },
   { w: 'jarth', kind: 'rune', pattern: 'ar', tiles: ['j', 'ar', 'th'], targetTileIdx: 1, options: ['jorth', 'jurth'], azureRef: 'jarth', vowelSound: 'ar', noSpeak: true },
   { w: 'brorf', kind: 'rune', pattern: 'or', tiles: ['br', 'or', 'f'], targetTileIdx: 1, options: ['brarf', 'brurf'], azureRef: 'brorf', vowelSound: 'or', noSpeak: true },
-  { w: 'crart', kind: 'rune', pattern: 'ar', tiles: ['cr', 'ar', 't'], targetTileIdx: 1, options: ['crort', 'crurt'], azureRef: 'crart', vowelSound: 'ar', noSpeak: true },
   { w: 'grorch', kind: 'rune', pattern: 'or', tiles: ['gr', 'or', 'ch'], targetTileIdx: 1, options: ['grorsh', 'grurch'], azureRef: 'grorch', vowelSound: 'or', noSpeak: true },
   { w: 'drarp', kind: 'rune', pattern: 'ar', tiles: ['dr', 'ar', 'p'], targetTileIdx: 1, options: ['drorp', 'drurp'], azureRef: 'drarp', vowelSound: 'ar', noSpeak: true },
-  { w: 'prorl', kind: 'rune', pattern: 'or', tiles: ['pr', 'or', 'l'], targetTileIdx: 1, options: ['prarl', 'prurl'], azureRef: 'prorl', vowelSound: 'or', noSpeak: true },
   { w: 'grarch', kind: 'rune', pattern: 'ar', tiles: ['gr', 'ar', 'ch'], targetTileIdx: 1, options: ['grarsh', 'grurch'], azureRef: 'grarch', vowelSound: 'ar', noSpeak: true },
   { w: 'shork', kind: 'rune', pattern: 'or', tiles: ['sh', 'or', 'k'], targetTileIdx: 1, options: ['chork', 'shurk'], azureRef: 'shork', vowelSound: 'or', noSpeak: true },
   { w: 'plarth', kind: 'rune', pattern: 'ar', tiles: ['pl', 'ar', 'th'], targetTileIdx: 1, options: ['plorth', 'plurth'], azureRef: 'plarth', vowelSound: 'ar', noSpeak: true },
@@ -43,15 +41,13 @@ commit gives exactly the file Claude tested.
   { w: 'slarb', kind: 'rune', pattern: 'ar', tiles: ['sl', 'ar', 'b'], targetTileIdx: 1, options: ['slorb', 'slurb'], azureRef: 'slarb', vowelSound: 'ar', noSpeak: true },
   { w: 'thorch', kind: 'rune', pattern: 'or', tiles: ['th', 'or', 'ch'], targetTileIdx: 1, options: ['tharch', 'thurch'], azureRef: 'thorch', vowelSound: 'or', noSpeak: true },
   { w: 'slarsh', kind: 'rune', pattern: 'ar', tiles: ['sl', 'ar', 'sh'], targetTileIdx: 1, options: ['slorsh', 'slursh'], azureRef: 'slarsh', vowelSound: 'ar', noSpeak: true },
-  { w: 'grort', kind: 'rune', pattern: 'or', tiles: ['gr', 'or', 't'], targetTileIdx: 1, options: ['grart', 'grurt'], azureRef: 'grort', vowelSound: 'or', noSpeak: true },
-  { w: 'drarf', kind: 'rune', pattern: 'ar', tiles: ['dr', 'ar', 'f'], targetTileIdx: 1, options: ['drorf', 'drurf'], azureRef: 'drarf', vowelSound: 'ar', noSpeak: true },
   { w: 'thorth', kind: 'rune', pattern: 'or', tiles: ['th', 'or', 'th'], targetTileIdx: 1, options: ['tharth', 'thurth'], azureRef: 'thorth', vowelSound: 'or', noSpeak: true },
   { w: 'flark', kind: 'rune', pattern: 'ar', tiles: ['fl', 'ar', 'k'], targetTileIdx: 1, options: ['flork', 'flurk'], azureRef: 'flark', vowelSound: 'ar', noSpeak: true },
   { w: 'thord', kind: 'rune', pattern: 'or', tiles: ['th', 'or', 'd'], targetTileIdx: 1, options: ['thard', 'thurd'], azureRef: 'thord', vowelSound: 'or', noSpeak: true },
 
 ----- END EDIT -----
 
-===== EDIT 2 of 4 (near line 10898) =====
+===== EDIT 2 of 5 (near line 10898) =====
 ----- FIND this exact text (it appears once; keep every space) -----
   { w: 'sherb', kind: 'rune', pattern: 'er', tiles: ['sh', 'er', 'b'], targetTileIdx: 1, options: ['sharb', 'sheb'], azureRef: 'sherb', vowelSound: 'er' },
   { w: 'grirn', kind: 'rune', pattern: 'ir', tiles: ['gr', 'ir', 'n'], targetTileIdx: 1, options: ['grarn', 'grin'], azureRef: 'grirn', vowelSound: 'er' },
@@ -89,20 +85,17 @@ commit gives exactly the file Claude tested.
   { w: 'sterd', kind: 'rune', pattern: 'er', tiles: ['st', 'er', 'd'], targetTileIdx: 1, options: ['stard', 'sted'], azureRef: 'sterd', vowelSound: 'er', noSpeak: true },
   { w: 'pirth', kind: 'rune', pattern: 'ir', tiles: ['p', 'ir', 'th'], targetTileIdx: 1, options: ['parth', 'pith'], azureRef: 'pirth', vowelSound: 'er', noSpeak: true },
   { w: 'turch', kind: 'rune', pattern: 'ur', tiles: ['t', 'ur', 'ch'], targetTileIdx: 1, options: ['tarch', 'tuch'], azureRef: 'turch', vowelSound: 'er', noSpeak: true },
-  { w: 'frerf', kind: 'rune', pattern: 'er', tiles: ['fr', 'er', 'f'], targetTileIdx: 1, options: ['frarf', 'fref'], azureRef: 'frerf', vowelSound: 'er', noSpeak: true },
   { w: 'flirb', kind: 'rune', pattern: 'ir', tiles: ['fl', 'ir', 'b'], targetTileIdx: 1, options: ['flarb', 'flib'], azureRef: 'flirb', vowelSound: 'er', noSpeak: true },
   { w: 'rurd', kind: 'rune', pattern: 'ur', tiles: ['r', 'ur', 'd'], targetTileIdx: 1, options: ['rard', 'rud'], azureRef: 'rurd', vowelSound: 'er', noSpeak: true },
   { w: 'flerth', kind: 'rune', pattern: 'er', tiles: ['fl', 'er', 'th'], targetTileIdx: 1, options: ['flarth', 'fleth'], azureRef: 'flerth', vowelSound: 'er', noSpeak: true },
   { w: 'blirt', kind: 'rune', pattern: 'ir', tiles: ['bl', 'ir', 't'], targetTileIdx: 1, options: ['blart', 'blit'], azureRef: 'blirt', vowelSound: 'er', noSpeak: true },
-  { w: 'crurch', kind: 'rune', pattern: 'ur', tiles: ['cr', 'ur', 'ch'], targetTileIdx: 1, options: ['crarch', 'cruch'], azureRef: 'crurch', vowelSound: 'er', noSpeak: true },
-  { w: 'sherl', kind: 'rune', pattern: 'er', tiles: ['sh', 'er', 'l'], targetTileIdx: 1, options: ['sharl', 'shell'], azureRef: 'sherl', vowelSound: 'er', noSpeak: true },
   { w: 'grirp', kind: 'rune', pattern: 'ir', tiles: ['gr', 'ir', 'p'], targetTileIdx: 1, options: ['grarp', 'grip'], azureRef: 'grirp', vowelSound: 'er', noSpeak: true },
   { w: 'grurth', kind: 'rune', pattern: 'ur', tiles: ['gr', 'ur', 'th'], targetTileIdx: 1, options: ['grarth', 'gruth'], azureRef: 'grurth', vowelSound: 'er', noSpeak: true },
   { w: 'trert', kind: 'rune', pattern: 'er', tiles: ['tr', 'er', 't'], targetTileIdx: 1, options: ['trart', 'tret'], azureRef: 'trert', vowelSound: 'er', noSpeak: true },
 
 ----- END EDIT -----
 
-===== EDIT 3 of 4 (near line 11051) =====
+===== EDIT 3 of 5 (near line 11051) =====
 ----- FIND this exact text (it appears once; keep every space) -----
   { w: 'plore', kind: 'rune', pattern: 'ore', tiles: ['pl', 'ore'], targetTileIdx: 1, options: ['plar', 'plee'], azureRef: 'plore', vowelSound: 'or' },
   { w: 'floard', kind: 'rune', pattern: 'oar', tiles: ['fl', 'oar', 'd'], targetTileIdx: 1, options: ['flard', 'fleed'], azureRef: 'floard', vowelSound: 'or' },
@@ -142,7 +135,6 @@ commit gives exactly the file Claude tested.
   { w: 'trore', kind: 'rune', pattern: 'ore', tiles: ['tr', 'ore'], targetTileIdx: 1, options: ['trar', 'tree'], azureRef: 'trore', vowelSound: 'or', noSpeak: true },
   { w: 'doard', kind: 'rune', pattern: 'oar', tiles: ['d', 'oar', 'd'], targetTileIdx: 1, options: ['dard', 'deed'], azureRef: 'doard', vowelSound: 'or', noSpeak: true },
   { w: 'slore', kind: 'rune', pattern: 'ore', tiles: ['sl', 'ore'], targetTileIdx: 1, options: ['slar', 'slee'], azureRef: 'slore', vowelSound: 'or', noSpeak: true },
-  { w: 'shoarl', kind: 'rune', pattern: 'oar', tiles: ['sh', 'oar', 'l'], targetTileIdx: 1, options: ['sharl', 'sheel'], azureRef: 'shoarl', vowelSound: 'or', noSpeak: true },
   { w: 'drore', kind: 'rune', pattern: 'ore', tiles: ['dr', 'ore'], targetTileIdx: 1, options: ['drar', 'dree'], azureRef: 'drore', vowelSound: 'or', noSpeak: true },
   { w: 'troart', kind: 'rune', pattern: 'oar', tiles: ['tr', 'oar', 't'], targetTileIdx: 1, options: ['trart', 'treet'], azureRef: 'troart', vowelSound: 'or', noSpeak: true },
   { w: 'prore', kind: 'rune', pattern: 'ore', tiles: ['pr', 'ore'], targetTileIdx: 1, options: ['prar', 'pree'], azureRef: 'prore', vowelSound: 'or', noSpeak: true },
@@ -150,12 +142,11 @@ commit gives exactly the file Claude tested.
   { w: 'smore', kind: 'rune', pattern: 'ore', tiles: ['sm', 'ore'], targetTileIdx: 1, options: ['smar', 'smee'], azureRef: 'smore', vowelSound: 'or', noSpeak: true },
   { w: 'thoarth', kind: 'rune', pattern: 'oar', tiles: ['th', 'oar', 'th'], targetTileIdx: 1, options: ['tharth', 'theeth'], azureRef: 'thoarth', vowelSound: 'or', noSpeak: true },
   { w: 'shoard', kind: 'rune', pattern: 'oar', tiles: ['sh', 'oar', 'd'], targetTileIdx: 1, options: ['shard', 'sheed'], azureRef: 'shoard', vowelSound: 'or', noSpeak: true },
-  { w: 'troarsh', kind: 'rune', pattern: 'oar', tiles: ['tr', 'oar', 'sh'], targetTileIdx: 1, options: ['trarsh', 'treesh'], azureRef: 'troarsh', vowelSound: 'or', noSpeak: true },
   { w: 'ploarch', kind: 'rune', pattern: 'oar', tiles: ['pl', 'oar', 'ch'], targetTileIdx: 1, options: ['plarch', 'pleech'], azureRef: 'ploarch', vowelSound: 'or', noSpeak: true },
 
 ----- END EDIT -----
 
-===== EDIT 4 of 4 (near line 11491) =====
+===== EDIT 4 of 5 (near line 11491) =====
 ----- FIND this exact text (it appears once; keep every space) -----
   { w: 'pairf', kind: 'rune', pattern: 'air', tiles: ['p', 'air', 'f'], targetTileIdx: 1, options: ['peerf', 'parf'], azureRef: 'pairf', vowelSound: 'air' },
   { w: 'slare', kind: 'rune', pattern: 'are', tiles: ['sl', 'are'], targetTileIdx: 1, options: ['sleer', 'slar'], azureRef: 'slare', vowelSound: 'air' },
@@ -184,27 +175,32 @@ commit gives exactly the file Claude tested.
 
 ----- REPLACE it with this exact text -----
   { w: 'pairf', kind: 'rune', pattern: 'air', tiles: ['p', 'air', 'f'], targetTileIdx: 1, options: ['peerf', 'parf'], azureRef: 'pairf', vowelSound: 'air', noSpeak: true },
-  { w: 'slare', kind: 'rune', pattern: 'are', tiles: ['sl', 'are'], targetTileIdx: 1, options: ['sleer', 'slar'], azureRef: 'slare', vowelSound: 'air', noSpeak: true },
-  { w: 'cheerf', kind: 'rune', pattern: 'eer', tiles: ['ch', 'eer', 'f'], targetTileIdx: 1, options: ['chairf', 'charf'], azureRef: 'cheerf', vowelSound: 'ear', noSpeak: true },
-  { w: 'glairl', kind: 'rune', pattern: 'air', tiles: ['gl', 'air', 'l'], targetTileIdx: 1, options: ['gleerl', 'glarl'], azureRef: 'glairl', vowelSound: 'air', noSpeak: true },
   { w: 'crare', kind: 'rune', pattern: 'are', tiles: ['cr', 'are'], targetTileIdx: 1, options: ['creer', 'crar'], azureRef: 'crare', vowelSound: 'air', noSpeak: true },
   { w: 'steern', kind: 'rune', pattern: 'eer', tiles: ['st', 'eer', 'n'], targetTileIdx: 1, options: ['stairn', 'starn'], azureRef: 'steern', vowelSound: 'ear', noSpeak: true },
   { w: 'pairp', kind: 'rune', pattern: 'air', tiles: ['p', 'air', 'p'], targetTileIdx: 1, options: ['peerp', 'parp'], azureRef: 'pairp', vowelSound: 'air', noSpeak: true },
   { w: 'plare', kind: 'rune', pattern: 'are', tiles: ['pl', 'are'], targetTileIdx: 1, options: ['pleer', 'plar'], azureRef: 'plare', vowelSound: 'air', noSpeak: true },
   { w: 'smeerk', kind: 'rune', pattern: 'eer', tiles: ['sm', 'eer', 'k'], targetTileIdx: 1, options: ['smairk', 'smark'], azureRef: 'smeerk', vowelSound: 'ear', noSpeak: true },
-  { w: 'thairt', kind: 'rune', pattern: 'air', tiles: ['th', 'air', 't'], targetTileIdx: 1, options: ['theert', 'thart'], azureRef: 'thairt', vowelSound: 'air', noSpeak: true },
   { w: 'smare', kind: 'rune', pattern: 'are', tiles: ['sm', 'are'], targetTileIdx: 1, options: ['smeer', 'smar'], azureRef: 'smare', vowelSound: 'air', noSpeak: true },
-  { w: 'pleerb', kind: 'rune', pattern: 'eer', tiles: ['pl', 'eer', 'b'], targetTileIdx: 1, options: ['plairb', 'plarb'], azureRef: 'pleerb', vowelSound: 'ear', noSpeak: true },
   { w: 'snairp', kind: 'rune', pattern: 'air', tiles: ['sn', 'air', 'p'], targetTileIdx: 1, options: ['sneerp', 'snarp'], azureRef: 'snairp', vowelSound: 'air', noSpeak: true },
   { w: 'trare', kind: 'rune', pattern: 'are', tiles: ['tr', 'are'], targetTileIdx: 1, options: ['treer', 'trar'], azureRef: 'trare', vowelSound: 'air', noSpeak: true },
   { w: 'reerm', kind: 'rune', pattern: 'eer', tiles: ['r', 'eer', 'm'], targetTileIdx: 1, options: ['rairm', 'rarm'], azureRef: 'reerm', vowelSound: 'ear', noSpeak: true },
   { w: 'frare', kind: 'rune', pattern: 'are', tiles: ['fr', 'are'], targetTileIdx: 1, options: ['freer', 'frar'], azureRef: 'frare', vowelSound: 'air', noSpeak: true },
   { w: 'veersh', kind: 'rune', pattern: 'eer', tiles: ['v', 'eer', 'sh'], targetTileIdx: 1, options: ['vairsh', 'varsh'], azureRef: 'veersh', vowelSound: 'ear', noSpeak: true },
-  { w: 'crairch', kind: 'rune', pattern: 'air', tiles: ['cr', 'air', 'ch'], targetTileIdx: 1, options: ['creerch', 'crarch'], azureRef: 'crairch', vowelSound: 'air', noSpeak: true },
   { w: 'grare', kind: 'rune', pattern: 'are', tiles: ['gr', 'are'], targetTileIdx: 1, options: ['greer', 'grar'], azureRef: 'grare', vowelSound: 'air', noSpeak: true },
   { w: 'keern', kind: 'rune', pattern: 'eer', tiles: ['k', 'eer', 'n'], targetTileIdx: 1, options: ['kairn', 'karn'], azureRef: 'keern', vowelSound: 'ear', noSpeak: true },
   { w: 'fairm', kind: 'rune', pattern: 'air', tiles: ['f', 'air', 'm'], targetTileIdx: 1, options: ['feerm', 'furm'], azureRef: 'fairm', vowelSound: 'air', noSpeak: true },
   { w: 'thare', kind: 'rune', pattern: 'are', tiles: ['th', 'are'], targetTileIdx: 1, options: ['theer', 'thar'], azureRef: 'thare', vowelSound: 'air', noSpeak: true },
   { w: 'sheerd', kind: 'rune', pattern: 'eer', tiles: ['sh', 'eer', 'd'], targetTileIdx: 1, options: ['shaird', 'shard'], azureRef: 'sheerd', vowelSound: 'ear', noSpeak: true },
+
+----- END EDIT -----
+
+===== EDIT 5 of 5 (near line 11818) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'plarth', 'slarb', 'drarp', 'crart', 'flark', 'blorsh', 'grorch', 'prorl', 'plore', 'jore', 'stoard',
+  'sherb', 'plerk', 'frerf', 'smirb', 'flirb', 'blurp', 'drurt', 'pairf', 'glairl', 'slare', 'plare',
+
+----- REPLACE it with this exact text -----
+  'plarth', 'slarb', 'drarp', 'flark', 'blorsh', 'grorch', 'plore', 'jore', 'stoard',
+  'sherb', 'plerk', 'smirb', 'flirb', 'blurp', 'drurt', 'pairf', 'plare',
 
 ----- END EDIT -----

@@ -1322,7 +1322,14 @@ Rules for every new made-up word, from World 5 on (and good practice before it):
 - It must not sound like a rude word when said fast (shairt).
 - Claude says each one in a sentence frame ("I see a ___") before it goes in a list, and Mr. Scott's play is the final check.
 
-World 5 after S-512: 24 made-up words (was 89), drawn 15% of the time, the same rate as Worlds 6 to 8. In their place S-514 adds 24 one-syllable real words that students meet in science, social studies and literature (sparse, verge, purge, hoarse), each with a meaning in the tap-for-meaning table. Longer academic words start in World 6, where syllable division is taught.
+**Changed December 28 (Mr. Scott): from World 5 on, made-up words are tap only**, as in Worlds 6 to 8. Students hear them and pick; the mic never asks for them. The mic could not tell r-vowels apart on these words (Test 232). S-515 does it and S-512 to S-514 are cancelled, so the paragraph below is history.
+
+Rules for the tap choices of a made-up word (Claude, Dec 28, from Mr. Scott's sound-alike list of 49 pairs, Test 233):
+- A wrong choice must be easy to tell from the right word by ear. Mr. Scott checks every one on the sound-alike page before a level closes.
+- Change the vowel of the loud beat to one far from it: short i against short u or o. Never short a against short o, and never one r-vowel for another when r or l follows.
+- Or change the first consonant of the word. Never a consonant inside a cluster or at the seam of two beats (b and d, p and f, sh and ch, m and n).
+
+World 5 after S-512 (cancelled): 24 made-up words (was 89), drawn 15% of the time, the same rate as Worlds 6 to 8. In their place S-514 adds 24 one-syllable real words that students meet in science, social studies and literature (sparse, verge, purge, hoarse), each with a meaning in the tap-for-meaning table. Longer academic words start in World 6, where syllable division is taught.
 
 ## Word clip voices (Dec 21, 2026)
 
