@@ -112,8 +112,8 @@ LEVELS = [
          note="Repeated reading of short passages with questions. DESIGN.md said 'short timed passages'; there is "
               "no timer (hard rule). Words correct per minute is shown, never a countdown."),
     dict(id="w8-boss", world=8, name="Heart of the Rift (final boss)", map="Stand-in: The Furnace Core (w2-l5)",
-         locks=["story"], teaches=[], rune=0.10,
-         note="Final boss. Story cards and the last Rift Seal."),
+         locks=["beats", "ends", "latin", "greek"], teaches=[], rune=0.10,
+         note="Final boss. Every way to read a long word (Worlds 6 to 8). Story cards and the last Rift Seal."),
 ]
 
 # World 8 teaches no new pattern: every key is taught by then.

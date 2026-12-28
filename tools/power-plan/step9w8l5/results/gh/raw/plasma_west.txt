@@ -1,0 +1,23 @@
+Ground-hold check, w8-l5, Expert health 0.39, trapPower {"chrono":0.4,"gammaray":0.5}
+PASS wall  plasma_west: wins 0/10, Anchor 0
+PASS share plasma_west: top trap fog 6%  {"plasma":90,"fog":6,"shocktrap":2,"spike":1}
+PASS wall  plasma_west_radar: wins 0/10, Anchor 0
+PASS share plasma_west_radar: top trap fog 4%  {"plasma":88,"radar":4,"fog":4,"shocktrap":2,"spike":2}
+PASS wall  starfall_south: wins 0/10, Anchor 0
+PASS share starfall_south: top trap shocktrap 5%  {"starfall":90,"shocktrap":5,"spike":2,"fog":2}
+PASS wall  starfall_south_radar: wins 0/10, Anchor 0
+PASS share starfall_south_radar: top trap spike 2%  {"starfall":93,"radar":5,"spike":2,"shocktrap":1}
+PASS wall  starfall_west: wins 0/10, Anchor 0
+PASS share starfall_west: top trap spike 2%  {"starfall":94,"fog":2,"shocktrap":2,"spike":2}
+PASS wall  starfall_west_radar: wins 0/10, Anchor 0
+PASS share starfall_west_radar: top trap spike 1%  {"starfall":93,"radar":5,"spike":1,"shocktrap":1}
+PASS wall  tesla_south: wins 0/10, Anchor 0
+PASS share tesla_south: top trap fog 19%  {"tesla":76,"fog":19,"shocktrap":3,"spike":1}
+PASS wall  tesla_south_radar: wins 0/10, Anchor 0
+PASS share tesla_south_radar: top trap fog 12%  {"tesla":82,"fog":12,"radar":3,"shocktrap":2,"spike":1}
+PASS wall  tesla_west: wins 0/10, Anchor 0
+PASS share tesla_west: top trap fog 19%  {"tesla":77,"fog":19,"shocktrap":3,"spike":1}
+PASS wall  tesla_west_radar: wins 0/10, Anchor 0
+PASS share tesla_west_radar: top trap fog 11%  {"tesla":82,"fog":11,"radar":4,"shocktrap":2,"spike":1}
+PASS plan A A_draft: wins 8/8, Anchor 18.1, top tower nova 24%  {"nova":24,"phasesniper":20,"starfall":17,"fortress":11,"cryo":9,"photon":8,"missile":4,"chrono":3,"orbital":2,"meteor":1,"harpoon":1}
+GROUND-HOLD CHECK PASSES

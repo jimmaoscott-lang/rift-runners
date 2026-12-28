@@ -350,3 +350,88 @@ Make a game sprite of a Prism Drake creature for a teen fantasy tower defense ga
 - Nova Bomb: the glass shell flies in a slow arc with a thin dark edge. Where it lands, one wide soft ring of pale blue white opens over the patch of road and fades over about half a second. No flash, no white screen, no shake. Calm motion: the ring only.
 - Gloom Moth: when it shuts a tower off, one thin pale thread of light runs from the tower to the moth for a moment and the tower dims, the same dim look a tower has when a Hornet Drone stops it. Calm motion: the dim tower only.
 - Prism Drake: none. Beam towers do not harm it.
+
+---
+
+## Level 5: Heart of the Rift (the last level)
+
+Added December 28, 2026 (Claude), with the W8-L5 brief ([docs/BRIEF-W8-L5.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md), sections 1, 3, 4 and 11). Checked against Studio eabd3b4 (`src/assets/images/`): none of the four pieces exists yet.
+
+The map: the innermost shelf of rock, with a deep round pit in the middle. Two rifts open on the north edge, one on the west side and one on the east side. Their two roads run toward each other, meet at the top, and make one last road that winds round the pit to the camp. The last boss, the Heart of the Rift, comes up out of the pit. New tower: Photon Fortress. New creature: Rift Champion.
+
+**Order for W8-L5 (map first):** the map (W8-L5-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W8-L5-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files.
+
+### [ ] W8-L5-A. Map: Heart of the Rift
+
+- **Where used:** the battlefield of W8-L5. Claude traces the roads, the pit and the tower ground on it (stage 1b), so the shapes must follow the layout below and the sketch [docs/W8-L5-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-sketch.png) (grey brown = rock for towers, dark violet = the open rift and the pit, tan = the roads, small arrows = the way creatures walk; the short pale violet piece is the Heart's way out of the pit).
+- **Layout (fractions of width and height, 0,0 is the top left):**
+  - **The open rift** along the top edge, from the top down to 0.09 high: the rock ends in a broken edge and violet and dark red mist shows below.
+  - **The west rift** glows purple at the rock's edge at (0.21, 0.09). **The east rift** glows purple at the rock's edge at (0.79, 0.09).
+  - **The two ways in:** from the west rift south to (0.21, 0.21), then east along 0.21 high to (0.50, 0.21). From the east rift south to (0.79, 0.21), then west along 0.21 high to the same spot, (0.50, 0.21). There the two roads meet.
+  - **The last road, one piece, in this order:** from (0.50, 0.21) south to (0.50, 0.33); west to (0.31, 0.33); south to (0.31, 0.61); east to (0.69, 0.61); south to (0.69, 0.81); west to the camp at (0.45, 0.81).
+  - **The pit:** one deep round hole in the rock, wider than it is high, centre (0.49, 0.48), reaching from 0.38 to 0.61 of the width and from 0.37 to 0.58 of the height, with a rough broken rim. Far down inside there is a soft pale violet light. The road does not touch it. At the pit's north rim, at (0.49, 0.37), a few broken steps of rock lead up to the road just above.
+  - **The strongest tower ground** is between the pit and the road on the west side around (0.35, 0.42), and between the road's last two legs around (0.60, 0.71). Keep both open and plain.
+  - **The Rift Anchor** at (0.45, 0.81): the explorers' camp beacon, the same as on Blackout Hollow (a short metal post with a glass lamp that glows amber, on a round stone base, with two supply crates). Keep the rock at (0.51, 0.87) open: the Warden stands there.
+- **Must show:** this is the last place in the game. The rock is the same cracked basalt, with a few long cracks that run out from the pit and hold a dull red and violet glow. The pit is the first thing the eye goes to.
+- **Keep clear of:** road, rift, pit or camp in the bottom-left corner (34% wide by 20% high; the Rift Locks bar sits there).
+- **Spec:** `src/assets/images/map_w8_l5_heart_of_the_rift_<number>.jpg`. 1400 x 782 JPG, under 300 KB.
+- **Check it:** two rifts at the top, one left and one right; their roads meet at the top middle and become one; the one road goes left, down, right across under the pit, down, and back left to the lamp; one round pit in the middle, inside the road's first bend; the road is clearly paler than the rock; the rock is not black; no creature in the pit; no heart shape anywhere; no text.
+- **Art request:**
+
+```
+Make a battle map painting for the last level of a teen fantasy tower defense game, called Heart of the Rift. Same 2.5D top-down hand-inked illustrated style as the Saltglass Shore map (src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg) and the same place and colors as the Blackout Hollow map (the newest src/assets/images/map_w8_l4_blackout_hollow_ file): a shelf of dark volcanic rock that hangs over a huge glowing rift. Positions are fractions of the picture's width and height, from the top left. Along the top edge, from the top down to 0.09 of the height, the rock ends in a rough broken edge and below it there is only deep violet and dark red mist, the open rift. There are two purple swirling rifts at the rock's edge: the west one at (0.21, 0.09) and the east one at (0.79, 0.09). The roads are dusty, pale, worn stone, about 0.03 of the width across. From the west rift a road runs south to (0.21, 0.21), turns east and runs straight along 0.21 of the height to (0.50, 0.21). From the east rift a second road runs south to (0.79, 0.21), turns west and runs straight along 0.21 of the height to the same spot, (0.50, 0.21). There the two roads meet and become one road. The one road runs south to (0.50, 0.33), turns west to (0.31, 0.33), turns south to (0.31, 0.61), turns east and runs straight to (0.69, 0.61), turns south to (0.69, 0.81), and turns west to a camp beacon at (0.45, 0.81), where it ends. The corners are a little rounded. In the middle of the picture, inside the road's first big bend, is one deep round pit in the rock, wider than it is high: centre (0.49, 0.48), reaching from 0.38 to 0.61 of the width and from 0.37 to 0.58 of the height, with a rough broken rim and steep dark sides. Far down inside the pit there is a soft pale violet light. The pit does not touch the road. At its north rim, at (0.49, 0.37), a few broken steps of rock lead up toward the road. A few long thin cracks with a dull red and violet glow run out from the pit through the rock. The rock between the pit and the road on the west side, around (0.35, 0.42), and the rock between the last two legs of the road, around (0.60, 0.71), is plain, open and empty. At (0.45, 0.81) stands the camp beacon: a short metal post with a glass lamp that glows amber, on a round stone base, with two supply crates beside it. Keep the rock at (0.51, 0.87) open and empty. All other ground is open cracked basalt for towers: no painted pads, no crystals in the middle of open ground or near the road, only a few small clusters of violet and pale blue crystal near the picture's edges. Keep the bottom-left corner (0.34 of the width by 0.20 of the height) plain rock with no road, rift, pit or beacon. No creature in the pit, no heart shape, no bridge, no water, no stairs down, no creatures, no towers, no text.
+Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_shore_1796921158440.jpg, with a shelf of dark volcanic rock hanging over a glowing violet rift instead of a beach. A detailed hand-inked illustration with real texture everywhere: rough plates of grey brown basalt with chipped edges, thin cracks with dull red heat deep inside a few of them, small clusters of violet and pale blue crystal, loose stones and ash. Natural, slightly muted colors: grey brown rock, dusty pale roads, deep violet and dark red mist in the rift. The rock is a middle grey brown, never black, so that game pieces show up on it. Every edge of the rock is irregular (broken plates, rubble), never a neat geometric shape (no diamonds, circles, octagons or stickers). Thin dark ink lines, not thick bubbly outlines. No large flat areas of one color. Not cartoon, not cute, not a board game, no candy colors, no neon, no glossy toy look. No buildings except the ones named. The road shapes must still follow the positions given exactly.
+Save as src/assets/images/map_w8_l5_heart_of_the_rift_<number>.jpg, 1400 x 782 JPG, under 300 KB.
+```
+
+### [ ] W8-L5-B. Photon Fortress (tower sprite)
+
+- **Where used:** the last new tower in the game (code id `fortress`, cost 360, one to a map). Tower bar, Loadout, Level Report, Intel and the map.
+- **Must show:** the usual barrel base with iron bands and one purple rift gem, wider than on any other tower; on top, a small round fortress of dark steel and pale stone with four short battlements, and in its middle one tall lamp of white gold light behind thin steel ribs, like a lighthouse.
+- **Different from:** the Photon Cannon (short and wide with a round mouth), the Photon Spire (one tall thin mast), the Starfall Array (a low crown of five points), the Nova Bomb (a cradle with one glass shell): this one is a little castle with a lamp in the middle.
+- **Spec:** `src/assets/images/sprite_photon_fortress_<number>.jpg`. 512 x 512, white `#FFFFFF` background, 30 to 90 KB (limit 120 KB). Front view, turned a little to the right. Fills about 88% of the square.
+- **Check it:** at 64 pixels you see a small round castle with a light in it; closed dark outline; the pale light does not melt into the white background; no flag, no people, no cannon barrel.
+- **Art request:**
+
+```
+Make a game sprite of a Photon Fortress defender for a teen fantasy tower defense game, in the same style as the Harpoon Gun sprite (src/assets/images/sprite_harpoon_gun_1796921119202.jpg) and the Photon Spire sprite (the newest src/assets/images/sprite_photon_spire_ file). A wide wooden barrel base with iron bands and one small purple gem. On top, a small round fortress wall of dark steel and pale stone with four short square battlements. In the middle of the fortress stands one tall lamp of white gold light behind thin dark steel ribs, like the lamp room of a lighthouse, with a small dark steel cap on top. Heavy, solid and calm, the strongest tower of all. No cannon barrel, no dish, no flag, no people, no windows with faces, no crown of prongs, no glass shell. Front view, turned a little to the right. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no glow outside the dark outline, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_photon_fortress_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W8-L5-C. Rift Champion (creature sprite)
+
+- **Where used:** the last new creature (code id `riftchampion`, drawn 1.2 times a normal creature). It has a thick coat and a shell. The Heart calls champions when it is hurt.
+- **Must show:** a tall, broad fighter from inside the rift, walking right. Heavy plates of dark violet metal over a body of black smoke, a tall closed helm with three short points like a plain crown, a round shield on one arm with a pale blue white ring on it, and a long heavy staff in the other hand. Thin pale blue white light shows in the gaps between the plates.
+- **Different from:** the Mirror Knight (mirror bright plates), the Obsidian Knight (black glass, red glow), the Shade Lord (a thin hooded shape), the Vault Guardian (stone): this one is broad, dark violet and crowned, with a pale ring on its shield.
+- **Spec:** `src/assets/images/sprite_rift_champion_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 88% of the square.
+- **Check it:** at 64 pixels you see a broad crowned fighter with a round shield; nobody would mix it up with the Mirror Knight; no face, no skull, no blood, no sword raised at the viewer.
+- **Art request:**
+
+```
+Make a game sprite of a Rift Champion creature for a teen fantasy tower defense game, in the same style as the other creature sprites in src/assets/images/. A tall, broad fighter from inside a rift, walking to the right. Heavy plates of dark violet metal over a body of black smoke. A tall closed helm with three short points like a plain crown and one narrow eye slit with a pale light. A large round shield on the near arm with one pale blue white ring painted on it. A long heavy staff of dark metal in the far hand, held upright. Thin lines of pale blue white light show in the gaps between the plates. Slow, proud and strong, not cute, not gross: no face, no skull, no bones, no blood, no horns, no wings, no cape, no mirror shine, no red glow, no gold. Seen from the side and a little above. Every part has a dark ink outline, so no part fades into the background. Hand-inked dark outline, rich painterly color. Single subject on a pure white #FFFFFF background, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_rift_champion_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### [ ] W8-L5-D. The Heart of the Rift (boss sprite)
+
+- **Where used:** the last boss of the game (code id `heartrift`, drawn 1.6 times a normal creature). The Rift Seal and the story cards describe it: "completely dark, with one bright crack down the middle".
+- **Must show:** a huge rounded mass of black crystal and dark rock, taller than it is wide, like a giant closed geode that has got up and walks on four short thick legs of broken stone. One bright, jagged crack of white and pale violet light runs down its middle from top to bottom. A few loose shards float close around its top.
+- **Not a body part:** it is called the Heart because it beats, and it must not look like one. No heart shape, no veins, no flesh.
+- **Different from:** the Rune Golem (blocks with runes), the Void Hulk (a bulky beast with arms), the Ashfall Titan (a giant with fire): this one has no arms, no head and no face, only the crack.
+- **Spec:** `src/assets/images/sprite_heart_of_the_rift_<number>.jpg`. 512 x 512, white background, under 120 KB, fills about 92% of the square.
+- **Check it:** at 64 pixels you see one dark mass with one bright crack; no face, no heart shape, nothing that looks like flesh; the shards have dark outlines and do not melt into the white background.
+- **Art request:**
+
+```
+Make a game sprite of the final boss of a teen fantasy tower defense game, in the same style as the other boss sprites in src/assets/images/ (the newest sprite_vault_keeper_ file). A huge rounded mass of black crystal and dark rock, taller than it is wide, like a giant closed geode that has stood up and walks on four short thick legs of broken stone. Its surface is sharp, dark facets of black and deep violet crystal. One bright jagged crack of white and pale violet light runs down its middle from top to bottom. Four or five loose shards of black crystal float close around its top. It has no head, no face, no eyes, no mouth and no arms. Very heavy, old and cold. It must not look like a body part: no heart shape, no veins, no flesh, nothing wet, no blood. No fire, no red glow, no runes, no metal, no skull. Moving to the right, seen from the side and a little above. Every part and every shard has a dark ink outline, so nothing fades into the background. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no glow outside the dark outline, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_heart_of_the_rift_<number>.jpg, 512 x 512 JPG, under 120 KB.
+```
+
+### Effects drawn by code (written with the World prompt)
+
+- The rift that is open in a wave glows a little brighter from the moment that wave starts. The other one stays dim.
+- The pit's pale light grows and fades slowly, about once every two seconds, a little faster after each lock fills. Calm motion: the light holds still.
+- The Heart comes up out of the pit over about two seconds, a slow fade and rise. No shake, no flash.
+- When the Heart calls, its crack brightens for one second and one thin pale line runs to each side rift.
+- Photon Fortress: its lamp grows brighter while it loads. Then one wide soft ring of pale gold opens on the road and fades over half a second. The old idea of a flash across the whole screen is dropped (no flashes).
+
+### Later: the boss win video
+
+A short video plays after a boss win in place of a victory scene, as on the other boss levels. Mr. Scott makes the clips when convenient, and Claude makes the finished video. It is the last thing a student sees in the game, so it can show the rifts closing and the sun coming up on a quiet world, as the Rift Seal says.

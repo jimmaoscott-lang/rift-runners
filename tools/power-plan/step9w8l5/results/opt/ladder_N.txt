@@ -1,0 +1,3 @@
+N hard 0.32 best 820.0
+N hard 0.38 best 715.9
+N hard 0.44 best 404.5

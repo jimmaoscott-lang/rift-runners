@@ -1,0 +1,23 @@
+Ground-hold check, w8-l5, Expert health 0.39, trapPower {"chrono":0.4,"gammaray":0.5}
+PASS wall  photon_south: wins 0/10, Anchor 0
+PASS share photon_south: top trap shocktrap 4%  {"photon":94,"shocktrap":4,"spike":2}
+PASS wall  photon_south_radar: wins 0/10, Anchor 0
+PASS share photon_south_radar: top trap spike 1%  {"photon":96,"radar":2,"spike":1}
+PASS wall  photon_west: wins 0/10, Anchor 0
+PASS share photon_west: top trap shocktrap 2%  {"photon":97,"shocktrap":2,"spike":1}
+PASS wall  photon_west_radar: wins 0/10, Anchor 0
+PASS share photon_west_radar: top trap spike 1%  {"photon":95,"radar":2,"spike":1,"fog":1,"shocktrap":0}
+PASS wall  photonspire_south: wins 0/10, Anchor 0
+PASS share photonspire_south: top trap spike 2%  {"photonspire":95,"spike":2,"fog":2,"shocktrap":1}
+PASS wall  photonspire_south_radar: wins 0/10, Anchor 0
+PASS share photonspire_south_radar: top trap spike 2%  {"photonspire":94,"radar":2,"spike":2,"fog":1,"shocktrap":1}
+PASS wall  photonspire_west: wins 0/10, Anchor 0
+PASS share photonspire_west: top trap spike 2%  {"photonspire":94,"fog":2,"spike":2,"shocktrap":1}
+PASS wall  photonspire_west_radar: wins 0/10, Anchor 0
+PASS share photonspire_west_radar: top trap spike 2%  {"photonspire":93,"radar":3,"fog":2,"spike":2,"shocktrap":0}
+PASS wall  plasma_south: wins 0/10, Anchor 0
+PASS share plasma_south: top trap fog 10%  {"plasma":84,"fog":10,"shocktrap":5,"spike":1}
+PASS wall  plasma_south_radar: wins 0/10, Anchor 0
+PASS share plasma_south_radar: top trap fog 7%  {"plasma":84,"fog":7,"radar":5,"shocktrap":2,"spike":2}
+PASS plan A A_draft: wins 8/8, Anchor 18.1, top tower nova 24%  {"nova":24,"phasesniper":20,"starfall":17,"fortress":11,"cryo":9,"photon":8,"missile":4,"chrono":3,"orbital":2,"meteor":1,"harpoon":1}
+GROUND-HOLD CHECK PASSES

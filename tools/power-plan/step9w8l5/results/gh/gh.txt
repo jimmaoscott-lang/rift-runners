@@ -1,0 +1,5 @@
+60
+PASS plan A A_draft: wins 8/8, Anchor 18.1, top tower nova 24%  {"nova":24,"phasesniper":20,"starfall":17,"fortress":11,"cryo":9,"photon":8,"missile":4,"chrono":3,"orbital":2,"meteor":1,"harpoon":1}
+top trap fog 19%
+top trap fog 19%
+done

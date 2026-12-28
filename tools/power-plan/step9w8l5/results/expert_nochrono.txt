@@ -1,0 +1,2 @@
+smart/tries/EC2.json expert 0.34 wins of 40: 26 Anchor left 10 leaks {'gloommoth': 1.3, 'nullswarm': 0.8, 'pri
+smart/tries/EC2.json expert 0.39 wins of 40: 0 Anchor left 0 leaks {'gloommoth': 2.1, 'prismdrake': 2.1, 'null

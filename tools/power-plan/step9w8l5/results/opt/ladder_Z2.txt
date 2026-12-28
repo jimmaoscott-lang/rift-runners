@@ -1,0 +1,4 @@
+Z2 expert 0.34 best 820.0
+Z2 expert 0.38 best 717.1
+Z2 expert 0.42 best 611.9
+Z2 expert 0.46 best 0.0

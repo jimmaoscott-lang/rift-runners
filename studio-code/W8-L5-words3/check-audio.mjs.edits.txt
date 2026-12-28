@@ -1,0 +1,13 @@
+scripts/check-audio.mjs, 1 edit. The FIND text appears once.
+
+=== FIND
+  { dir: 'words2' },
+];
+=== REPLACE
+  {
+    dir: 'words2',
+    closed: { bytes: 20016237, sha256: '607b156a8c7b516ddd55ff9aae1491c6a761ac1c74057b0cad2bbb3a02057bd8' },
+  },
+  { dir: 'words3' },
+];
+=== END

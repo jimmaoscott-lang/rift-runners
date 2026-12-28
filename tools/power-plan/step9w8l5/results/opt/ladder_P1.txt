@@ -1,0 +1,4 @@
+P1 hard 0.38 best 716.1
+P1 hard 0.42 best 816.9
+P1 hard 0.46 best 715.4
+P1 hard 0.50 best 607.5

@@ -1,0 +1,4 @@
+NC hard 0.28 best 820.0
+NC hard 0.34 best 820.0
+NC hard 0.38 best 820.0
+NC hard 0.42 best 615.0

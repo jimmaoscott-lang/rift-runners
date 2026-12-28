@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** nothing. Blackout Hollow is closed ([Test 244](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The next prompts come with the last level (W8-L5).
+**Ready:** nothing. Blackout Hollow is closed ([Test 244](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The next prompts come with the last level, Heart of the Rift: its [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md) is written, and the map is painted from the [art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md) first.
 
 S-478 to S-508, S-510, S-511 and S-515 to S-521 are built and tested (S-487, S-509 and S-512 to S-514 are cancelled). Do not run them again.
 

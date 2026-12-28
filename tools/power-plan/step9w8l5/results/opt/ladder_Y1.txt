@@ -1,0 +1,2 @@
+Y1 expert 0.38 best 607.1
+Y1 expert 0.42 best 100.1

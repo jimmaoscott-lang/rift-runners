@@ -1,0 +1,3 @@
+H2 hard 0.46 best 713.5
+H2 hard 0.50 best 610.9
+H2 hard 0.54 best 0.0

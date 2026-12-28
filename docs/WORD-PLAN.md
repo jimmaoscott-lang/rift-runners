@@ -704,37 +704,19 @@ Runes: com-zump, tele-clug, auto-flimp, im-vump, photo-clug, micro-zump, ex-shog
 
 ### W8-BOSS Heart of the Rift (final boss)
 
-- **Map:** Stand-in: The Furnace Core (w2-l5)
-- **Locks:** story cards and the final Seal
-- **Rune share 0.10.** At least 49 reads: needs 62 real words and 7 runes. Pool: 65 real words, 15 runes.
-- Final boss. Story cards and the last Rift Seal.
+- **Map:** its own (brief Dec 28)
+- **Locks (4):** long words in beats (World 6); endings and prefixes (World 7); Latin parts (World 8); Greek parts (World 8)
+- **Made-up word share 0.10.** Pool: 64 real words, 8 made-up words (tap only). Every word comes back from the level that taught it.
+- Story cards (The Road So Far) and the last Rift Seal.
 
-| Pattern | Real words |
+| Lock | Real words |
 |---|---|
-| review: three-letter blends (str spr scr spl thr shr squ) | strength |
-| review: end blends (nt ft lt lk lp sk pt ct xt) | rift |
-| review: consonant-le (can-dle) | bat-tle |
-| review: ea | seal |
-| review: -ed (three sounds) | sealed [ed_d], shat-tered [ed_d], de-fen-ded [ed_id], pro-tec-ted [ed_id] |
-| review: ee | free-dom |
-| review: -ing | thun-der-ing |
-| review: three or more syllables | des-ti-ny*, de-fen-der, re-mem-ber, to-geth-er, sac-ri-fice*, be-gin-ning, ul-ti-mate*, pow-er-ful [ow_cow], un-stop-pab-le, un-bro-ken, com-man-der*, a-wa-ken, u-ni-ted* |
-| review: open syllable V/CV (ro-bot) | si-lence*, fi-nal*, pro-tect*, de-feat, de-stroy*, bla-zing, ri-sing, u-nite*, re-turn* |
-| review: ore | core |
-| review: -tion and -sion | e-rup-tion* |
-| review: V/V (li-on) | cham-pi-on*, re-u-nite, he-ro-ic* |
-| review: VCC/CV and VC/CCV (hun-dred) | dark-ness, for-tress, end-less, ex-plode*, migh-ty, crum-bling |
-| review: VC/CV (bas-ket) | res-cue, thun-der, por-tal*, wis-dom, en-ding, hope-ful, fear-less, res-tore, col-lapse*, es-cape, war-den, run-ner, sun-rise, rec-laim, res-tart, mid-night, star-light, sun-light, home-land, strong-hold |
-| review: flex VC/V (cam-el) | shad-ow, glow-ing |
+| long words in beats (World 6) | for-tress, mon-ster, res-cue, bat-tle, strug-gle, re-mem-ber, un-der-stand, vol-ca-no, plan-et, thun-der-storm, gi-ant, fi-nal, se-cret, sun-rise, star-light, en-er-gy |
+| endings and prefixes (World 7) | pow-er-ful, fear-less, dark-ness, sud-den-ly, com-plete-ly, stron-gest, pro-tec-ted, st-o-p-ped, ex-plo-ding, un-ex-pect-ed, un-bro-ken, re-con-nect, dis-ap-pear, ex-plo-sion, ad-ven-ture, in-vis-ible |
+| Latin parts (World 8) | con-nect, con-struct, com-mand, com-bine, com-mu-ni-cate, in-com-plete, im-poss-ible, in-spect, im-pact, ex-pand, ex-plore, sub-merge, inter-rupt, inter-sec-tion, trans-mit, trans-form |
+| Greek parts (World 8) | tele-scope, tele-graph, tele-port, auto-mat-ic, auto-ma-ted, pho-ton, photo-graph, micro-scope, micro-phone, bio-lo-gy, bio-lo-gist, geo-lo-gy, geo-gra-phy, graph-ic, speed-o-meter, ther-mo-meter |
 
-Runes: VC/CV (bas-ket): dup-bon, thet-bump; consonant-le (can-dle): pat-tle, zab-ble; three or more syllables: rob-zo-mum, rab-bo-pap; -ing: kimp-ing, don-ing; -tion and -sion: gru-tion, chu-tion; un-: un-dram, un-pred; re-: re-drend, re-crad; -ly: dram-ly
-
-Spanish swap tap sets (word: choice that shows the swap, far choice):
-
-- sh/ch: champion: shampion, chimpion; shadow: chadow, shidow; shattered: chattered, shittered
-- b/v: battle: vattle, buttle; beginning: veginning, boginning; blazing: vlazing, blizing
-- short i/short e: rift: reft, raft
-- long e/short i: seal: sil, soal
+Runes: zin-ko-deb, prug-gle, un-zump, flimp-tion, con-flimp, trans-blap, tele-vump, micro-plish
 
 ### World 8 heart words
 
