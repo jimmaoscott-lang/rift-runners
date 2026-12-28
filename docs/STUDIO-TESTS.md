@@ -4,6 +4,86 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 239: Blackout Hollow stage 4 and stage 6 (Studio a7ee3c8, December 28); prompts S-518 and S-519
+
+S-505 to S-508 are synced and pass. Health does not change. No rank 1 or 2 problem is open. His sound-alike list ("all sounds pass") closes the tagged rows on the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html). Limits: no audio by ear, no real mic, no Chromebook, no student.
+
+**Ranked**
+1. **(Rank 3, sure, fixed by S-518) A student can not see the Nova Bomb load.** S-508 asked for a core that grows brighter over the six seconds. It does, by almost nothing: the painted ball is bright all the time (brightness 95 right after a shot, 102 when loaded, out of 255). S-518 puts a dark shade on the ball after a shot and lifts it: 55, 83, 130.
+2. **(Rank 3, sure, fixed by S-518) In calm motion the blast ring is too thin on the pale road.** It stands out by 1.8 to 2.3; the goal is 2.4. With S-518 it is 2.5 to 3.1 at 1366 x 768. In the smaller test window one version still reads 2.1; a real Chromebook at 125% draws as many pixels as the bigger one.
+3. **(Rank 3, sure, fixed by S-519) One clip is missing: `syl:thy`,** the last tile of telepathy. The computer's own voice says it until then. S-519 cuts it from the game's own telepathy clip; no voice credits.
+4. **(Rank 3, his play decides) Hard asks for a real plan.** The robot wins 0.5% of its Hard plans (2.5% at stage 1b) and a student who only follows the Intel cards wins 0 of 8. The best plan wins 40 of 40 with an 80% reader and its headroom is 1.42, inside the rule (1.35 to 1.55). Hard stays 0.56. S-509 (Hard 0.54) stays on hold.
+5. **(Rank 4, his ear decides) Two passages are read fast:** "A scout sent a plan" (about 190 words a minute) and "The camp trucks run" (about 180). The other six are 159 to 173. The question is whether a student can follow along.
+6. **(Rank 4) One old pair is still open:** fradmulesh and fradnulesh (World 6 and 7 list). It waits for a later voice sitting, with other choices.
+
+**The code**
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| S-505, S-506, S-507 against studio-code | the same, byte for byte |
+| S-508, the whole change read | drawing only, all in `CanvasBattleEngine.ts`; no damage, range, timing, target or number moved |
+| `s505_507.test.mts`; `s500_502.test.mts` | 8 of 8; 15 of 17. One miss is `syl:thy`. The other is the "older levels" line, which can not run cleanly after S-511 to S-517 changed older words on purpose; the byte check and the replays below cover it |
+| `word_gate.mts` | every game word passes both limits (1,979 words) |
+| Older levels, saved plans on dc02442 and this build | 39 levels, 1,288 battles, 0 different |
+| The built level against the Lab copy its health was set on | 64 battles, 0 different |
+| Tower ground, the game against the traced map | 849 spots, 0 differ |
+
+**Played in the browser**
+
+| Check | 1366 x 768 | 1093 x 614 | 1366 x 650 | 1093 x 500 |
+|---|---|---|---|---|
+| Map, placement, waves (a, e) | 19 of 19 | 19 of 19 | 19 of 19 | 19 of 19 |
+| Nova Bomb, moth, drake, calm motion (m, n, r) | 13 of 13 | 13 of 13 | not run | not run |
+| Scout report and Intel cards (c) | 6 of 6 | 6 of 6 | not run | not run |
+| Words: cards, passage by tap, passage by mic | 38, 24 and 21, all pass | 40, 24 and 21, all pass (with clips) | not run | not run |
+
+**The looks (S-508)**, `s508_looks.py`
+
+| Check | Result |
+|---|---|
+| Shell and ring, three versions, normal and calm | one ring a shot to the exact edge of the blast, 0.7 seconds, no flash, no shake |
+| A jam | one thin yellow line from the moth, gone in 0.3 seconds, no flash |
+| Gloom Moth, Prism Drake: walk and fall | 14 of 14: no flash, no burst; falls take 0.5 and 0.6 seconds; ten moths do not step together |
+| Drawing time | 0.7 ms a frame here for 16 new creatures and three Nova Bombs (older ones 0.5); a full Wave 7 takes 0.6 |
+
+**Balance on the built level**
+
+| Check | Result |
+|---|---|
+| Expert, 95% reader, 40 battles | A 38, E 36, C (no Nova Bomb) 0, careless B 0 |
+| Hard, 80% reader, 40 battles | A 40, the Hard plan 39, E 40, C 32 |
+| Normal, 40 battles | A 40, floor only 40, rim only 40 |
+| Easy, careless plan B, 40 battles | 35 |
+| Hard headroom | A 1.42, E 1.35, the Hard plan 1.33 |
+| Ground-hold check | passes: all 38 walls lose, plan A 8 of 8, top tower Nova Bomb 41% |
+| Robot, floor alarm only | Easy 94.0% (4 seeds; random plans 93.5%), Normal 62.2% (8), Hard 0.5% (8) |
+| Intel cards plan, best build order, 8 battles | Normal 7, Hard 0, Expert 0 |
+| Test Plan alarms | no tower is too strong and none is required; 14 unused towers (Archer, Spike Pit, Rail Turret, Acid Sprayer, Flak Cannon, Laser Turret, Poison Fog, Prism Tower, Shock Trap, Drone Bay, Missile Silo, Orbital Laser, Ion Beam, Starfall Array). Claude's smart plans do use seven of them |
+
+**Stage 4, the sounds**
+
+| Check | Result |
+|---|---|
+| New clips since b586a85 | 115 words and parts, 12 in the ui file; no older clip changed |
+| The game's own speech checker | 109 of 109 word clips heard right; all 8 passages and 4 card lines heard word for word |
+| Too long, or extra talking | none |
+| `docs/word-ipa.json` | the 27 choices S-516 recorded are added, so the clip check stops naming them |
+
+**Pages rebuilt**, each checked in a browser at both sizes, no console errors:
+- [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): Changed only shows the 74 Blackout Hollow clips he has not heard. The made-up words he just passed are not on it.
+- [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html): opens on 12 lines, the eight passages first among them, with the three read lines and "Read it again".
+- [mic test page](https://jimmaoscott-lang.github.io/rift-runners/mic-test.html): Blackout Hollow is on top. Nine saved robot readings gave the right answer, 9 of 9 at each size.
+- [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html): the gold tags are gone.
+
+**S-518 on a scratch copy:** type check and build pass; looks 20 of 20 at both sizes, creatures 12 of 12; parts m, n and r 13 of 13. **S-519 on a scratch copy:** `syl:thy` is on no FAIL line, and as the end of "sympathy" its two sounds score 100 and 98.
+
+**Mr. Scott checks by hand:** S-518 and S-519, the 74 clips, the 12 lines, then his play ([his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md)).
+
+**New tools:** `tools/studio-tests/w8l4/s508_looks.py`, `s518_patch.py`, `cardwords.mts`; `tools/power-plan/step9w8l4/intel_built.mts`; raw numbers in `results/stage6/`.
+
+---
+
 ## Test 238: S-510, S-511, S-515 and S-517 are in and match the tested code (Studio dc02442, December 28)
 
 Checked while Mr. Scott runs Batch B. Changed since b586a85 in the code: `sealReading.ts`, `RiftSealScreen.tsx`, `RiftScanScreen.tsx`, `level1.ts`. No other code file.

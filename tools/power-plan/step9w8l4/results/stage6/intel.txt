@@ -1,0 +1,12 @@
+x expert 0.58 Intel cards tall/set 0/8 Anchor left 0.0 lost by wave 5.0 15.0 {"tombswarm":5,"jettrooper":5,"nullswarm":2.88,"gloommoth":1.27}
+x expert 0.58 Intel cards tall/varied 0/8 Anchor left 0.0 lost by wave 5.0 15.0 {"tombswarm":5,"jettrooper":5,"nullswarm":3,"gloommoth":1.27}
+x expert 0.58 Intel cards wide/set 0/8 Anchor left 0.0 lost by wave 0.0 14.3 5.1 0.6 {"jettrooper":1.04,"nullswarm":3.88,"gloommoth":5.5,"prismdrake":0.91,"shadelord":0.52}
+x expert 0.58 Intel cards wide/varied 0/8 Anchor left 0.0 lost by wave 0.0 17.8 2.3 {"jettrooper":3,"nullswarm":5.25,"gloommoth":4.5}
+x hard 0.56 Intel cards tall/set 0/8 Anchor left 0.0 lost by wave 3.0 17.0 {"tombswarm":3,"jettrooper":4,"nullswarm":1.52,"gloommoth":3.5,"prismdrake":0.39}
+x hard 0.56 Intel cards tall/varied 0/8 Anchor left 0.0 lost by wave 3.1 16.9 {"tombswarm":3.13,"jettrooper":4,"nullswarm":1.27,"gloommoth":3.63,"prismdrake":0.26}
+x hard 0.56 Intel cards wide/set 0/8 Anchor left 0.0 lost by wave 0.0 1.6 0.6 1.5 5.8 4.4 6.1 {"shadelord":1.89,"prismdrake":2.13,"gundrone":0.52,"jettrooper":0.39,"nullswarm":2.25,"gloommoth":0.38,"mirrorknight":0.51}
+x hard 0.56 Intel cards wide/varied 0/8 Anchor left 0.0 lost by wave 0.0 5.3 6.0 5.5 3.3 {"jettrooper":2.13,"prismdrake":2.5,"shadelord":2.26,"gloommoth":0.5}
+x normal 0.40 Intel cards tall/set 0/8 Anchor left 0.0 lost by wave 2.6 15.9 1.5 {"tombswarm":2.63,"jettrooper":4,"nullswarm":2.25,"gloommoth":1.9,"prismdrake":1.5,"gundrone":0.13}
+x normal 0.40 Intel cards tall/varied 0/8 Anchor left 0.0 lost by wave 2.9 13.1 3.5 0.5 {"tombswarm":2.88,"jettrooper":4,"nullswarm":1.5,"gloommoth":0.64,"prismdrake":1.9,"gundrone":0.13,"shadelord":0.13}
+x normal 0.40 Intel cards wide/set 7/8 Anchor left 17.5 lost by wave 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 {"jettrooper":0.63,"gloommoth":0.5,"shadelord":0.13}
+x normal 0.40 Intel cards wide/varied 5/8 Anchor left 8.5 lost by wave 0.0 0.3 0.0 0.0 0.0 0.0 0.0 2.0 4.0 {"shadelord":2.01,"prismdrake":1.13,"jettrooper":0.13}

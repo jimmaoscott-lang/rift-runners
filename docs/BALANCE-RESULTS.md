@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W8-L4 Blackout Hollow as built (December 28, 2026; stage 6, Studio a7ee3c8)
+
+Health unchanged: 0.30 / 0.40 / 0.56 / 0.58 with 10% more creatures on Expert. Expert, 40 rolls with a 95% reader: A 38, E (no Starfall Array) 36, C (no Nova Bomb) 0, careless B 0. Hard, 40 rolls: A 40, E 40, C 32; headroom 1.42. Robot Easy 94.0% (4 seeds), Normal 62.2% (8), Hard 0.5% (8). Ground-hold check passes (38 walls lose). Raw: `tools/power-plan/step9w8l4/results/stage6/`. Details: [Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
 ## W8-L2 Null Field as built (December 27, 2026; stage 6, Studio 2cacff6)
 
 Health unchanged: 0.16 / 0.40 / 0.52 / 0.56. Expert, 40 rolls: A 36, C 26, E 21, careless B 0, the same as stage 1b. Robot Easy 89.8% (4 seeds), Normal 66.8% (8 seeds; the first four alone gave 74.5), Hard 26.2% (8 seeds). Ground-hold check passes. Six Test Plan alarms on Hard, all answered. Raw: `tools/power-plan/step9w8l2/results/built/`. Details: [Test 213](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

@@ -59,9 +59,16 @@ if (PH) {
     if (id && !out.levels[id].words.some((w: any) => w.rule === k)) out.levels[id].words.push({ w: 'phrase', kind: 'real', pattern: k, vowelSound: null, rule: k });
   }
 }
+// Dec 28 (S-501, S-502): the passage card's three read lines, its "Read it again" card, and the passages themselves (one clip each, in the ui pack).
+const PA: any = existsSync(`${studio}/src/data/passages.ts`) ? await import(pathToFileURL(`${studio}/src/data/passages.ts`).href) : null;
+if (PA) for (const [id, bank] of Object.entries(PA.PASSAGE_BANKS as Record<string, any[]>)) {
+  const rows: any[] = [...bank.map((p) => ({ k: `passage_${p.id}`, label: `Passage: ${p.word}`, id: `passage.${p.id}.v1`, line: p.sentences.join(' ') })),
+    ...PA.PASSAGE_READ_LINES.map((l: any, i: number) => ({ k: `passage_read${i + 1}`, label: `Passage card: read ${i + 1}`, id: l.id, line: l.line })), { k: 'passage_again', label: PA.READ_AGAIN.title, id: PA.READ_AGAIN.id, line: PA.READ_AGAIN.line }];
+  for (const r of rows) { out.rules[r.k] ??= { label: r.label, shortLabel: 'passage', show: 'passage', word: 'passage', ruleAudioId: r.id, ruleLine: r.line }; out.levels[id]?.words.push({ w: 'passage', kind: 'real', pattern: r.k, vowelSound: null, rule: r.k }); }
+}
 // Dec 24: cards for word parts (World 6 and 7) play the rule line and then the student's own word part by part: no "as in".
 const AU: any = await import(pathToFileURL(`${studio}/src/lib/audio.ts`).href);
-out.syllable = Object.keys(out.rules).filter((k) => k === 'phrase' || k.startsWith('mark_') || AU.isSyllablePattern(k));
+out.syllable = Object.keys(out.rules).filter((k) => k === 'phrase' || k.startsWith('mark_') || k.startsWith('passage_') || AU.isSyllablePattern(k));
 out.packs = AU.WORD_PACKS || ['words'];
 writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
 console.log(Object.keys(out.rules).length, 'rules,', Object.keys(out.levels).length, 'levels');

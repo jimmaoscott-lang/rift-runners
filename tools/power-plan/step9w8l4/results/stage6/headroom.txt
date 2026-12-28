@@ -1,0 +1,2 @@
+Hard 0.56, 40 rolls, 80% reader, built level (Studio a7ee3c8)
+A_traced 1.42, E_traced 1.35, A_hard_traced 1.33

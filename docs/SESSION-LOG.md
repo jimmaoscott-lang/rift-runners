@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 28, 2026 (sixteenth session): Blackout Hollow stage 4 and stage 6
+
+Studio a7ee3c8, read only. [Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
+
+- **S-505 to S-508 pass.** S-505 to S-507 equal the tested code byte for byte; S-508 is drawing only. Health unchanged (0.30 / 0.40 / 0.56 / 0.58).
+- **His sound-alike list: all sounds pass.** Tags cleared from the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html). One old pair, fradmulesh and fradnulesh, was not among the tagged rows and stays open.
+- **Prompts:** S-518 (prewritten; the Nova Bomb's loading could not be seen, and the calm ring was thin) and S-519 (`syl:thy`, cut from telepathy). Both tested on scratch copies. S-503 to S-517 moved to the [prompts archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+- **Pages:** listening (74 clips under Changed only), learning card (12 lines; the passages are there because they are in the ui file), mic test.
+- **Tools:** `w8l4/s508_looks.py` (parts n, j, m, d, g, c; S518=1 after S-518), `w8l4/cardwords.mts`, `step9w8l4/intel_built.mts`. `rule-card-check/dump_rules.mts` now adds passages. `built_vs_draft.mts` needs a Lab copy without the line `BUILD_GROUND['w8-l4'] = BUILD_GROUND['w8-l3'];` (a stand-in from S-502), or every battle differs.
+- `docs/word-ipa.json` has the 27 S-516 choices.
+- Not done: `docs/word-plan.json` for the World 5 to 7 word changes.
+
+**Start here next (Sonnet):** when S-518 and S-519 are synced and his lists are in, check both, write the re-records, save the golden plans and close W8-L4. Listening page rebuild: the extras order of `tools/studio-tests/w8l2/README.md`, with x00000 before x00000a, then x000000000000, its a, its b, x0000000000000, its a; CHANGED_SINCE is the merged a7ee3c8 manifests.
+
+---
+
 ## Dec 28, 2026 (fifteenth session, checks during his build day)
 
 Studio dc02442, read only. Tests [235 to 238](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
