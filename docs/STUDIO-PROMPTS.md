@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** S-520, then sync. No voice time is used. S-509 is ON HOLD.
+**Ready, in this order:** S-521, S-520, then sync. If S-520 is already in, run S-521 and sync. No voice time is used. S-509 is ON HOLD.
 
 S-478 to S-508, S-510, S-511 and S-515 to S-519 are built and tested (S-487 and S-512 to S-514 are cancelled, S-509 is on hold). Do not run them again.
 
@@ -30,7 +30,42 @@ CLAUDE TESTS AFTER:
 
 # Batch C, Fixes and balance: Blackout Hollow
 
-S-518 and S-519 are in and pass ([Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-520 is ready: the one clip Mr. Scott marked Wrong. S-509 waits for his play on Hard.
+S-518 and S-519 are in and pass ([Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-521 is ready: "Read it again" before the second and third read of a passage. S-520 is ready: the one clip Mr. Scott marked Wrong. S-509 waits for his play on Hard.
+
+## S-521: A passage says "Read it again" before reads 2 and 3
+
+Status: ready
+Prewritten code: yes, [studio-code/S-521](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-521)
+Goes with: W8-L4 stage 7 (Build C), [Test 241](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). See the [picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/S-521-read-again.png).
+
+Why: Mr. Scott twice clicked past the second or third read by accident. The same text came back with only tiny print to say it was a new read, and the big button sat where the word buttons had been.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-521: a passage says "Read it again" before its second and third read. Do only this task. S-501 must already be built.
+
+This is prewritten code: copy studio-code/S-521 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Each .edits.txt file lists FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/PassageCard.tsx: use the .edits.txt file with the same name (21 edits).
+- src/components/RuneForgePanel.tsx: use the .edits.txt file with the same name (2 edits).
+Do not copy S-521.patch.
+Leave alone: every other file. Record nothing. Pay, scoring, the mic, the tap questions, the passages, saved records and the number of words between reads must not change. Speech checking, voice fits, Spanish supports and save data must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The second and third read of a passage open on a gold "Read it again" card with the passage put away. The student taps "Start read 2" or "Start read 3" to begin. When a new part of the passage card shows, its big button waits 0.9 seconds, so a leftover tap does nothing. (Mr. Scott and Claude, Dec 28, S-521)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-521: Read it again before the second and third read of a passage (studio-code/S-521)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Blackout Hollow, when a passage comes back, a gold card says "Read it again" and the passage is hidden until you tap "Start read 2".
+3. The button then says "READ IT ALOUD AGAIN" (or "I read it again" in Tap only mode).
+4. Do not sync yet. Run S-520. If S-520 is already in, sync now.
+
+Claude tests after: Studio equals studio-code/S-521; `words_all.sh` all parts at 1366 x 768 and 1093 x 614.
+
+---
 
 ## S-520: "photocopies" with its first sound back
 

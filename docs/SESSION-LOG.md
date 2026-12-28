@@ -16,7 +16,9 @@ Studio 7ab8eef, read only. [Test 240](https://github.com/jimmaoscott-lang/rift-r
 - **Pages:** listening page and learning card page rebuilt. The mic test page did not need it (no speech code changed).
 - Not tested: audio by ear, a real mic, a Chromebook, a student.
 
-**Start here next (Sonnet):** take his Hard and Expert report, check S-520, close W8-L4 (workflow row, checklist, status). Then Opus for the W8-L5 brief, which starts the third word sound file, words3.
+- **Then his play note ([Test 241](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)):** he twice clicked past a second or third read by accident. S-521 is prewritten and tested: "Read it again" before reads 2 and 3, and a 0.9 second guard against leftover taps. Decision in DESIGN 41.
+
+**Start here next (Sonnet):** take his Hard and Expert report, check S-520 and S-521, close W8-L4 (workflow row, checklist, status). Then Opus for the W8-L5 brief, which starts the third word sound file, words3.
 
 ---
 

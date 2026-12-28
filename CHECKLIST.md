@@ -250,9 +250,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 28, [Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude (Opus): W8-L4 stage 6 test; write the looks test for S-508 (loading glow, ring, falls)
   - [x] (Done Dec 28, Studio 7ab8eef, both pass, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-518 and S-519
   - [x] (Done Dec 28: all lines OK, one clip wrong, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: the learning card lines and the 74 clips
+  - [ ] Mr. Scott: S-521 ("Read it again" before reads 2 and 3 of a passage, [Test 241](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)), before S-520 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+  - [ ] Spanish teacher, with the next batch: the S-521 lines "El mismo texto", "Pronto lo leerás una vez más.", "Hiciste las 3 lecturas."
   - [ ] Mr. Scott: S-520 (photocopies has its f back; no voice time), sync, then hear photocopies and `syl:thy` ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
   - [x] (Done Dec 28, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: check S-518 and S-519, write the re-record, save the golden plans
-  - [ ] Claude (Sonnet): check S-520 and close W8-L4 once Mr. Scott has reported Hard and Expert
+  - [ ] Claude (Sonnet): check S-520 and S-521 and close W8-L4 once Mr. Scott has reported Hard and Expert
   - [ ] Mr. Scott: play Blackout Hollow on Hard and Expert, and read one passage three times on the real mic, "telepathy" and "subtotal" too. S-509 (Hard 0.54) only if Hard is too hard
   - [ ] Claude, in the W8-L5 brief: words2/sprite.mp3 is near its 20 MB limit, so the boss level needs a third word pack (words3): new pack in WORD_PACKS in audio.ts and in scripts/check-audio.mjs, words2 closed
   - [x] (Done Dec 27, synced; they match the art list) Mr. Scott: the three W8-L4 sprites (art list W8-L4-B to D), any time before the World batch

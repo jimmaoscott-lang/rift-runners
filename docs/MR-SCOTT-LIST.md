@@ -2,7 +2,7 @@
 
 One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 28, 2026 (Studio 7ab8eef).
 
-**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) passes Claude's test. Two steps are left: L7b and L8 below.
+**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) passes Claude's test. Three steps are left: L7c, L7b and L8 below.
 
 ## World 8 Level 4, Blackout Hollow
 
@@ -27,6 +27,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] L6a. (Done Dec 28, both pass, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-518 and S-519.
 - [x] L7. (Done Dec 28: all 18 lines OK, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The passages and read lines on the learning card page.
 - [x] L7a. (Done Dec 28: only "photocopies" is wrong, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The 74 clips.
+- [ ] L7c. Run **S-521** first ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): a passage now says "Read it again" before reads 2 and 3 ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/S-521-read-again.png)). Then do L7b. If S-520 is already in, just run S-521 and sync.
 - [ ] L7b. Run **S-520** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. No voice time. Then on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick **Changed only** and hear two sounds: "photocopies" (a clear f at the start) and "thy" (says "thee" with the th of thin). Tell Claude only if one is wrong.
 - [ ] L8. (You are playing it now, Dec 28) Play Blackout Hollow on Hard, and once on Expert. Read one passage all three times on the mic, and say "telepathy" and "subtotal" when they come. Tell Claude in one line each: did you win Hard, did you win Expert, and what was left on the Anchor. Add anything that felt wrong. This closes the level. **S-509 is on hold:** run it only if Hard is too hard.
 

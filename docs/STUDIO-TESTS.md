@@ -4,6 +4,28 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 241: Mr. Scott clicked past a second or third read by accident (Studio 7ab8eef, December 28); prompt S-521
+
+Found in his play of Blackout Hollow: twice he clicked past the second or third read of a passage without meaning to.
+
+**Ranked**
+1. **(Rank 2, seen in play, fixed by S-521) A read can be skipped by accident.** The repeated reads are the lesson of this level. What the code shows (Claude did not see his clicks): the same text came back with only 11-point print ("read 2 of 3"), the button had the same name as before, and it sat where the word buttons had been. In Tap mode one leftover tap on Done took the passage away. After a mic read the passage stayed up over "Next word", which can look like a read that is still waiting.
+
+**S-521** ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/S-521-read-again.png)): a gold "Read it again" card with the passage put away, "Start read 2", three steps with check marks, new button names on reads 2 and 3, a 0.9 second wait on each new big button, and a line that says whether the passage comes back. The words "Read it again", "Second read" and "Third read" and their clips were already in the game, so no voice time is used.
+
+| Check on a scratch copy | Result |
+|---|---|
+| Type check, build, edit files against the tested files | pass |
+| New test, parts again and again2, 1366 x 768 and 1093 x 614 | 34 of 34 and 13 of 13 at each size |
+| Quick taps and keys as a card shows (up to 19 taps and 57 keys) | nothing starts, nothing is skipped |
+| A double tap on Start; extra taps after the last sentence | the passage stays; the result stays |
+| Older parts tap, tap2, mic, mic2 | 19, 5, 13 and 8, all pass |
+| 1093 x 500, largest text, Spanish on | tap buttons all on the screen (cut off before); the mic button is cut by 6 of 44 pixels, still easy to read and tap |
+
+Not tested: a real mic, a Chromebook, a student.
+
+---
+
 ## Test 240: S-518 and S-519 pass; his listening lists; prompt S-520 (Studio 7ab8eef, December 28)
 
 Both prompts are in, and the published site has them. Mr. Scott's lists: all 18 learning card lines and passages are OK, the five vowel sounds are OK, and one of the 74 clips is wrong ("photocopies"). His play on Hard and Expert is still going, so **Blackout Hollow is not closed yet**. Limits: no audio by ear, no real mic, no Chromebook, no student.

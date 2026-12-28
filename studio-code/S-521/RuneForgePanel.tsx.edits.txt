@@ -1,0 +1,44 @@
+EDITS FOR src/components/RuneForgePanel.tsx  (2 edits)
+Written and tested by Claude on Studio commit 7ab8eef plus the prompts before S-521. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 33) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { PHRASE_WORDS, phraseClip, PhraseDeck } from '../lib/phraseCard'; // S-449, S-479
+import { PhraseCard, type PhraseResult } from './PhraseCard'; // S-449
+import { PASSAGE_BANKS, type PassageEntry } from '../data/passages'; // S-501
+import { PASSAGE_WORDS, passageClip, PassageDeck, type PassageTurn } from '../lib/passageCard'; // S-501
+import { recordSealRead } from '../lib/sealReading'; // S-501
+import { PassageCard, type PassageResult } from './PassageCard'; // S-501
+import { QuickVoiceCheckModal } from './QuickVoiceCheckModal';
+----- REPLACE it with this exact text -----
+import { PHRASE_WORDS, phraseClip, PhraseDeck } from '../lib/phraseCard'; // S-449, S-479
+import { PhraseCard, type PhraseResult } from './PhraseCard'; // S-449
+import { PASSAGE_BANKS, type PassageEntry } from '../data/passages'; // S-501
+import { PASSAGE_READS, PASSAGE_WORDS, passageClip, PassageDeck, type PassageTurn } from '../lib/passageCard'; // S-501
+import { recordSealRead } from '../lib/sealReading'; // S-501
+import { PassageCard, type PassageResult } from './PassageCard'; // S-501
+import { QuickVoiceCheckModal } from './QuickVoiceCheckModal';
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 755; inside: export const RuneForgePanel: React.FC<RuneForgePanelProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      onMegaForge();
+    } else {
+      sound.sfx(clean ? 'hit' : 'select');
+      setFeedback(clean ? 'Smooth. That read counts as three words.' : 'Forged. That read counts as three words.');
+    }
+  };
+
+----- REPLACE it with this exact text -----
+      onMegaForge();
+    } else {
+      sound.sfx(clean ? 'hit' : 'select');
+      const again = passage.read < PASSAGE_READS ? ' You will read it again soon.' : ''; // S-521
+      setFeedback(`${clean ? 'Smooth.' : 'Forged.'} That read counts as three words.${again}`);
+    }
+  };
+
+----- END EDIT -----

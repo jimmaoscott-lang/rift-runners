@@ -27,15 +27,23 @@ async def go(b, extra, bg=None):
   pg = await W.open_level(b, Wd, Ht, world=8, level=4, diff='Normal', extra_settings=extra, before_goto=bg); pg.set_default_timeout(6000); await pg.wait_for_timeout(700)
   await pg.evaluate("() => { const e = window.__eng; e.paused = true; e.wordsUntilWave = 90; }"); return pg
 async def shot(pg, name): await pg.screenshot(path=f"{OUT}/w8l4_{name}_{Wd}x{Ht}.png")
-async def to_passage(pg):
+async def begin(pg):
+  """S-521: reads 2 and 3 open on "Read it again"; start the read. Then wait out the 0.9 second guard for the key presses."""
+  if await pg.locator('[data-passage-go]').count(): await pg.locator('[data-passage-go]').click()
+  await pg.wait_for_timeout(1000)
+async def to_passage(pg, start=True):
   for k in range(9):
-    if await pg.locator('[data-passage-card]').count(): return k
+    if await pg.locator('[data-passage-card]').count():
+      if start: await begin(pg)
+      return k
     await pg.evaluate(FULL); await pg.wait_for_timeout(150); await right(pg, await pg.evaluate(WORD))
   return -1
-async def say_to_passage(pg, st):
+async def say_to_passage(pg, st, start=True):
   """The same with the mic: each word is read right (choices are hidden while the mic comes first)."""
   for k in range(9):
-    if await pg.locator('[data-passage-card]').count(): return k
+    if await pg.locator('[data-passage-card]').count():
+      if start: await begin(pg)
+      return k
     await pg.evaluate(FULL); w = await pg.evaluate(WORD); entry = await pg.evaluate("(w) => { const L = window.__eng.level; return !!L.runes.find(e => e.w === w); }", w)
     if entry: await swap(pg, 'expand'); w = 'expand'
     st['one'] = (w, [(p, 92) for p in sounds(LS.ipa_of(w))], True); await pg.get_by_role('button', name=re.compile('SAY IT')).first.click()
@@ -63,7 +71,7 @@ async def cards_of(b, words):
 async def pick(pg, good):
   c = await pg.evaluate(CARD); q = PASS[c['id']][2][c['read'] - 1]; w = q[2] if good else [x for x in c['choices'] if x != q[2] and not await pg.locator(f'[data-passage-choice="{x}"]').is_disabled()][0]
   await pg.locator(f'[data-passage-choice="{w}"]').click(); await pg.wait_for_timeout(150); await pg.locator('[data-passage-forge]').click(); await pg.wait_for_timeout(400); return w
-async def tap_read(pg): await pg.locator('[data-passage-ask]').click(); await pg.wait_for_timeout(200); await pick(pg, True)
+async def tap_read(pg): await begin(pg); await pg.locator('[data-passage-ask]').click(); await pg.wait_for_timeout(200); await pick(pg, True)
 PAY = 3 * round(12 * 1.15 ** 5)
 async def tap(b):
   pg = await go(b, {'tapOnlyMode': True, 'spanishRules': True, 'textSize': 'xlarge'}); k = await to_passage(pg); c = await pg.evaluate(CARD); sents = PASS[c['id']][1]
@@ -133,7 +141,7 @@ async def mic(b):
   await pg.locator('[data-passage-next]').click(); await pg.wait_for_timeout(300); ck("Next word goes on", not await pg.locator('[data-passage-card]').count()); await say_to_passage(pg, st); await aloud(pg, st); s = await pg.evaluate(CARD); ck("read 3 shows the gain and a closed See my pace", s and s['read'] == 3 and s['gain'] and s['pace'] == 'closed' and 'minute' not in s['text'], s)
   await pg.locator('[data-passage-pace]').click(); await pg.wait_for_timeout(200); s = await pg.evaluate(CARD); ck("See my pace shows three numbers side by side", s['pace'] == 'open' and all(x in s['text'] for x in ('First read', 'Second read', 'Third read', 'words right in a minute')) and s['wide'], s['text']); await shot(pg, 'mic_pace')
   rec = json.loads(await pg.evaluate("() => localStorage.getItem('rift_runners_gemini_w1l1_v1_seal_reads_v1')")); r = rec.get(c['id'] + '|passage'); ck("the three reads are kept on the device like a Seal read; the first read keeps its first try", r and r['reads'] == 3 and r['baseline']['wordsRight'] == a1 and r['last']['wordsRight'] == n, rec)
-  await pg.keyboard.press('f'); await pg.wait_for_timeout(300); k = await say_to_passage(pg, st); s = await pg.evaluate(CARD); ck("after three reads a new passage starts at read 1", s and s['id'] != c['id'] and s['read'] == 1, s and [s['id'], s['read']]); ck("console clean", not errs_of(pg), errs_of(pg)[:4]); await pg.context.close()
+  await pg.wait_for_timeout(900); await pg.keyboard.press('f'); await pg.wait_for_timeout(300); k = await say_to_passage(pg, st); s = await pg.evaluate(CARD); ck("after three reads a new passage starts at read 1", s and s['id'] != c['id'] and s['read'] == 1, s and [s['id'], s['read']]); ck("console clean", not errs_of(pg), errs_of(pg)[:4]); await pg.context.close()
 async def mic2(b):
   st = dict(refs=[], bad={}, base=0); pg = await go(b, {'speakFirst': 2}, server(st)); await say_to_passage(pg, st); c = await pg.evaluate(CARD); await aloud(pg, st, {1: 'gone'}); s = await pg.evaluate(CARD); ck("a whole sentence not heard is no miss: the card says what to do", s['stage'] == 'read' and not s['miss'] and 'One sentence was not heard' in await pg.evaluate(FB), s['miss'])
   bad = {0: set(range(30))}; await aloud(pg, st, bad); s = await pg.evaluate(CARD); ck("first miss: no Done yet", s['miss'] and s['done'] == 0, s); await aloud(pg, st, bad); s = await pg.evaluate(CARD); ck("second miss: Done opens the tap path, and nothing plays by itself", s['done'] == 1 and 'Tap the speaker' in await pg.evaluate(FB), s); await shot(pg, 'mic_two_misses')
@@ -141,10 +149,37 @@ async def mic2(b):
   await say_to_passage(pg, st); await aloud(pg, st); s = await pg.evaluate(CARD); ck("with a tapped first read there is no gain line, and the next word comes at once", s is None, s)
   await say_to_passage(pg, st); await pg.locator('[data-passage-word]').nth(0).click(); await pg.locator('[data-passage-word]').nth(1).click(); await pg.wait_for_timeout(150); m = await pg.locator('[data-passage-mic]').inner_text(); await pg.locator('[data-passage-word]').nth(3).click(); await pg.wait_for_timeout(150); m2 = await pg.locator('[data-passage-mic]').inner_text(); ck("two words can be heard with full pay; a third counts as help", m != m2, [m, m2])
   await pg.locator('[data-passage-mic]').click(); await pg.wait_for_timeout(1200); await pg.evaluate("() => window.dispatchEvent(new Event('blur'))"); ck("console clean", not errs_of(pg), errs_of(pg)[:4]); await pg.context.close()
+# S-521: a leftover tap or key when the passage comes back must not skip the read
+BIG = "() => { const b = [...document.querySelectorAll('[data-passage-go],[data-passage-mic],[data-passage-ask],[data-passage-next]')][0]; if (b) b.click(); return !!b; }"
+# armed before the card shows: from the first frame it is there, 0.7 seconds of quick taps and keys; again after a tap on Start
+ARM = """() => { window.__quick = { taps: 0, keys: 0, stages: [] }; const seen = {}; clearInterval(window.__arm); window.__arm = setInterval(() => { const c = document.querySelector('[data-passage-card]'); if (!c) return; const s = c.dataset.passageStage, q = window.__quick; if (s === 'question') { q.stages.push(s); return; } seen[s] ??= performance.now(); if (performance.now() - seen[s] > 700) return; q.stages.push(s);
+  const b = document.querySelector('[data-passage-go],[data-passage-mic],[data-passage-ask],[data-passage-next]'); if (b) { b.click(); q.taps++; } for (const k of ['f', 'm', 'd']) { window.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })); q.keys++; } }, 40); }"""
+OFF = "() => { clearInterval(window.__arm); const q = window.__quick; return [q.taps, q.keys, [...new Set(q.stages)]]; }"
+async def fit(pg, name):
+  c = await pg.evaluate(CARD); f = await pg.evaluate("() => { const a = document.querySelector('aside[data-tut=forge]'), b = [...document.querySelectorAll('[data-passage-go],[data-passage-mic],[data-passage-ask],[data-passage-next]')].at(-1); const r = b.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight, a.scrollHeight - a.clientHeight]; }")
+  ck(f"{name}: fits the Forge from side to side, and the button is on the screen", c['wide'] and f[0] >= 0 and f[1] <= f[2], [c['wide'], f]); await shot(pg, name)
+async def again(b):
+  for calm, size in ((False, 'large'), (False, 'xlarge')):
+    pg = await go(b, {'tapOnlyMode': True, 'spanishRules': size == 'xlarge', 'textSize': size}); t = f" ({size})"
+    await to_passage(pg); c = await pg.evaluate(CARD); ck("read 1 opens on the passage, with Done" + t, c['stage'] == 'read' and c['read'] == 1 and (await pg.locator('[data-passage-ask]').inner_text()) == 'Done'); await fit(pg, f'again_{size}_1'); await tap_read(pg)
+    ck("after read 1 the Forge says it comes back" + t, 'You will read it again soon.' in await pg.evaluate(FB), await pg.evaluate(FB))
+    for n in (2, 3):
+      await pg.evaluate(ARM); await to_passage(pg, False); await pg.wait_for_timeout(900); hit = await pg.evaluate(OFF); c = await pg.evaluate(CARD)
+      ck(f"read {n}: quick taps and keys as the card shows do nothing" + t, hit[0] > 5 and hit[2] == ['start'] and c['stage'] == 'start' and c['read'] == n, [hit, c['stage']]); ck(f"read {n} says Read it again, and the passage is put away" + t, 'Read it again' in c['text'] and 'Same passage' in c['text'] and f'Read {n} of 3' in c['text'] and not c['words'], c['text']); await fit(pg, f'again_{size}_{n}_start')
+      await pg.wait_for_timeout(950); await pg.locator('[data-passage-go]').click(); hit = [await pg.evaluate(BIG) for _ in range(4)]; await pg.keyboard.press('d'); c = await pg.evaluate(CARD); ck(f"read {n}: a double tap on Start does not skip the passage" + t, c['stage'] == 'read' and len(c['words']) > 15, c['stage'])
+      ck(f"read {n}: the button says I read it again" + t, (await pg.locator('[data-passage-ask]').inner_text()) == 'I read it again'); await fit(pg, f'again_{size}_{n}_read'); await tap_read(pg)
+    fb = await pg.evaluate(FB); ck("after read 3 it does not say it comes back" + t, 'again soon' not in fb, fb); ck("console clean" + t, not errs_of(pg), errs_of(pg)[:4]); await pg.context.close()
+async def again2(b):
+  st = dict(refs=[], bad={}, base=0); pg = await go(b, {'speakFirst': 2, 'spanishRules': True, 'textSize': 'xlarge'}, server(st)); await say_to_passage(pg, st); await aloud(pg, st)
+  for n in (2, 3):
+    await pg.evaluate(ARM); await say_to_passage(pg, st, False); await pg.wait_for_timeout(900); hit = await pg.evaluate(OFF); c = await pg.evaluate(CARD); ck(f"mic, read {n}: quick taps and keys do not start or skip the read", hit[0] > 5 and hit[2] == ['start'] and c['stage'] == 'start' and c['read'] == n, [hit, c['stage']]); await begin(pg)
+    m = await pg.locator('[data-passage-mic]').inner_text(); ck(f"mic, read {n}: the button says Read it aloud again", 'READ IT ALOUD AGAIN' in m, m); await fit(pg, f'again_mic_{n}'); await pg.evaluate(ARM.replace('seen = {}', 'seen = { start: 1, read: 1 }')); await aloud(pg, st); await pg.wait_for_timeout(900); hit = await pg.evaluate(OFF); c = await pg.evaluate(CARD)
+    ck(f"mic, read {n}: extra taps after the last sentence do not skip the result", c and c['stage'] == 'done' and f'Read {n} of 3 is done' in c['text'] and ('one more time soon' if n == 2 else 'You did all 3 reads') in c['text'], c and c['text']); await fit(pg, f'again_mic_{n}_done'); await pg.wait_for_timeout(950); await pg.locator('[data-passage-next]').click(); await pg.wait_for_timeout(300); ck(f"mic, read {n}: Next word goes on", not await pg.locator('[data-passage-card]').count())
+  ck("console clean", not errs_of(pg), errs_of(pg)[:4]); await pg.context.close()
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(args=['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'])
-    for n, f in (('cards', cards), ('cards2', cards2), ('tap', tap), ('tap2', tap2), ('mic', mic), ('mic2', mic2)):
+    for n, f in (('cards', cards), ('cards2', cards2), ('tap', tap), ('tap2', tap2), ('mic', mic), ('mic2', mic2), ('again', again), ('again2', again2)):
       if not PART or PART == n: await f(b)
     await b.close()
   bad = [n for n, ok in R if not ok]; print(f"{len(R) - len(bad)} of {len(R)} passed"); sys.exit(1 if bad else 0)
