@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 28, 2026. Newest Studio commit: 13f603f (S-503: 38 of 39 Blackout Hollow clips). Hydra Pools is closed. Blackout Hollow ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md)) has its words and passage cards in; its voice clips and its World batch are still to run. The World 5 cutscenes are finished except for the boss win scene. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 28, 2026. Newest Studio commit: ff25af9 (S-504: all Blackout Hollow clips but syl:thy). Hydra Pools is closed. Blackout Hollow ([brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L4.md)) has its words and passage cards in; its voice clips and its World batch are still to run. The World 5 cutscenes are finished except for the boss win scene. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
@@ -8,6 +8,7 @@ Updated December 28, 2026. Newest Studio commit: 13f603f (S-503: 38 of 39 Blacko
 - Built: 39 of 41 levels. Worlds 1 to 7 are closed, and so are Rift Edge, Null Field and Hydra Pools in World 8. Two are left: World 8 Levels 4 and 5.
 
 ## Latest news
+- Dec 28 (latest), **S-504 is in: all 60 clips** ([Test 236](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Batch A of Blackout Hollow is done but for `syl:thy`. Stage 4 (the sound pages) is next.
 - Dec 28 (latest), **S-503 is in: 38 of 39 clips.** `syl:thy` is left. The words2 sound file is at 18.27 of 20 MB: start words3 before the last level ([Test 235](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 - Dec 28 (latest), **Worlds 6 and 7 get 31 new wrong choices (S-516 records 31 clips, S-517 swaps them in).** S-515 now removes 20 World 5 made-up words and makes the other 69 tap only ([Test 234](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
 - Dec 28 (latest), **decided: from World 5 on, made-up words are tap only (S-515).** His sound-alike list: 49 pairs. S-515 also removes the 15 World 5 words on it. Worlds 6 and 7 need 31 new wrong choices and some new takes; waiting for his bad-sound list ([Test 233](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). S-512 to S-514 are cancelled.

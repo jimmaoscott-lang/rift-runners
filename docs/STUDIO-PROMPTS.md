@@ -389,7 +389,7 @@ Claude tests after: `clip_scan.py --hear` against the build before; words2 gains
 
 ## S-504: Blackout Hollow clips 2: tap choices, card words and the eight passages
 
-Status: ready
+Status: built, tested Dec 28 (all 60 clips, Test 236)
 Prewritten code: no (audio only)
 Goes with: W8-L4 stage 3 (Build A, Words). Run after S-503 is synced. **Sync now.** Uses voice credits.
 

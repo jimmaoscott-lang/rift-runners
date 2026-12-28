@@ -4,6 +4,19 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 236: S-504 is in, all 60 clips (Studio ff25af9, December 28)
+
+Quick check while S-516 runs. Only the two sound files, their manifests and the Studio log changed.
+
+1. **(Pass) All 48 word clips are in words2** (14 tap choices, 34 card words), each once.
+2. **(Pass) All 12 clips are in the ui file:** the eight passages and the four card lines.
+3. **(Still open) `syl:thy`**, from Test 235. The clip check names nothing else as missing.
+4. **words2 is at 18.73 of 20 MB.** S-516 fits (about 19.1 MB after it).
+
+Not tested: by ear by Claude; the stage 4 pages are not rebuilt yet.
+
+---
+
 ## Test 235: S-503 is in, 38 of 39 clips (Studio 13f603f, December 28)
 
 Quick check while S-504 runs. Only the words2 sound file, its manifest and the Studio log changed.

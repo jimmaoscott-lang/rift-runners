@@ -21,7 +21,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] L5a. Run **S-510** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt). It fixes the Rift Seal and Rift Scan mic and uses no voice time. Do not sync yet.
 - [ ] L5a2. Run **S-511** (same page, now the first prompt). It fixes the mic for five made-up words (houn, thoab and three more), uses no voice time and needs no check from you beyond lint and build. Do not sync yet.
 - [x] L5b. (Done Dec 28: 38 of 39 clips in, [Test 235](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-503.
-- [ ] L5c. Run **S-504** the same way, then sync. Then tell Claude.
+- [x] L5c. (Done Dec 28: all 60 clips in, [Test 236](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-504.
 - [ ] L6. **Batch B, World** (same page): run S-505, S-506 and S-507, then sync. Run S-508, then sync. It uses no voice time, so do it first if your voice time is used up. Then tell Claude.
 - [ ] L7. After Claude rebuilds the listening page: listen to the new clips. The eight passages matter most. Each should sound like a good reader reading to a friend.
 - [ ] L8. After Claude's stage 6 test: play Blackout Hollow on Hard and once on Expert. Read one passage all three times on the mic, and say "telepathy" and "subtotal" when they come. Tell Claude only what felt wrong. **S-509 is on hold:** run it only if Hard is too hard.
