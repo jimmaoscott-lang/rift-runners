@@ -4,6 +4,24 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 231: tap choices that sound too much like the right word, Worlds 6 to 8 (Studio b586a85, December 28)
+
+Mr. Scott: on fitsheg he could not tell which of two choices was right, and leddond was hard. Every made-up word of Worlds 6 to 8 is tap only, so the clips are the whole test. Claude cut the game's own clip of each of the 144 words and of its two wrong choices and sent all three to the speech checker with the right word as the reference (420 clips; the 12 Blackout Hollow words have no clips yet). Files: `tools/robot-voice-test/2026-12-28-choice-clips/`.
+
+**The check found both of his words:** the checker hears "fitseg" as fitsheg and "legdond" as leddond.
+
+**Ranked**
+1. **(Rank 2, likely, his ear decides) Ten words have a wrong choice that differs by a sound nobody can hear in that spot.** leddond and legdond; fitsheg and fitseg; fliad and fliab; griom and grom; druen and dren; clugs and clug; chibbed and chibid; precraim and recraim; inshog and unshog; inzump and unzump.
+2. **(Rank 3, possible) Five words have a wrong-choice clip that scores as high as the right word's own clip,** so the wrong clip may have been recorded with the right vowel: temfrop and tamfrop; trilstot and tralstot; blapful and blopful; fradmulesh and fredmulesh; plirimp and plarimp.
+3. **(Rank 4, weak) Ten more vowel pairs are accepted by the checker** (vumfom and vimfom, jundig and jondig, natfop and notfop, vidramp and vodramp, blibble and blobble, smible and smoble, snindrid and snondrid, minplim and monplim, clugs and clogs, blapping and blopping). The checker is known to be easy on short vowels, so a person will likely hear these apart.
+4. **(Note) The checker refuses the game's own clip of prufeg, glachab, lichib, smible and precraim.** These were on the Test 229 list of spellings the checker reads another way; the words are tap only, so no student meets it.
+
+**Next:** Mr. Scott listens to the 15 pairs of problems 1 and 2 on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html). Claude then writes new wrong choices (a clear vowel change in the stressed part, never a consonant inside a cluster) for the ones he cannot tell apart. New choices need new clips.
+
+**Not tested:** by ear. A machine score is a hint about what a person hears, no more.
+
+---
+
 ## Test 230: World 5 made-up words are too hard to say (Mr. Scott's play, December 27, night); prompts S-512, S-513 and S-514
 
 Mr. Scott played World 5 on the mic. His words: the made-up words "are just too damn hard for a human to say", and "some of them took anything, even just mumbled nonsense, as ok." Studio b586a85, unchanged. No Sheet row is in this repo.

@@ -1,0 +1,4406 @@
+[
+ {
+  "level": "w6-l1",
+  "target": "hupjen",
+  "ipa": "ˈhʌpdʒɛn",
+  "own": {
+   "said": "hupjen",
+   "ipa": "ˈhʌpdʒɛn",
+   "pass": true,
+   "acc": 95,
+   "low": 83,
+   "ph": "h93 ʌ95 p100 dʒ100 ə100 n83"
+  },
+  "opts": [
+   {
+    "said": "hipjen",
+    "ipa": "ˈhɪpdʒɛn",
+    "pass": false,
+    "acc": 81,
+    "low": 0,
+    "ph": "h27 ju0 p70 dʒ100 ɛ100 n99"
+   },
+   {
+    "said": "hupken",
+    "ipa": "ˈhʌpkɛn",
+    "pass": false,
+    "acc": 69,
+    "low": 0,
+    "ph": "h55 ju60 p39 dʒ0 ɛ29 n94"
+   }
+  ]
+ },
+ {
+  "level": "w6-l1",
+  "target": "vumfom",
+  "ipa": "ˈvʌmfɑm",
+  "own": {
+   "said": "vumfom",
+   "ipa": "ˈvʌmfɑm",
+   "pass": true,
+   "acc": 96,
+   "low": 88,
+   "ph": "v100 ʌ89 m100 f88 ə96 m92"
+  },
+  "opts": [
+   {
+    "said": "vimfom",
+    "ipa": "ˈvɪmfɑm",
+    "pass": true,
+    "acc": 82,
+    "low": 36,
+    "ph": "v60 ə36 m99 f75 ə72 m84"
+   },
+   {
+    "said": "vumtom",
+    "ipa": "ˈvʌmtɑm",
+    "pass": false,
+    "acc": 71,
+    "low": 0,
+    "ph": "v91 ʌ47 m31 f0 ɑ45 m85"
+   }
+  ]
+ },
+ {
+  "level": "w6-l1",
+  "target": "rinfup",
+  "ipa": "ˈɹɪnfʌp",
+  "own": {
+   "said": "rinfup",
+   "ipa": "ˈɹɪnfʌp",
+   "pass": true,
+   "acc": 98,
+   "low": 93,
+   "ph": "ɹ95 ɪ100 n100 f100 ʌ100 p93"
+  },
+  "opts": [
+   {
+    "said": "ranfup",
+    "ipa": "ˈɹænfʌp",
+    "pass": false,
+    "acc": 77,
+    "low": 4,
+    "ph": "ɹ45 ɪ4 n85 f100 ʌ100 p85"
+   },
+   {
+    "said": "rindup",
+    "ipa": "ˈɹɪndʌp",
+    "pass": false,
+    "acc": 76,
+    "low": 0,
+    "ph": "ɹ100 ɪ42 n0 f0 ʌ34 p98"
+   }
+  ]
+ },
+ {
+  "level": "w6-l1",
+  "target": "jundig",
+  "ipa": "ˈdʒʌndɪɡ",
+  "own": {
+   "said": "jundig",
+   "ipa": "ˈdʒʌndɪɡ",
+   "pass": true,
+   "acc": 87,
+   "low": 44,
+   "ph": "dʒ87 ə44 n44 d100 ɪ100 g100"
+  },
+  "opts": [
+   {
+    "said": "jondig",
+    "ipa": "ˈdʒɑndɪɡ",
+    "pass": true,
+    "acc": 86,
+    "low": 38,
+    "ph": "dʒ87 ə54 n38 d100 ɪ100 g100"
+   },
+   {
+    "said": "junbig",
+    "ipa": "ˈdʒʌnbɪɡ",
+    "pass": false,
+    "acc": 75,
+    "low": 0,
+    "ph": "dʒ80 ʊ0 n33 d15 ɪ75 g100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l1",
+  "target": "bibvig",
+  "ipa": "ˈbɪbvɪɡ",
+  "own": {
+   "said": "bibvig",
+   "ipa": "ˈbɪbvɪɡ",
+   "pass": true,
+   "acc": 98,
+   "low": 92,
+   "ph": "b92 ɪ93 b100 v100 ɪ100 g100"
+  },
+  "opts": [
+   {
+    "said": "babvig",
+    "ipa": "ˈbæbvɪɡ",
+    "pass": false,
+    "acc": 86,
+    "low": 26,
+    "ph": "b40 aɪ26 b91 v100 ɪ100 g100"
+   },
+   {
+    "said": "bibdig",
+    "ipa": "ˈbɪbdɪɡ",
+    "pass": false,
+    "acc": 90,
+    "low": 8,
+    "ph": "b75 ɪ82 b97 v8 ɪ94 g100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l1",
+  "target": "natfop",
+  "ipa": "ˈnætfɑp",
+  "own": {
+   "said": "natfop",
+   "ipa": "ˈnætfɑp",
+   "pass": true,
+   "acc": 86,
+   "low": 0,
+   "ph": "n65 ə0 t90 f100 ɑ100 p95"
+  },
+  "opts": [
+   {
+    "said": "notfop",
+    "ipa": "ˈnɑtfɑp",
+    "pass": true,
+    "acc": 85,
+    "low": 0,
+    "ph": "n51 ə0 t100 f100 ɑ100 p100"
+   },
+   {
+    "said": "natpop",
+    "ipa": "ˈnætpɑp",
+    "pass": false,
+    "acc": 67,
+    "low": 0,
+    "ph": "n73 ə0 t9 f0 ɑ88 p91"
+   }
+  ]
+ },
+ {
+  "level": "w6-l1",
+  "target": "kagteb",
+  "ipa": "ˈkæɡtɛb",
+  "own": {
+   "said": "kagteb",
+   "ipa": "ˈkæɡtɛb",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "k100 æ100 g100 t100 ɛ100 b100"
+  },
+  "opts": [
+   {
+    "said": "kogteb",
+    "ipa": "ˈkɑɡtɛb",
+    "pass": false,
+    "acc": 86,
+    "low": 31,
+    "ph": "k50 æ31 g84 t100 ɛ94 b100"
+   },
+   {
+    "said": "kagleb",
+    "ipa": "ˈkæɡlɛb",
+    "pass": false,
+    "acc": 92,
+    "low": 0,
+    "ph": "k100 æ100 g75 t0 ɛ74 b100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l1",
+  "target": "rigmin",
+  "ipa": "ˈɹɪɡmɪn",
+  "own": {
+   "said": "rigmin",
+   "ipa": "ˈɹɪɡmɪn",
+   "pass": true,
+   "acc": 96,
+   "low": 86,
+   "ph": "ɹ100 ɪ100 g100 m100 ə100 n86"
+  },
+  "opts": [
+   {
+    "said": "ragmin",
+    "ipa": "ˈɹæɡmɪn",
+    "pass": false,
+    "acc": 79,
+    "low": 21,
+    "ph": "ɹ42 ɪ21 g100 m100 ə100 n88"
+   },
+   {
+    "said": "rigpin",
+    "ipa": "ˈɹɪɡpɪn",
+    "pass": false,
+    "acc": 82,
+    "low": 0,
+    "ph": "ɹ100 ɪ100 g86 m13 ɪ0 n87"
+   }
+  ]
+ },
+ {
+  "level": "w6-l1",
+  "target": "dopshob",
+  "ipa": "ˈdɑpʃɑb",
+  "own": {
+   "said": "dopshob",
+   "ipa": "ˈdɑpʃɑb",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "d100 ɑ100 p100 ʃ100 ɑ100 b100"
+  },
+  "opts": [
+   {
+    "said": "dapshob",
+    "ipa": "ˈdæpʃɑb",
+    "pass": false,
+    "acc": 94,
+    "low": 60,
+    "ph": "d70 ɑ60 p100 ʃ100 ɑ100 b100"
+   },
+   {
+    "said": "dopchob",
+    "ipa": "ˈdɑptʃɑb",
+    "pass": false,
+    "acc": 81,
+    "low": 58,
+    "ph": "d58 ɑ92 p100 ʃ70 ɑ61 b74"
+   }
+  ]
+ },
+ {
+  "level": "w6-l1",
+  "target": "leddond",
+  "ipa": "ˈlɛddɑnd",
+  "own": {
+   "said": "leddond",
+   "ipa": "ˈlɛddɑnd",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "l100 ɛ100 d100 ɑ100 n100 d100"
+  },
+  "opts": [
+   {
+    "said": "laddond",
+    "ipa": "ˈlæddɑnd",
+    "pass": false,
+    "acc": 92,
+    "low": 50,
+    "ph": "l80 ɛ50 d96 ɑ100 n100 d100"
+   },
+   {
+    "said": "legdond",
+    "ipa": "ˈlɛɡdɑnd",
+    "pass": true,
+    "acc": 83,
+    "low": 0,
+    "ph": "l99 ɛ24 d0 ɑ100 n100 d100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l1",
+  "target": "chetchen",
+  "ipa": "ˈtʃɛttʃɛn",
+  "own": {
+   "said": "chetchen",
+   "ipa": "ˈtʃɛttʃɛn",
+   "pass": true,
+   "acc": 96,
+   "low": 83,
+   "ph": "tʃ100 ɛ100 tʃ100 ə99 n83"
+  },
+  "opts": [
+   {
+    "said": "chatchen",
+    "ipa": "ˈtʃættʃɛn",
+    "pass": false,
+    "acc": 88,
+    "low": 48,
+    "ph": "tʃ98 ɛ48 tʃ85 ə100 n81"
+   },
+   {
+    "said": "chetjen",
+    "ipa": "ˈtʃɛtdʒɛn",
+    "pass": false,
+    "acc": 79,
+    "low": 0,
+    "ph": "tʃ95 ɛ0 tʃ30 ɛ84 n97"
+   }
+  ]
+ },
+ {
+  "level": "w6-l1",
+  "target": "fitsheg",
+  "ipa": "ˈfɪt.ʃɛɡ",
+  "own": {
+   "said": "fitsheg",
+   "ipa": "ˈfɪt.ʃɛɡ",
+   "pass": true,
+   "acc": 96,
+   "low": 60,
+   "ph": "f100 ɪ100 t100 s68 h60 ɛ100 g100"
+  },
+  "opts": [
+   {
+    "said": "fatsheg",
+    "ipa": "ˈfæt.ʃɛɡ",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "f55 ɪ0 t87 ʃ100 ɛ100 g100"
+   },
+   {
+    "said": "fitseg",
+    "ipa": "ˈfɪtsɛɡ",
+    "pass": true,
+    "acc": 93,
+    "low": 31,
+    "ph": "f100 ɪ100 t98 s60 h31 ɛ100 g100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "prufeg",
+  "ipa": "ˈpɹufɛɡ",
+  "own": {
+   "said": "prufeg",
+   "ipa": "ˈpɹufɛɡ",
+   "pass": false,
+   "acc": 90,
+   "low": 13,
+   "ph": "p100 ɹ67 ʌ13 f80 ɛ100 g100"
+  },
+  "opts": [
+   {
+    "said": "profeg",
+    "ipa": "ˈpɹoʊfɛɡ",
+    "pass": false,
+    "acc": 88,
+    "low": 8,
+    "ph": "p100 ɹ47 ʌ8 f86 ɛ100 g100"
+   },
+   {
+    "said": "prumeg",
+    "ipa": "ˈpɹumɛɡ",
+    "pass": false,
+    "acc": 82,
+    "low": 0,
+    "ph": "p100 ɹ100 u78 f0 eɪ36 g93"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "glachab",
+  "ipa": "ˈɡleɪtʃæb",
+  "own": {
+   "said": "glachab",
+   "ipa": "ˈɡleɪtʃæb",
+   "pass": false,
+   "acc": 82,
+   "low": 39,
+   "ph": "g96 l61 æ39 tʃ60 æ79 b98"
+  },
+  "opts": [
+   {
+    "said": "glechab",
+    "ipa": "ˈɡlitʃæb",
+    "pass": false,
+    "acc": 90,
+    "low": 19,
+    "ph": "g100 l94 æ19 tʃ100 æ100 b100"
+   },
+   {
+    "said": "glapab",
+    "ipa": "ˈɡleɪpæb",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "g100 l100 eɪ38 s0 h59 æ100 b100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "smojod",
+  "ipa": "ˈsmoʊdʒɑd",
+  "own": {
+   "said": "smojod",
+   "ipa": "ˈsmoʊdʒɑd",
+   "pass": true,
+   "acc": 82,
+   "low": 28,
+   "ph": "s100 m100 oʊ100 dʒ60 oʊ28 d74"
+  },
+  "opts": [
+   {
+    "said": "smajod",
+    "ipa": "ˈsmeɪdʒɑd",
+    "pass": false,
+    "acc": 68,
+    "low": 24,
+    "ph": "s97 m66 oʊ38 dʒ65 oʊ24 d67"
+   },
+   {
+    "said": "smobod",
+    "ipa": "ˈsmoʊbɑd",
+    "pass": false,
+    "acc": 67,
+    "low": 0,
+    "ph": "s97 m100 oʊ36 dʒ0 oʊ25 d75"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "plirimp",
+  "ipa": "ˈplaɪɹɪmp",
+  "own": {
+   "said": "plirimp",
+   "ipa": "ˈplaɪɹɪmp",
+   "pass": true,
+   "acc": 82,
+   "low": 11,
+   "ph": "p81 l82 aɪ59 ɹ11 ɪ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "plarimp",
+    "ipa": "ˈpleɪɹɪmp",
+    "pass": true,
+    "acc": 87,
+    "low": 4,
+    "ph": "p92 l4 aɪ28 ɹ100 ɪ100 m100 p100"
+   },
+   {
+    "said": "plilimp",
+    "ipa": "ˈplaɪlɪmp",
+    "pass": false,
+    "acc": 82,
+    "low": 0,
+    "ph": "p88 l100 aɪ75 ɹ0 ɪ48 m100 p100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "lichib",
+  "ipa": "ˈlaɪtʃɪb",
+  "own": {
+   "said": "lichib",
+   "ipa": "ˈlaɪtʃɪb",
+   "pass": false,
+   "acc": 82,
+   "low": 0,
+   "ph": "l100 aɪ69 k0 ɪ0 b100"
+  },
+  "opts": [
+   {
+    "said": "lochib",
+    "ipa": "ˈloʊtʃɪb",
+    "pass": false,
+    "acc": 66,
+    "low": 0,
+    "ph": "l55 ɪ0 tʃ43 i45 b96"
+   },
+   {
+    "said": "lipib",
+    "ipa": "ˈlaɪpɪb",
+    "pass": false,
+    "acc": 84,
+    "low": 15,
+    "ph": "l100 aɪ71 k20 ɪ15 b100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "vidramp",
+  "ipa": "ˈvaɪdɹæmp",
+  "own": {
+   "said": "vidramp",
+   "ipa": "ˈvaɪdɹæmp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "v100 aɪ100 d100 ɹ100 æ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "vodramp",
+    "ipa": "ˈvoʊdɹæmp",
+    "pass": true,
+    "acc": 86,
+    "low": 33,
+    "ph": "v80 ə33 d100 ɹ100 æ100 m100 p100"
+   },
+   {
+    "said": "vibramp",
+    "ipa": "ˈvaɪbɹæmp",
+    "pass": false,
+    "acc": 87,
+    "low": 26,
+    "ph": "v100 aɪ82 d26 ɹ44 æ100 m100 p100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "zumep",
+  "ipa": "ˈzumɛp",
+  "own": {
+   "said": "zumep",
+   "ipa": "ˈzumɛp",
+   "pass": true,
+   "acc": 96,
+   "low": 80,
+   "ph": "z100 u100 m100 ə98 p80"
+  },
+  "opts": [
+   {
+    "said": "zimep",
+    "ipa": "ˈzaɪmɛp",
+    "pass": false,
+    "acc": 87,
+    "low": 0,
+    "ph": "z98 ʌ0 m48 ɛ92 p85"
+   },
+   {
+    "said": "zunep",
+    "ipa": "ˈzunɛp",
+    "pass": false,
+    "acc": 84,
+    "low": 11,
+    "ph": "z100 u100 m11 ɛ62 p74"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "frodib",
+  "ipa": "ˈfɹoʊdɪb",
+  "own": {
+   "said": "frodib",
+   "ipa": "ˈfɹoʊdɪb",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "f100 ɹ100 oʊ100 d100 ɪ100 b100"
+  },
+  "opts": [
+   {
+    "said": "fridib",
+    "ipa": "ˈfɹaɪdɪb",
+    "pass": false,
+    "acc": 79,
+    "low": 28,
+    "ph": "f100 ɹ63 ɑ28 d37 ɪ100 b100"
+   },
+   {
+    "said": "fromib",
+    "ipa": "ˈfɹoʊmɪb",
+    "pass": false,
+    "acc": 78,
+    "low": 0,
+    "ph": "f100 ɹ100 oʊ27 d0 ɪ41 b100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "gly",
+  "ipa": "ɡlaɪ",
+  "own": {
+   "said": "gly",
+   "ipa": "ɡlaɪ",
+   "pass": true,
+   "acc": 58,
+   "low": 19,
+   "ph": "g100 l100 aɪ19"
+  },
+  "opts": [
+   {
+    "said": "glee",
+    "ipa": "gliː",
+    "pass": false,
+    "acc": 100,
+    "low": 100,
+    "ph": "g100 l100 i100"
+   },
+   {
+    "said": "gry",
+    "ipa": "ɡɹaɪ",
+    "pass": false,
+    "acc": 74,
+    "low": 43,
+    "ph": "g95 l43 aɪ62"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "sny",
+  "ipa": "snaɪ",
+  "own": {
+   "said": "sny",
+   "ipa": "snaɪ",
+   "pass": true,
+   "acc": 66,
+   "low": 27,
+   "ph": "s100 n100 aɪ27"
+  },
+  "opts": [
+   {
+    "said": "snee",
+    "ipa": "sni",
+    "pass": false,
+    "acc": 99,
+    "low": 97,
+    "ph": "s100 n100 i97"
+   },
+   {
+    "said": "sty",
+    "ipa": "staɪ",
+    "pass": false,
+    "acc": 85,
+    "low": 0,
+    "ph": "s60 n0 aɪ99"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "bly",
+  "ipa": "blaɪ",
+  "own": {
+   "said": "bly",
+   "ipa": "blaɪ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "b100 l100 aɪ100"
+  },
+  "opts": [
+   {
+    "said": "blee",
+    "ipa": "bli",
+    "pass": false,
+    "acc": 61,
+    "low": 0,
+    "ph": "b80 l0 aɪ40"
+   },
+   {
+    "said": "bry",
+    "ipa": "bɹaɪ",
+    "pass": false,
+    "acc": 70,
+    "low": 43,
+    "ph": "b68 l43 aɪ63"
+   }
+  ]
+ },
+ {
+  "level": "w6-l2",
+  "target": "smy",
+  "ipa": "smaɪ",
+  "own": {
+   "said": "smy",
+   "ipa": "smaɪ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "s100 m100 aɪ100"
+  },
+  "opts": [
+   {
+    "said": "smee",
+    "ipa": "smi",
+    "pass": false,
+    "acc": 100,
+    "low": 100,
+    "ph": "s100 m100 i100"
+   },
+   {
+    "said": "swy",
+    "ipa": "swaɪ",
+    "pass": false,
+    "acc": 72,
+    "low": 0,
+    "ph": "s59 m0 aɪ79"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "blupple",
+  "ipa": "ˈblʌpəl",
+  "own": {
+   "said": "blupple",
+   "ipa": "ˈblʌpəl",
+   "pass": true,
+   "acc": 96,
+   "low": 81,
+   "ph": "b100 l100 ʌ96 p88 ə100 l81"
+  },
+  "opts": [
+   {
+    "said": "blapple",
+    "ipa": "ˈblæpəl",
+    "pass": false,
+    "acc": 86,
+    "low": 23,
+    "ph": "b100 l93 ʌ23 p62 ə100 l91"
+   },
+   {
+    "said": "blubble",
+    "ipa": "ˈblʌbəl",
+    "pass": false,
+    "acc": 81,
+    "low": 2,
+    "ph": "b100 l100 ʌ59 p2 ə19 l85"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "pruggle",
+  "ipa": "ˈpɹʌɡəl",
+  "own": {
+   "said": "pruggle",
+   "ipa": "ˈpɹʌɡəl",
+   "pass": true,
+   "acc": 98,
+   "low": 92,
+   "ph": "p100 ɹ100 ʌ100 g100 ə100 l92"
+  },
+  "opts": [
+   {
+    "said": "praggle",
+    "ipa": "ˈpɹæɡəl",
+    "pass": false,
+    "acc": 87,
+    "low": 28,
+    "ph": "p100 ɹ77 ʌ28 g100 ə100 l95"
+   },
+   {
+    "said": "pruddle",
+    "ipa": "ˈpɹʌdəl",
+    "pass": false,
+    "acc": 88,
+    "low": 36,
+    "ph": "p100 ɹ100 ʌ81 g38 ə36 l92"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "plapple",
+  "ipa": "ˈplæpəl",
+  "own": {
+   "said": "plapple",
+   "ipa": "ˈplæpəl",
+   "pass": true,
+   "acc": 95,
+   "low": 83,
+   "ph": "p83 l100 æ100 p100 ə100 l88"
+  },
+  "opts": [
+   {
+    "said": "plipple",
+    "ipa": "ˈplɪpəl",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "p94 l35 eɪ0 p77 ə100 l91"
+   },
+   {
+    "said": "plabble",
+    "ipa": "ˈplæbəl",
+    "pass": false,
+    "acc": 89,
+    "low": 51,
+    "ph": "p85 l100 æ91 p51 ə56 l92"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "fluddle",
+  "ipa": "ˈflʌdəl",
+  "own": {
+   "said": "fluddle",
+   "ipa": "ˈflʌdəl",
+   "pass": true,
+   "acc": 98,
+   "low": 92,
+   "ph": "f100 l100 ʌ100 d100 ə100 l92"
+  },
+  "opts": [
+   {
+    "said": "fliddle",
+    "ipa": "ˈflɪdəl",
+    "pass": false,
+    "acc": 88,
+    "low": 11,
+    "ph": "f100 l100 u11 d46 ə100 l90"
+   },
+   {
+    "said": "flubble",
+    "ipa": "ˈflʌbəl",
+    "pass": false,
+    "acc": 90,
+    "low": 19,
+    "ph": "f100 l100 ʌ87 d43 ə19 l97"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "blibble",
+  "ipa": "ˈblɪbəl",
+  "own": {
+   "said": "blibble",
+   "ipa": "ˈblɪbəl",
+   "pass": true,
+   "acc": 98,
+   "low": 92,
+   "ph": "b100 l100 ɪ100 b100 ə100 l92"
+  },
+  "opts": [
+   {
+    "said": "blobble",
+    "ipa": "ˈblɑbəl",
+    "pass": true,
+    "acc": 89,
+    "low": 51,
+    "ph": "b100 l51 ə62 b100 ə100 l88"
+   },
+   {
+    "said": "bliddle",
+    "ipa": "ˈblɪdəl",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "b100 l100 ɪ76 b0 ə30 l78"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "fladle",
+  "ipa": "ˈfleɪdəl",
+  "own": {
+   "said": "fladle",
+   "ipa": "ˈfleɪdəl",
+   "pass": true,
+   "acc": 98,
+   "low": 90,
+   "ph": "f100 l100 eɪ100 d100 ə100 l90"
+  },
+  "opts": [
+   {
+    "said": "flidle",
+    "ipa": "ˈflaɪdəl",
+    "pass": false,
+    "acc": 86,
+    "low": 38,
+    "ph": "f100 l100 æ38 d46 ə100 l89"
+   },
+   {
+    "said": "flable",
+    "ipa": "ˈfleɪbəl",
+    "pass": false,
+    "acc": 79,
+    "low": 0,
+    "ph": "f100 l100 eɪ57 d0 ə0 l88"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "smible",
+  "ipa": "ˈsmaɪbəl",
+  "own": {
+   "said": "smible",
+   "ipa": "ˈsmaɪbəl",
+   "pass": false,
+   "acc": 92,
+   "low": 64,
+   "ph": "s100 m68 ɪ64 b100 ə100 l95"
+  },
+  "opts": [
+   {
+    "said": "smoble",
+    "ipa": "ˈsmoʊbəl",
+    "pass": true,
+    "acc": 84,
+    "low": 32,
+    "ph": "s97 m61 ə32 b88 ə100 l91"
+   },
+   {
+    "said": "smidle",
+    "ipa": "ˈsmaɪdəl",
+    "pass": false,
+    "acc": 71,
+    "low": 0,
+    "ph": "s100 m71 ɪ22 b0 ə0 l78"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "temfrop",
+  "ipa": "ˈtɛmfɹɑp",
+  "own": {
+   "said": "temfrop",
+   "ipa": "ˈtɛmfɹɑp",
+   "pass": true,
+   "acc": 93,
+   "low": 71,
+   "ph": "t71 ɛ100 m100 f100 ɹ100 ɑ100 p94"
+  },
+  "opts": [
+   {
+    "said": "tamfrop",
+    "ipa": "ˈtæmfɹɑp",
+    "pass": true,
+    "acc": 96,
+    "low": 87,
+    "ph": "t93 ɛ87 m100 f100 ɹ100 ɑ100 p93"
+   },
+   {
+    "said": "temprop",
+    "ipa": "ˈtɛmpɹɑp",
+    "pass": false,
+    "acc": 89,
+    "low": 15,
+    "ph": "t100 ɛ100 m88 f15 ɹ50 ɑ100 p100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "snindrid",
+  "ipa": "ˈsnɪndɹɪd",
+  "own": {
+   "said": "snindrid",
+   "ipa": "ˈsnɪndɹɪd",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "s100 n100 ɪ100 n100 d100 ɹ100 ɪ100 d100"
+  },
+  "opts": [
+   {
+    "said": "snondrid",
+    "ipa": "ˈsnɑndɹɪd",
+    "pass": true,
+    "acc": 89,
+    "low": 22,
+    "ph": "s100 n66 ə43 n22 d100 ɹ100 ɪ100 d99"
+   },
+   {
+    "said": "sninbrid",
+    "ipa": "ˈsnɪnbɹɪd",
+    "pass": false,
+    "acc": 90,
+    "low": 6,
+    "ph": "s100 n100 ɪ100 n64 d6 ɹ54 ɪ100 d100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "trilstot",
+  "ipa": "ˈtɹɪlstɑt",
+  "own": {
+   "said": "trilstot",
+   "ipa": "ˈtɹɪlstɑt",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "t100 ɹ100 ɪ100 l100 s100 t100 ɑ100 t100"
+  },
+  "opts": [
+   {
+    "said": "tralstot",
+    "ipa": "ˈtɹælstɑt",
+    "pass": true,
+    "acc": 100,
+    "low": 96,
+    "ph": "t100 ɹ100 aɪ96 l100 s100 t100 ɑ100 t100"
+   },
+   {
+    "said": "trilspot",
+    "ipa": "ˈtɹɪlspɑt",
+    "pass": false,
+    "acc": 89,
+    "low": 0,
+    "ph": "t100 ɹ100 ɪ100 l100 s53 t0 ɑ88 t100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "crunblen",
+  "ipa": "ˈkɹʌnblɛn",
+  "own": {
+   "said": "crunblen",
+   "ipa": "ˈkɹʌnblɛn",
+   "pass": true,
+   "acc": 98,
+   "low": 90,
+   "ph": "k100 ɹ100 ʌ100 n100 b100 l100 ɪ100 n90"
+  },
+  "opts": [
+   {
+    "said": "cranblen",
+    "ipa": "ˈkɹænblɛn",
+    "pass": false,
+    "acc": 88,
+    "low": 1,
+    "ph": "k100 ɹ41 ʌ1 n80 b100 l100 ɛ100 n96"
+   },
+   {
+    "said": "crunflen",
+    "ipa": "ˈkɹʌnflɛn",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "k100 ɹ100 ʌ100 n44 b0 l42 ɛ100 n87"
+   }
+  ]
+ },
+ {
+  "level": "w6-l3",
+  "target": "minplim",
+  "ipa": "ˈmɪnplɪm",
+  "own": {
+   "said": "minplim",
+   "ipa": "ˈmɪnplɪm",
+   "pass": true,
+   "acc": 99,
+   "low": 96,
+   "ph": "m96 ɪ100 n100 p100 l100 ɪ100 m100"
+  },
+  "opts": [
+   {
+    "said": "monplim",
+    "ipa": "ˈmɑnplɪm",
+    "pass": true,
+    "acc": 92,
+    "low": 78,
+    "ph": "m84 ə78 n100 p100 l91 ɪ80 m100"
+   },
+   {
+    "said": "minclim",
+    "ipa": "ˈmɪnklɪm",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "m91 ɪ100 n0 p0 l100 ɪ100 m100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "blinfatep",
+  "ipa": "ˈblɪnfeɪtɛp",
+  "own": {
+   "said": "blinfatep",
+   "ipa": "ˈblɪnfeɪtɛp",
+   "pass": true,
+   "acc": 90,
+   "low": 27,
+   "ph": "b86 l100 ɪ100 n100 f99 ə27 t97 ɛ100 p100"
+  },
+  "opts": [
+   {
+    "said": "blanfatep",
+    "ipa": "ˈblænfeɪtɛp",
+    "pass": false,
+    "acc": 77,
+    "low": 29,
+    "ph": "b84 l60 ɪ35 n77 f98 ə29 t91 ɛ100 p98"
+   },
+   {
+    "said": "blinpatep",
+    "ipa": "ˈblɪnpeɪtɛp",
+    "pass": false,
+    "acc": 77,
+    "low": 0,
+    "ph": "b100 l100 ɪ100 n37 f0 ə9 t93 ɛ100 p99"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "mostivun",
+  "ipa": "ˈmɑstaɪvʌn",
+  "own": {
+   "said": "mostivun",
+   "ipa": "ˈmɑstaɪvʌn",
+   "pass": true,
+   "acc": 95,
+   "low": 75,
+   "ph": "m96 ɔ100 s100 t100 aɪ100 v100 ʌ88 n75"
+  },
+  "opts": [
+   {
+    "said": "mastivun",
+    "ipa": "ˈmæstaɪvʌn",
+    "pass": false,
+    "acc": 65,
+    "low": 11,
+    "ph": "m44 ɔ11 s74 t97 ɪ100 v68 ʌ24 n55"
+   },
+   {
+    "said": "mospivun",
+    "ipa": "ˈmɑspaɪvʌn",
+    "pass": false,
+    "acc": 77,
+    "low": 18,
+    "ph": "m80 ɔ85 s71 t27 aɪ100 v77 ʌ18 n62"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "fradmulesh",
+  "ipa": "ˈfɹædmjulɛʃ",
+  "own": {
+   "said": "fradmulesh",
+   "ipa": "ˈfɹædmjulɛʃ",
+   "pass": true,
+   "acc": 89,
+   "low": 30,
+   "ph": "f100 ɹ79 ə30 d100 m100 j49 ə60 l100 ɛ100 ʃ100"
+  },
+  "opts": [
+   {
+    "said": "fredmulesh",
+    "ipa": "ˈfɹɛdmjulɛʃ",
+    "pass": true,
+    "acc": 92,
+    "low": 29,
+    "ph": "f100 ɹ50 ə29 d100 m100 j74 ə86 l100 ɛ100 ʃ100"
+   },
+   {
+    "said": "fradnulesh",
+    "ipa": "ˈfɹædnulɛʃ",
+    "pass": false,
+    "acc": 80,
+    "low": 8,
+    "ph": "f95 ɹ76 ə31 d100 m31 j8 ə40 l100 ɛ100 ʃ100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "zinkodeb",
+  "ipa": "ˈzɪnkoʊdɛb",
+  "own": {
+   "said": "zinkodeb",
+   "ipa": "ˈzɪnkoʊdɛb",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "z100 ɪ100 ŋ100 k100 oʊ100 d100 ɛ100 b100"
+  },
+  "opts": [
+   {
+    "said": "zankodeb",
+    "ipa": "ˈzænkoʊdɛb",
+    "pass": false,
+    "acc": 87,
+    "low": 0,
+    "ph": "z71 ɪ0 ŋ7 k100 oʊ100 d100 ɛ100 b100"
+   },
+   {
+    "said": "zintodeb",
+    "ipa": "ˈzɪntoʊdɛb",
+    "pass": false,
+    "acc": 82,
+    "low": 0,
+    "ph": "z100 ɪ31 ŋ0 k19 oʊ100 d100 ɛ100 b100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "trelbazom",
+  "ipa": "ˈtɹɛlbeɪzɑm",
+  "own": {
+   "said": "trelbazom",
+   "ipa": "ˈtɹɛlbeɪzɑm",
+   "pass": true,
+   "acc": 89,
+   "low": 34,
+   "ph": "t100 ɹ100 ɛ100 l100 b67 ə34 z67 ɑ100 m84"
+  },
+  "opts": [
+   {
+    "said": "trolbazom",
+    "ipa": "ˈtɹɑlbeɪzɑm",
+    "pass": false,
+    "acc": 72,
+    "low": 0,
+    "ph": "t100 ɹ55 ɛ33 l74 b50 ə0 z18 ɑ84 m91"
+   },
+   {
+    "said": "trelfazom",
+    "ipa": "ˈtɹɛlfeɪzɑm",
+    "pass": false,
+    "acc": 79,
+    "low": 0,
+    "ph": "t100 ɹ100 ɛ100 l24 b0 ə25 z87 ə100 m96"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "crundofesp",
+  "ipa": "ˈkɹʌndoʊfɛsp",
+  "own": {
+   "said": "crundofesp",
+   "ipa": "ˈkɹʌndoʊfɛsp",
+   "pass": true,
+   "acc": 96,
+   "low": 41,
+   "ph": "k100 ɹ100 ʊ41 n100 d100 oʊ100 f100 ɛ100 s100 p96"
+  },
+  "opts": [
+   {
+    "said": "crandofesp",
+    "ipa": "ˈkɹændoʊfɛsp",
+    "pass": false,
+    "acc": 88,
+    "low": 17,
+    "ph": "k100 ɹ66 ʌ17 n64 d97 oʊ100 f100 ɛ100 s100 p94"
+   },
+   {
+    "said": "crunlofesp",
+    "ipa": "ˈkɹʌnloʊfɛsp",
+    "pass": false,
+    "acc": 92,
+    "low": 0,
+    "ph": "k100 ɹ100 ʌ100 n61 d0 oʊ92 f100 ɛ100 s100 p100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "skentivap",
+  "ipa": "ˈskɛntaɪvæp",
+  "own": {
+   "said": "skentivap",
+   "ipa": "ˈskɛntaɪvæp",
+   "pass": true,
+   "acc": 100,
+   "low": 99,
+   "ph": "s99 k100 ɛ100 n100 t100 aɪ100 v100 æ100 p100"
+  },
+  "opts": [
+   {
+    "said": "skantivap",
+    "ipa": "ˈskæntaɪvæp",
+    "pass": false,
+    "acc": 90,
+    "low": 35,
+    "ph": "s90 k84 ɪ35 n48 t100 aɪ100 v100 æ100 p91"
+   },
+   {
+    "said": "skenlivap",
+    "ipa": "ˈskɛnlaɪvæp",
+    "pass": false,
+    "acc": 88,
+    "low": 0,
+    "ph": "s100 k100 ɛ100 n0 t0 aɪ86 v100 æ100 p100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "plomperist",
+  "ipa": "ˈplɑmpiɹɪst",
+  "own": {
+   "said": "plomperist",
+   "ipa": "ˈplɑmpiɹɪst",
+   "pass": true,
+   "acc": 92,
+   "low": 20,
+   "ph": "p100 l100 ʌ100 m100 p59 ə20 ɹ82 ɪ100 s100 t97"
+  },
+  "opts": [
+   {
+    "said": "plamperist",
+    "ipa": "ˈplæmpiɹɪst",
+    "pass": false,
+    "acc": 77,
+    "low": 11,
+    "ph": "p84 l18 ɑ11 m38 p64 ə15 ɹ92 ɪ100 s100 t100"
+   },
+   {
+    "said": "plomkerist",
+    "ipa": "ˈplɑmkiɹɪst",
+    "pass": false,
+    "acc": 78,
+    "low": 0,
+    "ph": "p66 l84 ɑ97 m56 p0 ɝ0 ɹ72 ɪ81 s89 t100"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "voem",
+  "ipa": "ˈvoʊəm",
+  "own": {
+   "said": "voem",
+   "ipa": "ˈvoʊəm",
+   "pass": true,
+   "acc": 99,
+   "low": 97,
+   "ph": "v100 oʊ100 ə100 m97"
+  },
+  "opts": [
+   {
+    "said": "vom",
+    "ipa": "vɑm",
+    "pass": false,
+    "acc": 82,
+    "low": 2,
+    "ph": "v100 oʊ2 ə58 m73"
+   },
+   {
+    "said": "voen",
+    "ipa": "ˈvoʊən",
+    "pass": false,
+    "acc": 79,
+    "low": 36,
+    "ph": "v96 oʊ100 ɛ65 m36"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "fliad",
+  "ipa": "ˈflaɪæd",
+  "own": {
+   "said": "fliad",
+   "ipa": "ˈflaɪæd",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "f100 l100 aɪ100 æ100 d100"
+  },
+  "opts": [
+   {
+    "said": "flid",
+    "ipa": "flɪd",
+    "pass": false,
+    "acc": 77,
+    "low": 0,
+    "ph": "f94 l74 i19 ə0 d69"
+   },
+   {
+    "said": "fliab",
+    "ipa": "ˈflaɪæb",
+    "pass": true,
+    "acc": 92,
+    "low": 58,
+    "ph": "f100 l100 aɪ100 æ100 d58"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "griom",
+  "ipa": "ˈɡɹaɪɑm",
+  "own": {
+   "said": "griom",
+   "ipa": "ˈɡɹaɪɑm",
+   "pass": true,
+   "acc": 99,
+   "low": 96,
+   "ph": "g100 ɹ100 aɪ100 ə100 m96"
+  },
+  "opts": [
+   {
+    "said": "grom",
+    "ipa": "ɡɹɑm",
+    "pass": true,
+    "acc": 90,
+    "low": 42,
+    "ph": "g100 ɹ100 aɪ42 ɑ94 m81"
+   },
+   {
+    "said": "griop",
+    "ipa": "ˈɡɹaɪɑp",
+    "pass": false,
+    "acc": 89,
+    "low": 0,
+    "ph": "g100 ɹ100 aɪ100 ɑ41 m0"
+   }
+  ]
+ },
+ {
+  "level": "w6-l4",
+  "target": "druen",
+  "ipa": "ˈdɹuɛn",
+  "own": {
+   "said": "druen",
+   "ipa": "ˈdɹuɛn",
+   "pass": true,
+   "acc": 96,
+   "low": 82,
+   "ph": "d100 ɹ100 u100 ɛ100 n82"
+  },
+  "opts": [
+   {
+    "said": "dren",
+    "ipa": "dɹɛn",
+    "pass": true,
+    "acc": 88,
+    "low": 8,
+    "ph": "d100 ɹ68 u8 ɛ35 n97"
+   },
+   {
+    "said": "druet",
+    "ipa": "ˈdɹuɛt",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "d100 ɹ100 u100 ɛ61 n0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "zumps",
+  "ipa": "zʌmps",
+  "own": {
+   "said": "zumps",
+   "ipa": "zʌmps",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "z100 ʌ100 m100 p100 s100"
+  },
+  "opts": [
+   {
+    "said": "zamps",
+    "ipa": "zæmps",
+    "pass": false,
+    "acc": 92,
+    "low": 53,
+    "ph": "z100 ʌ53 m85 p100 s87"
+   },
+   {
+    "said": "zump",
+    "ipa": "zʌmp",
+    "pass": false,
+    "acc": 87,
+    "low": 15,
+    "ph": "z100 ʌ100 m100 p37 s15"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "clugs",
+  "ipa": "klʌgz",
+  "own": {
+   "said": "clugs",
+   "ipa": "klʌgz",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "k100 l100 ʌ100 g100 z100"
+  },
+  "opts": [
+   {
+    "said": "clogs",
+    "ipa": "klɑgz",
+    "pass": true,
+    "acc": 90,
+    "low": 65,
+    "ph": "k100 l65 ʌ65 g100 z100"
+   },
+   {
+    "said": "clug",
+    "ipa": "klʌg",
+    "pass": true,
+    "acc": 96,
+    "low": 38,
+    "ph": "k100 l100 ʌ100 g91 z38"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "plishes",
+  "ipa": "ˈplɪʃɪz",
+  "own": {
+   "said": "plishes",
+   "ipa": "ˈplɪʃɪz",
+   "pass": true,
+   "acc": 98,
+   "low": 94,
+   "ph": "p94 l100 ɪ100 ʃ100 ɪ100 z96"
+  },
+  "opts": [
+   {
+    "said": "plashes",
+    "ipa": "ˈplæʃɪz",
+    "pass": false,
+    "acc": 81,
+    "low": 7,
+    "ph": "p100 l44 ə7 ʃ71 ɪ100 z96"
+   },
+   {
+    "said": "plish",
+    "ipa": "plɪʃ",
+    "pass": false,
+    "acc": 81,
+    "low": 10,
+    "ph": "p100 l100 ɪ100 ʃ43 ɪ25 z10"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "flotches",
+  "ipa": "ˈflɑtʃɪz",
+  "own": {
+   "said": "flotches",
+   "ipa": "ˈflɑtʃɪz",
+   "pass": true,
+   "acc": 100,
+   "low": 99,
+   "ph": "f100 l100 ɑ100 tʃ100 ɪ100 z99"
+  },
+  "opts": [
+   {
+    "said": "flatches",
+    "ipa": "ˈflætʃɪz",
+    "pass": false,
+    "acc": 96,
+    "low": 54,
+    "ph": "f100 l96 ɑ54 tʃ100 ɪ100 z99"
+   },
+   {
+    "said": "flotch",
+    "ipa": "flɑtʃ",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "f100 l100 ɑ100 tʃ58 ə0 z12"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "vumped",
+  "ipa": "vʌmpt",
+  "own": {
+   "said": "vumped",
+   "ipa": "vʌmpt",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "v100 ʌ100 m100 p100 t100"
+  },
+  "opts": [
+   {
+    "said": "vemped",
+    "ipa": "vɛmpt",
+    "pass": false,
+    "acc": 64,
+    "low": 0,
+    "ph": "v23 ʌ0 m46 p100 t97"
+   },
+   {
+    "said": "vumpid",
+    "ipa": "ˈvʌmpɪd",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "v100 ʌ68 m100 p71 t0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "jeshed",
+  "ipa": "dʒɛʃt",
+  "own": {
+   "said": "jeshed",
+   "ipa": "dʒɛʃt",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "dʒ100 ɛ100 ʃ100 t100"
+  },
+  "opts": [
+   {
+    "said": "jashed",
+    "ipa": "dʒæʃt",
+    "pass": false,
+    "acc": 72,
+    "low": 21,
+    "ph": "dʒ21 ɛ44 ʃ95 t100"
+   },
+   {
+    "said": "jeshid",
+    "ipa": "ˈdʒɛʃɪd",
+    "pass": false,
+    "acc": 92,
+    "low": 0,
+    "ph": "dʒ100 ɛ100 ʃ83 t0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "chibbed",
+  "ipa": "tʃɪbd",
+  "own": {
+   "said": "chibbed",
+   "ipa": "tʃɪbd",
+   "pass": true,
+   "acc": 90,
+   "low": 38,
+   "ph": "tʃ100 ə38 b100 d100"
+  },
+  "opts": [
+   {
+    "said": "chabbed",
+    "ipa": "tʃæbd",
+    "pass": false,
+    "acc": 86,
+    "low": 50,
+    "ph": "tʃ89 aɪ50 b100 d100"
+   },
+   {
+    "said": "chibid",
+    "ipa": "ˈtʃɪbɪd",
+    "pass": true,
+    "acc": 72,
+    "low": 41,
+    "ph": "tʃ98 i75 b42 d41"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "spoited",
+  "ipa": "ˈspɔɪtɪd",
+  "own": {
+   "said": "spoited",
+   "ipa": "ˈspɔɪtɪd",
+   "pass": true,
+   "acc": 100,
+   "low": 99,
+   "ph": "s99 p100 ɔɪ100 t99 ɪ100 d100"
+  },
+  "opts": [
+   {
+    "said": "spouted",
+    "ipa": "ˈspaʊtɪd",
+    "pass": false,
+    "acc": 78,
+    "low": 0,
+    "ph": "s100 p44 ɔɪ0 t0 ɪ88 d100"
+   },
+   {
+    "said": "spoit",
+    "ipa": "spɔɪt",
+    "pass": false,
+    "acc": 85,
+    "low": 0,
+    "ph": "s95 p100 ɔɪ100 t6 ɪ0 d22"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "shogging",
+  "ipa": "ˈʃɑgɪŋ",
+  "own": {
+   "said": "shogging",
+   "ipa": "ˈʃɑgɪŋ",
+   "pass": true,
+   "acc": 98,
+   "low": 90,
+   "ph": "ʃ98 ɑ100 g100 ɪ100 ŋ90"
+  },
+  "opts": [
+   {
+    "said": "shugging",
+    "ipa": "ˈʃʌgɪŋ",
+    "pass": false,
+    "acc": 96,
+    "low": 54,
+    "ph": "ʃ98 ɑ54 g100 ɪ100 ŋ93"
+   },
+   {
+    "said": "shog",
+    "ipa": "ʃɑg",
+    "pass": false,
+    "acc": 87,
+    "low": 0,
+    "ph": "ʃ100 ɑ100 g65 ɪ0 ŋ30"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "blapping",
+  "ipa": "ˈblæpɪŋ",
+  "own": {
+   "said": "blapping",
+   "ipa": "ˈblæpɪŋ",
+   "pass": true,
+   "acc": 98,
+   "low": 94,
+   "ph": "b100 l100 æ100 p100 ɪ100 ŋ94"
+  },
+  "opts": [
+   {
+    "said": "blopping",
+    "ipa": "ˈblɑpɪŋ",
+    "pass": true,
+    "acc": 95,
+    "low": 72,
+    "ph": "b100 l98 æ72 p100 ɪ100 ŋ90"
+   },
+   {
+    "said": "blap",
+    "ipa": "blæp",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "b85 l100 æ100 p45 ɪ11 ŋ0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "flimping",
+  "ipa": "ˈflɪmpɪŋ",
+  "own": {
+   "said": "flimping",
+   "ipa": "ˈflɪmpɪŋ",
+   "pass": true,
+   "acc": 98,
+   "low": 92,
+   "ph": "f96 l100 ɪ100 m100 p100 ɪ100 ŋ92"
+  },
+  "opts": [
+   {
+    "said": "flumping",
+    "ipa": "ˈflʌmpɪŋ",
+    "pass": false,
+    "acc": 92,
+    "low": 38,
+    "ph": "f100 l75 ɪ38 m78 p100 ɪ100 ŋ91"
+   },
+   {
+    "said": "flimp",
+    "ipa": "flɪmp",
+    "pass": false,
+    "acc": 89,
+    "low": 3,
+    "ph": "f100 l100 ɪ100 m100 p48 ɪ23 ŋ3"
+   }
+  ]
+ },
+ {
+  "level": "w7-l1",
+  "target": "zocking",
+  "ipa": "ˈzɑkɪŋ",
+  "own": {
+   "said": "zocking",
+   "ipa": "ˈzɑkɪŋ",
+   "pass": true,
+   "acc": 98,
+   "low": 90,
+   "ph": "z100 ɑ100 k100 ɪ100 ŋ90"
+  },
+  "opts": [
+   {
+    "said": "zacking",
+    "ipa": "ˈzækɪŋ",
+    "pass": false,
+    "acc": 92,
+    "low": 41,
+    "ph": "z100 ɑ41 k85 ɪ100 ŋ91"
+   },
+   {
+    "said": "zock",
+    "ipa": "zɑk",
+    "pass": false,
+    "acc": 77,
+    "low": 0,
+    "ph": "z100 ɑ100 k31 ɪ0 ŋ8"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "zumpest",
+  "ipa": "ˈzʌmpəst",
+  "own": {
+   "said": "zumpest",
+   "ipa": "ˈzʌmpəst",
+   "pass": true,
+   "acc": 99,
+   "low": 96,
+   "ph": "z100 ʌ100 m100 p100 ɪ100 s96 t98"
+  },
+  "opts": [
+   {
+    "said": "zampest",
+    "ipa": "ˈzæmpəst",
+    "pass": false,
+    "acc": 92,
+    "low": 0,
+    "ph": "z88 ʌ0 m57 p98 ɪ100 s100 t98"
+   },
+   {
+    "said": "zump",
+    "ipa": "zʌmp",
+    "pass": false,
+    "acc": 85,
+    "low": 0,
+    "ph": "z100 ʌ100 m100 p47 ɪ0 s0 t0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "flimper",
+  "ipa": "ˈflɪmpɚ",
+  "own": {
+   "said": "flimper",
+   "ipa": "ˈflɪmpɚ",
+   "pass": true,
+   "acc": 97,
+   "low": 91,
+   "ph": "f100 l100 ɪ100 m100 p100 ɚ91"
+  },
+  "opts": [
+   {
+    "said": "flumper",
+    "ipa": "ˈflʌmpɚ",
+    "pass": false,
+    "acc": 85,
+    "low": 13,
+    "ph": "f96 l64 ɪ13 m68 p100 ɚ88"
+   },
+   {
+    "said": "flimp",
+    "ipa": "flɪmp",
+    "pass": false,
+    "acc": 90,
+    "low": 9,
+    "ph": "f100 l100 ɪ100 m100 p56 ɚ9"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "cluggest",
+  "ipa": "ˈklʌɡəst",
+  "own": {
+   "said": "cluggest",
+   "ipa": "ˈklʌɡəst",
+   "pass": true,
+   "acc": 99,
+   "low": 97,
+   "ph": "k100 l100 ʌ100 g100 ɪ100 s100 t97"
+  },
+  "opts": [
+   {
+    "said": "cloggest",
+    "ipa": "ˈklɑɡəst",
+    "pass": false,
+    "acc": 93,
+    "low": 48,
+    "ph": "k100 l62 ʌ48 g95 ɪ100 s100 t98"
+   },
+   {
+    "said": "clug",
+    "ipa": "klʌg",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "k100 l100 ʌ100 g62 ɪ0 s0 t0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "shogly",
+  "ipa": "ˈʃɑɡli",
+  "own": {
+   "said": "shogly",
+   "ipa": "ˈʃɑɡli",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "ʃ100 ɑ100 g100 l100 i100"
+  },
+  "opts": [
+   {
+    "said": "shugly",
+    "ipa": "ˈʃʌɡli",
+    "pass": false,
+    "acc": 96,
+    "low": 46,
+    "ph": "ʃ93 ɑ46 g100 l100 i100"
+   },
+   {
+    "said": "shog",
+    "ipa": "ʃɑg",
+    "pass": false,
+    "acc": 90,
+    "low": 0,
+    "ph": "ʃ100 ɑ100 g73 l0 i0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "zockly",
+  "ipa": "ˈzɑkli",
+  "own": {
+   "said": "zockly",
+   "ipa": "ˈzɑkli",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "z100 ɑ100 k100 l100 i100"
+  },
+  "opts": [
+   {
+    "said": "zocking",
+    "ipa": "ˈzɑkɪŋ",
+    "pass": false,
+    "acc": 82,
+    "low": 0,
+    "ph": "z100 ɑ100 k17 l0 i0"
+   },
+   {
+    "said": "zock",
+    "ipa": "zɑk",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "z100 ɑ100 k34 l0 i0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "craimly",
+  "ipa": "ˈkɹeɪmli",
+  "own": {
+   "said": "craimly",
+   "ipa": "ˈkɹeɪmli",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "k100 ɹ100 eɪ100 m100 l100 i100"
+  },
+  "opts": [
+   {
+    "said": "croamly",
+    "ipa": "ˈkɹoʊmli",
+    "pass": false,
+    "acc": 87,
+    "low": 0,
+    "ph": "k100 ɹ27 eɪ0 m59 l100 i100"
+   },
+   {
+    "said": "craim",
+    "ipa": "kɹeɪm",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "k100 ɹ100 eɪ83 m43 l0 i1"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "vumpful",
+  "ipa": "ˈvʌmpfəl",
+  "own": {
+   "said": "vumpful",
+   "ipa": "ˈvʌmpfəl",
+   "pass": true,
+   "acc": 97,
+   "low": 91,
+   "ph": "v95 ʌ100 m100 p100 f100 ə100 l91"
+  },
+  "opts": [
+   {
+    "said": "vempful",
+    "ipa": "ˈvɛmpfəl",
+    "pass": false,
+    "acc": 85,
+    "low": 25,
+    "ph": "v62 ə25 m85 p100 f100 ə100 l92"
+   },
+   {
+    "said": "vump",
+    "ipa": "vʌmp",
+    "pass": false,
+    "acc": 88,
+    "low": 0,
+    "ph": "v100 ʌ98 m100 p77 f0 ə0 l0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "snoadless",
+  "ipa": "ˈsnoʊdləs",
+  "own": {
+   "said": "snoadless",
+   "ipa": "ˈsnoʊdləs",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "s100 n100 oʊ100 d100 l100 ə100 s100"
+  },
+  "opts": [
+   {
+    "said": "snaidless",
+    "ipa": "ˈsneɪdləs",
+    "pass": false,
+    "acc": 90,
+    "low": 26,
+    "ph": "s100 n63 ɑ26 d100 l100 ə98 s97"
+   },
+   {
+    "said": "snoad",
+    "ipa": "snoʊd",
+    "pass": false,
+    "acc": 91,
+    "low": 0,
+    "ph": "s98 n100 oʊ100 d89 l0 ə0 s0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "blapful",
+  "ipa": "ˈblæpfəl",
+  "own": {
+   "said": "blapful",
+   "ipa": "ˈblæpfəl",
+   "pass": true,
+   "acc": 98,
+   "low": 90,
+   "ph": "b100 l100 æ100 p100 f100 ə100 l90"
+  },
+  "opts": [
+   {
+    "said": "blopful",
+    "ipa": "ˈblɑpfəl",
+    "pass": true,
+    "acc": 98,
+    "low": 90,
+    "ph": "b100 l100 ɑ100 p100 f100 ə100 l90"
+   },
+   {
+    "said": "blap",
+    "ipa": "blæp",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "b85 l100 æ100 p86 f0 ə0 l6"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "chibness",
+  "ipa": "ˈtʃɪbnəs",
+  "own": {
+   "said": "chibness",
+   "ipa": "ˈtʃɪbnəs",
+   "pass": true,
+   "acc": 98,
+   "low": 93,
+   "ph": "tʃ100 ɪ100 b100 n100 ə100 s93"
+  },
+  "opts": [
+   {
+    "said": "chabness",
+    "ipa": "ˈtʃæbnəs",
+    "pass": false,
+    "acc": 90,
+    "low": 45,
+    "ph": "tʃ90 aɪ45 b100 n100 ə100 s95"
+   },
+   {
+    "said": "chib",
+    "ipa": "tʃɪb",
+    "pass": false,
+    "acc": 91,
+    "low": 0,
+    "ph": "tʃ100 ɪ100 b100 n0 ə0 s0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "ploonment",
+  "ipa": "ˈplunmənt",
+  "own": {
+   "said": "ploonment",
+   "ipa": "ˈplunmənt",
+   "pass": true,
+   "acc": 95,
+   "low": 62,
+   "ph": "p99 l100 oʊ62 n95 m100 ə100 n100 t100"
+  },
+  "opts": [
+   {
+    "said": "plainment",
+    "ipa": "ˈpleɪnmənt",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "p97 l48 ə0 n29 m100 ə100 n100 t100"
+   },
+   {
+    "said": "ploon",
+    "ipa": "plun",
+    "pass": false,
+    "acc": 71,
+    "low": 0,
+    "ph": "p89 l98 oʊ86 n20 m0 ə0 n21 t23"
+   }
+  ]
+ },
+ {
+  "level": "w7-l2",
+  "target": "spoitment",
+  "ipa": "ˈspɔɪtmənt",
+  "own": {
+   "said": "spoitment",
+   "ipa": "ˈspɔɪtmənt",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "s100 p100 ɔɪ100 t100 m100 ə100 n100 t100"
+  },
+  "opts": [
+   {
+    "said": "spoutment",
+    "ipa": "ˈspaʊtmənt",
+    "pass": false,
+    "acc": 90,
+    "low": 0,
+    "ph": "s100 p100 ɑ0 t50 m100 ə100 n100 t99"
+   },
+   {
+    "said": "spoit",
+    "ipa": "spɔɪt",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "s95 p100 ɔɪ100 t10 m0 ə0 n0 t60"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "unzump",
+  "ipa": "ʌnˈzʌmp",
+  "own": {
+   "said": "unzump",
+   "ipa": "ʌnˈzʌmp",
+   "pass": true,
+   "acc": 98,
+   "low": 94,
+   "ph": "ʌ94 n100 z95 ʌ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "rezump",
+    "ipa": "ɹiˈzʌmp",
+    "pass": false,
+    "acc": 71,
+    "low": 0,
+    "ph": "ʌ0 n0 z41 ʌ100 m100 p100"
+   },
+   {
+    "said": "unshog",
+    "ipa": "ʌnˈʃɑɡ",
+    "pass": false,
+    "acc": 65,
+    "low": 0,
+    "ph": "ʌ100 n81 dʒ19 ʌ0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "unshog",
+  "ipa": "ʌnˈʃɑɡ",
+  "own": {
+   "said": "unshog",
+   "ipa": "ʌnˈʃɑɡ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "ʌ100 n100 ʃ100 ɑ100 g100"
+  },
+  "opts": [
+   {
+    "said": "reshog",
+    "ipa": "ɹiˈʃɑɡ",
+    "pass": false,
+    "acc": 85,
+    "low": 0,
+    "ph": "ʌ0 n0 ʃ62 ɑ100 g100"
+   },
+   {
+    "said": "unblap",
+    "ipa": "ʌnˈblæp",
+    "pass": false,
+    "acc": 78,
+    "low": 0,
+    "ph": "ʌ100 n36 ʃ0 ɑ0 g0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "unblap",
+  "ipa": "ʌnˈblæp",
+  "own": {
+   "said": "unblap",
+   "ipa": "ʌnˈblæp",
+   "pass": true,
+   "acc": 99,
+   "low": 97,
+   "ph": "ʌ100 n100 b100 l100 æ100 p97"
+  },
+  "opts": [
+   {
+    "said": "preblap",
+    "ipa": "pɹiˈblæp",
+    "pass": false,
+    "acc": 88,
+    "low": 0,
+    "ph": "ʌ0 n0 b86 l100 æ100 p97"
+   },
+   {
+    "said": "unzump",
+    "ipa": "ʌnˈzʌmp",
+    "pass": false,
+    "acc": 54,
+    "low": 0,
+    "ph": "ʌ94 n20 b0 l0 ə0 p49"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "reflimp",
+  "ipa": "ɹiˈflɪmp",
+  "own": {
+   "said": "reflimp",
+   "ipa": "ɹiˈflɪmp",
+   "pass": true,
+   "acc": 100,
+   "low": 97,
+   "ph": "ɹ97 i100 f100 l100 ɪ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "unflimp",
+    "ipa": "ʌnˈflɪmp",
+    "pass": false,
+    "acc": 90,
+    "low": 0,
+    "ph": "ɹ0 i0 f100 l100 ɪ100 m100 p100"
+   },
+   {
+    "said": "rezock",
+    "ipa": "ɹiˈzɑk",
+    "pass": false,
+    "acc": 55,
+    "low": 0,
+    "ph": "ɹ97 i24 f0 l0 ɪ0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "rezock",
+  "ipa": "ɹiˈzɑk",
+  "own": {
+   "said": "rezock",
+   "ipa": "ɹiˈzɑk",
+   "pass": true,
+   "acc": 99,
+   "low": 98,
+   "ph": "ɹ100 i100 z100 ɑ100 k98"
+  },
+  "opts": [
+   {
+    "said": "prezock",
+    "ipa": "pɹiˈzɑk",
+    "pass": false,
+    "acc": 88,
+    "low": 29,
+    "ph": "ɹ29 i100 z100 ɑ100 k93"
+   },
+   {
+    "said": "rechib",
+    "ipa": "ɹiˈtʃɪb",
+    "pass": false,
+    "acc": 76,
+    "low": 0,
+    "ph": "ɹ100 i94 dʒ19 ɑ0 k0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "rechib",
+  "ipa": "ɹiˈtʃɪb",
+  "own": {
+   "said": "rechib",
+   "ipa": "ɹiˈtʃɪb",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "ɹ100 i100 tʃ100 ɪ100 b100"
+  },
+  "opts": [
+   {
+    "said": "unchib",
+    "ipa": "ʌnˈtʃɪb",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "ɹ0 ɛ0 tʃ57 ɪ100 b100"
+   },
+   {
+    "said": "reflimp",
+    "ipa": "ɹiˈflɪmp",
+    "pass": false,
+    "acc": 63,
+    "low": 0,
+    "ph": "ɹ97 i41 tʃ0 ɪ0 b12"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "prevump",
+  "ipa": "pɹiˈvʌmp",
+  "own": {
+   "said": "prevump",
+   "ipa": "pɹiˈvʌmp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "p100 ɹ100 i100 v100 ʌ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "disvump",
+    "ipa": "dɪsˈvʌmp",
+    "pass": false,
+    "acc": 78,
+    "low": 0,
+    "ph": "p0 ɹ0 i0 v32 ʌ100 m100 p100"
+   },
+   {
+    "said": "precraim",
+    "ipa": "pɹiˈkɹeɪm",
+    "pass": false,
+    "acc": 36,
+    "low": 0,
+    "ph": "p100 ɹ18 i0 v0 ə0 m4 p16"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "precraim",
+  "ipa": "pɹiˈkɹeɪm",
+  "own": {
+   "said": "precraim",
+   "ipa": "pɹiˈkɹeɪm",
+   "pass": false,
+   "acc": 92,
+   "low": 68,
+   "ph": "p100 ɹ100 i100 k100 ɹ72 eɪ68 m91"
+  },
+  "opts": [
+   {
+    "said": "recraim",
+    "ipa": "ɹiˈkɹeɪm",
+    "pass": true,
+    "acc": 90,
+    "low": 5,
+    "ph": "p5 ɹ19 i100 k100 ɹ100 eɪ100 m100"
+   },
+   {
+    "said": "preploon",
+    "ipa": "pɹiˈplun",
+    "pass": false,
+    "acc": 69,
+    "low": 0,
+    "ph": "p100 ɹ100 i51 k7 ɹ0 eɪ0 m0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "preploon",
+  "ipa": "pɹiˈplun",
+  "own": {
+   "said": "preploon",
+   "ipa": "pɹiˈplun",
+   "pass": true,
+   "acc": 99,
+   "low": 95,
+   "ph": "p100 ɹ100 i100 p100 l100 u100 n95"
+  },
+  "opts": [
+   {
+    "said": "unploon",
+    "ipa": "ʌnˈplun",
+    "pass": false,
+    "acc": 87,
+    "low": 0,
+    "ph": "p0 ɹ0 i0 p78 l100 u100 n100"
+   },
+   {
+    "said": "prevump",
+    "ipa": "pɹiˈvʌmp",
+    "pass": false,
+    "acc": 57,
+    "low": 0,
+    "ph": "p100 ɹ100 i37 p0 l0 oʊ0 ɑ0 n19"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "disclug",
+  "ipa": "dɪsˈklʌɡ",
+  "own": {
+   "said": "disclug",
+   "ipa": "dɪsˈklʌɡ",
+   "pass": true,
+   "acc": 99,
+   "low": 96,
+   "ph": "d96 ɪ100 s100 k100 l100 ʌ100 g100"
+  },
+  "opts": [
+   {
+    "said": "misclug",
+    "ipa": "mɪsˈklʌɡ",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "d0 ɪ0 s100 k100 l100 ʌ100 g100"
+   },
+   {
+    "said": "disflotch",
+    "ipa": "dɪsˈflɑtʃ",
+    "pass": false,
+    "acc": 57,
+    "low": 0,
+    "ph": "d94 ɪ100 s76 k1 l1 u0 g0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "misplish",
+  "ipa": "mɪsˈplɪʃ",
+  "own": {
+   "said": "misplish",
+   "ipa": "mɪsˈplɪʃ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "m100 ɪ100 s100 p100 l100 ɪ100 ʃ100"
+  },
+  "opts": [
+   {
+    "said": "displish",
+    "ipa": "dɪsˈplɪʃ",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "m0 ɪ0 s100 p100 l100 ɪ100 ʃ100"
+   },
+   {
+    "said": "misclug",
+    "ipa": "mɪsˈklʌɡ",
+    "pass": false,
+    "acc": 60,
+    "low": 0,
+    "ph": "m100 ɪ100 s35 p0 l21 ɪ0 ʃ0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l3",
+  "target": "disflotch",
+  "ipa": "dɪsˈflɑtʃ",
+  "own": {
+   "said": "disflotch",
+   "ipa": "dɪsˈflɑtʃ",
+   "pass": true,
+   "acc": 99,
+   "low": 94,
+   "ph": "d94 ɪ100 s96 f100 l100 ɑ100 tʃ100"
+  },
+  "opts": [
+   {
+    "said": "misflotch",
+    "ipa": "mɪsˈflɑtʃ",
+    "pass": false,
+    "acc": 93,
+    "low": 0,
+    "ph": "d0 ɪ0 s100 f100 l100 ɑ100 tʃ100"
+   },
+   {
+    "said": "disclug",
+    "ipa": "dɪsˈklʌɡ",
+    "pass": false,
+    "acc": 67,
+    "low": 0,
+    "ph": "d96 ɪ100 s21 f0 l26 ɑ37 tʃ0"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "zumption",
+  "ipa": "ˈzʌmpʃən",
+  "own": {
+   "said": "zumption",
+   "ipa": "ˈzʌmpʃən",
+   "pass": true,
+   "acc": 98,
+   "low": 91,
+   "ph": "z100 ʌ100 m100 p100 ʃ100 ə100 n91"
+  },
+  "opts": [
+   {
+    "said": "zumpable",
+    "ipa": "ˈzʌmpəbəl",
+    "pass": false,
+    "acc": 85,
+    "low": 0,
+    "ph": "z100 ʌ100 m100 p19 ʃ0 ə0 n0"
+   },
+   {
+    "said": "flimption",
+    "ipa": "ˈflɪmpʃən",
+    "pass": false,
+    "acc": 69,
+    "low": 0,
+    "ph": "z2 ʌ0 m33 p100 ʃ100 ə100 n83"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "flimption",
+  "ipa": "ˈflɪmpʃən",
+  "own": {
+   "said": "flimption",
+   "ipa": "ˈflɪmpʃən",
+   "pass": true,
+   "acc": 97,
+   "low": 83,
+   "ph": "f100 l100 ɪ100 m100 p100 ʃ100 ə100 n83"
+  },
+  "opts": [
+   {
+    "said": "flimpture",
+    "ipa": "ˈflɪmptʃɚ",
+    "pass": false,
+    "acc": 90,
+    "low": 0,
+    "ph": "f100 l100 ɪ100 m100 p100 tʃ95 ə0 n0"
+   },
+   {
+    "said": "blaption",
+    "ipa": "ˈblæpʃən",
+    "pass": false,
+    "acc": 72,
+    "low": 0,
+    "ph": "f46 l0 ɪ0 m0 p76 ʃ100 ə100 n76"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "blaption",
+  "ipa": "ˈblæpʃən",
+  "own": {
+   "said": "blaption",
+   "ipa": "ˈblæpʃən",
+   "pass": true,
+   "acc": 94,
+   "low": 76,
+   "ph": "b100 l100 æ100 p100 ʃ100 ə100 n76"
+  },
+  "opts": [
+   {
+    "said": "blapture",
+    "ipa": "ˈblæptʃɚ",
+    "pass": false,
+    "acc": 88,
+    "low": 0,
+    "ph": "b100 l100 æ100 p100 ʃ46 ə0 n0"
+   },
+   {
+    "said": "zumption",
+    "ipa": "ˈzʌmpʃən",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "b0 l0 eɪ0 p90 ʃ100 ə100 n91"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "zockture",
+  "ipa": "ˈzɑktʃɚ",
+  "own": {
+   "said": "zockture",
+   "ipa": "ˈzɑktʃɚ",
+   "pass": true,
+   "acc": 97,
+   "low": 88,
+   "ph": "z100 ɑ100 k100 tʃ100 ɚ88"
+  },
+  "opts": [
+   {
+    "said": "zockable",
+    "ipa": "ˈzɑkəbəl",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "z100 ɑ100 k19 t0 j10 ʊɹ0"
+   },
+   {
+    "said": "vumpture",
+    "ipa": "ˈvʌmptʃɚ",
+    "pass": false,
+    "acc": 71,
+    "low": 0,
+    "ph": "z62 ɑ0 k26 tʃ91 ɚ92"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "vumpture",
+  "ipa": "ˈvʌmptʃɚ",
+  "own": {
+   "said": "vumpture",
+   "ipa": "ˈvʌmptʃɚ",
+   "pass": true,
+   "acc": 96,
+   "low": 84,
+   "ph": "v84 ʌ100 m100 p100 tʃ100 ɚ92"
+  },
+  "opts": [
+   {
+    "said": "vumption",
+    "ipa": "ˈvʌmpʃən",
+    "pass": false,
+    "acc": 72,
+    "low": 9,
+    "ph": "v100 ʌ100 m100 p100 tʃ54 ɚ9"
+   },
+   {
+    "said": "shogture",
+    "ipa": "ˈʃɑɡtʃɚ",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "v0 ʌ0 m0 p0 tʃ100 ʊɹ85"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "shogture",
+  "ipa": "ˈʃɑɡtʃɚ",
+  "own": {
+   "said": "shogture",
+   "ipa": "ˈʃɑɡtʃɚ",
+   "pass": true,
+   "acc": 97,
+   "low": 85,
+   "ph": "ʃ100 ɑ100 g100 tʃ100 ʊɹ85"
+  },
+  "opts": [
+   {
+    "said": "shogment",
+    "ipa": "ˈʃɑɡmənt",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "ʃ100 ɑ100 g64 tʃ0 ʊɹ0"
+   },
+   {
+    "said": "zockture",
+    "ipa": "ˈzɑktʃɚ",
+    "pass": false,
+    "acc": 68,
+    "low": 3,
+    "ph": "ʃ3 ɔ28 g39 tʃ93 ɚ88"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "zumpable",
+  "ipa": "ˈzʌmpəbəl",
+  "own": {
+   "said": "zumpable",
+   "ipa": "ˈzʌmpəbəl",
+   "pass": true,
+   "acc": 98,
+   "low": 92,
+   "ph": "z100 ʌ100 m100 p100 ə100 b100 ə100 l92"
+  },
+  "opts": [
+   {
+    "said": "zumption",
+    "ipa": "ˈzʌmpʃən",
+    "pass": false,
+    "acc": 60,
+    "low": 0,
+    "ph": "z100 ʌ100 m63 p0 ə0 b0 ə0 l0"
+   },
+   {
+    "said": "zockable",
+    "ipa": "ˈzɑkəbəl",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "z100 ʌ0 m0 p0 ə49 b100 ə100 l92"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "zockable",
+  "ipa": "ˈzɑkəbəl",
+  "own": {
+   "said": "zockable",
+   "ipa": "ˈzɑkəbəl",
+   "pass": true,
+   "acc": 98,
+   "low": 92,
+   "ph": "z100 ɑ100 k100 ə100 b100 ə100 l92"
+  },
+  "opts": [
+   {
+    "said": "zockture",
+    "ipa": "ˈzɑktʃɚ",
+    "pass": false,
+    "acc": 56,
+    "low": 0,
+    "ph": "z100 ɑ100 k14 ə0 b0 ə0 l1"
+   },
+   {
+    "said": "plishible",
+    "ipa": "ˈplɪʃəbəl",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "z0 ə0 k0 ə0 b100 ə100 l94"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "plishible",
+  "ipa": "ˈplɪʃəbəl",
+  "own": {
+   "said": "plishible",
+   "ipa": "ˈplɪʃəbəl",
+   "pass": true,
+   "acc": 98,
+   "low": 95,
+   "ph": "p97 l100 ɪ100 ʃ100 ə100 b100 ə100 l95"
+  },
+  "opts": [
+   {
+    "said": "plishture",
+    "ipa": "ˈplɪʃtʃɚ",
+    "pass": false,
+    "acc": 81,
+    "low": 0,
+    "ph": "p97 l100 ɪ100 ʃ43 ɪ4 b0 ə0 l0"
+   },
+   {
+    "said": "zumpable",
+    "ipa": "ˈzʌmpəbəl",
+    "pass": false,
+    "acc": 53,
+    "low": 0,
+    "ph": "p0 l0 ɪ0 ʃ0 ə0 b23 ə100 l92"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "prestruct",
+  "ipa": "pɹiˈstɹʌkt",
+  "own": {
+   "said": "prestruct",
+   "ipa": "pɹiˈstɹʌkt",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "p100 ɹ100 i100 s100 t100 ɹ100 ʌ100 k100 t100"
+  },
+  "opts": [
+   {
+    "said": "preject",
+    "ipa": "pɹiˈdʒɛkt",
+    "pass": false,
+    "acc": 74,
+    "low": 0,
+    "ph": "p100 ɹ100 i47 s0 t0 ɹ0 ʌ0 k27 t100"
+   },
+   {
+    "said": "unstruct",
+    "ipa": "ʌnˈstɹʌkt",
+    "pass": false,
+    "acc": 87,
+    "low": 0,
+    "ph": "p0 ɹ0 ə0 s28 t100 ɹ100 ʌ100 k100 t100"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "misrupt",
+  "ipa": "mɪsˈɹʌpt",
+  "own": {
+   "said": "misrupt",
+   "ipa": "mɪsˈɹʌpt",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "m100 ɪ100 s100 ɹ100 ʌ100 p100 t100"
+  },
+  "opts": [
+   {
+    "said": "misject",
+    "ipa": "mɪsˈdʒɛkt",
+    "pass": false,
+    "acc": 59,
+    "low": 0,
+    "ph": "m100 ɪ100 s15 ɹ0 ə0 p0 t36"
+   },
+   {
+    "said": "unrupt",
+    "ipa": "ʌnˈɹʌpt",
+    "pass": false,
+    "acc": 78,
+    "low": 0,
+    "ph": "m0 ɪ0 s0 ɹ41 ʌ100 p100 t100"
+   }
+  ]
+ },
+ {
+  "level": "w7-l4",
+  "target": "unject",
+  "ipa": "ʌnˈdʒɛkt",
+  "own": {
+   "said": "unject",
+   "ipa": "ʌnˈdʒɛkt",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "ʌ100 n100 dʒ100 ɛ100 k100 t100"
+  },
+  "opts": [
+   {
+    "said": "unrupt",
+    "ipa": "ʌnˈɹʌpt",
+    "pass": false,
+    "acc": 67,
+    "low": 0,
+    "ph": "ʌ100 n11 dʒ0 ɛ0 k0 t100"
+   },
+   {
+    "said": "misject",
+    "ipa": "mɪsˈdʒɛkt",
+    "pass": false,
+    "acc": 74,
+    "low": 0,
+    "ph": "ʌ0 n20 dʒ69 ɛ100 k100 t100"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "conflimp",
+  "ipa": "kɑnˈflɪmp",
+  "own": {
+   "said": "conflimp",
+   "ipa": "kɑnˈflɪmp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "k100 ə100 n100 f100 l100 ɪ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "reflimp",
+    "ipa": "ɹiˈflɪmp",
+    "pass": false,
+    "acc": 77,
+    "low": 0,
+    "ph": "k0 ə0 n30 f100 l100 ɪ100 m100 p100"
+   },
+   {
+    "said": "convump",
+    "ipa": "kɑnˈvʌmp",
+    "pass": false,
+    "acc": 83,
+    "low": 0,
+    "ph": "k95 ɑ100 n100 f35 l0 ɪ0 m21 p100"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "comblap",
+  "ipa": "kɑmˈblæp",
+  "own": {
+   "said": "comblap",
+   "ipa": "kɑmˈblæp",
+   "pass": true,
+   "acc": 96,
+   "low": 89,
+   "ph": "k90 ɑ89 m100 b100 l100 æ100 p94"
+  },
+  "opts": [
+   {
+    "said": "unblap",
+    "ipa": "ʌnˈblæp",
+    "pass": false,
+    "acc": 89,
+    "low": 0,
+    "ph": "k0 ə0 m54 b100 l100 æ100 p97"
+   },
+   {
+    "said": "convump",
+    "ipa": "kɑnˈvʌmp",
+    "pass": false,
+    "acc": 48,
+    "low": 0,
+    "ph": "k95 ɑ31 m10 b58 l0 æ0 p25"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "convump",
+  "ipa": "kɑnˈvʌmp",
+  "own": {
+   "said": "convump",
+   "ipa": "kɑnˈvʌmp",
+   "pass": true,
+   "acc": 99,
+   "low": 95,
+   "ph": "k95 ɑ100 n100 v100 ʌ96 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "prevump",
+    "ipa": "pɹiˈvʌmp",
+    "pass": false,
+    "acc": 71,
+    "low": 0,
+    "ph": "k0 ə0 n0 v79 ʌ100 m100 p100"
+   },
+   {
+    "said": "conflimp",
+    "ipa": "kɑnˈflɪmp",
+    "pass": false,
+    "acc": 62,
+    "low": 0,
+    "ph": "k100 ə100 n34 v0 ə0 m19 p100"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "inshog",
+  "ipa": "ɪnˈʃɑɡ",
+  "own": {
+   "said": "inshog",
+   "ipa": "ɪnˈʃɑɡ",
+   "pass": true,
+   "acc": 100,
+   "low": 98,
+   "ph": "ɪ98 n100 ʃ100 ɑ100 g100"
+  },
+  "opts": [
+   {
+    "said": "unshog",
+    "ipa": "ʌnˈʃɑɡ",
+    "pass": true,
+    "acc": 86,
+    "low": 6,
+    "ph": "ɪ6 n88 ʃ100 ɑ100 g100"
+   },
+   {
+    "said": "inchib",
+    "ipa": "ɪnˈtʃɪb",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "ɪ95 n91 ʃ44 h0 ɔ0 g0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "implish",
+  "ipa": "ɪmˈplɪʃ",
+  "own": {
+   "said": "implish",
+   "ipa": "ɪmˈplɪʃ",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "ɪ100 m100 p100 l100 ɪ100 ʃ100"
+  },
+  "opts": [
+   {
+    "said": "misplish",
+    "ipa": "mɪsˈplɪʃ",
+    "pass": false,
+    "acc": 64,
+    "low": 0,
+    "ph": "ɪ0 m0 p50 l100 ɪ100 ʃ100"
+   },
+   {
+    "said": "inshog",
+    "ipa": "ɪnˈʃɑɡ",
+    "pass": false,
+    "acc": 24,
+    "low": 0,
+    "ph": "ɪ32 m0 p0 l0 ɪ0 ʃ18"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "inchib",
+  "ipa": "ɪnˈtʃɪb",
+  "own": {
+   "said": "inchib",
+   "ipa": "ɪnˈtʃɪb",
+   "pass": true,
+   "acc": 99,
+   "low": 95,
+   "ph": "ɪ95 n100 tʃ100 ɪ100 b100"
+  },
+  "opts": [
+   {
+    "said": "rechib",
+    "ipa": "ɹiˈtʃɪb",
+    "pass": false,
+    "acc": 82,
+    "low": 0,
+    "ph": "ɪ0 n5 tʃ92 ɪ100 b100"
+   },
+   {
+    "said": "inshog",
+    "ipa": "ɪnˈʃɑɡ",
+    "pass": false,
+    "acc": 60,
+    "low": 0,
+    "ph": "ɪ98 n100 tʃ63 aɪ0 b33"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "exclug",
+  "ipa": "ɛksˈklʌɡ",
+  "own": {
+   "said": "exclug",
+   "ipa": "ɛksˈklʌɡ",
+   "pass": true,
+   "acc": 95,
+   "low": 77,
+   "ph": "ɛ77 k79 s100 k100 l100 ʌ100 g100"
+  },
+  "opts": [
+   {
+    "said": "disclug",
+    "ipa": "dɪsˈklʌɡ",
+    "pass": false,
+    "acc": 72,
+    "low": 0,
+    "ph": "ɪ0 k0 s32 k100 l100 ʌ100 g100"
+   },
+   {
+    "said": "exvump",
+    "ipa": "ɛksˈvʌmp",
+    "pass": false,
+    "acc": 52,
+    "low": 0,
+    "ph": "ɛ97 k99 s85 k0 l0 ʌ0 g24"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "subflotch",
+  "ipa": "sʌbˈflɑtʃ",
+  "own": {
+   "said": "subflotch",
+   "ipa": "sʌbˈflɑtʃ",
+   "pass": true,
+   "acc": 98,
+   "low": 89,
+   "ph": "s89 ʌ100 b93 f100 l100 ɑ100 tʃ100"
+  },
+  "opts": [
+   {
+    "said": "disflotch",
+    "ipa": "dɪsˈflɑtʃ",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "s0 ə0 b0 f74 l100 ɑ100 tʃ100"
+   },
+   {
+    "said": "exclug",
+    "ipa": "ɛksˈklʌɡ",
+    "pass": false,
+    "acc": 24,
+    "low": 0,
+    "ph": "s0 ə0 b0 f18 l42 ɑ23 tʃ0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "exvump",
+  "ipa": "ɛksˈvʌmp",
+  "own": {
+   "said": "exvump",
+   "ipa": "ɛksˈvʌmp",
+   "pass": true,
+   "acc": 98,
+   "low": 89,
+   "ph": "ɛ97 k100 s100 v100 ʌ89 m100 p94"
+  },
+  "opts": [
+   {
+    "said": "prevump",
+    "ipa": "pɹiˈvʌmp",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "ɪ0 g0 z0 v65 ʌ100 m100 p100"
+   },
+   {
+    "said": "exclug",
+    "ipa": "ɛksˈklʌɡ",
+    "pass": false,
+    "acc": 53,
+    "low": 0,
+    "ph": "ɛ78 k80 s6 v0 ʌ0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "interzump",
+  "ipa": "ɪntɚˈzʌmp",
+  "own": {
+   "said": "interzump",
+   "ipa": "ɪntɚˈzʌmp",
+   "pass": true,
+   "acc": 100,
+   "low": 99,
+   "ph": "ɪ99 n100 t100 ɝ100 z100 ʌ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "unzump",
+    "ipa": "ʌnˈzʌmp",
+    "pass": false,
+    "acc": 66,
+    "low": 0,
+    "ph": "ɪ33 n0 t0 ɚ5 z39 ʌ100 m100 p100"
+   },
+   {
+    "said": "interflimp",
+    "ipa": "ɪntɚˈflɪmp",
+    "pass": false,
+    "acc": 66,
+    "low": 0,
+    "ph": "ɪ95 n100 t100 ɝ67 z0 ə0 m5 p100"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "transblap",
+  "ipa": "tɹænsˈblæp",
+  "own": {
+   "said": "transblap",
+   "ipa": "tɹænsˈblæp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "t100 ɹ100 æ100 n100 z100 b100 l100 æ100 p100"
+  },
+  "opts": [
+   {
+    "said": "unblap",
+    "ipa": "ʌnˈblæp",
+    "pass": false,
+    "acc": 72,
+    "low": 0,
+    "ph": "t0 ɹ0 æ0 n0 z0 b68 l100 æ100 p97"
+   },
+   {
+    "said": "interzump",
+    "ipa": "ɪntɚˈzʌmp",
+    "pass": false,
+    "acc": 32,
+    "low": 0,
+    "ph": "t0 ɹ0 æ0 n1 z0 b0 l0 ə0 p70"
+   }
+  ]
+ },
+ {
+  "level": "w8-l1",
+  "target": "interflimp",
+  "ipa": "ɪntɚˈflɪmp",
+  "own": {
+   "said": "interflimp",
+   "ipa": "ɪntɚˈflɪmp",
+   "pass": true,
+   "acc": 99,
+   "low": 95,
+   "ph": "ɪ95 n100 t100 ɚ96 f100 l100 ɪ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "reflimp",
+    "ipa": "ɹiˈflɪmp",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "ɪ0 n0 t0 ɚ22 f100 l100 ɪ100 m100 p100"
+   },
+   {
+    "said": "interzump",
+    "ipa": "ɪntɚˈzʌmp",
+    "pass": false,
+    "acc": 74,
+    "low": 0,
+    "ph": "ɪ99 n100 t100 ɚ44 f0 l0 ɪ0 m27 p100"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "teleflimp",
+  "ipa": "tɛləˈflɪmp",
+  "own": {
+   "said": "teleflimp",
+   "ipa": "tɛləˈflɪmp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "t100 ɛ100 l100 ə100 f100 l100 ɪ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "geoflimp",
+    "ipa": "dʒioʊˈflɪmp",
+    "pass": false,
+    "acc": 72,
+    "low": 0,
+    "ph": "t0 ɛ0 l0 ɛ0 f97 l100 ɪ100 m100 p100"
+   },
+   {
+    "said": "televump",
+    "ipa": "tɛləˈvʌmp",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "t100 ɛ100 l100 ə57 f0 l0 ɪ0 m56 p100"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "autoblap",
+  "ipa": "ɔtoʊˈblæp",
+  "own": {
+   "said": "autoblap",
+   "ipa": "ɔtoʊˈblæp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "ɔ100 t100 oʊ100 b100 l100 æ100 p100"
+  },
+  "opts": [
+   {
+    "said": "unblap",
+    "ipa": "ʌnˈblæp",
+    "pass": false,
+    "acc": 70,
+    "low": 0,
+    "ph": "ɔ0 t0 ə0 b22 l100 æ100 p97"
+   },
+   {
+    "said": "autograph",
+    "ipa": "ˈɔtəgɹæf",
+    "pass": false,
+    "acc": 51,
+    "low": 0,
+    "ph": "ɔ100 t100 ə0 b0 l0 æ0 p1"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "televump",
+  "ipa": "tɛləˈvʌmp",
+  "own": {
+   "said": "televump",
+   "ipa": "tɛləˈvʌmp",
+   "pass": true,
+   "acc": 99,
+   "low": 88,
+   "ph": "t100 ɛ100 l100 ə100 v100 ʌ88 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "biovump",
+    "ipa": "baɪoʊˈvʌmp",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "t0 ɛ0 l0 ə0 v78 ʌ98 m100 p100"
+   },
+   {
+    "said": "teleflimp",
+    "ipa": "tɛləˈflɪmp",
+    "pass": false,
+    "acc": 77,
+    "low": 0,
+    "ph": "t100 ɛ100 l100 ə56 v0 ə0 m46 p100"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "photoshog",
+  "ipa": "foʊtoʊˈʃɑg",
+  "own": {
+   "said": "photoshog",
+   "ipa": "foʊtoʊˈʃɑg",
+   "pass": true,
+   "acc": 98,
+   "low": 89,
+   "ph": "f89 oʊ100 t100 oʊ100 ʃ100 ɑ100 g100"
+  },
+  "opts": [
+   {
+    "said": "unshog",
+    "ipa": "ʌnˈʃɑɡ",
+    "pass": false,
+    "acc": 73,
+    "low": 0,
+    "ph": "f0 oʊ0 t0 oʊ0 ʃ67 ɑ100 g100"
+   },
+   {
+    "said": "photozump",
+    "ipa": "foʊtoʊˈzʌmp",
+    "pass": false,
+    "acc": 78,
+    "low": 0,
+    "ph": "f100 oʊ100 t100 oʊ37 s22 h0 ɔ0 g0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "microplish",
+  "ipa": "maɪkɹoʊˈplɪʃ",
+  "own": {
+   "said": "microplish",
+   "ipa": "maɪkɹoʊˈplɪʃ",
+   "pass": true,
+   "acc": 97,
+   "low": 83,
+   "ph": "m83 aɪ100 k100 ɹ100 oʊ100 p100 l100 ɪ100 ʃ100"
+  },
+  "opts": [
+   {
+    "said": "misplish",
+    "ipa": "mɪsˈplɪʃ",
+    "pass": false,
+    "acc": 66,
+    "low": 0,
+    "ph": "m22 aɪ0 k0 ɹ0 ɑ0 p23 l100 ɪ100 ʃ100"
+   },
+   {
+    "said": "microchip",
+    "ipa": "ˈmaɪkɹoʊtʃɪp",
+    "pass": false,
+    "acc": 74,
+    "low": 0,
+    "ph": "m100 aɪ100 k100 ɹ100 oʊ20 p0 l0 ɪ0 ʃ0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "photozump",
+  "ipa": "foʊtoʊˈzʌmp",
+  "own": {
+   "said": "photozump",
+   "ipa": "foʊtoʊˈzʌmp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "f100 oʊ100 t100 ə100 z100 ʌ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "unzump",
+    "ipa": "ʌnˈzʌmp",
+    "pass": false,
+    "acc": 73,
+    "low": 0,
+    "ph": "f1 oʊ0 t0 ə0 z54 ʌ100 m100 p100"
+   },
+   {
+    "said": "photoshog",
+    "ipa": "foʊtoʊˈʃɑg",
+    "pass": false,
+    "acc": 74,
+    "low": 0,
+    "ph": "f89 oʊ100 t100 oʊ34 dʒ20 ʌ0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "bioclug",
+  "ipa": "baɪoʊˈklʌg",
+  "own": {
+   "said": "bioclug",
+   "ipa": "baɪoʊˈklʌg",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "b100 aɪ100 oʊ100 k100 l100 ʌ100 g100"
+  },
+  "opts": [
+   {
+    "said": "disclug",
+    "ipa": "dɪsˈklʌɡ",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "b0 aɪ0 ə0 k10 l100 ʌ100 g100"
+   },
+   {
+    "said": "biovump",
+    "ipa": "baɪoʊˈvʌmp",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "b100 aɪ100 oʊ74 k0 l0 ʌ0 g0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "geoflimp",
+  "ipa": "dʒioʊˈflɪmp",
+  "own": {
+   "said": "geoflimp",
+   "ipa": "dʒioʊˈflɪmp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "dʒ100 i100 oʊ100 f100 l100 ɪ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "teleflimp",
+    "ipa": "tɛləˈflɪmp",
+    "pass": false,
+    "acc": 85,
+    "low": 0,
+    "ph": "dʒ0 i0 oʊ0 f100 l100 ɪ100 m100 p100"
+   },
+   {
+    "said": "geothermal",
+    "ipa": "dʒioʊˈθɝməl",
+    "pass": false,
+    "acc": 63,
+    "low": 0,
+    "ph": "dʒ100 i100 oʊ43 f0 l0 ɪ0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "biovump",
+  "ipa": "baɪoʊˈvʌmp",
+  "own": {
+   "said": "biovump",
+   "ipa": "baɪoʊˈvʌmp",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "b100 aɪ100 oʊ100 v100 ʌ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "televump",
+    "ipa": "tɛləˈvʌmp",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "b0 aɪ0 oʊ6 v100 ʌ88 m100 p100"
+   },
+   {
+    "said": "bioclug",
+    "ipa": "baɪoʊˈklʌg",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "b100 aɪ100 oʊ44 v0 ʌ0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "blapgraph",
+  "ipa": "ˈblæpgɹæf",
+  "own": {
+   "said": "blapgraph",
+   "ipa": "ˈblæpgɹæf",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "b100 l100 æ100 p100 g100 ɹ100 æ100 f100"
+  },
+  "opts": [
+   {
+    "said": "zumpgraph",
+    "ipa": "ˈzʌmpgɹæf",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "b0 l0 ɑ0 p57 g100 ɹ100 æ100 f100"
+   },
+   {
+    "said": "clugmeter",
+    "ipa": "ˈklʌgmitɚ",
+    "pass": false,
+    "acc": 1,
+    "low": 0,
+    "ph": "b0 l0 ɑ0 p0 g13 ɹ0 æ0 f0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "clugmeter",
+  "ipa": "ˈklʌgmitɚ",
+  "own": {
+   "said": "clugmeter",
+   "ipa": "ˈklʌgmitɚ",
+   "pass": true,
+   "acc": 98,
+   "low": 90,
+   "ph": "k100 l100 ʌ100 g100 m100 i100 t100 ɚ90"
+  },
+  "opts": [
+   {
+    "said": "meter",
+    "ipa": "ˈmitɚ",
+    "pass": false,
+    "acc": 81,
+    "low": 0,
+    "ph": "k0 l0 u15 m59 i100 t100 ɚ89"
+   },
+   {
+    "said": "blapgraph",
+    "ipa": "ˈblæpgɹæf",
+    "pass": false,
+    "acc": 0,
+    "low": 0,
+    "ph": "k0 l0 u0 g0 m0 i0 t0 ɚ0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l2",
+  "target": "zumpgraph",
+  "ipa": "ˈzʌmpgɹæf",
+  "own": {
+   "said": "zumpgraph",
+   "ipa": "ˈzʌmpgɹæf",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "z100 ʌ100 m100 p100 g100 ɹ100 æ100 f100"
+  },
+  "opts": [
+   {
+    "said": "blapgraph",
+    "ipa": "ˈblæpgɹæf",
+    "pass": false,
+    "acc": 91,
+    "low": 0,
+    "ph": "dʒ0 ʌ0 m0 p98 g100 ɹ100 æ100 f100"
+   },
+   {
+    "said": "clugmeter",
+    "ipa": "ˈklʌgmitɚ",
+    "pass": false,
+    "acc": 0,
+    "low": 0,
+    "ph": "z0 ʌ0 m0 g0 ɹ0 æ0 f0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "conshog",
+  "ipa": "kɑnˈʃɑg",
+  "own": {
+   "said": "conshog",
+   "ipa": "kɑnˈʃɑg",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "k100 ɑ100 n100 ʃ100 ɑ100 g100"
+  },
+  "opts": [
+   {
+    "said": "unshog",
+    "ipa": "ʌnˈʃɑɡ",
+    "pass": false,
+    "acc": 90,
+    "low": 0,
+    "ph": "k0 ɑ0 n72 ʃ100 ɑ100 g100"
+   },
+   {
+    "said": "conflimp",
+    "ipa": "kɑnˈflɪmp",
+    "pass": false,
+    "acc": 56,
+    "low": 0,
+    "ph": "k100 ə95 n15 s0 h0 ɔ0 g0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "imflotch",
+  "ipa": "ɪmˈflɑtʃ",
+  "own": {
+   "said": "imflotch",
+   "ipa": "ɪmˈflɑtʃ",
+   "pass": true,
+   "acc": 95,
+   "low": 74,
+   "ph": "ɪ100 m74 f75 l100 ɑ100 tʃ100"
+  },
+  "opts": [
+   {
+    "said": "misflotch",
+    "ipa": "mɪsˈflɑtʃ",
+    "pass": false,
+    "acc": 73,
+    "low": 0,
+    "ph": "ə30 m0 f18 l100 ɑ100 tʃ100"
+   },
+   {
+    "said": "implish",
+    "ipa": "ɪmˈplɪʃ",
+    "pass": false,
+    "acc": 57,
+    "low": 0,
+    "ph": "ɪ100 m97 f33 l0 ɑ0 tʃ29"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "inzump",
+  "ipa": "ɪnˈzʌmp",
+  "own": {
+   "said": "inzump",
+   "ipa": "ɪnˈzʌmp",
+   "pass": true,
+   "acc": 98,
+   "low": 90,
+   "ph": "ɪ90 n100 z100 ʌ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "unzump",
+    "ipa": "ʌnˈzʌmp",
+    "pass": true,
+    "acc": 90,
+    "low": 37,
+    "ph": "ɪ37 n93 z95 ʌ100 m100 p100"
+   },
+   {
+    "said": "inshog",
+    "ipa": "ɪnˈʃɑɡ",
+    "pass": false,
+    "acc": 61,
+    "low": 0,
+    "ph": "ɪ98 n82 dʒ5 ʌ0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "exflimp",
+  "ipa": "ɛksˈflɪmp",
+  "own": {
+   "said": "exflimp",
+   "ipa": "ɛksˈflɪmp",
+   "pass": true,
+   "acc": 93,
+   "low": 68,
+   "ph": "ɛ68 k74 s100 f100 l100 ɪ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "reflimp",
+    "ipa": "ɹiˈflɪmp",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "ɪ11 g9 z0 f76 l100 ɪ100 m100 p100"
+   },
+   {
+    "said": "exclug",
+    "ipa": "ɛksˈklʌɡ",
+    "pass": false,
+    "acc": 55,
+    "low": 0,
+    "ph": "ɛ81 g94 z49 f0 l0 ɪ0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "subshog",
+  "ipa": "sʌbˈʃɑg",
+  "own": {
+   "said": "subshog",
+   "ipa": "sʌbˈʃɑg",
+   "pass": true,
+   "acc": 98,
+   "low": 92,
+   "ph": "s92 ʌ100 b100 ʃ100 ɑ100 g100"
+  },
+  "opts": [
+   {
+    "said": "reshog",
+    "ipa": "ɹiˈʃɑɡ",
+    "pass": false,
+    "acc": 83,
+    "low": 0,
+    "ph": "s0 ə0 b0 ʃ60 ɑ100 g100"
+   },
+   {
+    "said": "subflotch",
+    "ipa": "sʌbˈflɑtʃ",
+    "pass": false,
+    "acc": 74,
+    "low": 0,
+    "ph": "s89 ʌ100 b82 ʃ0 ɔ17 g0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "transclug",
+  "ipa": "tɹænsˈklʌg",
+  "own": {
+   "said": "transclug",
+   "ipa": "tɹænsˈklʌg",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "t100 ɹ100 æ100 n100 z100 k100 l100 ʌ100 g100"
+  },
+  "opts": [
+   {
+    "said": "disclug",
+    "ipa": "dɪsˈklʌɡ",
+    "pass": false,
+    "acc": 77,
+    "low": 0,
+    "ph": "t0 ɹ0 æ0 n0 z0 k100 l100 ʌ100 g100"
+   },
+   {
+    "said": "transblap",
+    "ipa": "tɹænsˈblæp",
+    "pass": false,
+    "acc": 82,
+    "low": 0,
+    "ph": "t100 ɹ100 æ100 n100 z59 l36 ʌ0 g0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "telezump",
+  "ipa": "tɛləˈzʌmp",
+  "own": {
+   "said": "telezump",
+   "ipa": "tɛləˈzʌmp",
+   "pass": true,
+   "acc": 96,
+   "low": 89,
+   "ph": "t100 ɛ100 l98 ə90 z89 ʌ90 m100 p93"
+  },
+  "opts": [
+   {
+    "said": "photozump",
+    "ipa": "foʊtoʊˈzʌmp",
+    "pass": false,
+    "acc": 74,
+    "low": 0,
+    "ph": "t0 ɛ0 l5 ə0 z100 ʌ100 m100 p100"
+   },
+   {
+    "said": "televump",
+    "ipa": "tɛləˈvʌmp",
+    "pass": false,
+    "acc": 86,
+    "low": 0,
+    "ph": "t100 ɛ100 l100 ə0 z0 ʌ75 m100 p100"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "autoclug",
+  "ipa": "ɔtoʊˈklʌg",
+  "own": {
+   "said": "autoclug",
+   "ipa": "ɔtoʊˈklʌg",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "ɔ100 t100 oʊ100 k100 l100 ʌ100 g100"
+  },
+  "opts": [
+   {
+    "said": "bioclug",
+    "ipa": "baɪoʊˈklʌg",
+    "pass": false,
+    "acc": 88,
+    "low": 0,
+    "ph": "ɔ0 t0 oʊ46 k100 l100 ʌ100 g100"
+   },
+   {
+    "said": "autoblap",
+    "ipa": "ɔtoʊˈblæp",
+    "pass": false,
+    "acc": 69,
+    "low": 0,
+    "ph": "ɔ100 t100 oʊ51 k0 l0 u20 g0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "microvump",
+  "ipa": "maɪkɹoʊˈvʌmp",
+  "own": {
+   "said": "microvump",
+   "ipa": "maɪkɹoʊˈvʌmp",
+   "pass": true,
+   "acc": 100,
+   "low": 96,
+   "ph": "m100 aɪ100 k100 ɹ96 oʊ100 v100 ʌ100 m100 p100"
+  },
+  "opts": [
+   {
+    "said": "biovump",
+    "ipa": "baɪoʊˈvʌmp",
+    "pass": false,
+    "acc": 69,
+    "low": 0,
+    "ph": "m14 aɪ0 k0 ɹ0 oʊ27 v100 ʌ100 m100 p100"
+   },
+   {
+    "said": "microplish",
+    "ipa": "maɪkɹoʊˈplɪʃ",
+    "pass": false,
+    "acc": 78,
+    "low": 0,
+    "ph": "m83 aɪ100 k100 ɹ100 oʊ38 v0 ə0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "geoshog",
+  "ipa": "dʒioʊˈʃɑg",
+  "own": {
+   "said": "geoshog",
+   "ipa": "dʒioʊˈʃɑg",
+   "pass": true,
+   "acc": 100,
+   "low": 100,
+   "ph": "dʒ100 i100 oʊ100 ʃ100 ɑ100 g100"
+  },
+  "opts": [
+   {
+    "said": "photoshog",
+    "ipa": "foʊtoʊˈʃɑg",
+    "pass": false,
+    "acc": 91,
+    "low": 0,
+    "ph": "dʒ0 i0 oʊ81 ʃ100 ɑ100 g100"
+   },
+   {
+    "said": "geoflimp",
+    "ipa": "dʒioʊˈflɪmp",
+    "pass": false,
+    "acc": 75,
+    "low": 0,
+    "ph": "dʒ100 i100 oʊ67 s0 h0 ɔ0 g0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "bioplish",
+  "ipa": "baɪoʊˈplɪʃ",
+  "own": {
+   "said": "bioplish",
+   "ipa": "baɪoʊˈplɪʃ",
+   "pass": true,
+   "acc": 99,
+   "low": 95,
+   "ph": "b95 aɪ100 oʊ100 p100 l100 ɪ100 ʃ100"
+  },
+  "opts": [
+   {
+    "said": "microplish",
+    "ipa": "maɪkɹoʊˈplɪʃ",
+    "pass": false,
+    "acc": 63,
+    "low": 0,
+    "ph": "b7 aɪ0 oʊ0 p100 l100 ɪ100 ʃ100"
+   },
+   {
+    "said": "bioclug",
+    "ipa": "baɪoʊˈklʌg",
+    "pass": false,
+    "acc": 82,
+    "low": 0,
+    "ph": "b100 aɪ100 oʊ100 p31 l34 ɪ0 ʃ0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l3",
+  "target": "flimpmeter",
+  "ipa": "ˈflɪmpmitɚ",
+  "own": {
+   "said": "flimpmeter",
+   "ipa": "ˈflɪmpmitɚ",
+   "pass": true,
+   "acc": 98,
+   "low": 90,
+   "ph": "f100 l100 ɪ100 m100 p100 m100 i100 t100 ɚ90"
+  },
+  "opts": [
+   {
+    "said": "clugmeter",
+    "ipa": "ˈklʌgmitɚ",
+    "pass": false,
+    "acc": 67,
+    "low": 0,
+    "ph": "f16 l0 ɪ0 m0 p0 m98 i100 t100 ɚ90"
+   },
+   {
+    "said": "blapgraph",
+    "ipa": "ˈblæpgɹæf",
+    "pass": false,
+    "acc": 22,
+    "low": 0,
+    "ph": "f1 l0 ɪ0 m0 p78 m0 t0 ɚ0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "comzump",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "inzump",
+    "ipa": "ɪnˈzʌmp",
+    "pass": false,
+    "acc": 83,
+    "low": 0,
+    "ph": "k0 ə0 n68 z100 ʌ100 m100 p100"
+   },
+   {
+    "said": "comblap",
+    "ipa": "kɑmˈblæp",
+    "pass": false,
+    "acc": 71,
+    "low": 0,
+    "ph": "k91 ɑ89 m68 z0 ʌ0 m0 p63"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "teleclug",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "autoclug",
+    "ipa": "ɔtoʊˈklʌg",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "t0 ɛ0 l0 ə2 k72 l100 ʌ100 g100"
+   },
+   {
+    "said": "teleflimp",
+    "ipa": "tɛləˈflɪmp",
+    "pass": false,
+    "acc": 64,
+    "low": 0,
+    "ph": "t100 ɛ100 l100 ə16 k0 l0 ʌ0 g0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "autoflimp",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "geoflimp",
+    "ipa": "dʒioʊˈflɪmp",
+    "pass": false,
+    "acc": 90,
+    "low": 0,
+    "ph": "ɔ0 t0 oʊ91 f100 l100 ɪ100 m100 p100"
+   },
+   {
+    "said": "autoblap",
+    "ipa": "ɔtoʊˈblæp",
+    "pass": false,
+    "acc": 67,
+    "low": 0,
+    "ph": "ɔ100 t100 oʊ45 f0 l0 ɪ0 m0 p76"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "imvump",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "exvump",
+    "ipa": "ɛksˈvʌmp",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "ɪ0 m0 v58 ʌ89 m100 p96"
+   },
+   {
+    "said": "imflotch",
+    "ipa": "ɪmˈflɑtʃ",
+    "pass": false,
+    "acc": 73,
+    "low": 0,
+    "ph": "ɪ100 m73 f27 ʌ0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "photoclug",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "bioclug",
+    "ipa": "baɪoʊˈklʌg",
+    "pass": false,
+    "acc": 72,
+    "low": 0,
+    "ph": "f0 oʊ0 t0 oʊ23 k100 l100 ʌ100 g100"
+   },
+   {
+    "said": "photoshog",
+    "ipa": "foʊtoʊˈʃɑg",
+    "pass": false,
+    "acc": 75,
+    "low": 0,
+    "ph": "f89 oʊ100 t48 oʊ0 l0 ʌ49 g100"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "microzump",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "telezump",
+    "ipa": "tɛləˈzʌmp",
+    "pass": false,
+    "acc": 78,
+    "low": 0,
+    "ph": "m0 aɪ0 k0 ɹ0 ə32 z89 ʌ90 m100 p93"
+   },
+   {
+    "said": "microplish",
+    "ipa": "maɪkɹoʊˈplɪʃ",
+    "pass": false,
+    "acc": 77,
+    "low": 0,
+    "ph": "m83 aɪ100 k100 ɹ100 oʊ12 z0 ə0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "exshog",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "inshog",
+    "ipa": "ɪnˈʃɑɡ",
+    "pass": false,
+    "acc": 78,
+    "low": 0,
+    "ph": "ɪ5 g0 z0 ʃ71 ɑ100 g100"
+   },
+   {
+    "said": "exflimp",
+    "ipa": "ɛksˈflɪmp",
+    "pass": false,
+    "acc": 64,
+    "low": 0,
+    "ph": "ɛ68 k74 s48 ʃ0 ɑ0 g0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "subplish",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "implish",
+    "ipa": "ɪmˈplɪʃ",
+    "pass": false,
+    "acc": 84,
+    "low": 0,
+    "ph": "s0 ʌ0 b0 p100 l100 ɪ100 ʃ100"
+   },
+   {
+    "said": "subshog",
+    "ipa": "sʌbˈʃɑg",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "s92 ʌ100 b100 p0 l0 ɪ0 ʃ26"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "geovump",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "biovump",
+    "ipa": "baɪoʊˈvʌmp",
+    "pass": false,
+    "acc": 82,
+    "low": 0,
+    "ph": "dʒ0 i50 oʊ100 v100 ʌ98 m100 p100"
+   },
+   {
+    "said": "geoshog",
+    "ipa": "dʒioʊˈʃɑg",
+    "pass": false,
+    "acc": 80,
+    "low": 0,
+    "ph": "dʒ100 i100 oʊ31 v0 ʌ0 m0 p0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "interclug",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "transclug",
+    "ipa": "tɹænsˈklʌg",
+    "pass": false,
+    "acc": 88,
+    "low": 0,
+    "ph": "ɪ0 n0 t0 ɚ0 k99 l100 ʌ100 g100"
+   },
+   {
+    "said": "interflimp",
+    "ipa": "ɪntɚˈflɪmp",
+    "pass": false,
+    "acc": 67,
+    "low": 0,
+    "ph": "ɪ95 n100 t100 ɚ54 s17 l22 ʌ0 g0"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "transvump",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "convump",
+    "ipa": "kɑnˈvʌmp",
+    "pass": false,
+    "acc": 72,
+    "low": 0,
+    "ph": "t5 ɹ0 æ19 n7 z0 v81 ʌ96 m100 p100"
+   },
+   {
+    "said": "transblap",
+    "ipa": "tɹænsˈblæp",
+    "pass": false,
+    "acc": 74,
+    "low": 0,
+    "ph": "t100 ɹ100 æ100 n100 z86 v12 ə0 m0 p69"
+   }
+  ]
+ },
+ {
+  "level": "w8-l4",
+  "target": "plishmeter",
+  "ipa": "",
+  "own": {
+   "noclip": true
+  },
+  "opts": [
+   {
+    "said": "clugmeter",
+    "ipa": "ˈklʌgmitɚ",
+    "pass": false,
+    "acc": 69,
+    "low": 0,
+    "ph": "p55 l0 ɪ0 ʃ0 m24 i100 t100 ɚ90"
+   },
+   {
+    "said": "zumpgraph",
+    "ipa": "ˈzʌmpgɹæf",
+    "pass": false,
+    "acc": 20,
+    "low": 0,
+    "ph": "p0 l0 ɪ0 ʃ0 m0 i0 t0 ʌ48 ɹ0"
+   }
+  ]
+ }
+]

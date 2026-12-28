@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 28, 2026 (fourteenth session, last part): the made-up words of Worlds 6 to 8 listed; tap choices checked by machine
+
+- Mr. Scott will say the 144 made-up words of Worlds 6 to 8 himself (all are tap only). List given in chat.
+- [Test 231](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): the game's own clips of each word and its wrong choices went to the speech checker. 15 pairs for him to listen to. Tool: `tools/robot-voice-test/2026-12-28-choice-clips/` (`cut_send.py`, `score.mts`).
+- No prompt written. Next: his two lists, then new words or choices and their clips in one batch.
+
+---
+
 ## Dec 27, 2026 (fourteenth session, later): World 5 made-up words too hard to say; S-512, S-513, S-514
 
 Studio b586a85, read only. [Test 230](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [DESIGN 42](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/DESIGN.md).

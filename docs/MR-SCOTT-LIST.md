@@ -14,6 +14,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] W5a. Run **S-512** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt). It takes the 65 hard-to-say made-up words out of World 5. No voice time. Do not sync yet.
 - [ ] W5b. After S-503 and S-504, when you have voice time: run **S-513** (36 clips for the new World 5 real words), then sync. If it stops partway, sync and say "Run S-513" again later.
 - [ ] W5c. When S-513 says all 36 are in: run **S-514** (the 24 real words), then sync and tell Claude.
+- [ ] W6a. Say the made-up words of Worlds 6 to 8 (Claude listed them in chat, Dec 28) and send back the ones that fight you.
+- [ ] W6b. On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), listen to the 15 pairs in [Test 231](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problems 1 and 2, and tell Claude which you cannot tell apart.
 - [ ] W5d. Next time the mic takes a mumble in World 5, write down the word on screen. Three or four words are enough for Claude to find the cause.
 - [ ] L5a. Run **S-510** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), the first prompt). It fixes the Rift Seal and Rift Scan mic and uses no voice time. Do not sync yet.
 - [ ] L5a2. Run **S-511** (same page, now the first prompt). It fixes the mic for five made-up words (houn, thoab and three more), uses no voice time and needs no check from you beyond lint and build. Do not sync yet.
