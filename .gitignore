@@ -2,3 +2,5 @@ dist/
 _site/
 node_modules/
 __pycache__/
+# Lab run "finished" markers
+tools/power-plan/**/results/**/*.done
