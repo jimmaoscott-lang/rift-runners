@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 250: the soft computer voice on a first tap, found and fixed by S-532 (Studio a417283, December 29)
+
+Mr. Scott: on tap only words in several worlds, a quick tap on the first choice sometimes plays a soft computer voice, and a moment later the same choice plays Leda.
+
+**Ranked**
+1. **(Rank 2, sure, reproduced, fixed by S-532) A word plays in the computer voice when the browser's saved copy of the sound file is out of date.** The game asks for a small slice of the big sound file. The browser adds the version tag of its saved copy. If the server's tag is different, the server sends the whole file, the game counts that as a failed download, and the backup voice of S-464 says the word at once. That answer also clears the old copy, so the next tap plays Leda. The wait has nothing to do with it. From the code, a sound tile or a rule line in the same spot plays nothing, because those have no backup voice.
+
+**Why it looks random:** every sync changes the tag. GitHub also gave two tags for the same words file on December 29 (6b3324ad and 6b3324b0, same size, three seconds apart), so it may happen with no sync.
+
+| Check | Result |
+|---|---|
+| Every word and tap choice in `level1.ts` has a clip | 6,621 of 6,621 |
+| Live site, 18 quick first taps (Skyport Docks 12, World 7 Level 1 6) | 0 computer voice |
+| Local server that acts like GitHub, tag changed, old code | the next new choice is said by the computer voice, the same choice again plays the clip |
+| Same test, no tag change | every tap plays the clip |
+| Same test with S-532 on a scratch copy | every tap plays the clip, also on a second visit; lint and build pass |
+
+**S-526 to S-529 are synced (Studio 58a433c) and not tested here.** Not tested: audio by ear, a Chromebook.
+
+---
+
 ## Test 249: S-531 passes, and Mr. Scott's listening lists are clean (Studio a417283, December 29)
 
 - **S-531 passes.** "sunk" is in: words3 has 35 clips, no older clip changed, and the game's speech checker hears it right. Only the two words3 files and the Studio's log changed. Lint and build pass. `s522_524.test.mts` with CLIPS=1: 12 of 12, so every word, choice, order and story word of Heart of the Rift has its sound.

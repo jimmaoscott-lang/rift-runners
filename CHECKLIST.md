@@ -266,7 +266,9 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 29, Studio c9ece64, [Test 248](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: the new boss picture, the Rift Behemoth ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L5-E), then sync
   - [x] (Done Dec 29, Studio c9ece64, [Test 248](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: check the picture (size, outline, closed white gaps with `sprite_holes.py`), set HEART_PIC in `tools/studio-tests/w8l5/s526_patch.py`, pack S-526 to S-530 again, turn the four WAIT lines to ready
   - [x] (Done Dec 29, Studio a417283, [Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-531, the sound "sunk"
-  - [ ] Mr. Scott: Batch B, World: S-526, S-527, S-528, then sync; S-529, then sync
+  - [x] (Synced Dec 29, Studio 58a433c, not tested yet) Mr. Scott: Batch B, World: S-526, S-527, S-528 and S-529
+  - [ ] Mr. Scott: S-532, the soft computer voice on a first tap ([Test 250](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)), then sync
+  - [ ] Claude: test S-532 with `tools/studio-tests/s532/stale_tap.py`
   - [x] (Done Dec 29, none wrong, [Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: listen to the new Heart of the Rift clips (listening page, Changed only; the ten lines on the learning card page)
   - [ ] Claude (Opus): W8-L5 stage 6: compare with studio-code, play it, the looks of S-529, Rule 3 and the Test Plans on the built level, then Batch C
   - [x] (Done Dec 29, [Test 246](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md) section 1c) Claude (Opus): W8-L5 stage 2: the code and the three batches of prompts (S-522 to S-530)

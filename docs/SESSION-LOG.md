@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026 (third session): the soft computer voice, S-532 (Opus)
+
+Studio a417283, read only. [Test 250](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **Cause:** `fetchRangeRetry` used the browser's HTTP cache. Chrome adds If-Range with the saved ETag; a changed ETag gives a 200, `loadSpriteClip` throws "no range", and `speakWord` falls to the browser's voice (S-464). S-532 adds `cache: 'no-store'`, one line.
+- **New test:** `tools/studio-tests/s532/stale_tap.py DIST` (its server honors If-Range). FAIL on a417283, PASS with the fix.
+- **Seen, not tested:** S-526 to S-529 are synced (Studio 58a433c). Their status lines say built.
+
+**Start here next (Opus):** W8-L5 stage 6, as the entry below says, and S-532 if it is synced.
+
+---
+
 ## Dec 29, 2026 (second session): the Rift Behemoth and Batch A pass; Batch B is ready (Opus)
 
 Studio c9ece64, read only. [Test 248](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).

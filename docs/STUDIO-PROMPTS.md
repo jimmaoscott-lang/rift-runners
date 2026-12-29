@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready, in this order:** Heart of the Rift, Batch B, World: S-526, S-527, S-528, then sync. S-529, then sync. S-530 is ON HOLD.
+**Ready:** S-532 (word sounds), then sync. S-526 to S-529 are built and wait for Claude's test: do not run them again. S-530 is ON HOLD.
 
 S-478 to S-508, S-510, S-511 and S-515 to S-525 and S-531 are built and tested (S-487, S-509 and S-512 to S-514 are cancelled). Do not run them again.
 
@@ -28,13 +28,54 @@ CLAUDE TESTS AFTER:
 
 ---
 
+# Ready now
+
+## S-532: Word sounds never use an out-of-date saved copy
+
+Status: ready
+Prewritten code: the one line is in the prompt
+Goes with: [Test 250](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Run it alone, then sync.
+
+Why: The first tap on a new word sometimes plays the soft computer voice, and the next tap plays Leda. The browser's saved copy of the sound file was out of date.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-532: Word sounds never use an out-of-date saved copy. Do only this task.
+
+Change only src/lib/audio.ts, in the function fetchRangeRetry.
+
+FIND (it appears once):
+      const res = await fetch(url, { headers: { Range: range } });
+
+REPLACE with these two lines:
+      // S-532: skip the browser's saved copy. When the file's version tag changes, a saved copy makes the server send the whole file, and the word falls to the computer voice.
+      const res = await fetch(url, { headers: { Range: range }, cache: 'no-store' });
+
+If the FIND line is not in the file, stop and tell Mr. Scott. Do not change anything else. The three tries, the computer voice backup, the 80 saved clips, speech checking, voice fits, Spanish supports and save data must keep working. Do not record or change any sound file.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Word sounds are always asked for fresh from the server, never from the browser's saved copy, so a sync never makes a word play in the computer voice. (Claude, Dec 29, S-532)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-532: word sounds skip the browser's saved copy."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. On a tap only word, tapping sounds 1, 2 and 3 plays the recorded voice each time.
+3. Sync now. Then play as usual and tap sound 1 quickly on new words. If the computer voice comes back, write down the word and the level for Claude.
+
+Claude tests after: only `audio.ts`, BUILD.md and the log changed; `tools/studio-tests/s532/stale_tap.py` on the new build says PASS (it says FAIL on a417283); one word plays on the live site.
+
+---
+
 # Batch B, World: Heart of the Rift
 
-The new boss picture is in and checked. Run them in this order: S-526, S-527, S-528, then sync. S-529 (the looks), then sync and tell Claude.
+S-526 to S-529 are built and synced (Studio 58a433c). Do not run them again. Claude tests them next.
 
 ## S-526: Photon Fortress, Rift Champion and the Heart of the Rift
 
-Status: ready (the Rift Behemoth picture is in)
+Status: built (Studio 58a433c), not tested yet
 Prewritten code: yes, [studio-code/S-526](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-526)
 Goes with: W8-L5 stage 5 (Build B, World). First in the batch. S-524 must be built. No sync.
 
@@ -69,7 +110,7 @@ Claude tests after: Studio equals studio-code/S-526; `s526_528.test.mts` after S
 
 ## S-527: Heart of the Rift map, waves and health
 
-Status: ready (after S-526)
+Status: built (Studio 58a433c), not tested yet
 Prewritten code: yes, [studio-code/S-527](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-527)
 Goes with: W8-L5 stage 5 (Build B, World). Run after S-526. No sync.
 
@@ -106,7 +147,7 @@ Claude tests after: Studio equals studio-code/S-527; `built_vs_draft.mts` 0 diff
 
 ## S-528: Heart of the Rift scout reports
 
-Status: ready (after S-527)
+Status: built (Studio 58a433c), not tested yet
 Prewritten code: yes, [studio-code/S-528](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-528)
 Goes with: W8-L5 stage 5 (Build B, World). Run after S-527. **Sync now.**
 
@@ -136,7 +177,7 @@ Claude tests after: Studio equals studio-code/S-528; `s526_528.test.mts` 7 of 7;
 
 ## S-529: Heart of the Rift looks
 
-Status: ready (after S-528 is synced)
+Status: built (Studio 58a433c), not tested yet
 Prewritten code: no (look only)
 Goes with: W8-L5 stage 5 (Build B, World). Run after S-528 is synced. **Sync now.**
 
