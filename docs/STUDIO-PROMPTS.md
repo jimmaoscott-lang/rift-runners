@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** S-533, then S-534, then sync. S-530 is ON HOLD. (Dec 29: Mr. Scott synced these two, but they are not on GitHub. If the AI Studio project already has them, only the sync is left.)
+**Ready:** S-533, then S-534, then sync. S-530 is ON HOLD. (Dec 29: S-533 is built in AI Studio and not synced. S-534 stopped partway: run it again from the start, finish or replace any unfinished S-534 changes, and keep S-533 as it is.)
 
 S-478 to S-508, S-510, S-511 and S-515 to S-529, S-531 and S-532 are built and tested (S-487, S-509 and S-512 to S-514 are cancelled). Do not run them again.
 

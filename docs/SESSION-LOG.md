@@ -12,6 +12,10 @@ Mr. Scott reported both synced and is still playing Heart of the Rift. No game c
 - **What this means for his play:** on the published site he is playing the version without the two repairs. The words, waves and health are the same, so his notes on those still count.
 - **W8-L5 stays open.** Closing needs three things: the sync, `looks_all.sh` passing at both sizes, and his play result. S-530 (Hard 0.40) also waits on his play, so the golden plans are saved after it.
 
+- **Then, from Mr. Scott:** S-533 is built but was never synced, and S-534 stopped partway when he reached his AI Studio limit. He finishes S-534 and syncs both on his next AI Studio day. S-534 was started twice, so check its two places for leftovers.
+- **His play so far:** two tries at Heart of the Rift inside AI Studio, with S-533 in. Both lost, the second nearly won: "it is beatable for sure". He did not say which difficulty. S-530 stays on hold.
+- **He asked about the final scan.** The Dec 17 and Dec 22 decisions stand ([RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)). No 9th grade scan was ever decided: 9th grade was his goal on Dec 22, and the fourth story is about 6th grade.
+
 **Start here next (Sonnet):** first run `git ls-remote` on the Studio and look for a commit after e979713. Then follow "Start here next" of the fourth session of Dec 29 below.
 
 ---
