@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 259: S-553 passes, the World 2 to 5 boss videos with new endings (Studio 00ff49b, December 29)
+
+No problems found. Nothing needs a new prompt.
+
+| Check | Result |
+|---|---|
+| The four videos in the Studio | the same as Claude's files, byte for byte |
+| The four videos on the published site | the same files; the old ones are gone |
+| Code | nothing changed in the game; the BUILD.md decision line is in |
+| Lint, build | pass |
+| 1366 x 768 and 1093 x 614: the Worlds 2, 3, 4 and 5 boss wins play their new files, Skip, results | 28 of 28 at each size |
+| No Skip, 1366 x 768: each video plays to its end, then the results come up by themselves (new `boss_video_end.py`) | 12 of 12 |
+| Last 2.7 seconds of each video, brightened, looked at twice a second | no Rift Warden, no staff, fades to black |
+| Flashes | biggest brightness jump 29.4 of 255 (limit 51); fast flashing on 9.8 percent of the screen at most (limit 25) |
+
+**Not tested:** the sound of any boss video by ear, a Chromebook.
+
+---
+
 ## Test 258: S-552 passes, the new World 1 boss video (Studio 2b9f9c3, December 29); the World 2 to 5 videos with new endings on a scratch copy (S-553)
 
 No problems found.

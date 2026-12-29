@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: S-553 passes, the four trimmed boss videos (Opus)
+
+Studio 00ff49b, read only. [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). All four files match in the Studio and on the published site; 28 of 28 at both sizes. New `tools/studio-tests/boss_video_end.py` lets each video play out with no Skip: the results follow by themselves in all four. S-553 is in the archive. No prompt is ready; only S-535 to S-537 (on hold) are left on the prompts page. Sound not heard by Claude.
+
+**Start here next (Sonnet):** take his notes on the two sound-alike rows and the three gauge lines. If skins are synced, check the pictures and prewrite the shop prompt. Do not push him on the Rift Scan.
+
+---
+
 ## Dec 29, 2026: four boss videos lose the Rift Warden ending, S-553; S-552 passes (Opus)
 
 Studio 2b9f9c3, read only. [Test 258](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). **Mr. Scott's decision: no more remakes. He keeps the videos he has, without the Rift Warden at the end, and with a fade to black.** This replaces the "remaking all" decision in the entry below. Claude trimmed Worlds 2 to 5 from the Studio's own files (`tools/boss-video/trim_end.py`); Worlds 4 and 5 push in slowly so she stays out of the picture while the ending plays. World 3 stops before the last light burst and the flying dragon, because she fades in with them. World 1 keeps its new video, which never had her; the old one is in the Studio's history (760af1b) if he wants it back. Sound not heard by Claude.

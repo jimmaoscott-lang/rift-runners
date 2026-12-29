@@ -337,7 +337,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
   - [ ] Boss victory videos: Mr. Scott is keeping the ones he has (Dec 29)
     - [x] New ones in and passing: World 1 (S-552), World 6 (S-550), World 7 (S-551)
-    - [ ] Worlds 2 to 5 without the Rift Warden at the end: made and tested on a scratch copy (`studio-code/S-553/`). Left: Mr. Scott runs [S-553](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and syncs, then Claude tests
+    - [x] (Done Dec 29, S-553 passes, [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Worlds 2 to 5 without the Rift Warden at the end
     - [ ] World 8, optional: no video yet. Only if Mr. Scott makes a clip
   - [ ] Later: the short animated scene after a boss win (all four boss levels; design not started)
   - [ ] Mr. Scott by hand: the S-221 Sheet steps (Scans row "Baseline", Levels row), the 12 scan words on the listening page, one mic scan on a Chromebook

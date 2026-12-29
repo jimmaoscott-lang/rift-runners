@@ -22692,3 +22692,47 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 The Studio file equals studio-code/S-552/w1-boss-victory.mp4 byte for byte; no code changed; LEVELS=1-5,7-5 tools/studio-tests/boss_video.py 14 of 14 at both sizes.
+
+<!-- Moved December 29, 2026 (Test 259): S-553, tested. -->
+
+## S-553: Four boss victory videos end before the Rift Warden steps in
+
+Status: tested (Dec 29, Test 259)
+Prewritten code: four finished videos only (studio-code/S-553); no game code changes
+Goes with: Mr. Scott's decision (Dec 29): keep the boss win videos, take the Rift Warden off the ends, fade to black. Run by itself in a NEW AI Studio chat. Sync now.
+
+Before you paste:
+1. Download the four finished videos (13 MB in all): [World 2](https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-553/w2-boss-victory.mp4), [World 3](https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-553/w3-boss-victory.mp4), [World 4](https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-553/w4-boss-victory.mp4), [World 5](https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-553/w5-boss-victory.mp4).
+2. In AI Studio, start a new chat with the + button.
+3. Attach all four files to your message, then paste the prompt below with them.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-553: replace four boss victory videos. Do only this task.
+
+I attached four finished videos. Do not edit, trim, re-encode, compress or stitch them. Do not open them to work on them. Save each one exactly as it is in public/assets/video/, in place of the old file with the same name. The sizes must be:
+- w2-boss-victory.mp4: 2,837,864 bytes (the old one is 4,075,913)
+- w3-boss-victory.mp4: 2,878,739 bytes (the old one is 4,408,123)
+- w4-boss-victory.mp4: 3,251,334 bytes (the old one is 4,645,929)
+- w5-boss-victory.mp4: 4,094,511 bytes (the old one is 4,311,341)
+If you cannot save one of them unchanged, stop and tell Mr. Scott which one.
+
+Do not change src/App.tsx or any other code: the game already plays these file names.
+Leave alone: the World 1, World 6 and World 7 boss videos, the intro video, every picture and sound. Change no number.
+
+In the "Mr. Scott's decisions" section of BUILD.md, replace the line that starts "- Boss win videos (Mr. Scott, Dec 29)" with this line, copied exactly:
+- Boss win videos (Mr. Scott, Dec 29): the videos in the game stay. Worlds 2 to 5 end with a fade to black before the Rift Warden steps in. Claude makes every finished file, and AI Studio puts it in place under the same name. Never edit or compress one.
+
+Must keep working: every level, all seven boss videos and their Skip button, speech checking, voice fits, Spanish supports and save data.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-553: the World 2 to 5 boss victory videos end before the Rift Warden steps in (studio-code/S-553)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Win one of the four boss levels (Worlds 2 to 5): the video fades to black before the Rift Warden steps in, and Skip works. If the old one still plays, wait 10 minutes after the sync and reload the page.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+The four Studio files equal studio-code/S-553 byte for byte; no code changed; tools/studio-tests/boss_video.py with LEVELS=2-5,3-6 and LEVELS=4-5,5-5, 14 of 14 each at both sizes.

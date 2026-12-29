@@ -41,7 +41,7 @@ Settled. Do not change them unless Mr. Scott says so.
 
 - Worlds 7 and 8 word plan (Claude, Dec 22; Mr. Scott approved): World 7 pools carry more middle school words; W7-L4 teaches Latin roots without graph and ph; W8-L1 teaches Latin prefixes and W8-L2 Greek parts. Each world keeps 4 levels and a boss. Word lists come only from the director's prompts.
 - Learning card (Mr. Scott and Claude, Dec 29, S-539): a light is on only while its own sound is heard, in the automatic reading and on a tap. After the last word no tile stays lit.
-- S-538 to S-541 and S-550 to S-552 are built and tested (Dec 29): do not run them again.
+- S-538 to S-541 and S-550 to S-553 are built and tested (Dec 29): do not run them again.
 - Boss win videos (Mr. Scott, Dec 29): the videos in the game stay. Worlds 2 to 5 end with a fade to black before the Rift Warden steps in. Claude makes every finished file, and AI Studio puts it in place under the same name. Never edit or compress one.
 - Crystal gauge tip (Mr. Scott and Claude, Dec 29, S-540): it never talks over another voice, never opens on an open mic or in the middle of a try, and is said by Leda. It names no number, so one recording fits every world.
 - The 41 levels are the whole game (Mr. Scott, Dec 29). No new levels are planned, and the words in the levels stay as they are. Only repairs and balance changes, each from one of Claude's prompts.
