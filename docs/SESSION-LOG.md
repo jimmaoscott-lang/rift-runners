@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: 24 skin art requests in three batches (Opus)
+
+Mr. Scott asked for many more skins, liked the list and asked for all three batches. Studio e979713, read only. No game change and no prompt sent.
+
+- **[Skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md) rewritten:** SKIN-7 to SKIN-30, eight to a batch, each with its request, price, file name and check. The [picture sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg) shows the old tower beside each number. The starter six are marked done.
+- **[Shop design](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SHOP-DESIGN.md), section 10:** why the shop needs more, prices, the cog math, what the shop prompt must do, four later rare skins.
+- **Changed from the list he saw:** the Tesla Spire skin is Storm Cell (Brass Works looked too much like the standard tower, which already has copper and brass).
+- **Every request says** no letters, logos or real-world symbols, and swaps small carved marks for diamonds and lines, so a picture tool cannot turn a hooked rune into something unfit for school.
+- **Found:** skins are cut out with no gap list, so white shows through closed gaps. Six towers in these batches need spots, and ten standard towers have the same small flaw today ([checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md)). Measured on the pictures with a copy of the game's rule, not seen in a battle.
+- S-534 must be finished and synced before any skins, because a sync carries its half-done changes too.
+
+**Start here next for skins (Sonnet):** when he says a batch is synced, check each picture (size, outline against the old tower, no letters, 64 pixels high), tick the boxes, then prewrite the shop prompt. The game's own next step is in the entry below.
+
+---
+
 ## Dec 29, 2026: the Rift Scan words, code and prompts, and Sheet script version 2 (Opus; finish list F2 and F3)
 
 Studio e979713, read only, still no commit after S-532. [Test 252](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md) (rewritten; the old page is in the archive), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).

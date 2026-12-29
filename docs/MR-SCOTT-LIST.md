@@ -22,7 +22,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 **Your call, not holding anything up**
 - Cutscenes for Worlds 6 to 8 (they have none of their own yet), and the boss win videos still waiting for your clips.
-- The skin shop art, the Spanish teacher's review, and music.
+- **Skin shop art, whenever you have spare AI Studio time** (after S-534 is synced): 24 requests in three batches on the [skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md). Do Batch 1 first and sync after each batch. Show your son the list; he can cross out or add.
+- The Spanish teacher's review, and music.
 
 ## World 8 Level 5, Heart of the Rift (the last level, do this first)
 

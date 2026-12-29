@@ -27,7 +27,11 @@ Settled decisions are listed in `AI-STUDIO.md`. The difficulty dials are Mr. Sco
   - [ ] Mr. Scott tests a headset mic with a low voice when he can, and reports whether the 3 or 4 question tap read feels too long
 - [ ] Skins for towers and the Rift Anchor (his son's idea). Looks only. Plan, in order:
   - [ ] Mr. Scott and his son: list skin ideas; start small (starter art list written Dec 11: docs/ART-LIST-SKINS.md, six tower pieces; Anchor art waits for the design) (two or three Anchor skins, one each for the three most-used towers); bank the art in spare AI Studio time
-  - [ ] Later: Anchor glow skins (40 cogs each, Royal Gold 80), and art for Warden's Iron and Runeforged
+  - [x] Claude (Dec 29): 24 art requests in three batches, SKIN-7 to SKIN-30, Warden's Iron and Runeforged included ([skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md))
+  - [ ] Mr. Scott, spare AI Studio time, after S-534 is synced: Batch 1 (SKIN-7 to SKIN-14), Batch 2 (SKIN-15 to SKIN-22), Batch 3 (SKIN-23 to SKIN-30). Sync after each batch. His son may add or cross out
+  - [ ] Claude, after each batch is synced: check the pictures, then one prewritten prompt that puts them in the shop, with a white gap list for skins ([shop design](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SHOP-DESIGN.md), section 10)
+  - [ ] Later: Anchor glow skins (40 cogs each, Royal Gold 80) and four more rare skins (section 10)
+  - [ ] Claude, small and optional (rank 3, found Dec 29 by running the game's own background cutout on the pictures, not looked at in a battle): white shows through closed gaps on ten standard towers: Sentinel Lens, Rocket Launcher, Flamethrower and Sonic Cannon most, then Net Boat, Tide Mortar, Acid Sprayer, Radar Tower, Stone Golem and Ion Beam. Fix like S-441, a list of spots in `SPRITE_HOLES`
   - Decided: a shop where every skin and price shows, plus rare skins earned by hard feats. No loot crates, no random draws. Credits are separate from crystals
 
 - [ ] Mr. Scott emails IT (Dec 2): unblock the four addresses above, a student login, and a student Chromebook for testing

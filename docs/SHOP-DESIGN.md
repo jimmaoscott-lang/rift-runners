@@ -45,8 +45,8 @@ Rare skins are never sold. Each card shows its feat and progress, so the goal is
 | Rare skin | Feat | Art |
 |---|---|---|
 | Rift Shadow (Tesla Spire) | Win every World 4 level, boss included, on Expert | Banked |
-| Warden's Iron (Ember Cannon) | Win Furnace Core (W2-L5, the Iron Warden) on Expert | Not made yet |
-| Runeforged (Archer Tower) | Read 1,000 words in battles (any try) | Not made yet |
+| Warden's Iron (Ember Cannon) | Win Furnace Core (W2-L5, the Iron Warden) on Expert | Request ready, SKIN-14 |
+| Runeforged (Archer Tower) | Read 1,000 words in battles (any try) | Request ready, SKIN-13 |
 
 Runeforged is an effort feat on purpose: every student who keeps reading earns it, whatever their accuracy or battle skill. Volume of reading is the practice that matters most. The counter uses words read across all battles on the device (it keeps counting after the battle list trims to 20).
 
@@ -91,3 +91,27 @@ The Anchor is painted into each map, so it cannot be swapped like a tower pictur
 - Each student keeps their own Chromebook, so device-only saving is enough.
 - A Teacher setting turns the shop off; it is on by default.
 - The credit is called **Cogs** (Mr. Scott, Dec 12). "Cog" is a closed syllable students can decode from World 1; it fits towers as machines and stays clearly apart from crystals and battle shards. Code and docs may say "credits"; every student screen says cogs.
+
+## 10. The bigger shop (Mr. Scott, Dec 29: write all three batches)
+
+**Why:** the shop sells 5 skins for 340 cogs in all, and only 4 of the 38 towers have one that shows. A student who wins all 41 levels once on Normal earns 615 cogs, or 1,025 with every read-right bonus, so the shop can run out around World 3 or 4. The Archer Tower, Spike Pit and Frost Totem, met in the first level, have nothing for sale.
+
+**24 new pictures, SKIN-7 to SKIN-30** ([requests](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md), [picture sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg)): 22 for sale and the two missing rare ones. Prices (Claude): 40 cogs for Night Watch, Black Ice and Dragon Teeth, so a first purchase comes after about two Normal wins; 60 for the rest; 100 for Stained Glass.
+
+| | Cogs |
+|---|---|
+| Shop today | 340 |
+| Batch 1 (six for sale) | 300 |
+| Batch 2 | 480 |
+| Batch 3 | 520 |
+| Anchor glows (section 9, not built) | 200 |
+| **Everything** | **1,840** |
+
+A Normal player can buy a third to a half of it. Winning every level on all four difficulties pays 2,870 or more, enough for everything.
+
+**When a batch is synced, Claude writes its shop prompt.** It must:
+1. Add the skins to `src/data/skins.ts` (prewritten). Runeforged and Warden's Iron only need their picture path. Students who already earned them will own them at once, so decide whether they see the banner.
+2. Give skin pictures their own list of white gaps. `loadSkinSpriteAsset` cuts out the background with no gap list today, so white shows through any closed gap. Towers in these batches that need it: Stone Golem, Acid Sprayer, Sentinel Lens, Tide Mortar, Rocket Launcher and Sonic Cannon. Measure the spots on the new pictures.
+3. Clear the same white gaps on the standard towers if Mr. Scott wants them gone (CHECKLIST).
+
+**Later rare skins (ideas from Claude, no art requests yet):** Rune Ice (Frost Totem, read 2,500 words), Rune Storm (Tesla Spire, read 5,000 words), Rift Breaker (Gravity Snare, win Heart of the Rift on any difficulty), Behemoth (Stone Golem, win Heart of the Rift on Expert). Check the two word counts against real play records first.
