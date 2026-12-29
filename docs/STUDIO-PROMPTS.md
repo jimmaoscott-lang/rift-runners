@@ -4,11 +4,11 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready, in this order:** S-538, sync, S-539, S-540, S-541, sync.
+**Ready:** nothing. The game build is caught up (Dec 29).
 
 **S-535 to S-537 WAIT for Mr. Scott's yes (Dec 29): they change the World 1 scan as well as the final one. Do not run them until this line is gone.**
 
-S-478 to S-508, S-510, S-511, S-515 to S-529 and S-531 to S-534 are built and tested (S-487, S-509, S-512 to S-514 and S-530 are cancelled). Do not run them again.
+S-478 to S-508, S-510, S-511, S-515 to S-529, S-531 to S-534 and S-538 to S-541 are built and tested (S-487, S-509, S-512 to S-514 and S-530 are cancelled). Do not run them again.
 
 S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -30,163 +30,11 @@ CLAUDE TESTS AFTER:
 
 ---
 
-# Three small fixes from Mr. Scott's play (Dec 27 and 28)
-
-Run in this order: S-538, sync, then S-539, S-540, S-541, and sync. About 10 minutes of your checking. Report: [Test 254](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
-
-## S-538: Record four short clips
-
-Status: ready
-Prewritten code: no (audio only)
-Goes with: finish list F4. **Sync now.** Uses voice credits: 4 clips.
-
-Why: The crystal gauge tip has no recording, so the browser's robot voice says it. fradmulesh needs a new wrong choice with its own sound.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-538: record 4 clips: 3 lines for ui and 1 made-up word for words3. Audio only: change no code. Do only this task.
-
-First look in the manifests. A key on this list that is already there is done: skip it. If the voice limit stops you, pack what passed, leave the files whole, and name the keys that are left.
-
-Files to change: public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, public/assets/audio/words3/sprite.mp3, public/assets/audio/words3/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, public/assets/audio/words/ and public/assets/audio/words2/ (closed), every other clip, the "es" Spanish audio and UI sounds.
-
-Voice Leda for every clip, American English, normal speed. Record with the process in docs/VOICE-RECORDING.md.
-1. Three lines, at the end of the ui pack. The clip id comes first; give the voice only the text after it. Clear and friendly. The blind check must hear every word.
-   tip.killCap.v1: When the crystal gauge is full, kills stop paying until the next wave. Read words in the Forge to earn more.
-   hud.killFull.v1: Read to earn more!
-   hud.killCrystals.v1: Kill crystals.
-   In "Read to earn more", read rhymes with "need". Pause a little after the first sentence of the tip.
-2. One made-up word, at the end of words3. Its key is gradmulesh. Skip Step 1 of docs/VOICE-RECORDING.md and go straight to Step 2 (coaching in systemInstruction). Give the voice ONLY this text: GRAD-myoo-lesh
-   It must sound like /ˈɡɹædmjulɛʃ/: three beats, loud on the first. GRAD rhymes with "bad". The middle is "myoo", as in "music". The end is LESH, rhymes with "mesh".
-   It must NOT sound like fradmulesh, fredmulesh, gradual or graduation. The first sound is a strong g: if it could be mistaken for f, throw the take away.
-   Try up to 5 times. If it still fails, leave it out and say so.
-3. Clean and pack each clip like the other clips of its pack: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding. gradmulesh is shorter than 2.2 seconds.
-4. Run npm run check:audio. words/ must still be closed at 33162477 bytes and words2/ at 20016237 bytes. words3/sprite.mp3 must show 36 "en" clips (35 before). The "en" list in ui/manifest.json must have 215 entries (212 before). None of the new keys may appear on a FAIL line.
-5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-538: three crystal gauge lines (ui) and gradmulesh (words3)" with the check:audio summary.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; story cards; speech checking; Spanish clips; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says ui has 215 clips and words3 has 36, or names what is left.
-2. **Sync now.** Then run S-539.
-
-Claude tests after: `clip_scan.py --hear` (only four new clips, none changed).
-
----
-
-## S-539: The learning card's light follows the voice
-
-Status: ready
-Prewritten code: yes, [studio-code/S-539](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-539)
-Goes with: finish list F4, [Test 254](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. Uses no voice credits. No sync yet.
-
-Why: The lights came on before the voice, stayed on after it, and did not move when a tile was tapped. Every learning card gets the fix.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-539: the light on the learning card (Sound Rule) follows the voice. Do only this task.
-
-This is prewritten code: copy studio-code/S-539 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Two files:
-- audio.ts.edits.txt lists 20 FIND and REPLACE blocks for src/lib/audio.ts.
-- SoundRuleModal.tsx.edits.txt lists 16 blocks for src/components/SoundRuleModal.tsx.
-Apply the blocks in order; each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-What it does: a line, sound, tile or word on the card is lit from the moment its voice is heard until the voice goes quiet, both when the card plays by itself and when the student taps.
-Leave alone: every other file, the words and look of the card, the pauses between sounds, and every clip.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- On the learning card a light is on only while its own sound is heard, in the automatic reading and on a tap. After the last word no tile stays lit. (Mr. Scott and Claude, Dec 29, S-539)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-539: the learning card's light follows the voice (studio-code/S-539)."
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; Hear it again; Show the rule; the Spanish rule tip; the scan's read-aloud; speech checking; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. In any level, pick a wrong choice on purpose. The learning card opens. Each tile lights as you hear it and goes dark after.
-3. After the voice ends, no tile is lit. Tap one tile: only that tile lights.
-4. Go on to S-540. No sync yet.
-
-Claude tests after: both files equal the tested files; `s539_cards.py` on every card; `s539_taps.py`.
-
----
-
-## S-540: The crystal gauge tip waits its turn
-
-Status: ready
-Prewritten code: yes, [studio-code/S-540](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-540)
-Goes with: finish list F4, [Test 254](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 2. After S-538 and S-539. Uses no voice credits. No sync yet.
-
-Why: The first crystal gauge message used a robot voice and talked over the recorded one.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-540: the one-time crystal gauge tip waits its turn and plays its recorded voice. Do only this task. S-538 and S-539 must be in: if tip.killCap.v1 is not in public/assets/audio/ui/manifest.json, stop and tell Mr. Scott.
-
-This is prewritten code: copy studio-code/S-540 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Four files of FIND and REPLACE blocks: audio.ts.edits.txt (src/lib/audio.ts, 4), App.tsx.edits.txt (src/App.tsx, 14), BattleHUD.tsx.edits.txt (src/components/BattleHUD.tsx, 2), CanvasBattleEngine.ts.edits.txt (src/game/CanvasBattleEngine.ts, 1).
-Apply the blocks of each file in order; each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-What it does: the tip opens when no voice is speaking, the mic is closed and no other card is open. It waits for the word in the Forge to be forged, at most 12 seconds. Its words are now: "When the crystal gauge is full, kills stop paying until the next wave. Read words in the Forge to earn more."
-Leave alone: every other file, the crystal cap in each world, all battle numbers, the look of the gauge and the tip, and every clip.
-
-Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The one-time crystal gauge tip never talks over another voice, never opens on an open mic or in the middle of a try, and is said by Leda. It names no number, so one recording fits every world. (Mr. Scott and Claude, Dec 29, S-540)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-540: the crystal gauge tip waits its turn and uses its recorded voice (studio-code/S-540)."
-
-Must keep working: the kill crystal gauge and its cap; the tip shows once and never again on that device; the Level 1 walkthrough; battle orders; scout reports; pause; speech checking; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. In a battle, tap the crystal gauge on the left. Leda says "Kill crystals". No robot voice.
-3. The tip shows only once on a device, so you may not see it. Claude tests it.
-4. Go on to S-541. No sync yet.
-
-Claude tests after: the four files equal the tested files; `s540_tip.py`, `s540_steady.py` and `s540_mic.py` with the real clips.
-
----
-
-## S-541: New wrong choices for gly and fradmulesh
-
-Status: ready
-Prewritten code: yes, [studio-code/S-541](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-541)
-Goes with: the made-up word step of the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md). Last in the batch; **sync after it.** Uses no voice credits.
-
-Why: You missed both by ear. The new choices start with a different sound: sly for gly, gradmulesh for fradmulesh.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-541: new wrong choices for two made-up words. Do only this task.
-
-This is prewritten code: copy studio-code/S-541 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. level1.ts.edits.txt lists 2 FIND and REPLACE blocks for src/data/level1.ts; each FIND appears once. Do not retype or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- Edit 1: gly gets glee and sly.
-- Edit 2: fradmulesh gets fredmulesh and gradmulesh. Apply it only if gradmulesh is in public/assets/audio/words3/manifest.json. If it is not there, apply Edit 1 only and tell Mr. Scott.
-Leave alone: every other file and line, and every clip.
-
-Then run npm run lint, npm run build and npm run check:audio. Add a docs/SESSION-LOG.md entry: "S-541: new wrong choices for gly and fradmulesh (studio-code/S-541)."
-
-Must keep working: tapping any word, choice, sound tile and rune; speech checking; Tap only mode; Spanish supports; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass, and AI Studio says both edits are in.
-2. **Sync**, then tell Claude. Claude rebuilds the sound-alike page and you listen to the two rows.
-
-Claude tests after: `level1.ts` equals the tested file; every choice has a clip; the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) rebuilt with the two rows tagged.
-
----
-
-# ON HOLD, Mr. Scott decides Dec 30: the Rift Scan
+# ON HOLD, Mr. Scott is still thinking: the Rift Scan
 
 **S-535 to S-537 WAIT for Mr. Scott's yes (Dec 29): they change the World 1 scan as well as the final one. Do not run them until this line is gone.**
 
-The 64 new words, the fourth story and the fourth part ([plan and word list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)). Run S-535, then S-536 and sync, then S-537 and sync. S-538 to S-541 and their syncs come first (the clip counts below expect them). The two recording prompts can wait for different days.
+The 64 new words, the fourth story and the fourth part ([plan and word list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)). Run S-535, then S-536 and sync, then S-537 and sync. S-538 to S-541 are in, so the clip counts below are right. The two recording prompts can wait for different days.
 
 ## S-535: The grown Rift Scan
 

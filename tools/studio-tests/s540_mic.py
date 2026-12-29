@@ -12,9 +12,7 @@ async def tut(b):
     step=await pg.evaluate("()=>window.__eng.tutorialFreeze"); await pg.evaluate(FULL); await pg.wait_for_timeout(3000); a=await pg.evaluate(TIPON); print('TUT freeze',step,'tip during tutorial:',a,await pg.evaluate("()=>[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&/skip/i.test(b.innerText)).map(b=>b.innerText)"))
 async def full(b):
     ctx=await ns['new_ctx'](b,None,{'seenKillCapTip':True}); await ctx.add_init_script(INIT)
-    async def man(r):
-        x=await r.fetch(); j=await x.json(); d=j['en']['rule.softc.v1']; j['en'].update({'hud.killFull.v1':[d[0],1.2]}); await r.fulfill(json=j)
-    await ctx.route('**/audio/ui/manifest.json*',man); ns['URL']='http://localhost:8771/rift-runners-studio/'; pg=await ns['open_level'](ctx,2,2); await pg.evaluate(FULL); await pg.wait_for_timeout(5000)
+    ns['URL']='http://localhost:8771/rift-runners-studio/'; pg=await ns['open_level'](ctx,2,2); await pg.evaluate(FULL); await pg.wait_for_timeout(5000)
     n=await pg.evaluate('window.__v.length'); g=pg.locator('[data-testid=kill-crystal-gauge]'); l=await g.inner_text(); await g.click(); await pg.wait_for_timeout(900); print('FULL gauge',repr(l),await pg.evaluate(f"window.__v.slice({n}).map(x=>[x.k,Math.round(x.d||0)])"),'tip again:',await pg.evaluate(TIPON))
 async def m():
     async with async_playwright() as pw:

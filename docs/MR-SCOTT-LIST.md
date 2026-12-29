@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio 412fd10).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio 3cea847).
 
 **Where the game is:** all 41 levels are built and closed. The last one, Heart of the Rift, closed December 29 ([Test 253](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 
@@ -9,16 +9,17 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 **Must be done first**
 - [x] F1. (Done Dec 29, [Test 253](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Heart of the Rift: S-533, S-534, your play, Claude's test.
 - [ ] F2. The Rift Scan. Claude's part is done: [the 64 words and the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md).
-  - [ ] **On hold: you decide tomorrow, Dec 30.** The [three choices](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md) are at the top of the plan page. Decide before the first tracked student. F3 and F4 do not wait for it. Skip F2a to F2c until then.
+  - [ ] **On hold: you are still thinking, no rush.** The [three choices](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md) are at the top of the plan page. Decide before the first tracked student. F3 and F4 do not wait for it. Skip F2a to F2c until then.
   - [ ] F2a. Say "Run S-535". Then say "Run S-536" (68 recordings, uses voice credits). Then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
   - [ ] F2b. Say "Run S-537" (41 recordings). Then sync, and tell Claude. It can wait for another day.
   - [ ] F2c. Claude tests it and puts the 105 new sounds on the listening page. Then you listen.
   - If you see a word on the list you do not want your students to meet, tell Claude before you run S-535.
 - [ ] F3. **Ready now, any day, about 5 minutes:** paste the new Sheet script ([steps, part F](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)). Then tell Claude "the Sheet says version 2".
-- [ ] F4. **Ready now.** Your two held notes from Dec 27 (the crystal speedometer voice and the learning card lights), and gly and fradmulesh ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
-  - [ ] F4a. Say "Run S-538" (4 short recordings). Then sync.
-  - [ ] F4b. Say "Run S-539", then "Run S-540", then "Run S-541". Then sync, and tell Claude.
-  - [ ] F4c. After Claude's test: listen to the gly and fradmulesh rows on the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html).
+- [ ] F4. Your two held notes from Dec 27 (the crystal speedometer voice and the learning card lights), and gly and fradmulesh. Built and tested ([Test 255](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Only listening is left.
+  - [x] F4a. (Done Dec 29) S-538 and its sync.
+  - [x] F4b. (Done Dec 29, all pass) S-539, S-540, S-541 and the sync.
+  - [ ] F4c. **Next, about 2 minutes.** Open the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) and tick New only. Two rows show: gly and fradmulesh. Press Play row on each. If the choices are easy to tell apart, press All clear. Then press Copy my list and paste it to Claude.
+  - [ ] F4d. **About 1 minute.** Open the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html). It opens on the three crystal gauge lines. Tell Claude only if one sounds wrong.
   - (The third is done: each scan part now opens by saying what it earns, in S-535 and S-536.)
 - [ ] F5. Your full play as a student with a code on a fresh device. Then send Claude the three Sheet files.
 - [ ] F6. IT: the blocked addresses, a student login, and a real student Chromebook to test on (6 and 9 below).

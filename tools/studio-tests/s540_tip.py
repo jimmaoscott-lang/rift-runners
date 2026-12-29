@@ -1,4 +1,4 @@
-"""The crystal gauge tip. python3 -I tip.py PORT W H TAG. Injects a stand-in clip for the three new ui keys (they are not recorded yet)."""
+"""The crystal gauge tip. python3 -I tip.py PORT W H TAG. Plays the recorded clips (S-538 is synced, Test 255); no stand-in."""
 import asyncio,json,re,sys
 from playwright.async_api import async_playwright
 PORT,Wd,Ht,TAG=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
@@ -13,9 +13,6 @@ TIPON="()=>!!document.querySelector('[data-testid=kill-cap-tip]')"
 def over(v): return [(a['k'],b['k'],b.get('t','')[:40],round(min(a['e'],b['e'])-b['s'])) for i,a in enumerate(v) for b in v[i+1:] if b['s']<a['e']-30]
 async def scene(b,name):
     ctx=await ns['new_ctx'](b); await ctx.add_init_script(INIT)
-    async def man(r):
-        x=await r.fetch(); j=await x.json(); d=j['en']['rule.softc.v1']; j['en'].update({'tip.killCap.v1':[d[0],5.0],'hud.killFull.v1':[d[0],1.2],'hud.killCrystals.v1':[d[0],0.8]}); await r.fulfill(json=j)
-    await ctx.route('**/audio/ui/manifest.json*',man)
     pg=await ns['open_level'](ctx,2,2); await pg.wait_for_timeout(1200); o={}
     if name=='gauge':
         await pg.locator('[data-testid=kill-crystal-gauge]').click(); await pg.wait_for_timeout(1500); await pg.evaluate("()=>{window.__eng.callWave&&0}")

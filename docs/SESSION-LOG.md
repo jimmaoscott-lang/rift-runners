@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: S-538 to S-541 pass; three sound pages rebuilt (Opus)
+
+Studio 3cea847, read only. [Test 255](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Prompts moved to the archive.
+
+- **All four pass.** `src/` equals the tested copy; lights within 0.06 seconds on all 122 cards; the gauge tip waits its turn with its real clips.
+- **Our miss, fixed:** gradmulesh was not in `docs/word-ipa.json`, so AI Studio's audio check flagged it. When a prompt records a new word, add it to that list before the prompt goes out.
+- **Learning card page:** a new last section, Battle messages, holds the three gauge lines (`dump_rules.mts`, `build.py`). The tip shows once per device, so this is the easy place to hear it.
+- **Listening page** built with NEW_AS_CHANGED=1 and all 35 extras: x09 to x01, x00a, x00, x00b, x000, x0000, then each longer name: plain, a, b. That is x00000 before x00000a, and x00000000000000 last.
+- **Tools:** the stand-in clip is out of `s540_tip.py` and `s540_mic.py`. `apply_edits_inplace.py` takes the Studio copy first and the folders after; the wrong order changes nothing and says nothing.
+- **The Rift Scan:** Mr. Scott is still thinking. S-535 to S-537 stay on hold. Do not push him.
+- Not tested: audio by ear, a real mic, a Chromebook.
+
+**Start here next (Sonnet):** take his notes on the two sound-alike rows and the three gauge lines. If he has answered about the scan, follow it. If skins are synced, check the pictures and prewrite the shop prompt.
+
+---
+
 ## Dec 29, 2026: four prompts for his held notes: the gauge tip, the learning card light, gly and fradmulesh (Opus)
 
 Studio 412fd10, read only, no new commit. [Test 254](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).

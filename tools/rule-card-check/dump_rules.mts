@@ -73,9 +73,15 @@ if (SY) for (const [id, st] of Object.entries(SY.STORIES as Record<string, any>)
     { k: 'story_so_far', label: SY.STORY_SO_FAR.title, id: SY.STORY_SO_FAR.id, line: SY.STORY_SO_FAR.line }, { k: 'story_look_back', label: SY.LOOK_BACK.title, id: SY.LOOK_BACK.id, line: SY.LOOK_BACK.line }];
   for (const r of rows) { out.rules[r.k] ??= { label: r.label, shortLabel: 'story', show: 'story', word: 'story', ruleAudioId: r.id, ruleLine: r.line }; out.levels[id]?.words.push({ w: 'story', kind: 'real', pattern: r.k, vowelSound: null, rule: r.k }); }
 }
+// Dec 29 (S-538, S-540): the crystal gauge tip and the two lines a tap on the gauge plays (ui pack). They are no learning card; they sit under World 1 so they can be heard.
+const app = readFileSync(`${studio}/src/App.tsx`, 'utf8'), hud = readFileSync(`${studio}/src/components/BattleHUD.tsx`, 'utf8');
+const tip = app.match(/const KILL_CAP_TIP = '([^']+)'/)?.[1];
+if (tip) for (const [k, label, id, line] of [['gauge_tip', 'Crystal gauge: the one-time tip', 'tip.killCap.v1', tip], ...[...hud.matchAll(/speakLine\('(hud\.kill[^']+)', '([^']+)'\)/g)].map((m) => [`gauge_${m[1]}`, m[1].includes('Full') ? 'Crystal gauge: tapped when full' : 'Crystal gauge: tapped', m[1], m[2]])]) {
+  out.rules[k] ??= { label, shortLabel: 'gauge', show: 'gauge', word: 'gauge', ruleAudioId: id, ruleLine: line }; out.levels['w1-l5']?.words.push({ w: 'gauge', kind: 'real', pattern: k, vowelSound: null, rule: k });
+}
 // Dec 24: cards for word parts (World 6 and 7) play the rule line and then the student's own word part by part: no "as in".
 const AU: any = await import(pathToFileURL(`${studio}/src/lib/audio.ts`).href);
-out.syllable = Object.keys(out.rules).filter((k) => k === 'phrase' || k.startsWith('mark_') || k.startsWith('passage_') || k.startsWith('story_') || AU.isSyllablePattern(k));
+out.syllable = Object.keys(out.rules).filter((k) => k === 'phrase' || k.startsWith('mark_') || k.startsWith('passage_') || k.startsWith('story_') || k.startsWith('gauge_') || AU.isSyllablePattern(k));
 out.packs = AU.WORD_PACKS || ['words'];
 writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
 console.log(Object.keys(out.rules).length, 'rules,', Object.keys(out.levels).length, 'levels');

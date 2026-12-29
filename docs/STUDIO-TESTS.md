@@ -4,6 +4,39 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 255: S-538 to S-541 pass; three sound pages rebuilt (Studio 3cea847, December 29)
+
+Two syncs brought the four prompts, and the published site has them. No rank 1 or 2 problem is open. Nothing needs a new prompt.
+
+**Ranked**
+1. **(Rank 5, our miss, fixed here) gradmulesh was missing from our sound list.** AI Studio's audio check printed one extra FAIL line for it. The word is now in [word-ipa.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/word-ipa.json). The clip was never wrong.
+
+The audio check prints 304 other lines, the same ones as on the last build: 199 older clips with tight endings, and the 105 Rift Scan sounds that are on hold.
+
+| Check | Result |
+|---|---|
+| Code | `src/` is the same as the tested copy, every file |
+| Lint, build | pass; the published game file has the same name as Claude's own build |
+| Clips | four new, no older clip changed |
+| The game's own speech checker on the new clips | all three gauge lines heard word for word; gradmulesh starts with a clear g (100), fradmulesh with a clear f (100) |
+| Light against voice, all 122 learning cards, 697 steps, 0.1 s network | comes on within 0.054 seconds of the voice, goes off within 0.057 seconds after it |
+| Taps on the card | only the tapped tile lights, only while it is heard; after the last word nothing is lit |
+| Gauge tip at 1366 x 768 and 1093 x 614: over a voice, plain, paused | recorded voice, no overlap, no robot voice; opened after 7.5 to 9.9 seconds; shows once |
+| A steady reader | the tip opened after the next forged word, 1.3 seconds |
+| Mic open for 15 seconds; Level 1 walkthrough | the tip stays closed; it opens 0.3 seconds after the mic closes |
+| A tap on the gauge | "Kill crystals", or "Read to earn more!" when full, recorded |
+| gly, sly, glee, fradmulesh, fredmulesh, gradmulesh | each plays its own recording in the game's sound code |
+
+**Pages rebuilt**
+- [Sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html): New only shows the gly and fradmulesh rows.
+- [Learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html): opens on the three gauge lines, in a new section at the end called Battle messages. All page checks pass at both sizes.
+- [Listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html): Changed only shows gradmulesh, and sunk from the last batch.
+- The mic test page did not need it: both words are tap only and speech checking did not change.
+
+**Not tested:** audio by ear, a real mic, a Chromebook, a student.
+
+---
+
 ## Test 254: the learning card's light, the crystal gauge tip, and two wrong choices, on a scratch copy (Studio 412fd10, December 29); prompts S-538 to S-541
 
 No new sync to test. This is Claude's own test of new code before Mr. Scott runs it. Both notes from his December 27 play were reproduced on today's build.
