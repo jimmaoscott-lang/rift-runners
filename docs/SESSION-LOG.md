@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: S-533 and S-534 are not on GitHub, so nothing was tested (Opus)
+
+Mr. Scott reported both synced and is still playing Heart of the Rift. No game change and no test run.
+
+- **Checked:** the Studio repo has one branch, `main`, and it ends at e979713 (S-532). `beginVictoryHold` still says 1.5 and the live site's code says the same. No S-533 or S-534 entry in the Studio log or `BUILD.md`.
+- **What this means for his play:** on the published site he is playing the version without the two repairs. The words, waves and health are the same, so his notes on those still count.
+- **W8-L5 stays open.** Closing needs three things: the sync, `looks_all.sh` passing at both sizes, and his play result. S-530 (Hard 0.40) also waits on his play, so the golden plans are saved after it.
+
+**Start here next (Sonnet):** first run `git ls-remote` on the Studio and look for a commit after e979713. Then follow "Start here next" of the fourth session of Dec 29 below.
+
+---
+
 ## Dec 29, 2026: his Sheet data read; three fixes put on the lists
 
 No game change, no build, no test run. He attached his three Sheet files (they are not in the repo).
