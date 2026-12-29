@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 257: S-551 passes, the World 7 boss video (Studio f202ccb, December 29); the new World 1 video on a scratch copy (S-552)
+
+No problems found.
+
+| Check | Result |
+|---|---|
+| S-551: the video in the Studio | the same as Claude's file, byte for byte |
+| S-551: code | one line in `src/App.tsx`, nothing else changed in the game |
+| Lint, build (Studio, and the scratch copy with S-552) | pass |
+| Studio at 1366 x 768 and 1093 x 614: Keeper Throne win plays its video, Skip, results; Overlord Spire unchanged | 14 of 14 at each size |
+| Scratch copy at both sizes: Thornking's Heart win plays the new video, Skip, results; Keeper Throne unchanged | 14 of 14 at each size |
+| New World 1 video, flashes | biggest brightness jump 6.7 of 255 (limit 51); fast flashing on 5.7 percent of the screen at most (the old one 9.2) |
+
+**Not tested:** the sound of any boss video by ear, a Chromebook. Mr. Scott listens when he wins each level.
+
+---
+
 ## Test 256: S-550 passes, the World 6 boss video (Studio 34151d8, December 29); the World 7 video on a scratch copy (S-551)
 
 No problems found.

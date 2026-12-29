@@ -22616,3 +22616,40 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 The Studio file equals studio-code/S-550/w6-boss-victory.mp4 byte for byte; App.tsx has the one line; tools/studio-tests/s550_w6_video.py 14 of 14 at both sizes.
+
+<!-- Moved December 29, 2026 (Test 257): S-551, tested. -->
+
+## S-551: The World 7 boss victory video
+
+Status: tested (Dec 29, Test 257)
+Prewritten code: yes (studio-code/S-551: the finished video and one line)
+Goes with: Mr. Scott's Vault Keeper clip (Dec 29). Run by itself in a NEW AI Studio chat. Sync now.
+
+Before you paste:
+1. Download the finished video: https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-551/w7-boss-victory.mp4 (it saves to your Downloads, 3.3 MB).
+2. In AI Studio, start a new chat with the + button.
+3. Attach the file to your message, then paste the prompt below with it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-551: add the World 7 boss victory video. Do only this task.
+
+I attached w7-boss-victory.mp4. It is finished. Do not edit, trim, re-encode, compress or stitch it. Do not open it to work on it. Save it exactly as it is at public/assets/video/w7-boss-victory.mp4. It must be 3,332,136 bytes. If you cannot save it unchanged, stop and tell Mr. Scott.
+
+Add one line to src/App.tsx, in BOSS_VICTORY_VIDEOS, right after the 'w6-l5' line, copied exactly:
+    'w7-l5': '/assets/video/w7-boss-victory.mp4',
+Leave alone: every other file, every other video, every picture and sound. Change no number.
+
+Must keep working: every level, the other six boss videos and their Skip button, speech checking, voice fits, Spanish supports and save data.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-551: World 7 boss victory video added (studio-code/S-551)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Win Keeper Throne (any difficulty): the video plays after the Level Report, with sound, and Skip works.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+The Studio file equals studio-code/S-551/w7-boss-victory.mp4 byte for byte; App.tsx has the one line; tools/studio-tests/s551_w7_video.py 14 of 14 at both sizes.

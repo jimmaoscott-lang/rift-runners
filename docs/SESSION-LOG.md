@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: the new World 1 boss victory video, S-552; S-551 passes (Opus)
+
+Studio f202ccb, read only. [Test 257](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). **Mr. Scott's decision: all the boss win videos are being remade.** His new Thornking clip (15 s, 17.1 MB) made into `studio-code/S-552/w1-boss-victory.mp4`: nothing cut, 4,153,411 bytes, no flashes. It keeps the old file name, so no code changes. Claude counts today's Worlds 6 and 7 videos as part of the new set. S-551 is in: file and line match, 14 of 14 at both sizes; its prompt is in the archive. New tools for the rest of the set: `tools/boss-video/finish.sh` (clip to finished file) and `tools/studio-tests/boss_video.py` (any boss levels). Sound not heard by Claude.
+
+**Start here next (Sonnet):** for each new clip: `finish.sh`, `flash_check.py`, `boss_video.py` on a scratch copy, one prompt like S-552. World 8 also needs its line in `BOSS_VICTORY_VIDEOS` (as in S-551); check first how the Heart of the Rift end card and the video follow each other.
+
+---
+
 ## Dec 29, 2026: World 7 boss victory video, S-551; S-550 passes (Opus)
 
 Studio 34151d8, read only. [Test 256](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Mr. Scott's one Vault Keeper clip (15 s, 1280 x 720, 10.5 MB) made into `studio-code/S-551/w7-boss-victory.mp4` with the World 6 settings: nothing cut, 0.6 s fade out, -15.5 LUFS, 3,332,136 bytes, no flashes. New `tools/boss-video/flash_check.py` keeps the flash check for the next video. S-550 was already synced: file and line match, 14 of 14 at both sizes; its prompt is in the archive. Sound not heard by Claude.

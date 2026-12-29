@@ -4,11 +4,11 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** S-551, the World 7 boss victory video (Dec 29). Attach the video in a new AI Studio chat; it cannot be run with "Run S-551" alone.
+**Ready:** S-552, the new World 1 boss victory video (Dec 29). Attach the video in a new AI Studio chat; it cannot be run with "Run S-552" alone.
 
 **S-535 to S-537 WAIT for Mr. Scott's yes (Dec 29): they change the World 1 scan as well as the final one. Do not run them until this line is gone.**
 
-S-478 to S-508, S-510, S-511, S-515 to S-529, S-531 to S-534, S-538 to S-541 and S-550 are built and tested (S-487, S-509, S-512 to S-514 and S-530 are cancelled). Do not run them again.
+S-478 to S-508, S-510, S-511, S-515 to S-529, S-531 to S-534, S-538 to S-541, S-550 and S-551 are built and tested (S-487, S-509, S-512 to S-514 and S-530 are cancelled). Do not run them again.
 
 S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -30,40 +30,42 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-551: The World 7 boss victory video
+## S-552: The new World 1 boss victory video
 
 Status: ready
-Prewritten code: yes (studio-code/S-551: the finished video and one line)
-Goes with: Mr. Scott's Vault Keeper clip (Dec 29). Run by itself in a NEW AI Studio chat. Sync now.
+Prewritten code: the finished video only (studio-code/S-552); no game code changes
+Goes with: Mr. Scott's new Thornking clip (Dec 29); he is remaking all the boss win videos. Run by itself in a NEW AI Studio chat. Sync now.
 
 Before you paste:
-1. Download the finished video: https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-551/w7-boss-victory.mp4 (it saves to your Downloads, 3.3 MB).
+1. Download the finished video: https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-552/w1-boss-victory.mp4 (it saves to your Downloads, 4.2 MB).
 2. In AI Studio, start a new chat with the + button.
 3. Attach the file to your message, then paste the prompt below with it.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-551: add the World 7 boss victory video. Do only this task.
+Task S-552: replace the World 1 boss victory video. Do only this task.
 
-I attached w7-boss-victory.mp4. It is finished. Do not edit, trim, re-encode, compress or stitch it. Do not open it to work on it. Save it exactly as it is at public/assets/video/w7-boss-victory.mp4. It must be 3,332,136 bytes. If you cannot save it unchanged, stop and tell Mr. Scott.
+I attached w1-boss-victory.mp4. It is finished. Do not edit, trim, re-encode, compress or stitch it. Do not open it to work on it. Save it exactly as it is at public/assets/video/w1-boss-victory.mp4, in place of the old file with the same name. The old file is 3,051,608 bytes. The new file must be 4,153,411 bytes. If you cannot save it unchanged, stop and tell Mr. Scott.
 
-Add one line to src/App.tsx, in BOSS_VICTORY_VIDEOS, right after the 'w6-l5' line, copied exactly:
-    'w7-l5': '/assets/video/w7-boss-victory.mp4',
-Leave alone: every other file, every other video, every picture and sound. Change no number.
+Do not change src/App.tsx or any other code: the game already plays this file name.
+Leave alone: every other video, every picture and sound. Change no number.
+
+Add this line to the "Mr. Scott's decisions" section of BUILD.md, copied exactly:
+- Boss win videos (Mr. Scott, Dec 29): the boss win videos are being remade. Claude makes each finished file, and AI Studio puts it in place of the old one under the same name. Never edit or compress one.
 
 Must keep working: every level, the other six boss videos and their Skip button, speech checking, voice fits, Spanish supports and save data.
 
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-551: World 7 boss victory video added (studio-code/S-551)."
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-552: new World 1 boss victory video in place of the old one (studio-code/S-552)."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Win Keeper Throne (any difficulty): the video plays after the Level Report, with sound, and Skip works.
+2. Win Thornking's Heart (any difficulty): the new video plays after the Level Report, with sound, and Skip works. If the old one still plays, wait 10 minutes after the sync and reload the page.
 3. Sync now.
 
 CLAUDE TESTS AFTER:
-The Studio file equals studio-code/S-551/w7-boss-victory.mp4 byte for byte; App.tsx has the one line; tools/studio-tests/s551_w7_video.py 14 of 14 at both sizes.
+The Studio file equals studio-code/S-552/w1-boss-victory.mp4 byte for byte; no code changed; LEVELS=1-5,7-5 tools/studio-tests/boss_video.py 14 of 14 at both sizes.
 
 ---
 

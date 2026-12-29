@@ -184,7 +184,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 25, no problems) Mr. Scott: play Keeper Throne on Normal and Expert, 10 words on the mic (stage 8)
   - [x] Claude: test Build C and save the golden set (Dec 25, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): all pass
   - [x] W7-L5 Keeper Throne closed (stage 9, Dec 25, [Test 200](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)); World 7 complete
-  - [ ] W7-L5 boss victory video: Claude made it from Mr. Scott's clip and tested it on a scratch copy (Dec 29, `studio-code/S-551/`). Left: Mr. Scott runs [S-551](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and syncs, then Claude tests
+  - [x] W7-L5 boss victory video: S-551 is in and passes (Dec 29, [Test 257](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
   - [x] Claude (Opus): the World 8 gate (Power Plan numbers locked, W8-L1 words checked, [World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md) started) and the W8-L1 Rift Edge brief (stage 1), Dec 25: [docs/BRIEF-W8-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)
   - [x] Mr. Scott: answered the four W8-L1 questions (yes to all, Dec 25)
   - [x] (Done Dec 25, Studio e877b5f) Mr. Scott: paint and sync the W8-L1 map ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-A)
@@ -333,10 +333,14 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27, S-496) World 5 cutscene scripts, all five levels ([scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md))
   - [x] (Done Dec 27, both pass, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-496 and S-497
   - [x] (Done Dec 27, both pass, [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-498 and S-499, the World 5 cutscene pictures
-  - [ ] Mr. Scott, later: the new World 5 boss win scene. Claude makes the finished video from his clips and replaces the Dec 18 one (S-283)
   - [ ] Worlds 6 to 8 still have caption-only stand-in scenes. Ask Mr. Scott when he wants them
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
-  - [ ] Boss victory videos: W1-L5, W2-L5, W3-L6 in (Test 109, 0 flashes); W4-L5 still to make
+  - [ ] Boss victory videos: Mr. Scott is remaking all of them (Dec 29). Claude finishes each clip with `tools/boss-video/finish.sh`
+    - [ ] World 1: made and tested on a scratch copy (`studio-code/S-552/`). Left: Mr. Scott runs [S-552](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and syncs, then Claude tests
+    - [ ] World 2, World 3 and World 4: waiting for his new clips; the old videos stay until then
+    - [ ] World 5: waiting for his new clip; it replaces the Dec 18 one (S-283)
+    - [x] World 6 (S-550) and World 7 (S-551): in and passing
+    - [ ] World 8: waiting for his clip; there is no video yet
   - [ ] Later: the short animated scene after a boss win (all four boss levels; design not started)
   - [ ] Mr. Scott by hand: the S-221 Sheet steps (Scans row "Baseline", Levels row), the 12 scan words on the listening page, one mic scan on a Chromebook
   - [ ] Spanish teacher: the S-218 Spanish lines (code question)
