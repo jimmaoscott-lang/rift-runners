@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio c9ece64).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio a417283).
 
 **Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) is closed. One level is left: the World 8 boss. Its words, story and pictures are in. Batch B, the world, is ready to run.
 
@@ -13,10 +13,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R5. (Done Dec 29, passes, [Test 248](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch A, Words: S-522 to S-525.
 - [x] R5b. (Done Dec 29, passes on the first try, [see him in the game](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-behemoth.jpg)) The new boss picture, the Rift Behemoth.
 - [ ] R6. **Batch B, World: go** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Check each "Done when" list.
-  1. Say "Run S-531" (one missing sound), then sync.
-  2. Say "Run S-526", then "Run S-527", then "Run S-528", one at a time, then sync.
-  3. Say "Run S-529" (the looks), then sync and tell Claude.
-- [ ] R6b. Any time, listen to the new sounds. On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick **Changed only** ("sunk" is there after S-531). On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), hear the eight story parts and two lines it opens on. Send Claude Copy my list from each.
+  1. Say "Run S-526", then "Run S-527", then "Run S-528", one at a time, then sync.
+  2. Say "Run S-529" (the looks), then sync and tell Claude.
+- [x] R6a. (Done Dec 29, passes, [Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-531, the sound "sunk".
+- [x] R6b. (Done Dec 29, none wrong, [Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The new Heart of the Rift sounds.
 - [ ] R7. Do not run S-530. It is on hold in case Hard is too hard.
 
 ## World 8 Level 4, Blackout Hollow (closed Dec 28)
@@ -44,7 +44,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] L7a. (Done Dec 28: only "photocopies" is wrong, [Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The 74 clips.
 - [x] L7c. (Done Dec 28, passes, [Test 244](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-521, "Read it again".
 - [x] L7b. (Done Dec 28, passes, [Test 244](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-520, the photocopies sound.
-- [ ] L7d. When convenient, on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick **Changed only** and hear two sounds: "photocopies" (a clear f) and "thy" ("thee" with the th of thin). Tell Claude only if one is wrong.
+- [x] L7d. (Done Dec 29, none wrong, [Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) "photocopies" and "thy".
 - [x] L8a. (Done Dec 28: Hard won with 20 on the Anchor, [Test 243](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [his board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-hard.jpg)) Win Hard. Hard is locked.
 - [x] L8. (Done Dec 29: Expert won with 1 on the Anchor, [Test 247](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [your board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-expert.jpg)) Win Expert. Expert is locked.
 

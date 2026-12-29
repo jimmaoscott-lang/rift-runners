@@ -77,6 +77,41 @@ Claude tests after: Studio equals studio-code/S-521; `words_all.sh` all parts at
 
 ---
 
+## S-531: The last missing sound, "sunk"
+
+Status: tested (Dec 29, Studio a417283, Test 249)
+Prewritten code: no (audio only; a sample to hear is in [studio-code/S-531](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-531))
+Goes with: W8-L5 stage 4, [Test 248](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. First in the batch. **Sync now.** Uses no voice credits.
+
+Why: "sunk" is the one clip S-525 could not record. The game's own voice already says it well inside story part 4, so it can be cut from there.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-531: add one clip, sunk, to words3. Audio only: change no code. Record nothing and call no voice model. Do only this task.
+
+Files to change: public/assets/audio/words3/sprite.mp3, public/assets/audio/words3/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, public/assets/audio/words/ and public/assets/audio/words2/ (closed), public/assets/audio/ui/ (only read it), every other clip, the "es" Spanish audio and UI sounds.
+
+1. Run this exact command from the project root:
+ffmpeg -y -i public/assets/audio/ui/sprite.mp3 -af "atrim=start=1673.2554:end=1673.7504,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.01,afade=t=out:st=0.475:d=0.02,apad=pad_dur=0.12" -ar 24000 -ac 1 /tmp/sunk.wav
+The result is about 0.61 seconds long. Do not trim it, clean it or change its loudness. Its key is sunk.
+2. Append it to the end of public/assets/audio/words3/sprite.mp3 by Step 5 of docs/VOICE-RECORDING.md, and add its entry to "en" in the manifest by Step 6. The entry must start before the s. Do not move any other clip.
+3. Run npm run check:audio. words/ must still be closed at 33162477 bytes and words2/ at 20016237 bytes. words3/sprite.mp3 must show 35 "en" clips (34 before). sunk may not appear on a FAIL line.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-531: the clip sunk, cut from story part 4 (words3)" with the check:audio summary.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; story cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words3 has 35 clips.
+2. **Sync now.** Then run S-526.
+
+Claude tests after: `clip_scan.py` against c9ece64 (one new clip, none changed); the speech checker on it (90 or better); `s522_524.test.mts` with CLIPS=1.
+
+---
+
 ## S-522: Story cards
 
 Status: tested (Dec 29, Studio c9ece64, Test 248)

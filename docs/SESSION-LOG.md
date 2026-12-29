@@ -14,7 +14,9 @@ Studio c9ece64, read only. [Test 248](https://github.com/jimmaoscott-lang/rift-r
 - **Stage 4 done:** listening page (new section, `w8l5/cardwords.mts`, extras `x00000000000000.json`, last in the order; built with NEW_AS_CHANGED=1), learning card page (`dump_rules.mts` and `build.py` now know story parts; NEED = the ten new lines) and mic test page.
 - Not tested: audio by ear, a real mic, a Chromebook, a student.
 
-**Start here next (Opus, when S-529 is synced):** W8-L5 stage 6. Compare with studio-code (S-526 to S-528), `clip_scan.py` against c9ece64 for "sunk", `built_vs_draft.mts`, `engine_grid.py`, `world_all.sh` at both sizes, `realgame.py`, the looks of S-529, Rule 3 and the Test Plans. Then Batch C with his listening list.
+- **Then: S-531 synced and passes, and his listening lists are clean ([Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).** Studio a417283. Nothing to record again, so Batch C starts empty.
+
+**Start here next (Opus, when S-529 is synced):** W8-L5 stage 6. Compare with studio-code (S-526 to S-528), `built_vs_draft.mts`, `engine_grid.py`, `world_all.sh` at both sizes, `realgame.py`, the looks of S-529, Rule 3 and the Test Plans. Then Batch C, if anything needs it.
 
 ---
 

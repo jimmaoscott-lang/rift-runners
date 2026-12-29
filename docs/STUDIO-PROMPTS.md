@@ -4,9 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready, in this order:** Heart of the Rift, Batch B, World: S-531, then sync. S-526, S-527, S-528, then sync. S-529, then sync. S-530 is ON HOLD.
+**Ready, in this order:** Heart of the Rift, Batch B, World: S-526, S-527, S-528, then sync. S-529, then sync. S-530 is ON HOLD.
 
-S-478 to S-508, S-510, S-511 and S-515 to S-525 are built and tested (S-487, S-509 and S-512 to S-514 are cancelled). Do not run them again.
+S-478 to S-508, S-510, S-511 and S-515 to S-525 and S-531 are built and tested (S-487, S-509 and S-512 to S-514 are cancelled). Do not run them again.
 
 S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -30,48 +30,13 @@ CLAUDE TESTS AFTER:
 
 # Batch B, World: Heart of the Rift
 
-The new boss picture is in and checked. Run them in this order: S-531 (one sound), then sync. S-526, S-527, S-528, then sync. S-529 (the looks), then sync and tell Claude.
-
-## S-531: The last missing sound, "sunk"
-
-Status: ready
-Prewritten code: no (audio only; a sample to hear is in [studio-code/S-531](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-531))
-Goes with: W8-L5 stage 4, [Test 248](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) problem 1. First in the batch. **Sync now.** Uses no voice credits.
-
-Why: "sunk" is the one clip S-525 could not record. The game's own voice already says it well inside story part 4, so it can be cut from there.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-531: add one clip, sunk, to words3. Audio only: change no code. Record nothing and call no voice model. Do only this task.
-
-Files to change: public/assets/audio/words3/sprite.mp3, public/assets/audio/words3/manifest.json, docs/SESSION-LOG.md.
-Leave alone: everything in src/ and scripts/, public/assets/audio/words/ and public/assets/audio/words2/ (closed), public/assets/audio/ui/ (only read it), every other clip, the "es" Spanish audio and UI sounds.
-
-1. Run this exact command from the project root:
-ffmpeg -y -i public/assets/audio/ui/sprite.mp3 -af "atrim=start=1673.2554:end=1673.7504,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.01,afade=t=out:st=0.475:d=0.02,apad=pad_dur=0.12" -ar 24000 -ac 1 /tmp/sunk.wav
-The result is about 0.61 seconds long. Do not trim it, clean it or change its loudness. Its key is sunk.
-2. Append it to the end of public/assets/audio/words3/sprite.mp3 by Step 5 of docs/VOICE-RECORDING.md, and add its entry to "en" in the manifest by Step 6. The entry must start before the s. Do not move any other clip.
-3. Run npm run check:audio. words/ must still be closed at 33162477 bytes and words2/ at 20016237 bytes. words3/sprite.mp3 must show 35 "en" clips (34 before). sunk may not appear on a FAIL line.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-531: the clip sunk, cut from story part 4 (words3)" with the check:audio summary.
-
-Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; story cards; speech checking; Spanish clips; save data.
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass; AI Studio says words3 has 35 clips.
-2. **Sync now.** Then run S-526.
-
-Claude tests after: `clip_scan.py` against c9ece64 (one new clip, none changed); the speech checker on it (90 or better); `s522_524.test.mts` with CLIPS=1.
-
----
+The new boss picture is in and checked. Run them in this order: S-526, S-527, S-528, then sync. S-529 (the looks), then sync and tell Claude.
 
 ## S-526: Photon Fortress, Rift Champion and the Heart of the Rift
 
 Status: ready (the Rift Behemoth picture is in)
 Prewritten code: yes, [studio-code/S-526](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-526)
-Goes with: W8-L5 stage 5 (Build B, World). Run after S-531. S-524 must be built. No sync.
+Goes with: W8-L5 stage 5 (Build B, World). First in the batch. S-524 must be built. No sync.
 
 Why: The last tower, the last new creature and the last boss, with your three pictures.
 

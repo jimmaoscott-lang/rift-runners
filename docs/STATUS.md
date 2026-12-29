@@ -1,6 +1,6 @@
 # Where We Are Now
 
-Updated December 29, 2026. Newest Studio commit: c9ece64 (S-522 to S-525 and the Rift Behemoth picture). **Batch A of the last level, Heart of the Rift (W8-L5), is in and passes. Batch B is ready to run** ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [the boss in the game](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-behemoth.jpg)). Next: Mr. Scott runs S-531, S-526, S-527, S-528 and S-529. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
+Updated December 29, 2026. Newest Studio commit: a417283 (S-531, the sound "sunk"). **Batch A of the last level, Heart of the Rift (W8-L5), is in and passes. Batch B is ready to run** ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [the boss in the game](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-behemoth.jpg)). Next: Mr. Scott runs S-526, S-527, S-528 and S-529. Keep this to one page. Replace old facts instead of adding to them. The full page as it stood before the office tidy is saved in [STATUS-2026-12-24.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-2026-12-24.md).
 
 ## The game
 - Play: https://jimmaoscott-lang.github.io/rift-runners-studio/ (main build, AI Studio version, `rift-runners-studio`).
@@ -8,7 +8,8 @@ Updated December 29, 2026. Newest Studio commit: c9ece64 (S-522 to S-525 and the
 - Built: 40 of 41 levels, and all 40 are closed. One is left to build: the World 8 boss level (W8-L5).
 
 ## Latest news
-- Dec 29 (newest), **the Rift Behemoth and Batch A pass** ([Test 248](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The picture is in S-526 and Batch B is ready. One clip is missing, "sunk"; S-531 cuts it from the story, with no voice credits. The three sound pages are rebuilt.
+- Dec 29 (newest), **S-531 passes and his listening lists are clean** ([Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Every Heart of the Rift word has its sound.
+- Dec 29, **the Rift Behemoth and Batch A pass** ([Test 248](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The picture is in S-526 and Batch B is ready. The three sound pages are rebuilt.
 - Dec 29, **the last boss gets a new look, the Rift Behemoth** (Mr. Scott's pick; the first picture looked like an egg).
 - Dec 29, **he won Blackout Hollow on Expert, 1 of 20 on the Anchor** ([Test 247](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [his board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-expert.jpg)): Frost Totems and a Quake Golem to hold, Nova Bombs to hit. Expert is locked at 0.58. The same stack does not hold Heart of the Rift.
 - Dec 29, **stage 2 of Heart of the Rift is done** ([Test 246](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md) section 1c). Story cards, 48 orders, the last Rift Seal, the Photon Fortress, the Rift Champion, the Heart and its helpers, two rifts that take turns, and words3. A smart plan wins Normal and Hard in the real game. Health did not change.
@@ -18,7 +19,7 @@ Updated December 29, 2026. Newest Studio commit: c9ece64 (S-522 to S-525 and the
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott, next:** Batch B of Heart of the Rift: S-531, sync; S-526, S-527, S-528, sync; S-529, sync ([his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md), R6). The new sounds (R6b) any time.
+- **Mr. Scott, next:** Batch B of Heart of the Rift: S-526, S-527, S-528, sync; S-529, sync ([his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md), R6).
 - **Claude (Opus), when S-529 is synced:** stage 6: compare, play, the looks, Rule 3 and the Test Plans, then Batch C.
 - **Claude (Opus), a quiet session:** the Rift Scan's World 5, 6 and 7 groups and the unpracticed words for groups 1 to 12, then its prompts. It must be in before the first tracked student.
 - **Claude (Opus), a quiet session:** screen the made-up words of Worlds 1 to 4 and 6 to 8 with the easy-to-say rule, and voice-test wrong readings of the World 5 words ([Test 230](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 2).

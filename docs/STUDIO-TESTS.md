@@ -4,6 +4,16 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 249: S-531 passes, and Mr. Scott's listening lists are clean (Studio a417283, December 29)
+
+- **S-531 passes.** "sunk" is in: words3 has 35 clips, no older clip changed, and the game's speech checker hears it right. Only the two words3 files and the Studio's log changed. Lint and build pass. `s522_524.test.mts` with CLIPS=1: 12 of 12, so every word, choice, order and story word of Heart of the Rift has its sound.
+- **His lists:** no wrong sound on the listening page. On the learning card page 28 lines OK, the eight story parts and two card lines among them, and the five vowel sounds OK. He did not mark glowed, picked or famous, so the late starts of Test 248 stay as they are. "photocopies" and "thy" were on the same page and are closed too.
+- **Pages rebuilt:** the listening page shows only "sunk" under Changed only, because his list may be from before the sync. The learning card page has nothing left to check.
+
+**No open problem in Batch A.** Not tested: a real mic, a Chromebook, a student.
+
+---
+
 ## Test 248: the Rift Behemoth is in and Batch A passes; one clip, "sunk", is missing (Studio c9ece64, December 29)
 
 One sync brought the new boss picture and S-522 to S-525. Lint and build pass. [What the Behemoth looks like in the game](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-behemoth.jpg).
