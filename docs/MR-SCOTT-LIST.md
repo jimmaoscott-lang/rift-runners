@@ -9,6 +9,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 **Must be done first**
 - [ ] F1. Heart of the Rift: S-534, sync, your play (R6d and R8 below), Claude's test.
 - [ ] F2. The Rift Scan. Claude's part is done: [the 64 words and the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md). After F1's sync:
+  - [ ] **First, one answer for Claude:** may the World 1 scan change along with the final scan, so the two are the same test? S-535 to S-537 wait for it.
   - [ ] F2a. Say "Run S-535". Then say "Run S-536" (68 recordings, uses voice credits). Then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
   - [ ] F2b. Say "Run S-537" (41 recordings). Then sync, and tell Claude. It can wait for another day.
   - [ ] F2c. Claude tests it and puts the 105 new sounds on the listening page. Then you listen.
@@ -35,7 +36,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R6c. (Done Dec 29, passes, [Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-532, the soft computer voice. If you ever hear that voice again, write down the word and the level.
 - [ ] R6d. **Batch C: say "Run S-533", then "Run S-534", then sync** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). S-533 makes the end card wait until the Heart has fallen. S-534 repairs the holes in its fall and its crack ([pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S529-looks.jpg)).
   - Dec 29: S-533 is built. S-534 stopped partway at your AI Studio limit. When the limit resets, say: "Run S-534 again from the start. An earlier try stopped partway. Finish or replace any unfinished S-534 changes so nothing is done twice. Keep S-533 as it is." Then sync, and look for a new top line on the [Studio commits page](https://github.com/jimmaoscott-lang/rift-runners-studio/commits/main).
-- [ ] R8. **Play Heart of the Rift** after that sync, on Normal and on Expert (a win on Hard opens Expert), and read 10 words or story parts on the mic. Tell Claude only what goes wrong. Two things to feel for: is the Heart big enough on Normal, and does its fall feel like the end of the game?
+- [x] R8a. (Won Dec 29, 4 of 20 on the Anchor, [your board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-winning-plan-expert.jpg)) Heart of the Rift on Expert.
+- [ ] R8. **Play Heart of the Rift** on Normal after that sync, and read 10 words or story parts on the mic. Tell Claude only what goes wrong. Two things to feel for: is the Heart big enough on Normal, and does its fall feel like the end of the game?
 - [x] R6a. (Done Dec 29, passes, [Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-531, the sound "sunk".
 - [x] R6b. (Done Dec 29, none wrong, [Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The new Heart of the Rift sounds.
 - [ ] R7. Do not run S-530. It is on hold in case Hard is too hard.

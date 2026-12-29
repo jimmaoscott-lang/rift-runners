@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** S-533, then S-534, then sync. After that, the Rift Scan: S-535, S-536 (sync), S-537 (sync). S-530 is ON HOLD. (Dec 29: S-533 is built in AI Studio and not synced. S-534 stopped partway: run it again from the start, finish or replace any unfinished S-534 changes, and keep S-533 as it is.)
+**Ready:** S-533, then S-534, then sync. S-530 is ON HOLD. **S-535 to S-537 WAIT for Mr. Scott's yes (Dec 29): they change the World 1 scan as well as the final one. Do not run them until this line is gone.** (Dec 29: S-533 is built in AI Studio and not synced. S-534 stopped partway: run it again from the start, finish or replace any unfinished S-534 changes, and keep S-533 as it is.)
 
 S-478 to S-508, S-510, S-511 and S-515 to S-529, S-531 and S-532 are built and tested (S-487, S-509 and S-512 to S-514 are cancelled). Do not run them again.
 
@@ -106,13 +106,15 @@ Claude tests after: only those two places changed; `s529_looks.py` all parts at 
 
 ---
 
-# Ready after Batch C: the Rift Scan
+# Waiting for Mr. Scott's yes: the Rift Scan
+
+**S-535 to S-537 WAIT for Mr. Scott's yes (Dec 29): they change the World 1 scan as well as the final one. Do not run them until this line is gone.**
 
 The 64 new words, the fourth story and the fourth part ([plan and word list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)). Run S-535, then S-536 and sync, then S-537 and sync. S-534 and its sync come first. The two recording prompts can wait for different days.
 
 ## S-535: The grown Rift Scan
 
-Status: ready (after S-534 is built and synced)
+Status: ON HOLD until Mr. Scott says yes
 Prewritten code: yes, [studio-code/S-535](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-535)
 Goes with: finish list F2. First in the batch. No sync.
 
@@ -150,7 +152,7 @@ Claude tests after: Studio equals studio-code/S-535 (`apply_edits_check.py`); `s
 
 ## S-536: Record the 64 Rift Scan words and four lines
 
-Status: ready (after S-535)
+Status: ON HOLD until Mr. Scott says yes
 Prewritten code: no (audio only)
 Goes with: finish list F2. **Sync now.** Uses voice credits: 68 clips.
 
@@ -203,7 +205,7 @@ Claude tests after: `clip_scan.py --hear` (only the new clips, none changed); th
 
 ## S-537: Record the scan's sound choices and the words of story 4
 
-Status: ready (after S-536)
+Status: ON HOLD until Mr. Scott says yes
 Prewritten code: no (audio only)
 Goes with: finish list F2. Last in the batch. **Sync now.** Uses voice credits: 41 clips.
 
