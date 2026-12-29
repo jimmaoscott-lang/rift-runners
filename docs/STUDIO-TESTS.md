@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 256: S-550 passes, the World 6 boss video (Studio 34151d8, December 29); the World 7 video on a scratch copy (S-551)
+
+No problems found.
+
+| Check | Result |
+|---|---|
+| S-550: the video in the Studio | the same as Claude's file, byte for byte |
+| S-550: code | one line in `src/App.tsx`, nothing else changed in the game |
+| Lint, build (Studio, and the scratch copy with S-551) | pass |
+| Studio at 1366 x 768 and 1093 x 614: Overlord Spire win plays its video, Skip, results; Titan Forge unchanged | 14 of 14 at each size |
+| Scratch copy at both sizes: Keeper Throne win plays the new video, Skip, results; Overlord Spire unchanged | 14 of 14 at each size |
+| World 7 video, flashes | biggest brightness jump 4.9 of 255 (limit 51); fast flashing on 1.4 percent of the screen at most (World 6 video 6.6) |
+
+**Not tested:** the sound of either video by ear, a Chromebook. Mr. Scott listens when he wins each level.
+
+---
+
 ## Test 255: S-538 to S-541 pass; three sound pages rebuilt (Studio 3cea847, December 29)
 
 Two syncs brought the four prompts, and the published site has them. No rank 1 or 2 problem is open. Nothing needs a new prompt.

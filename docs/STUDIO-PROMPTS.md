@@ -4,11 +4,11 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** S-550, the World 6 boss victory video (Dec 29). Attach the video in a new AI Studio chat; it cannot be run with "Run S-550" alone.
+**Ready:** S-551, the World 7 boss victory video (Dec 29). Attach the video in a new AI Studio chat; it cannot be run with "Run S-551" alone.
 
 **S-535 to S-537 WAIT for Mr. Scott's yes (Dec 29): they change the World 1 scan as well as the final one. Do not run them until this line is gone.**
 
-S-478 to S-508, S-510, S-511, S-515 to S-529, S-531 to S-534 and S-538 to S-541 are built and tested (S-487, S-509, S-512 to S-514 and S-530 are cancelled). Do not run them again.
+S-478 to S-508, S-510, S-511, S-515 to S-529, S-531 to S-534, S-538 to S-541 and S-550 are built and tested (S-487, S-509, S-512 to S-514 and S-530 are cancelled). Do not run them again.
 
 S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -30,40 +30,40 @@ CLAUDE TESTS AFTER:
 
 ---
 
-## S-550: The World 6 boss victory video
+## S-551: The World 7 boss victory video
 
 Status: ready
-Prewritten code: yes (studio-code/S-550: the finished video and one line)
-Goes with: Mr. Scott's Overlord clip (Dec 29). Run by itself in a NEW AI Studio chat. Sync now.
+Prewritten code: yes (studio-code/S-551: the finished video and one line)
+Goes with: Mr. Scott's Vault Keeper clip (Dec 29). Run by itself in a NEW AI Studio chat. Sync now.
 
 Before you paste:
-1. Download the finished video: https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-550/w6-boss-victory.mp4 (it saves to your Downloads, 3.3 MB).
+1. Download the finished video: https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-551/w7-boss-victory.mp4 (it saves to your Downloads, 3.3 MB).
 2. In AI Studio, start a new chat with the + button.
 3. Attach the file to your message, then paste the prompt below with it.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-550: add the World 6 boss victory video. Do only this task.
+Task S-551: add the World 7 boss victory video. Do only this task.
 
-I attached w6-boss-victory.mp4. It is finished. Do not edit, trim, re-encode, compress or stitch it. Do not open it to work on it. Save it exactly as it is at public/assets/video/w6-boss-victory.mp4. It must be 3,334,983 bytes. If you cannot save it unchanged, stop and tell Mr. Scott.
+I attached w7-boss-victory.mp4. It is finished. Do not edit, trim, re-encode, compress or stitch it. Do not open it to work on it. Save it exactly as it is at public/assets/video/w7-boss-victory.mp4. It must be 3,332,136 bytes. If you cannot save it unchanged, stop and tell Mr. Scott.
 
-Add one line to src/App.tsx, in BOSS_VICTORY_VIDEOS, right after the 'w5-l5' line, copied exactly:
-    'w6-l5': '/assets/video/w6-boss-victory.mp4',
+Add one line to src/App.tsx, in BOSS_VICTORY_VIDEOS, right after the 'w6-l5' line, copied exactly:
+    'w7-l5': '/assets/video/w7-boss-victory.mp4',
 Leave alone: every other file, every other video, every picture and sound. Change no number.
 
-Must keep working: every level, the other five boss videos and their Skip button, speech checking, voice fits, Spanish supports and save data.
+Must keep working: every level, the other six boss videos and their Skip button, speech checking, voice fits, Spanish supports and save data.
 
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-550: World 6 boss victory video added (studio-code/S-550)."
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-551: World 7 boss victory video added (studio-code/S-551)."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Win Overlord Spire (any difficulty): the video plays after the Level Report, with sound, and Skip works.
+2. Win Keeper Throne (any difficulty): the video plays after the Level Report, with sound, and Skip works.
 3. Sync now.
 
 CLAUDE TESTS AFTER:
-The Studio file equals studio-code/S-550/w6-boss-victory.mp4 byte for byte; App.tsx has the one line; tools/studio-tests/s550_w6_video.py 14 of 14 at both sizes.
+The Studio file equals studio-code/S-551/w7-boss-victory.mp4 byte for byte; App.tsx has the one line; tools/studio-tests/s551_w7_video.py 14 of 14 at both sizes.
 
 ---
 

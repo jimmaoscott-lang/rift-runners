@@ -184,7 +184,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 25, no problems) Mr. Scott: play Keeper Throne on Normal and Expert, 10 words on the mic (stage 8)
   - [x] Claude: test Build C and save the golden set (Dec 25, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): all pass
   - [x] W7-L5 Keeper Throne closed (stage 9, Dec 25, [Test 200](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)); World 7 complete
-  - [ ] W7-L5 boss victory video (Mr. Scott, when convenient; no flashes)
+  - [ ] W7-L5 boss victory video: Claude made it from Mr. Scott's clip and tested it on a scratch copy (Dec 29, `studio-code/S-551/`). Left: Mr. Scott runs [S-551](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and syncs, then Claude tests
   - [x] Claude (Opus): the World 8 gate (Power Plan numbers locked, W8-L1 words checked, [World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md) started) and the W8-L1 Rift Edge brief (stage 1), Dec 25: [docs/BRIEF-W8-L1.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L1.md)
   - [x] Mr. Scott: answered the four W8-L1 questions (yes to all, Dec 25)
   - [x] (Done Dec 25, Studio e877b5f) Mr. Scott: paint and sync the W8-L1 map ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), W8-L1-A)
@@ -323,7 +323,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Spanish teacher review: Vault Gate lines (five ending tips, intel, scenes, scout questions)
   - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan
   - [ ] Spanish teacher review: the new Overlord Spire lines (intel, scenes, scout questions)
-  - [ ] W6-L5 boss victory video: Claude made it from Mr. Scott's clip and tested it on a scratch copy (Dec 29, `studio-code/S-550/`). Left: Mr. Scott runs [S-550](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and syncs, then Claude tests
+  - [x] W6-L5 boss victory video: S-550 is in and passes (Dec 29, [Test 256](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
 - [ ] Scout report questions all ask the same thing (Mr. Scott, Dec 18, from his testing): every report asks "What will come first?", and most reports open with "First up is...", so after a minute a student just hunts for the word after "first" and stops reading the rest. Change them up. Claude's plan (reading-instruction call, record it in docs/DESIGN.md):
 - [x] Battle orders: can any be answered without reading the whole sentence? (Claude, Dec 24, Test 183) Yes; fixes written as S-413
   - [ ] Check the battle orders the same way: can any be answered from one word's place without reading the sentence?

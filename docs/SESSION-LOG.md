@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: World 7 boss victory video, S-551; S-550 passes (Opus)
+
+Studio 34151d8, read only. [Test 256](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Mr. Scott's one Vault Keeper clip (15 s, 1280 x 720, 10.5 MB) made into `studio-code/S-551/w7-boss-victory.mp4` with the World 6 settings: nothing cut, 0.6 s fade out, -15.5 LUFS, 3,332,136 bytes, no flashes. New `tools/boss-video/flash_check.py` keeps the flash check for the next video. S-550 was already synced: file and line match, 14 of 14 at both sizes; its prompt is in the archive. Sound not heard by Claude.
+
+**Start here next (Sonnet):** when S-551 is synced, compare the file byte for byte, then run `s551_w7_video.py` at both sizes. The World 8 boss video still waits for his clip.
+
+---
+
 ## Dec 29, 2026: World 6 boss victory video, S-550 (Opus)
 
 Mr. Scott's one clip (15 s, 1280 x 720, 11.9 MB) made into `studio-code/S-550/w6-boss-victory.mp4`: nothing cut, two-pass H.264 1650k with AAC 128k 44.1 kHz, loudnorm I=-15.5 (result -15.8 LUFS, same as World 5), 0.6 s fade out, 3,334,983 bytes. Largest full-frame brightness jump 3.5 of 255 (limit 51). Counted per spot on the screen, more than 3 flashes in a second covers 7 percent at most (World 5 video 11, World 4 video 10). Scratch copy of Studio 412fd10 with the file and one line in App.tsx: lint, build, new `tools/studio-tests/s550_w6_video.py` 14 of 14 at 1366 x 768 and 1093 x 614. Sound not heard by Claude. The number skips to S-550 because another session was writing S-538 to S-541. Next: Mr. Scott runs [S-550](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and syncs; Claude tests.
