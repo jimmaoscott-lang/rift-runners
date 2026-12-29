@@ -71,7 +71,7 @@ Mr. Scott asked whether a better test is words the game has not taught that foll
 - **Real words** are picked to be less common, so fewer students know them by sight. The made-up words stay the cleanest check of the rule.
 - **Group 16 changes:** intercept and transblap (Rift Edge words) are replaced. geomagnetic and autoshog stay.
 - **Cost:** new clips for the new words, and tap choices for each.
-- **Kept out for good:** once chosen, the 64 words go on a "never use" list that every later word, card or passage is checked against.
+- **No "never use" list is needed** (Mr. Scott, Dec 29): no more levels are planned, so nothing later can give a word away. The words are checked once against the finished game.
 - **First look (Studio e979713):** a short try found unused real words for all 16 groups, such as nab, tusk, vine, fudge, croak, velvet and reprint. These are examples; the final words are not chosen.
 
 ### Decided Dec 29, later: real words only, no made-up words (Mr. Scott)

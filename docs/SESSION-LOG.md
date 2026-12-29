@@ -18,6 +18,8 @@ Mr. Scott reported both synced and is still playing Heart of the Rift. No game c
 
 - **Decided (his idea):** every Rift Scan word is a real word the game never uses, 4 in each of 16 groups, with no made-up words in the scan ([RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md), "Decided Dec 29"). Words not chosen yet.
 
+- **Decided (Mr. Scott):** the 41 levels are the whole game and their words stay as they are; only balance may still move. The two wide made-up word jobs on STATUS are parked. The two sound-alike tap choices he found himself (gly, fradmulesh) are still open.
+
 **Start here next (Sonnet):** first run `git ls-remote` on the Studio and look for a commit after e979713. Then follow "Start here next" of the fourth session of Dec 29 below.
 
 ---
