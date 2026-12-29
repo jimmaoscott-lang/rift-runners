@@ -4,6 +4,23 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 258: S-552 passes, the new World 1 boss video (Studio 2b9f9c3, December 29); the World 2 to 5 videos with new endings on a scratch copy (S-553)
+
+No problems found.
+
+| Check | Result |
+|---|---|
+| S-552: the video in the Studio | the same as Claude's file, byte for byte; no code changed |
+| Lint, build (Studio, and the scratch copy with S-553) | pass |
+| Studio at 1366 x 768 and 1093 x 614: Thornking's Heart win plays the new video, Skip, results | 7 of 7 at each size |
+| Scratch copy at both sizes: the Worlds 2, 3, 4 and 5 boss wins play the new files, Skip, results | 28 of 28 at each size |
+| The Rift Warden in the closing frames, brightened | not there, and no staff |
+| Flashes in the four files | biggest brightness jump 29.4 of 255 (limit 51); fast flashing on 9.8 percent of the screen at most (limit 25) |
+
+**Not tested:** the sound of any boss video by ear, a Chromebook.
+
+---
+
 ## Test 257: S-551 passes, the World 7 boss video (Studio f202ccb, December 29); the new World 1 video on a scratch copy (S-552)
 
 No problems found.

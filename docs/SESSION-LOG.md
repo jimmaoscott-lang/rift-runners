@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: four boss videos lose the Rift Warden ending, S-553; S-552 passes (Opus)
+
+Studio 2b9f9c3, read only. [Test 258](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). **Mr. Scott's decision: no more remakes. He keeps the videos he has, without the Rift Warden at the end, and with a fade to black.** This replaces the "remaking all" decision in the entry below. Claude trimmed Worlds 2 to 5 from the Studio's own files (`tools/boss-video/trim_end.py`); Worlds 4 and 5 push in slowly so she stays out of the picture while the ending plays. World 3 stops before the last light burst and the flying dragon, because she fades in with them. World 1 keeps its new video, which never had her; the old one is in the Studio's history (760af1b) if he wants it back. Sound not heard by Claude.
+
+**Start here next (Sonnet):** when S-553 is synced, compare the four files byte for byte and run `boss_video.py` for the four levels at both sizes.
+
+---
+
 ## Dec 29, 2026: the new World 1 boss victory video, S-552; S-551 passes (Opus)
 
 Studio f202ccb, read only. [Test 257](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). **Mr. Scott's decision: all the boss win videos are being remade.** His new Thornking clip (15 s, 17.1 MB) made into `studio-code/S-552/w1-boss-victory.mp4`: nothing cut, 4,153,411 bytes, no flashes. It keeps the old file name, so no code changes. Claude counts today's Worlds 6 and 7 videos as part of the new set. S-551 is in: file and line match, 14 of 14 at both sizes; its prompt is in the archive. New tools for the rest of the set: `tools/boss-video/finish.sh` (clip to finished file) and `tools/studio-tests/boss_video.py` (any boss levels). Sound not heard by Claude.

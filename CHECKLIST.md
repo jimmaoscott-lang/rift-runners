@@ -335,12 +335,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27, both pass, [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-498 and S-499, the World 5 cutscene pictures
   - [ ] Worlds 6 to 8 still have caption-only stand-in scenes. Ask Mr. Scott when he wants them
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
-  - [ ] Boss victory videos: Mr. Scott is remaking all of them (Dec 29). Claude finishes each clip with `tools/boss-video/finish.sh`
-    - [ ] World 1: made and tested on a scratch copy (`studio-code/S-552/`). Left: Mr. Scott runs [S-552](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and syncs, then Claude tests
-    - [ ] World 2, World 3 and World 4: waiting for his new clips; the old videos stay until then
-    - [ ] World 5: waiting for his new clip; it replaces the Dec 18 one (S-283)
-    - [x] World 6 (S-550) and World 7 (S-551): in and passing
-    - [ ] World 8: waiting for his clip; there is no video yet
+  - [ ] Boss victory videos: Mr. Scott is keeping the ones he has (Dec 29)
+    - [x] New ones in and passing: World 1 (S-552), World 6 (S-550), World 7 (S-551)
+    - [ ] Worlds 2 to 5 without the Rift Warden at the end: made and tested on a scratch copy (`studio-code/S-553/`). Left: Mr. Scott runs [S-553](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and syncs, then Claude tests
+    - [ ] World 8, optional: no video yet. Only if Mr. Scott makes a clip
   - [ ] Later: the short animated scene after a boss win (all four boss levels; design not started)
   - [ ] Mr. Scott by hand: the S-221 Sheet steps (Scans row "Baseline", Levels row), the 12 scan words on the listening page, one mic scan on a Chromebook
   - [ ] Spanish teacher: the S-218 Spanish lines (code question)

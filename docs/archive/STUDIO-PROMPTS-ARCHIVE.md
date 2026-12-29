@@ -22653,3 +22653,42 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 The Studio file equals studio-code/S-551/w7-boss-victory.mp4 byte for byte; App.tsx has the one line; tools/studio-tests/s551_w7_video.py 14 of 14 at both sizes.
+
+<!-- Moved December 29, 2026 (Test 258): S-552, tested. -->
+
+## S-552: The new World 1 boss victory video
+
+Status: tested (Dec 29, Test 258)
+Prewritten code: the finished video only (studio-code/S-552); no game code changes
+Goes with: Mr. Scott's new Thornking clip (Dec 29); he is remaking all the boss win videos. Run by itself in a NEW AI Studio chat. Sync now.
+
+Before you paste:
+1. Download the finished video: https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-552/w1-boss-victory.mp4 (it saves to your Downloads, 4.2 MB).
+2. In AI Studio, start a new chat with the + button.
+3. Attach the file to your message, then paste the prompt below with it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-552: replace the World 1 boss victory video. Do only this task.
+
+I attached w1-boss-victory.mp4. It is finished. Do not edit, trim, re-encode, compress or stitch it. Do not open it to work on it. Save it exactly as it is at public/assets/video/w1-boss-victory.mp4, in place of the old file with the same name. The old file is 3,051,608 bytes. The new file must be 4,153,411 bytes. If you cannot save it unchanged, stop and tell Mr. Scott.
+
+Do not change src/App.tsx or any other code: the game already plays this file name.
+Leave alone: every other video, every picture and sound. Change no number.
+
+Add this line to the "Mr. Scott's decisions" section of BUILD.md, copied exactly:
+- Boss win videos (Mr. Scott, Dec 29): the boss win videos are being remade. Claude makes each finished file, and AI Studio puts it in place of the old one under the same name. Never edit or compress one.
+
+Must keep working: every level, the other six boss videos and their Skip button, speech checking, voice fits, Spanish supports and save data.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-552: new World 1 boss victory video in place of the old one (studio-code/S-552)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Win Thornking's Heart (any difficulty): the new video plays after the Level Report, with sound, and Skip works. If the old one still plays, wait 10 minutes after the sync and reload the page.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+The Studio file equals studio-code/S-552/w1-boss-victory.mp4 byte for byte; no code changed; LEVELS=1-5,7-5 tools/studio-tests/boss_video.py 14 of 14 at both sizes.

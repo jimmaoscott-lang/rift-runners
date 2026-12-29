@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio f202ccb).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio 2b9f9c3).
 
 **Where the game is:** all 41 levels are built and closed. The last one, Heart of the Rift, closed December 29 ([Test 253](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 
@@ -26,9 +26,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] F7. Last prompt before release: take out Builder Mode and the difficulty dials.
 
 **Your call, not holding anything up**
-- [ ] **Ready now, about 5 minutes: the new World 1 boss win video (S-552).** [Download the video](https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-552/w1-boss-victory.mp4), attach it in a new AI Studio chat, paste [S-552](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), then sync. Win Thornking's Heart once and listen to it.
-- [x] (Done Dec 29, both pass, [Test 257](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The World 6 and World 7 boss win videos (S-550, S-551). If you have not heard them in the game yet, win Overlord Spire and Keeper Throne once each and listen.
-- Cutscenes for Worlds 6 to 8 (they have none of their own yet), and the boss win videos still waiting for your new clips (Worlds 2, 3, 4, 5 and 8). Send them to Claude one at a time, in any order.
+- [ ] **Ready now, about 5 minutes: four boss win videos without the Rift Warden at the end (S-553).** Download [World 2](https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-553/w2-boss-victory.mp4), [World 3](https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-553/w3-boss-victory.mp4), [World 4](https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-553/w4-boss-victory.mp4) and [World 5](https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-553/w5-boss-victory.mp4), attach all four in a new AI Studio chat, paste [S-553](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), then sync. Win one of those boss levels and watch the end.
+- [x] (Done Dec 29, all pass, [Test 258](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The new World 1, World 6 and World 7 boss win videos (S-552, S-550, S-551).
+- Cutscenes for Worlds 6 to 8 (they have none of their own yet), and a World 8 boss win video if you ever want one (there is none yet; no rush).
 - **Skin shop art, whenever you have spare AI Studio time** (ready now): 24 requests in three batches on the [skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md). Do Batch 1 first and sync after each batch. Show your son the list; he can cross out or add.
 - The Spanish teacher's review, and music.
 - **Two things you asked to be reminded of once the levels were built:** a batch check of the learning cards on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), and the robot voice mic test (Claude runs it; say "run the robot voice mic test").
