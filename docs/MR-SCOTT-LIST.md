@@ -8,9 +8,13 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 **Must be done first**
 - [ ] F1. Heart of the Rift: S-534, sync, your play (R6d and R8 below), Claude's test.
-- [ ] F2. The Rift Scan: Claude chooses the 64 words and writes the prompts ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)); you run them and listen.
-- [ ] F3. One new Sheet script from Claude: the Seal score, the scan as "right of 4", and the word "true". You paste it once.
-- [ ] F4. Your three notes held from Dec 27: the crystal speedometer voice, the learning card timing, and telling students they earn cogs before the scans. Claude writes the prompts.
+- [ ] F2. The Rift Scan. Claude's part is done: [the 64 words and the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md). After F1's sync:
+  - [ ] F2a. Say "Run S-535". Then say "Run S-536" (68 recordings, uses voice credits). Then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
+  - [ ] F2b. Say "Run S-537" (41 recordings). Then sync, and tell Claude. It can wait for another day.
+  - [ ] F2c. Claude tests it and puts the 105 new sounds on the listening page. Then you listen.
+  - If you see a word on the list you do not want your students to meet, tell Claude before you run S-535.
+- [ ] F3. **Ready now, any day, about 5 minutes:** paste the new Sheet script ([steps, part F](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)). Then tell Claude "the Sheet says version 2".
+- [ ] F4. Two of your three notes held from Dec 27: the crystal speedometer voice and the learning card timing. Claude writes the prompts. (The third is done: each scan part now opens by saying what it earns, in S-535 and S-536.)
 - [ ] F5. Your full play as a student with a code on a fresh device. Then send Claude the three Sheet files.
 - [ ] F6. IT: the blocked addresses, a student login, and a real student Chromebook to test on (6 and 9 below).
 - [ ] F7. Last prompt before release: take out Builder Mode and the difficulty dials.
@@ -204,7 +208,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Claude's jobs (nothing for you to do)
 
-- From your World 5 and 6 play (Dec 29): the Sheet script shows the real Seal tap score; new wrong choices for gly (not gry) and fradmulesh (not fradnulesh).
+- From your World 5 and 6 play (Dec 29): new wrong choices for gly (not gry) and fradmulesh (not fradnulesh).
 - Mic rules: World 6 second pass written (S-406); Worlds 1 to 5 vowels written (S-411, Test 181). Still open, mic only: sh for ch and v for b in World 5. Azure's answer does not show them, so tap mode is the firm check.
 
 Everything else on the long [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md) is Claude's record, on hold, or for later.

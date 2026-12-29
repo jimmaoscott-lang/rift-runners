@@ -1,0 +1,209 @@
+{
+ "_note": "S-537: Rift Scan tap choices and the new words of story 4, for words3. ipa = how it sounds. A made-up choice also has say = the text to give the voice, hint = coaching, not = what it must NOT sound like.",
+ "nub": {
+  "ipa": "nʌb",
+  "kind": "real word (tap choice)"
+ },
+ "nax": {
+  "ipa": "næks",
+  "kind": "tap choice",
+  "say": "NAKS",
+  "hint": "rhymes with \"tax\"",
+  "not": "nix, knocks"
+ },
+ "nox": {
+  "ipa": "nɑks",
+  "kind": "tap choice",
+  "say": "knocks",
+  "hint": "the same as \"knocks\"",
+  "not": "nix, nax"
+ },
+ "jag": {
+  "ipa": "dʒæɡ",
+  "kind": "tap choice",
+  "say": "JAG",
+  "hint": "rhymes with \"bag\"; starts like \"jam\"",
+  "not": "jog, jug"
+ },
+ "hax": {
+  "ipa": "hæks",
+  "kind": "tap choice",
+  "say": "hacks",
+  "hint": "the same as \"hacks\"",
+  "not": "hex, hox"
+ },
+ "hox": {
+  "ipa": "hɑks",
+  "kind": "tap choice",
+  "say": "hocks",
+  "hint": "rhymes with \"socks\"; short o as in \"hot\"",
+  "not": "hex, hoax"
+ },
+ "limp": {
+  "ipa": "lɪmp",
+  "kind": "real word (tap choice)"
+ },
+ "yak": {
+  "ipa": "jæk",
+  "kind": "real word (tap choice)"
+ },
+ "yam": {
+  "ipa": "jæm",
+  "kind": "real word (tap choice)"
+ },
+ "grape": {
+  "ipa": "ɡɹeɪp",
+  "kind": "real word (tap choice)"
+ },
+ "muzz": {
+  "ipa": "mʌz",
+  "kind": "tap choice",
+  "say": "MUZZ",
+  "hint": "rhymes with \"buzz\"",
+  "not": "muse, moss"
+ },
+ "maze": {
+  "ipa": "meɪz",
+  "kind": "real word (tap choice)"
+ },
+ "slush": {
+  "ipa": "slʌʃ",
+  "kind": "real word (tap choice)"
+ },
+ "hip": {
+  "ipa": "hɪp",
+  "kind": "real word (tap choice)"
+ },
+ "scole": {
+  "ipa": "skoʊl",
+  "kind": "tap choice",
+  "say": "SKOHL",
+  "hint": "rhymes with \"goal\"",
+  "not": "scowl, skull"
+ },
+ "shred": {
+  "ipa": "ʃɹɛd",
+  "kind": "real word (tap choice)"
+ },
+ "snorl": {
+  "ipa": "snɔɹl",
+  "kind": "tap choice",
+  "say": "SNORL",
+  "hint": "the vowel of \"north\", then l; one beat",
+  "not": "snarl"
+ },
+ "valvet": {
+  "ipa": "ˈvælvət",
+  "kind": "tap choice",
+  "say": "VAL-vit",
+  "hint": "VAL as in \"valley\"",
+  "not": "velvet"
+ },
+ "velket": {
+  "ipa": "ˈvɛlkət",
+  "kind": "tap choice",
+  "say": "VEL-kit",
+  "hint": "VEL as in \"velvet\", then kit",
+  "not": "velvet"
+ },
+ "ravven": {
+  "ipa": "ˈɹævən",
+  "kind": "tap choice",
+  "say": "RAV-in",
+  "hint": "RAV rhymes with \"have\"",
+  "not": "raven, riven"
+ },
+ "ranen": {
+  "ipa": "ˈɹeɪnən",
+  "kind": "tap choice",
+  "say": "RAY-nin",
+  "hint": "RAY, then nin; an n in the middle",
+  "not": "raven"
+ },
+ "peddle": {
+  "ipa": "ˈpɛdəl",
+  "kind": "real word (tap choice)"
+ },
+ "cornival": {
+  "ipa": "ˈkɔɹnəvəl",
+  "kind": "tap choice",
+  "say": "KOR-nih-vul",
+  "hint": "KOR as in \"corn\"",
+  "not": "carnival"
+ },
+ "carsival": {
+  "ipa": "ˈkɑɹsəvəl",
+  "kind": "tap choice",
+  "say": "KAR-sih-vul",
+  "hint": "KAR as in \"car\", then an s",
+  "not": "carnival"
+ },
+ "scrub": {
+  "ipa": "skɹʌb",
+  "kind": "real word (tap choice)"
+ },
+ "scrubbing": {
+  "ipa": "ˈskɹʌbɪŋ",
+  "kind": "real word (tap choice)"
+ },
+ "reload": {
+  "ipa": "ɹiˈloʊd",
+  "kind": "real word (tap choice)"
+ },
+ "donate": {
+  "ipa": "ˈdoʊneɪt",
+  "kind": "real word (tap choice)"
+ },
+ "fiber": {
+  "ipa": "ˈfaɪbɚ",
+  "kind": "real word (tap choice)"
+ },
+ "detect": {
+  "ipa": "dɪˈtɛkt",
+  "kind": "real word (story)"
+ },
+ "faint": {
+  "ipa": "feɪnt",
+  "kind": "real word (story)"
+ },
+ "inspected": {
+  "ipa": "ɪnˈspɛktəd",
+  "kind": "real word (story)"
+ },
+ "instructed": {
+  "ipa": "ɪnˈstɹʌktəd",
+  "kind": "real word (story)"
+ },
+ "lights": {
+  "ipa": "laɪts",
+  "kind": "real word (story)"
+ },
+ "printed": {
+  "ipa": "ˈpɹɪntəd",
+  "kind": "real word (story)"
+ },
+ "silence": {
+  "ipa": "ˈsaɪləns",
+  "kind": "real word (story)"
+ },
+ "tracked": {
+  "ipa": "tɹækt",
+  "kind": "real word (story)"
+ },
+ "trench": {
+  "ipa": "tɹɛntʃ",
+  "kind": "real word (story)"
+ },
+ "visited": {
+  "ipa": "ˈvɪzətəd",
+  "kind": "real word (story)"
+ },
+ "whispers": {
+  "ipa": "ˈwɪspɚz",
+  "kind": "real word (story)"
+ },
+ "years": {
+  "ipa": "jɪɹz",
+  "kind": "real word (story)"
+ }
+}

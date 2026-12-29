@@ -1,0 +1,20 @@
+EDITS FOR src/components/SettingsModal.tsx  (2 edits)
+Written and tested by Claude on Studio commit e979713. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all the edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 58) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  scanDueLabel,
+----- REPLACE it with this exact text -----
+  scanDueLabel,
+  BASELINE_PART_AFTER,
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 1391) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                          <strong className="text-white">{baselinePartsDone()} of 3</strong>
+----- REPLACE it with this exact text -----
+                          <strong className="text-white">{baselinePartsDone()} of {BASELINE_PART_AFTER.length}</strong>
+----- END EDIT -----

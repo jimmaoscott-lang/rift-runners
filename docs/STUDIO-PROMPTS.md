@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** S-533, then S-534, then sync. S-530 is ON HOLD. (Dec 29: S-533 is built in AI Studio and not synced. S-534 stopped partway: run it again from the start, finish or replace any unfinished S-534 changes, and keep S-533 as it is.)
+**Ready:** S-533, then S-534, then sync. After that, the Rift Scan: S-535, S-536 (sync), S-537 (sync). S-530 is ON HOLD. (Dec 29: S-533 is built in AI Studio and not synced. S-534 stopped partway: run it again from the start, finish or replace any unfinished S-534 changes, and keep S-533 as it is.)
 
 S-478 to S-508, S-510, S-511 and S-515 to S-529, S-531 and S-532 are built and tested (S-487, S-509 and S-512 to S-514 are cancelled). Do not run them again.
 
@@ -103,6 +103,142 @@ Done when (Mr. Scott checks):
 4. **Sync now.** Then play the level (his list, R8).
 
 Claude tests after: only those two places changed; `s529_looks.py` all parts at both sizes (part f counts holes: 0 wanted, 989 to 2,584 today); pictures of the crack and the fall.
+
+---
+
+# Ready after Batch C: the Rift Scan
+
+The 64 new words, the fourth story and the fourth part ([plan and word list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)). Run S-535, then S-536 and sync, then S-537 and sync. S-534 and its sync come first. The two recording prompts can wait for different days.
+
+## S-535: The grown Rift Scan
+
+Status: ready (after S-534 is built and synced)
+Prewritten code: yes, [studio-code/S-535](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-535)
+Goes with: finish list F2. First in the batch. No sync.
+
+Why: The scan must show whether a student learned the rules. Its old words come from the game's own lists, so practice alone would raise the score. It also stops at World 4.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-535: the grown Rift Scan. Do only this task.
+
+This is prewritten code: copy studio-code/S-535 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/riftScan.ts: replace the whole file with studio-code/S-535/riftScan.ts.
+- src/lib/teacherReport.ts, src/components/RiftScanScreen.tsx, src/components/SettingsModal.tsx, src/data/endingWords.ts, src/data/prefixWords.ts, src/data/partWords.ts, src/data/latinWords.ts and src/data/greekWords.ts: use the .edits.txt file with the same name.
+Do not copy s535.test.mts or make_scan_records.mts.
+Leave alone: every other file, every level, word list, tap choice, sound file and number. The words of the levels do not change.
+
+The new words have no recorded clip yet, so the computer voice says them for now. S-536 and S-537 record them. Record nothing in this task.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Rift Scan (Mr. Scott and Claude, Dec 29, S-535; replaces the older Rift Scan lines where they differ): 64 real words the game uses nowhere else, 4 in each of 16 groups, no made-up words, and four stories. The start scan comes in four parts, after the first wins on W1-L1, W1-L2, W1-L3 and W1-L4, 10 cogs for each finished part. The end scan is the same test in one sitting, after the first win on Heart of the Rift (W8-L5). Never use a scan word in a level, tap choice, order, card or passage. Everything lives in src/lib/riftScan.ts; change it only through Claude.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-535: the grown Rift Scan, 64 real words, four stories, four parts (studio-code/S-535)."
+
+Must keep working: every level, the Rune Forge, speech checking, voice fits, Spanish supports, Rift Seals, the skin shop, teacher settings, save data and the teacher report.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. In Settings, Teacher Tools, with a student code saved: "Baseline parts done" ends in "of 4".
+3. Do not sync yet. Run S-536.
+
+Claude tests after: Studio equals studio-code/S-535 (`apply_edits_check.py`); `s535.test.mts`; `s535.py` at 1366 x 768 and 1093 x 614; no other file moved.
+
+---
+
+## S-536: Record the 64 Rift Scan words and four lines
+
+Status: ready (after S-535)
+Prewritten code: no (audio only)
+Goes with: finish list F2. **Sync now.** Uses voice credits: 68 clips.
+
+Why: A student may tap any word to hear it, and one of the three sound buttons is always the word itself.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-536: record 68 clips: 64 words for words3 and 4 lines for ui. Audio only: change no code. Do only this task. S-535 must already be built.
+
+How to spend the voice time. Do this before anything else, because the time may run out:
+- First look in the manifests. A key on this list that is already there is done: skip it. If good takes from an earlier try are still in your workspace, use them and do not record them again.
+- Order: the four ui lines first, then the 64 words in the order of the list.
+- Save as you go. After every 6 clips that pass, clean them, add them to the end of the sound file and the manifest, and check that the file still loads. Never hold more than 6 finished clips that are not packed.
+- One pass over the whole list first, at most 2 tries a key. Then go back to the ones that failed, up to 5 tries.
+- If the voice limit stops you, stop there. Leave the packed files whole, run the check steps, and tell Mr. Scott how many keys are done and the names of the keys that are left.
+
+Files to change: public/assets/audio/words3/sprite.mp3, public/assets/audio/words3/manifest.json, public/assets/audio/ui/sprite.mp3, public/assets/audio/ui/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, public/assets/audio/words/ and public/assets/audio/words2/ (closed), every other clip, the "es" Spanish audio and UI sounds.
+
+Voice Leda for every clip, American English, normal speed. Record with the process in docs/VOICE-RECORDING.md.
+1. Four lines, into the ui pack at its end. The clip id comes first; give the voice only the text after it. Clear and friendly, with a short pause after each sentence. The blind check must hear every word.
+   scan.part1of4: Gear check, part 1 of 4. A few words and one short story. There is no timer. One part comes after each of your first 4 levels, and each part you finish earns 10 cogs. Cogs buy skins for your towers.
+   scan.part2of4: Gear check, part 2 of 4. A few words and one short story. There is no timer. Finish it to earn 10 cogs for skins.
+   scan.part3of4: Gear check, part 3 of 4. A few words and one short story. There is no timer. Finish it to earn 10 cogs for skins.
+   scan.part4of4: Gear check, part 4 of 4. A few words and one longer story. There is no timer. Finish it to earn 10 cogs for skins.
+   Leave the older clips scan.part1, scan.part2, scan.part3 and scan.madeUp where they are.
+2. Single words, 64, into words3. The list is docs/drafts/rift-scan-words-ipa.json in the rift-runners repo. Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound. All are real words.
+   Watch these:
+   - nab, dub, shrub and strobe end in a clear b. jog ends in a clear g. med, pond, greed and droid end in a clear d. Keep the last sound in each.
+   - ping ends in the ng of "sing", with no hard g after it. yank ends in ng and k.
+   - biz, haze and muse end in the z sound. lax, nix and hex end in k and s.
+   - med is MED, one beat, never "medical". nook rhymes with "book". rue rhymes with "blue". jute rhymes with "boot". muse rhymes with "fuse".
+   - bray rhymes with "day". scowl rhymes with "owl". sworn rhymes with "born". blare rhymes with "care". fawn rhymes with "lawn". jaunt rhymes with "haunt".
+   - scrubbed is one beat and ends in b and d. donation is doe-NAY-shun. unload is un-LOAD. conform is con-FORM. transpose is trans-POZE. microfiber is MY-crow-fy-ber. geomagnetic is jee-oh-mag-NET-ick.
+3. The blind check for a word must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/, /ʌ/ or /ɪ/. If a key still fails after 5 tries, leave it out, finish the rest and name it in your reply. Clean each word the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB, shorter than 2.2 seconds.
+4. Run npm run check:audio. words/ must still be closed at 33162477 bytes and words2/ at 20016237 bytes. words3/sprite.mp3 must show 99 "en" clips (35 before). ui/manifest.json must have 216 (212 before). If you stopped early, each count is lower by exactly the number of keys you name as left. None of the new keys may appear on a FAIL line, except the 41 keys of docs/drafts/rift-scan-choices-ipa.json, which show as missing until S-537.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-536: the 64 Rift Scan words (words3) and four part lines (ui)" with the check:audio summary, the sizes of words3/sprite.mp3 and ui/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; story cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words3 has 99 clips and ui has 216. If it stopped early, sync what it has, and say "Run S-536" again when your voice time is back.
+2. **Sync now.**
+
+Claude tests after: `clip_scan.py --hear` (only the new clips, none changed); the speech checker on all 64.
+
+---
+
+## S-537: Record the scan's sound choices and the words of story 4
+
+Status: ready (after S-536)
+Prewritten code: no (audio only)
+Goes with: finish list F2. Last in the batch. **Sync now.** Uses voice credits: 41 clips.
+
+Why: The sound buttons need their wrong choices, and every word of the new story can be tapped.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-537: record 41 clips into words3. Audio only: change no code. Do only this task. S-536 must already be finished.
+
+How to spend the voice time. Do this before anything else, because the time may run out:
+- First look in the manifests. A key on this list that is already there is done: skip it. If good takes from an earlier try are still in your workspace, use them and do not record them again.
+- Order: the 29 tap choices first, then the 12 story words, in the order of the list.
+- Save as you go. After every 6 clips that pass, clean them, add them to the end of the sound file and the manifest, and check that the file still loads. Never hold more than 6 finished clips that are not packed.
+- One pass over the whole list first, at most 2 tries a key. Then go back to the ones that failed, up to 5 tries.
+- If the voice limit stops you, stop there. Leave the packed files whole, run the check steps, and tell Mr. Scott how many keys are done and the names of the keys that are left.
+
+Files to change: public/assets/audio/words3/sprite.mp3, public/assets/audio/words3/manifest.json, docs/SESSION-LOG.md.
+Leave alone: everything in src/ and scripts/, public/assets/audio/words/ and public/assets/audio/words2/ (closed), every other clip, the "es" Spanish audio, UI sounds and rule clips.
+
+Voice Leda for every clip, American English, normal speed. Record with the process in docs/VOICE-RECORDING.md.
+1. The list is docs/drafts/rift-scan-choices-ipa.json in the rift-runners repo. Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound.
+2. A key with a "say" text is made up. Skip Step 1 of docs/VOICE-RECORDING.md for it and go straight to Step 2. Give the voice ONLY the "say" text, never the key spelling. "hint" is coaching. "not" names what it must NOT sound like: if a take could be mistaken for a "not" word, throw it away.
+3. The blind check must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/, /ʌ/ or /ɪ/. nub ends in a clear b, yak in a clear k, yam and limp keep the m. If a key still fails after 5 tries, leave it out, finish the rest and name it in your reply. Clean each one the same way as the other word clips.
+4. Run npm run check:audio. words/ must still be closed at 33162477 bytes and words2/ at 20016237 bytes. words3/sprite.mp3 must show 140 "en" clips (99 before). If you stopped early, the count is lower by exactly the number of keys you name as left. None of the new keys may appear on a FAIL line. No key in docs/word-ipa.json may show "missing from every words manifest", except keys you name as left.
+5. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-537: 29 Rift Scan sound choices and 12 story words (words3)" with the check:audio summary, the size of words3/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune; slow blend; rule cards; story cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words3 has 140 clips. If it stopped early, sync what it has, and say "Run S-537" again when your voice time is back.
+2. **Sync now.** Then tell Claude, who puts all 105 new sounds on the listening page for you.
+
+Claude tests after: `clip_scan.py --hear`; `s535.test.mts` with CLIPS=1; the whole scan in the browser with clips; rebuild the listening page with a Rift Scan section (tag "Rift Scan"), then Mr. Scott listens.
 
 ---
 

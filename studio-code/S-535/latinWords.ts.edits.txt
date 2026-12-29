@@ -1,0 +1,33 @@
+EDITS FOR src/data/latinWords.ts  (3 edits)
+Written and tested by Claude on Studio commit e979713. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all the edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 140) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  transvump: { prefix: 'trans', sounds: ['syl:trans', 'base:vump'] },
+----- REPLACE it with this exact text -----
+  transvump: { prefix: 'trans', sounds: ['syl:trans', 'base:vump'] },
+  // S-535: Rift Scan words (used nowhere else in the game)
+  conform: { prefix: 'con', base: 'form', sounds: ['syl:con', 'base:form'] },
+  transpose: { prefix: 'trans', base: 'pose', sounds: ['syl:trans', 'syl:pose'] },
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 164) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  subtotal: [4, 8], intersection: [5, 10], interface: [5, 7], translucent: [6, 11],
+----- REPLACE it with this exact text -----
+  subtotal: [4, 8], intersection: [5, 10], interface: [5, 7], translucent: [6, 11],
+  // S-535
+  transpose: [6, 8],
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 172) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  explore: [[5, 6]],
+----- REPLACE it with this exact text -----
+  explore: [[5, 6]],
+  // S-535
+  conform: [[4, 6]],
+----- END EDIT -----

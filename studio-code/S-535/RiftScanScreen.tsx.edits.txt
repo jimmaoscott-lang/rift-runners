@@ -1,0 +1,51 @@
+EDITS FOR src/components/RiftScanScreen.tsx  (3 edits)
+Written and tested by Claude on Studio commit e979713. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all the edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 320) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      const out = listenOutcome(result.outcome);
+----- REPLACE it with this exact text -----
+      const out = listenOutcome(result.outcome, Boolean(result.diagnostic?.doubt)); // S-535: a doubtful read goes to the tap choices
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 527) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const introAudioId = part ? `scan.part${part.part}` : reason === 'start' ? 'scan.intro' : 'scan.introAgain';
+----- REPLACE it with this exact text -----
+  const introAudioId = part ? `scan.part${part.part}of${part.of}` : reason === 'start' ? 'scan.intro' : 'scan.introAgain';
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 665) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                <Volume2 className="h-6 w-6" />
+              </button>
+            </div>
+
+            {/* Made-up note */}
+            <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-800 bg-[#11182c] px-4 py-2.5">
+              <div className="min-w-0 space-y-0.5">
+                <p className="text-sm font-medium text-slate-200">
+                  {SCAN_TEXT.madeUpNote}
+                </p>
+                {spanishCaptions && (
+                  <p className="text-sm font-medium text-cyan-200">
+                    {SCAN_TEXT.madeUpNoteEs}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                disabled={wordListening || gotItActive}
+                onClick={() =>
+                  void sound.speakUI('scan.madeUp', SCAN_TEXT.madeUpNote)
+                }
+                aria-label="Read note aloud"
+                className="flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-[#18223d] text-cyan-200 transition-colors hover:border-cyan-300 hover:text-white disabled:opacity-50 cursor-pointer"
+              >
+                <Volume2 className="h-4 w-4" />
+----- REPLACE it with this exact text -----
+                <Volume2 className="h-6 w-6" />
+----- END EDIT -----

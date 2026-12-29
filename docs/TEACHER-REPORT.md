@@ -59,17 +59,20 @@ The game posts `{"format": 1, "records": [...]}` as plain text to the teacher's 
 | use | Slow Blend, Spanish meanings, voice fit and Spanish fit matches, sound checks and how many right |
 | seal | On a boss level: passage, length, `aloud` or `tap`, words right and total (tap: 1 or 0 of 1), words correct per minute (null on tap) |
 
-**Scan record** (one per finished Rift Scan; `docs/RIFT-SCAN.md`): `scanNo` (on this device), `reason` (`start`, `after:<boss level>`, `teacher`), `minutes`, `groups` (each group: real right of 2, made-up right of 2), `stoppedAfter`, `missed`, `passages` (each: `aloud` or `tap`, words right and total, words a minute, two questions with type `detail` or `inference` and right or not), `wcpmMiddle`, `checker`.
+**Scan record** (one per finished Rift Scan; `docs/RIFT-SCAN.md`): `scanNo` (on this device), `reason` (`start`, `after:<boss level>`, `teacher`), `minutes`, `groups` (each group: `real`, right of 4; records from before S-535 also have `made`), `stoppedAfter`, `missed`, `passages` (each: `aloud` or `tap`, words right and total, words a minute, two questions with type `detail` or `inference` and right or not), `wcpmMiddle` (the middle of stories 1 to 3; story 4 is left out), `checker`. The start scan also carries `pieces`, one entry for each of its four parts.
 
 **Never in a record:** names, nicknames, initials, student IDs, typed text, audio, or what the speech checker heard. Every word in a record comes from the game's own word lists or passages.
 
 **The Sheet** (`tools/apps-script/report/Code.gs`): tabs Roster (codes, a note column, no names), Levels, Missed words, Scans (Baseline or Re-scan by date across devices), Holding (records for codes not on the Roster, at most 500), Checks (test records from `sheet-check.html`), Paste (for "Copy my report" text), and a hidden Ids tab. It only adds rows; nothing can be read back through the address. Setup steps: `docs/TEACHER-SHEET-SETUP.md`.
+
+**Sheet script version 2 (Claude, Dec 29, 2026).** Scan groups as "right of 4", a column for the longer story and one for all words right, the real Rift Seal tap score ("tap check 1 of 3"), text cells kept as text ("true" stays true, "5 of 6" is never a date), and room for more than 1,000 missed words (the old script would most likely have failed there, and the game would have sent the same records again and again). New columns go at the right end, so old rows still line up. Old rows are left as they are: they are Mr. Scott's own test play, and their Data column holds the real scores. Test: `tools/apps-script/report/gs_test.cjs`.
 
 ## Baseline: the Rift Scan (Claude's call)
 
 Mr. Scott proposed the first Rift Seal, moved to the start. Changed for one reason: students reread "The Rift Froze" many times at the World 3 boss level, so later scores on it would rise from practice alone.
 
 - **When:** before the first level. Framed as calibrating gear. No name or wording that points at a reading deficit.
+- **Changed Dec 29:** 16 groups of 4 real words, four stories, four parts. The current plan is `docs/RIFT-SCAN.md`; the lines below are the first version.
 - **Pattern check:** 12 groups of 2 real and 2 made-up words, World 1 to World 4, with a stop rule. Its own screen; Basic Training (the Studio placement) stays as it is and still opens levels. Full design and words: `docs/RIFT-SCAN.md` (Dec 13).
 - **Cold reads:** three matched passages decodable through World 3 that appear nowhere else in the game, each with a detail and an inference question. The middle score is kept (`docs/RIFT-SCAN.md`, 0 flags).
 - **Re-scan:** the same passages at set points (for example after each boss). Same text, no practice between.

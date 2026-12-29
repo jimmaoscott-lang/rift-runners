@@ -49,4 +49,19 @@ If the work account will not let you pick "Anyone" or the deploy fails, stop and
 - Each new student: **Rift Runners**, **Make 5 student codes**, and give one code to the student with the game's address.
 - If a student's records do not show up, look at the Holding tab: their code may be missing from the Roster (a typo when copying it). Add it to the Roster; new records will then go to the right tabs.
 - If a student used "Copy my report" (no internet or the Sheet was blocked): paste their text into the Paste tab, column A, starting at row 2, then **Rift Runners**, **Add pasted reports**.
-- To change the script later (Claude sends a new version): paste it the same way, then **Deploy**, **Manage deployments**, the pencil, Version **New version**, **Deploy**. The address stays the same.
+- To change the script later (Claude sends a new version), follow part F.
+
+## F. Paste a new version of the script (version 2 is ready, December 29, 2026)
+
+About 5 minutes, on your work account. The address stays the same, so nothing changes in the game. You can do this any day. It works with the game as it is now and with the new Rift Scan.
+
+1. Open your Sheet, "Rift Runners Teacher Data". Then **Extensions**, **Apps Script**.
+2. Open the [new script](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/apps-script/report/Code.gs) and press **Copy raw file** (two squares, top right of the code).
+3. In Apps Script, click in the code, select all of it (Ctrl and A), delete it, and paste the new one.
+4. Press **Save** (the disk icon).
+5. Press **Deploy**, then **Manage deployments**, then the pencil. Under Version pick **New version**. Leave everything else as it is. Press **Deploy**.
+6. Go back to the Sheet and reload the page. Then **Rift Runners**, **Set up the tabs**. This adds two new headings at the right end of the Scans tab. If Google asks for permission, allow it.
+7. Check: open your web app address (it ends in `/exec`) in a browser tab. The line must say `"version":2`.
+8. Tell Claude "the Sheet says version 2".
+
+**What is new:** the Rift Seal shows the real tap score ("tap check 1 of 3"). The word "true" stays "true". Each scan group shows as "right of 4". The longer story has its own column. The Missed words tab can grow past 1,000 rows. Rows already in your Sheet stay as they are.

@@ -1,0 +1,259 @@
+{
+ "_note": "S-536: the 64 Rift Scan words, for words3. All real words. ipa = how it sounds.",
+ "nab": {
+  "ipa": "næb",
+  "kind": "real word"
+ },
+ "nix": {
+  "ipa": "nɪks",
+  "kind": "real word"
+ },
+ "lax": {
+  "ipa": "læks",
+  "kind": "real word"
+ },
+ "biz": {
+  "ipa": "bɪz",
+  "kind": "real word"
+ },
+ "jog": {
+  "ipa": "dʒɑɡ",
+  "kind": "real word"
+ },
+ "med": {
+  "ipa": "mɛd",
+  "kind": "real word"
+ },
+ "dub": {
+  "ipa": "dʌb",
+  "kind": "real word"
+ },
+ "hex": {
+  "ipa": "hɛks",
+  "kind": "real word"
+ },
+ "posh": {
+  "ipa": "pɑʃ",
+  "kind": "real word"
+ },
+ "chock": {
+  "ipa": "tʃɑk",
+  "kind": "real word"
+ },
+ "goth": {
+  "ipa": "ɡɑθ",
+  "kind": "real word"
+ },
+ "wick": {
+  "ipa": "wɪk",
+  "kind": "real word"
+ },
+ "blimp": {
+  "ipa": "blɪmp",
+  "kind": "real word"
+ },
+ "jest": {
+  "ipa": "dʒɛst",
+  "kind": "real word"
+ },
+ "pond": {
+  "ipa": "pɑnd",
+  "kind": "real word"
+ },
+ "grim": {
+  "ipa": "ɡɹɪm",
+  "kind": "real word"
+ },
+ "ping": {
+  "ipa": "pɪŋ",
+  "kind": "real word"
+ },
+ "yank": {
+  "ipa": "jæŋk",
+  "kind": "real word"
+ },
+ "hutch": {
+  "ipa": "hʌtʃ",
+  "kind": "real word"
+ },
+ "buff": {
+  "ipa": "bʌf",
+  "kind": "real word"
+ },
+ "rake": {
+  "ipa": "ɹeɪk",
+  "kind": "real word"
+ },
+ "spite": {
+  "ipa": "spaɪt",
+  "kind": "real word"
+ },
+ "haze": {
+  "ipa": "heɪz",
+  "kind": "real word"
+ },
+ "gripe": {
+  "ipa": "ɡɹaɪp",
+  "kind": "real word"
+ },
+ "cope": {
+  "ipa": "koʊp",
+  "kind": "real word"
+ },
+ "jute": {
+  "ipa": "dʒut",
+  "kind": "real word"
+ },
+ "hone": {
+  "ipa": "hoʊn",
+  "kind": "real word"
+ },
+ "muse": {
+  "ipa": "mjuz",
+  "kind": "real word"
+ },
+ "spice": {
+  "ipa": "spaɪs",
+  "kind": "real word"
+ },
+ "shrub": {
+  "ipa": "ʃɹʌb",
+  "kind": "real word"
+ },
+ "sludge": {
+  "ipa": "slʌdʒ",
+  "kind": "real word"
+ },
+ "strobe": {
+  "ipa": "stɹoʊb",
+  "kind": "real word"
+ },
+ "greed": {
+  "ipa": "ɡɹid",
+  "kind": "real word"
+ },
+ "bait": {
+  "ipa": "beɪt",
+  "kind": "real word"
+ },
+ "heap": {
+  "ipa": "hip",
+  "kind": "real word"
+ },
+ "bray": {
+  "ipa": "bɹeɪ",
+  "kind": "real word"
+ },
+ "blight": {
+  "ipa": "blaɪt",
+  "kind": "real word"
+ },
+ "croak": {
+  "ipa": "kɹoʊk",
+  "kind": "real word"
+ },
+ "scowl": {
+  "ipa": "skaʊl",
+  "kind": "real word"
+ },
+ "trout": {
+  "ipa": "tɹaʊt",
+  "kind": "real word"
+ },
+ "toil": {
+  "ipa": "tɔɪl",
+  "kind": "real word"
+ },
+ "fawn": {
+  "ipa": "fɔn",
+  "kind": "real word"
+ },
+ "droid": {
+  "ipa": "dɹɔɪd",
+  "kind": "real word"
+ },
+ "jaunt": {
+  "ipa": "dʒɔnt",
+  "kind": "real word"
+ },
+ "snoop": {
+  "ipa": "snup",
+  "kind": "real word"
+ },
+ "shrewd": {
+  "ipa": "ʃɹud",
+  "kind": "real word"
+ },
+ "nook": {
+  "ipa": "nʊk",
+  "kind": "real word"
+ },
+ "rue": {
+  "ipa": "ɹu",
+  "kind": "real word"
+ },
+ "snarl": {
+  "ipa": "snɑɹl",
+  "kind": "real word"
+ },
+ "sworn": {
+  "ipa": "swɔɹn",
+  "kind": "real word"
+ },
+ "lurch": {
+  "ipa": "lɝtʃ",
+  "kind": "real word"
+ },
+ "blare": {
+  "ipa": "blɛɹ",
+  "kind": "real word"
+ },
+ "velvet": {
+  "ipa": "ˈvɛlvət",
+  "kind": "real word"
+ },
+ "raven": {
+  "ipa": "ˈɹeɪvən",
+  "kind": "real word"
+ },
+ "pebble": {
+  "ipa": "ˈpɛbəl",
+  "kind": "real word"
+ },
+ "carnival": {
+  "ipa": "ˈkɑɹnəvəl",
+  "kind": "real word"
+ },
+ "scrubbed": {
+  "ipa": "skɹʌbd",
+  "kind": "real word"
+ },
+ "spotless": {
+  "ipa": "ˈspɑtləs",
+  "kind": "real word"
+ },
+ "unload": {
+  "ipa": "ənˈloʊd",
+  "kind": "real word"
+ },
+ "donation": {
+  "ipa": "doʊˈneɪʃən",
+  "kind": "real word"
+ },
+ "conform": {
+  "ipa": "kənˈfɔɹm",
+  "kind": "real word"
+ },
+ "microfiber": {
+  "ipa": "ˈmaɪkɹoʊfaɪbɚ",
+  "kind": "real word"
+ },
+ "transpose": {
+  "ipa": "tɹænsˈpoʊz",
+  "kind": "real word"
+ },
+ "geomagnetic": {
+  "ipa": "dʒioʊmæɡˈnɛtɪk",
+  "kind": "real word"
+ }
+}

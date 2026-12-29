@@ -1,5 +1,7 @@
 /**
  * Rift Runners teacher report: the Sheet script (Claude, Dec 13, 2026). Record format 1.
+ * Version 2 (Dec 29, 2026): the Rift Scan as right of 4 with a fourth story, the real Rift Seal tap score, and every
+ * text cell kept as text (the word true stays true, and a score never turns into a date).
  * Plan: docs/TEACHER-REPORT.md. Setup steps for the teacher: docs/TEACHER-SHEET-SETUP.md.
  *
  * Paste this whole file into the Sheet's Apps Script editor (Extensions, Apps Script), replacing what is there.
@@ -17,6 +19,7 @@
  */
 
 var FORMAT = 1;
+var VERSION = 2; // this script's own version; opening the web app address shows it
 var TAG = 'RR'; // this teacher's code start. Mr. Scott is RR. Another teacher's copy changes only this line.
 var CODE_CHARS = '23456789BCDFGHJKMNPQRTVWXZ';
 var WEIGHTS = [1, 3, 5, 7, 9, 11];
@@ -37,7 +40,7 @@ var TABS = {
     name: 'Scans',
     head: ['Received', 'Code', 'Scanned on', 'Baseline or re-scan', 'Why', 'Middle words a minute', 'Passage 1', 'Passage 2',
       'Passage 3', 'Questions right', 'Detail right', 'Inference right', 'Word check', 'Stopped after', 'Minutes',
-      'Checker (speech / Chrome / tap)', 'Scan on this device', 'Device', 'Record id', 'Data']
+      'Checker (speech / Chrome / tap)', 'Scan on this device', 'Device', 'Record id', 'Data', 'Passage 4 (longer)', 'Words right']
   },
   holding: { name: 'Holding', head: ['Received', 'Code', 'Kind', 'Record id', 'Data'] },
   checks: { name: 'Checks', head: ['Received', 'What arrived'] },
@@ -69,8 +72,39 @@ function tab_(key) {
   return sh;
 }
 
+/** A Sheet made by an older script gets the headings of the new columns (always added at the right end, so old rows still line up). */
+function newHeads_(sh, key) {
+  var head = TABS[key].head;
+  var have = sh.getLastColumn();
+  if (have < head.length) {
+    addColumns_(sh, head.length);
+    sh.getRange(1, have + 1, 1, head.length - have).setValues([head.slice(have)]);
+  }
+}
+function addColumns_(sh, want) {
+  var max = sh.getMaxColumns();
+  if (max < want) sh.insertColumnsAfter(max, want - max);
+}
+
+/**
+ * Adds rows under the last one. The cells of a text value are set to plain text first, so Google Sheets keeps them as written:
+ * the word true stays true, and 5 / 6 never becomes a date. Numbers and dates stay numbers and dates.
+ */
+function addRows_(sh, rows) {
+  if (!rows.length) return;
+  var first = sh.getLastRow() + 1, wide = rows[0].length;
+  var max = sh.getMaxRows();
+  if (max < first + rows.length - 1) sh.insertRowsAfter(max, first + rows.length - 1 - max);
+  addColumns_(sh, wide);
+  var range = sh.getRange(first, 1, rows.length, wide);
+  range.setNumberFormats(rows.map(function (row) {
+    return row.map(function (v) { return typeof v === 'string' ? '@' : v && v.getTime ? 'm/d/yyyy h:mm:ss' : 'General'; });
+  }));
+  range.setValues(rows);
+}
+
 function setupTabs() {
-  for (var k in TABS) tab_(k);
+  for (var k in TABS) newHeads_(tab_(k), k);
 }
 
 // ---------- codes (the same rule as the game, src/lib/teacherReport.ts) ----------
@@ -140,7 +174,7 @@ function json_(obj) {
 function doGet(e) {
   var p = (e && e.parameter) || {};
   var cb = typeof p.callback === 'string' && /^[A-Za-z_$][A-Za-z0-9_$]{0,40}$/.test(p.callback) ? p.callback : '';
-  var reply = { ok: true, script: 'rift-runners-report', format: FORMAT };
+  var reply = { ok: true, script: 'rift-runners-report', format: FORMAT, version: VERSION };
   if (cb && typeof p.d === 'string' && p.d) {
     reply = receive_(p.d);
   }
@@ -255,16 +289,16 @@ function addLevel_(r, now) {
   var seal = '';
   if (r.seal && typeof r.seal === 'object') {
     seal = r.seal.mode === 'tap'
-      ? 'tap check ' + (r.seal.right ? 'right' : 'wrong')
+      ? 'tap check ' + num_(r.seal.right) + ' of ' + num_(r.seal.total || 1)
       : num_(r.seal.right) + '/' + num_(r.seal.total) + ' words, ' + num_(r.seal.wcpm) + ' a minute';
   }
-  tab_('records').appendRow([
+  addRows_(tab_('records'), [[
     now, r.code, day_(r.at), cell_(r.level, 12), cell_(r.diff, 10), r.win ? 'Win' : 'Try', num_(r.stars), num_(r.waves),
     num_(r.minutes), num_(words), num_(first), words > 0 ? Math.round((100 * first) / words) : '', num_(r.madeUp),
     num_(r.madeUpFirstTry), num_(r.heard), pats.join('; '), checker_(r.checker),
     cell_((Array.isArray(r.supports) ? r.supports : []).join(', '), 400), use.join(', '), seal, cell_(r.dev, 8),
     r.id, data_(r)
-  ]);
+  ]]);
   addMissed_(r, now, cell_(r.level, 12));
 }
 
@@ -277,8 +311,7 @@ function addMissed_(r, now, where) {
     rows.push([now, r.code, day_(r.at), where, cell_(m.w, 20), cell_(m.p || m.g, 16), m.made ? 'yes' : '',
       m.how === 'tap' ? 'tap' : 'said', cell_((Array.isArray(m.picks) ? m.picks : []).join(', '), 60), m.heard ? 'yes' : '']);
   }
-  var sh = tab_('missed');
-  sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+  addRows_(tab_('missed'), rows);
 }
 
 function addScan_(r, now) {
@@ -290,8 +323,12 @@ function addScan_(r, now) {
     var qr = 0;
     for (var j = 0; j < q.length; j++) if (q[j] && q[j].right) qr++;
     var read = x.mode === 'tap' ? 'read silently (tap)' : num_(x.right) + '/' + num_(x.total) + ' words, ' + num_(x.wcpm) + ' a minute';
-    return cell_(x.passage, 20) + ': ' + read + '; questions ' + qr + '/' + q.length;
+    return cell_(x.passage, 20) + ': ' + read + '; questions ' + qr + ' of ' + q.length;
   };
+  // Stories 1 to 3 by place; the longer story by its name, because a student who stopped early never reads it.
+  var LONG = 'scan-trench', long4 = -1;
+  for (var l = 0; l < ps.length; l++) if (ps[l] && ps[l].passage === LONG) long4 = l;
+  var short_ = function (i) { return i === long4 ? '' : pcell(i); };
   var qRight = 0, qAll = 0, dR = 0, dA = 0, iR = 0, iA = 0;
   for (var i = 0; i < ps.length; i++) {
     var qs = Array.isArray(ps[i].questions) ? ps[i].questions : [];
@@ -303,20 +340,25 @@ function addScan_(r, now) {
     }
   }
   var gs = Array.isArray(r.groups) ? r.groups : [];
-  var gtext = [];
+  var gtext = [], wRight = 0, wAll = 0;
   for (var g = 0; g < gs.length; g++) {
     var x = gs[g] || {};
     var real = Array.isArray(x.real) ? x.real : [0, 0];
     var made = Array.isArray(x.made) ? x.made : [0, 0];
-    gtext.push(cell_(x.g, 20) + ' real ' + num_(real[0]) + '/' + num_(real[1]) + ' made-up ' + num_(made[0]) + '/' + num_(made[1]));
+    wRight += (Number(real[0]) || 0) + (Number(made[0]) || 0);
+    wAll += (Number(real[1]) || 0) + (Number(made[1]) || 0);
+    // Real words only since Dec 29, 2026: right of 4. A record from the older scan still shows its made-up words apart.
+    gtext.push(cell_(x.g, 20) + ' ' + num_(real[0]) + ' of ' + num_(real[1]) + (Number(made[1]) ? ' (made-up ' + num_(made[0]) + ' of ' + num_(made[1]) + ')' : ''));
   }
   var sh = tab_('scans');
+  newHeads_(sh, 'scans');
   var label = scanLabel_(sh, r.code, day_(r.at));
-  sh.appendRow([
+  addRows_(sh, [[
     now, r.code, day_(r.at), label, cell_(r.reason, 30), r.wcpmMiddle === null || r.wcpmMiddle === undefined ? 'tap only' : num_(r.wcpmMiddle),
-    pcell(0), pcell(1), pcell(2), qRight + '/' + qAll, dR + '/' + dA, iR + '/' + iA, gtext.join('; '), cell_(r.stoppedAfter, 20),
-    num_(r.minutes), checker_(r.checker), num_(r.scanNo), cell_(r.dev, 8), r.id, data_(r)
-  ]);
+    short_(0), short_(1), short_(2), qRight + ' of ' + qAll, dR + ' of ' + dA, iR + ' of ' + iA, gtext.join('; '), cell_(r.stoppedAfter, 20),
+    num_(r.minutes), checker_(r.checker), num_(r.scanNo), cell_(r.dev, 8), r.id, data_(r),
+    long4 < 0 ? '' : pcell(long4), wRight + ' of ' + wAll + ' read'
+  ]]);
   addMissed_(r, now, 'Rift Scan');
 }
 
@@ -344,7 +386,7 @@ function scanLabel_(sh, code, when) {
 function holdRecord_(r, now) {
   var sh = tab_('holding');
   if (sh.getLastRow() - 1 >= HOLDING_MAX) return;
-  sh.appendRow([now, cell_(r.code, 10), cell_(r.kind, 8), r.id, data_(r)]);
+  addRows_(sh, [[now, cell_(r.code, 10), cell_(r.kind, 8), r.id, data_(r)]]);
 }
 
 // ---------- "Copy my report" fallback ----------

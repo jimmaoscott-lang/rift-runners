@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: the Rift Scan words, code and prompts, and Sheet script version 2 (Opus; finish list F2 and F3)
+
+Studio e979713, read only, still no commit after S-532. [Test 252](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md) (rewritten; the old page is in the archive), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **64 real words the game never uses,** 4 in each of 16 groups, with tap choices. `tools/rift-scan/scan_words.py` holds the list and every check. Eight first picks were dropped because the checker refused correct readings.
+- **S-535** (prewritten): the words, story 4, four parts after W1-L1 to W1-L4, the end scan after W8-L5, "of 4" on the screens. **S-536 and S-537** record 109 clips.
+- **Claude's calls:** story 4 is skipped when the words stop in groups 1 to 8; an unsure mic answer goes to the sound buttons; saved parts of the old scan are dropped; oy has no unused word, so group 11 tests oi twice.
+- **One of his held notes is in it:** each part's opening line says it earns 10 cogs. Those lines had to be recorded again anyway.
+- **Sheet script version 2:** right of 4, story 4 column, words right, the real Seal tap score, text stays text, room past about 1,000 missed words. Old rows are left alone. The game's records fit both the old and the new script, so he can paste it any day.
+- **Levels:** nothing changed.
+- Not tested: clips, a real mic, the real Google Sheet, a Chromebook.
+
+**Start here next (Sonnet):** `git ls-remote` on the Studio. If S-533 and S-534 are in, follow "Start here next" of the fourth session of Dec 29 below. If S-535 to S-537 are in: `apply_edits_check.py`, `s535.test.mts` (CLIPS=1), `s535.py` at both sizes, `clip_scan.py --hear`, then the listening page with a Rift Scan section, and read "scan-mine" to the checker ([checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md)).
+
+---
+
 ## Dec 29, 2026: S-533 and S-534 are not on GitHub, so nothing was tested (Opus)
 
 Mr. Scott reported both synced and is still playing Heart of the Rift. No game change and no test run.

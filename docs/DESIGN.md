@@ -917,6 +917,8 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 
 ## 21. The Rift Scan baseline (decided December 13, 2026, Claude; `docs/RIFT-SCAN.md`)
 
+**Changed December 29, 2026 (Mr. Scott and Claude):** 64 real words the game uses nowhere else, 4 in each of 16 groups (Worlds 1 to 8), no made-up words, and a fourth story at about 6th grade. The start scan comes in four parts. The words, the reasons and the rules are in [RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md). Where the text below differs, that page wins.
+
 - **Changed Dec 17 (Mr. Scott):** the baseline comes in three parts after World 1 Levels 1, 2 and 3 (S-261 to S-263), and there is only one more scan, at the end, the same test (S-264). No re-scans after boss levels. Fluency between the two comes from Rift Seal records, which keep the cold first read (S-265). The lines below are the Dec 13 plan.
 - A calm screen before the first level, after the student code is entered: a word check (12 groups of 2 real and 2 made-up words, World 1 to 4, stop after two groups in a row with 1 or 0 right) and three matched cold reads decodable through World 3, each with a detail and an inference question.
 - Same words and passages at every re-scan (after each first boss win, or when a teacher starts one). The passages appear nowhere else in the game, so practice cannot inflate them.

@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 252: the grown Rift Scan and Sheet script version 2, on a scratch copy (Studio e979713, December 29); prompts S-535 to S-537
+
+No new sync to test: the Studio still ends at S-532. This is Claude's own test of new code before Mr. Scott runs it. [The 64 words and the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md).
+
+**Found while testing**
+1. **(Rank 2, sure in the test, fixed before shipping) Eight words the mic often refused when read correctly:** yip, clump, gust, bland, rung, clank, gruff, tome. Replaced by nix, blimp, jest, pond, ping, yank, buff, hone.
+2. **(Rank 2, very likely, fixed in the Sheet script) The Missed words tab would stop at its last row, about 1,000.** The old script asks for a row outside the tab there. Google Sheets answers that with an error, so the game would keep sending the same records and the Levels tab would fill with copies. Seen in a stand-in Sheet, not in the real one.
+3. **(Rank 3, very likely, fixed in the Sheet script) Scores such as 5/6 can turn into dates** in the Scans tab, the way "true" turned into TRUE. They are now "5 of 6" in plain text cells.
+4. **(Rank 3, sure, fixed in S-535) A doubtful read counted as right in the scan.** The levels ask a Sound check there. The scan now shows the three sound buttons for that word.
+
+| Check | Result |
+|---|---|
+| Word rules: never used, only taught patterns, one reading, classroom-safe, choices sound different | 64 words, 0 flags |
+| Logic (`s535.test.mts`): parts, stop rules, story 4, end scan, record, older saved parts | 85 of 85 |
+| Browser (`s535.py`), four parts, end scan, teacher rows, sure and unsure mic answers | 69 of 69 at 1366 x 768 and at 1093 x 614 |
+| Computer voices, right readings (384) | 321 pass, 8 unsure, 55 refused (84% pass; Blackout Hollow's new words got 83%) |
+| Computer voices, wrong readings (512) | 479 refused, 8 unsure, 25 pass |
+| Story 4 read aloud by four voices | 357 of 360 words right |
+| Sheet script version 2 | 25 of 25; the old script fails the same checks |
+| Edit files against the tested copy | equal, all 8 |
+
+**Not tested:** the new clips (S-536 and S-537 record them), a real mic, the real Google Sheet, a Chromebook, a student. Computer voices say little about how a student will do.
+
+**Still passes by mistake sometimes:** wig for wick, shrug for shrub, dob for dub, hax for hex, crook for croak, pubble for pebble. The checker is as lenient in the levels.
+
+---
+
 ## Test 251: S-532 passes, and Heart of the Rift stage 6 passes with three small repairs (Studio e979713, December 29)
 
 S-526 to S-529 and S-532 are in, and the published site has them. No rank 1 problem is open. Health does not change. [What the looks look like, good and bad](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S529-looks.jpg).

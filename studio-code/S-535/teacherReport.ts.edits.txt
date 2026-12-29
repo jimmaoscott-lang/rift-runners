@@ -1,0 +1,54 @@
+EDITS FOR src/lib/teacherReport.ts  (6 edits)
+Written and tested by Claude on Studio commit e979713. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all the edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 326) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+export interface ScanGroupResult {
+----- REPLACE it with this exact text -----
+
+/** S-535: the Rift Scan's fourth, longer story. It keeps its own words a minute, outside wcpmMiddle. */
+export const SCAN_LONG_STORY = 'scan-trench';
+
+export interface ScanGroupResult {
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 329) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  g: string;
+----- REPLACE it with this exact text -----
+  g: string;
+  /** Right on the first try, of the words read (4 since S-535: every scan word is a real word). */
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 331) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  made: [number, number];
+----- REPLACE it with this exact text -----
+  /** Only in records from before S-535: the made-up words. */
+  made?: [number, number];
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 344) =====
+----- FIND this exact text (it appears once; keep every space) -----
+/** S-261: one part of a baseline read in three parts (after W1-L1, W1-L2 and W1-L3). */
+----- REPLACE it with this exact text -----
+/** S-261: one part of a baseline read in parts (after W1-L1 to W1-L4 since S-535). */
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 374) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  /** The middle words-correct-per-minute of the passages read aloud (null when none were read aloud). */
+----- REPLACE it with this exact text -----
+  /** The middle words-correct-per-minute of the matched stories 1 to 3 read aloud (null when none were read aloud). */
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 622) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  const aloud = scan.passages.filter((p) => p.mode === 'aloud' && p.wcpm !== null).map((p) => p.wcpm as number);
+----- REPLACE it with this exact text -----
+  const aloud = scan.passages.filter((p) => p.passage !== SCAN_LONG_STORY && p.mode === 'aloud' && p.wcpm !== null).map((p) => p.wcpm as number);
+----- END EDIT -----

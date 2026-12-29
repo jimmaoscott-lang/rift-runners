@@ -1,0 +1,24 @@
+EDITS FOR src/data/greekWords.ts  (2 edits)
+Written and tested by Claude on Studio commit e979713. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all the edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 142) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  plishmeter: { part: 'meter', sounds: ['base:plish', 'base:meter'] },
+----- REPLACE it with this exact text -----
+  plishmeter: { part: 'meter', sounds: ['base:plish', 'base:meter'] },
+  // S-535: Rift Scan words (used nowhere else in the game)
+  microfiber: { part: 'micro', first: 5, base: 'fiber', sounds: ['syl:micro', 'base:fiber'] },
+  geomagnetic: { part: 'geo', first: 3, base: 'magnetic', sounds: ['syl:geo', 'syl:mag', 'syl:net', 'syl:ic'] },
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 165) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  biofuel: [1, 7], biodegradable: [7, 13], geoscience: [4, 8], topographic: [6, 10], altimeter: [3, 8], graphed: [2, 5],
+----- REPLACE it with this exact text -----
+  biofuel: [1, 7], biodegradable: [7, 13], geoscience: [4, 8], topographic: [6, 10], altimeter: [3, 8], graphed: [2, 5],
+  // S-535
+  microfiber: [1, 9], geomagnetic: [7, 11],
+----- END EDIT -----
