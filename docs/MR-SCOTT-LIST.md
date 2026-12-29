@@ -8,19 +8,18 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 **Must be done first**
 - [x] F1. (Done Dec 29, [Test 253](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Heart of the Rift: S-533, S-534, your play, Claude's test.
-- [ ] F2. The Rift Scan. Claude's part is done: [the 64 words and the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md).
-  - [ ] **On hold: you are still thinking, no rush.** The [three choices](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md) are at the top of the plan page. Decide before the first tracked student. F3 and F4 do not wait for it. Skip F2a to F2c until then.
-  - [ ] F2a. Say "Run S-535". Then say "Run S-536" (68 recordings, uses voice credits). Then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
-  - [ ] F2b. Say "Run S-537" (41 recordings). Then sync, and tell Claude. It can wait for another day.
-  - [ ] F2c. Claude tests it and puts the 105 new sounds on the listening page. Then you listen.
-  - If you see a word on the list you do not want your students to meet, tell Claude before you run S-535.
+- [ ] F2. The Rift Scan. **You decided (Dec 29):** the World 1 scan stays, and the same test comes back in three parts after World 8 Levels 1, 2 and 3, before the final boss ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)).
+  - [ ] F2a. **Ready now.** In AI Studio say "Run S-554". When it is done, say "Run S-555" (3 recordings). Then sync and tell Claude ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
+  - [ ] F2b. Claude tests it.
+  - After the sync, your own device may open an end scan part on the title screen, because you have already won World 8 levels. That is right. Read it, or press End scan (teacher) and use "Skip the scan that is due" in Teacher Tools.
+  - After a student beats the game: your fluency test at school, compared with the start of the year. Keep those scores out of the game and out of GitHub.
 - [ ] F3. **Next, about 5 minutes:** paste the new Sheet script ([steps, part F](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)). Then tell Claude "the Sheet says version 2".
 - [x] F4. (Done Dec 29) Your two held notes from Dec 27 (the crystal speedometer voice and the learning card lights), and gly and fradmulesh. Built and tested ([Test 255](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). You listened: all clear.
   - [x] F4a. (Done Dec 29) S-538 and its sync.
   - [x] F4b. (Done Dec 29, all pass) S-539, S-540, S-541 and the sync.
   - [x] F4c. (Done Dec 29, all clear) The gly and fradmulesh rows on the sound-alike page.
   - [x] F4d. (Done Dec 29, all clear) The three crystal gauge lines on the learning card page.
-  - (The third is done: each scan part now opens by saying what it earns, in S-535 and S-536.)
+  - (The third is done: each scan part opens by saying what it earns, in S-554 and S-555.)
 - [ ] F5. Your full play as a student with a code on a fresh device. Then send Claude the three Sheet files.
 - [ ] F6. IT: the blocked addresses, a student login, and a real student Chromebook to test on (6 and 9 below).
 - [ ] F7. Last prompt before release: take out Builder Mode and the difficulty dials.

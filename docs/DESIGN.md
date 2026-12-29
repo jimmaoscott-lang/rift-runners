@@ -917,7 +917,7 @@ From Mr. Scott's learning card check (`learning-card-check.html`) and Claude's m
 
 ## 21. The Rift Scan baseline (decided December 13, 2026, Claude; `docs/RIFT-SCAN.md`)
 
-**Changed December 29, 2026 (Mr. Scott and Claude):** 64 real words the game uses nowhere else, 4 in each of 16 groups (Worlds 1 to 8), no made-up words, and a fourth story at about 6th grade. The start scan comes in four parts. The words, the reasons and the rules are in [RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md). Where the text below differs, that page wins.
+**Changed December 29, 2026 (Mr. Scott):** the scan keeps its 48 words and three stories. The end scan is the same test in the same three parts, after World 8 Levels 1, 2 and 3, finished before the final boss. The plan for 64 new words is cancelled: more testing in World 1 would make students stop trying. Growth in reading is checked with a fluency test at school after the game. The words and rules are in [RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md). Where the text below differs, that page wins.
 
 - **Changed Dec 17 (Mr. Scott):** the baseline comes in three parts after World 1 Levels 1, 2 and 3 (S-261 to S-263), and there is only one more scan, at the end, the same test (S-264). No re-scans after boss levels. Fluency between the two comes from Rift Seal records, which keep the cold first read (S-265). The lines below are the Dec 13 plan.
 - A calm screen before the first level, after the student code is entered: a word check (12 groups of 2 real and 2 made-up words, World 1 to 4, stop after two groups in a row with 1 or 0 right) and three matched cold reads decodable through World 3, each with a detail and an inference question.
@@ -1147,7 +1147,7 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 
 **Difficulty and grade level.** Easy, Normal, Hard and Expert use the same words. The Lab tunes them for a reader who gets about 40%, 60%, 80% and 95 to 100% of a level's words right on the first try. As a rough guide, Hard fits a student at the world's level, Normal about half a grade below, Easy a grade or more below, and Expert a grade or more above. The world sets the grade level of the words: World 1 kindergarten to early 1st, World 2 1st, World 3 late 1st to early 2nd, Worlds 4 and 5 2nd, World 6 late 2nd to 3rd, Worlds 7 and 8 3rd to 6th with this section.
 
-**The end test.** The Rift Scan grows so it can see Worlds 5 to 8: `docs/RIFT-SCAN.md`, "Decided Dec 22".
+**The end test.** Growing the Rift Scan to Worlds 5 to 8 was planned here and cancelled (Mr. Scott, Dec 29). The end scan repeats the World 1 scan: [RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md).
 
 ## 34. W7-L2 Rune Hall: endings that build longer words (decided December 22, 2026, Claude; brief `docs/BRIEF-W7-L2.md`)
 
@@ -1268,7 +1268,7 @@ W7-L1 stays light on purpose: the three sounds of -ed and the doubling and drop 
 - **The mic on Greek words (stage 2, Dec 26, S-465).** The word as said is right. Every part read in its clear form with the strong beat not moved (by-oh-LOH-jee) opens the Sound check, because that student has decoded the word and needs the last step. The first part not heard (scope for telescope) opens the Sound check. Another part (geology for biology) or a missing last part is a miss. One sound half off in a long clear word opens the Sound check. kilometer is right both ways.
 - **A word can have a second card beside its lock's card.** When more than one fits, the order is ch says k, -ology, the strong beat, ph says f.
 - **No mark for the strong beat is drawn on the word.** The card and the tap on the whole word teach it.
-- **The Rift Scan's World 8 group and fourth story** are written in `docs/RIFT-SCAN.md` (Dec 26), not built.
+- **The Rift Scan's World 8 group and fourth story** were written (Dec 26) and cancelled (Mr. Scott, Dec 29).
 - No new heart words and no Rift Seal. Scout reports keep inference questions.
 
 ## 40. W8-L3 Hydra Pools: sentences and their marks (decided December 27, 2026, Claude; brief `docs/BRIEF-W8-L3.md`)

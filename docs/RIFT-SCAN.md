@@ -1,68 +1,50 @@
 # The Rift Scan (the first and last reading check)
 
-The current plan, December 29, 2026. Reading-instruction calls by Claude, with Mr. Scott's decisions named. How it got here: [history](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/RIFT-SCAN-HISTORY-2026-12-29.md). Built from prompts S-535 to S-537 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Until they are run, the game still has the older 48-word scan.
+The current plan, decided December 29, 2026. It replaces the 64-word plan ([cancelled, in the archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/RIFT-SCAN-64-WORDS-CANCELLED-2026-12-29.md)). Older history: [how the plan got here](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/RIFT-SCAN-HISTORY-2026-12-29.md).
 
-## Open decision: nothing here is approved to build (Mr. Scott, Dec 29: ON HOLD; he is still thinking)
+## Decided (Mr. Scott, Dec 29)
 
-The rest of this page describes choice 1. He does not want to go back and change the scans, and he is not sure the read is accurate without it. Do not push him. It must be settled before the first tracked student takes the scan.
-
-1. **Change both scans** (Claude's pick; written as S-535 to S-537). A true before and after on words nobody practiced, through World 8. Costs: 109 recordings, listening, and a fourth part in World 1.
-2. **Change only the final scan.** World 1 stays. The new words at the end show whether rules carry over, with no starting score to compare. If he picks this, the final scan should keep the old 48 words too, or nothing can be compared. New prompts needed.
-3. **Change neither.** No work. The start is a fair read through World 4, and the end score is raised by practice on those same words. Growth in Worlds 5 to 8 does not show.
-
-None of the three gives a grade level. That comes from the school's own reading test.
-
-## What it is
-
-A calm screen, framed as a gear check. No battle, no timer, no score for the student. It has two parts: single words, then short stories with two questions each. The numbers go only to the teacher's Sheet.
-
-- **Two scans, the same test** (Mr. Scott, Dec 17): one at the start, one at the end. Growth is the difference.
-- **Every word is a real word the game never uses anywhere else, with no made-up words** (Mr. Scott, Dec 29). A gain shows that the student learned the rule, because the word itself was never practiced.
-- **The levels do not change.** Their words stay as they are (Mr. Scott, Dec 29).
+- **The same test at both ends.** The World 1 scan stays as it is: 48 words and three stories. The end scan repeats it.
+- **No new words in World 1.** More testing early would make students stop trying.
+- **Both scans come between levels.** The end scan is finished before the final boss.
+- **Reading growth comes from school.** After a student beats the game, Mr. Scott gives a reading fluency test at school and compares it with the scores from the start of the year. Those scores never go in either repo or in the game.
 
 ## When it runs
 
-- **Start scan, in four parts:** after the first win on World 1 Levels 1, 2, 3 and 4. Each part is four word groups (16 words) and one story, with at least one battle between two parts. A part closed early starts over. Finished parts are kept.
-- **End scan, in one sitting:** the next time the title screen opens after the first win on Heart of the Rift (W8-L5).
-- **Teacher:** Teacher settings can start one at any time. No student code, no scan.
-- **Reward:** 10 cogs for each finished part of the start scan (40 in all), the same for any answers. Each part's opening line now says so. This covers one of Mr. Scott's three held notes of Dec 27.
+| Part | First scan, after the first win on | End scan, after the first win on | What it holds |
+|---|---|---|---|
+| 1 | World 1 Level 1 | World 8 Level 1 | word groups 1 to 4, the dock story |
+| 2 | World 1 Level 2 | World 8 Level 2 | word groups 5 to 8, the mine story |
+| 3 | World 1 Level 3 | World 8 Level 3 | word groups 9 to 12, the ledge story |
 
-## The 64 words
+World 8 Level 4 and the final boss come after the last part. There is always at least one battle between two parts. The first scan is in the game. **The end scan is in S-554 and S-555** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)); until they are run, only a teacher can start a second scan.
 
-The two words in brackets are the tap choices. The student hears them and never sees them.
+- **Reward:** 10 cogs for each finished part, 30 a scan, the same for any answers. S-554 makes each part say so before it starts (Mr. Scott's note of Dec 27).
+- **Teacher:** Teacher settings can start the whole test in one sitting at any time. Use this for a student who will not reach World 8 before the year ends. A whole scan taken after a win on World 8 Level 1 counts as the end scan, so its parts do not come as well.
+- **No student code, no scan.**
 
-| Group | Name | World | What it tests | Words, in order |
-|---|---|---|---|---|
-| 1 | short-a-i | 1 | short a, short i | **nab** (nib, nub), **nix** (nax, nox), **lax** (locks, looks), **biz** (buzz, bows) |
-| 2 | short-o-u-e | 1 | short o, u, e | **jog** (jug, jag), **med** (mad, mud), **dub** (dab, dob), **hex** (hax, hox) |
-| 3 | digraphs | 2 | sh, ch, th, ck | **posh** (pot, pog), **chock** (shock, chop), **goth** (got, gol), **wick** (wig, wish) |
-| 4 | blends | 2 | start and end blends | **blimp** (blip, limp), **jest** (jet, just), **pond** (pod, pot), **grim** (rim, grip) |
-| 5 | ng-nk-tch-floss | 3 | ng, nk, tch, ff | **ping** (pin, pig), **yank** (yak, yam), **hutch** (hut, hatch), **buff** (bug, buzz) |
-| 6 | silent-e-a-i | 3 | a_e, i_e | **rake** (rack, rock), **spite** (spit, spot), **haze** (has, his), **gripe** (grip, grape) |
-| 7 | silent-e-o-u | 3 | o_e, u_e | **cope** (cop, cape), **jute** (jut, jot), **hone** (hon, hen), **muse** (muzz, maze) |
-| 8 | soft-c-g-3-blends | 3 | soft c, soft g, three-letter blends | **spice** (spike, spit), **shrub** (grub, shrug), **sludge** (slug, slush), **strobe** (robe, stove) |
-| 9 | ee-ea-ai-ay | 4 | ee, ai, ea, ay | **greed** (grid, grade), **bait** (bat, boat), **heap** (hip, hope), **bray** (bree, bry) |
-| 10 | igh-oa-ow-ou | 4 | igh, oa, ow, ou | **blight** (blit, blot), **croak** (crack, crook), **scowl** (scole, scale), **trout** (trot, treat) |
-| 11 | oi-oy-aw-au | 4 | oi, aw, au (oy has no unused word) | **toil** (toal, tell), **fawn** (fan, fine), **droid** (drode, dread), **jaunt** (joint, jaint) |
-| 12 | oo-ew-ue | 4 | oo (two sounds), ew, ue | **snoop** (snop, snap), **shrewd** (shrud, shred), **nook** (knock, knack), **rue** (row, ray) |
-| 13 | r-vowels | 5 | ar, or, ur, are | **snarl** (snorl, snal), **sworn** (swan, swore), **lurch** (latch, lunch), **blare** (blar, blur) |
-| 14 | syllables | 6 | two closed parts, open, -le, three parts | **velvet** (valvet, velket), **raven** (ravven, ranen), **pebble** (pubble, peddle), **carnival** (cornival, carsival) |
-| 15 | endings-prefixes | 7 | -ed, -less, un-, -tion | **scrubbed** (scrub, scrubbing), **spotless** (spotted, spot), **unload** (load, reload), **donation** (donate, station) |
-| 16 | greek-latin-parts | 8 | con-, micro-, trans-, geo- | **conform** (confirm, inform), **microfiber** (fiber, microfilm), **transpose** (compose, transport), **geomagnetic** (magnetic, geothermal) |
+## The 48 words
 
-**How they were picked**
-- **Never used:** each word was searched for in all of the Studio's code and text, its sound files, the scan's own stories and the cutscene scripts. `tools/rift-scan/scan_words.py` runs the search and every rule below again: 0 flags.
-- **Only taught patterns:** each word uses only patterns its group's world has taught, and is in the pronouncing dictionary with one accepted reading. microfiber is not in that dictionary. It passes as a taught part and a word that passes (micro + fiber).
-- **Less common words,** so fewer students know them on sight. A few are well known by ear, such as raven and carnival. That is fine: they are uncommon in early reading.
-- **Tap choices** keep the word's frame and change the pattern being tested where a clear one exists. Classroom-safe check on all of them.
-- **The mic was tried first.** Computer voices read every word right and wrong to the game's own checker. Words it refused too often when read correctly were replaced: yip, clump, gust, bland, rung, clank, gruff, tome. Right readings that pass: 321 of 384 (84%), about the same as the built levels. Wrong readings refused: 479 of 512 (94%). Another 8 were unsure, which now go to the tap choices.
-- **Watch:** two consonants close in sound still pass sometimes (wig for wick, shrug for shrub). The checker does the same in the levels.
+Each group is a real word, a made-up word, a real word, a made-up word.
 
-**Limits of real words only:** some students will know some of these words on sight, or guess from the first letters. The same words at both scans keep the comparison fair.
+| Group | Pattern | Words |
+|---|---|---|
+| 1 | short a, i | cab, baf, mix, kib |
+| 2 | short o, u, e | cob, zup, web, mep |
+| 3 | sh, ch, th, wh | chum, shep, whim, thog |
+| 4 | blends | clog, frep, bend, spog |
+| 5 | ng, nk, tch, ss | notch, freng, blink, zess |
+| 6 | a_e, i_e | dime, zate, tape, tibe |
+| 7 | o_e, u_e | robe, fobe, mule, pume |
+| 8 | soft c and g, three-letter blends | slice, clidge, strap, sprid |
+| 9 | ee, ea, ai | steam, gleeb, claim, snaist |
+| 10 | igh, oa, ou | slight, thoach, throat, clouch |
+| 11 | oi, au, aw | hoist, smoit, haunt, trawk |
+| 12 | oo, ew | groove, troof, crew, snew |
 
-## The four stories
+## The three stories
 
-Stories 1 to 3 are matched (50 to 52 words, decodable through World 3). Story 4 is 90 words at about 6th grade (Flesch-Kincaid 6.6), decodable through World 8. Checked with `tools/word_plan/check_passages.py`.
+50 to 52 words each, decodable through World 3, used nowhere else in the game.
 
 <!-- check: w3-boss Scan passage 1 (scan-dock) -->
 The fog was thick on the dock. Kit held up a lamp and spun to the left. A black ship slid past the rock with no lamp lit. She sent a quick note to the base: a ship came in, and it has no lamp. Then she ran to the gate.
@@ -76,10 +58,6 @@ Max and Dan dug at the end of the mine. The rock was hot, and dust hung like smo
 Zed had to get the drone back. It sat on a ledge at the top of the cliff. He held the rope and went up, step by step. The rock was slick with mist. At the ledge, he set the drone in the pack, then slid back to the base.
 <!-- end check -->
 
-<!-- check: w8-l2 Scan passage 4 (scan-trench) -->
-Kit, the one biologist on the submarine, had tracked the same faint pulse for three days. Her microphone picked it up from the bottom of the trench, where no ship had visited in ten years. The pulse began at ten each morning and stopped at exactly ten each night, and no whale is that exact. Kit printed a graph of the pattern and took it to the captain, who inspected it in silence. Then he switched off the lights, stopped the submarine, and instructed the crew to speak in whispers.
-<!-- end check -->
-
 **Questions.** One detail and one inference question for each story, tap only, every word can be heard. The first choice is right; the screen shuffles them.
 
 <!-- check: w3-boss Scan questions -->
@@ -91,40 +69,25 @@ Where did the drone sit? on a ledge. in a pit. on a ship.
 What made Zed go up step by step? The rock was slick. He had a nap. The drone was hot.
 <!-- end check -->
 
-<!-- check: w8-l2 Scan questions 4 -->
-When did the pulse stop? at ten each night. at ten each morning. at midnight.
-What did the captain think made the pulse? a crew that could detect them. a whale in the trench. a broken microphone.
-<!-- end check -->
-
 ## Rules
 
 - **Every word can be heard.** A word heard before it was answered counts as not right, and the record says so.
 - **First try only.** The screen says "Got it." after every answer, right or wrong.
 - **Speech is never required.** With the mic on, words and stories are read aloud. In Tap only mode, or with no mic, the word uses its three sound buttons and the story is read silently, with no words-a-minute number.
-- **An unsure read goes to the sound buttons** (new, Claude, Dec 29). When the checker passes a word but doubts one sound, the three sound buttons decide. A doubtful read is never counted as right.
-- **"I did not catch that"** is not a try. After two in a row, the sound buttons show.
-- **Word stop rule:** two groups in a row with 0 or 1 right end the words, across parts and for good.
-- **Story stop rules:** story 1 read aloud with fewer than 10 words right ends the stories. Story 4 is also skipped when the words stopped in groups 1 to 8 (new, Claude, Dec 29): a 6th grade story after that would only be a hard minute that tells us nothing. The same rules at the end scan, so a blank at the start and a score at the end is growth.
-- **While a part is due, no level starts.** Teacher Mode can start, skip or end a scan.
-- **Each student code gets its own scan,** also on a shared device.
+- **Word stop rule:** two groups in a row with 0 or 1 right end the words for that scan.
+- **Story stop rule:** story 1 read aloud with fewer than 10 words right ends the stories for that scan.
+- **A part closed early starts over.** Finished parts are kept.
+- **While a part is due, no level starts.** Teacher Mode can start, skip or end a scan. Skipping a part skips the rest of that scan.
 
-## What the Sheet shows
+## How to read the two scans
 
-- Each group as "right of 4", and "Words right" as "56 of 64 read".
-- The middle words-a-minute of stories 1 to 3. Story 4 has its own column and never counts in the middle.
-- Questions as "6 of 8", with detail and inference apart.
-- The Data column holds the full record, with a list of the four parts (level, battles played, day, minutes).
-
-The new Sheet script is needed for these: [setup page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), last part.
-
-## Limits (said in the teacher guide)
-
-- This is the game's own measure. It has no norms and gives no grade level. Grade level comes only from the school's own reading test, and those scores never go in either repo.
-- Growth between two scans does not prove the game caused it.
-- Tap students get no words-a-minute number. The checker can mishear accents; the record says which checker scored the reads.
-- A new device starts over. The Sheet keeps the earliest scan for a code as the Baseline.
+- **Words:** the 48 words come from the game's own lists, so students practice them in the levels. A gain shows a student learned what the game taught. It does not show that the rules carry over to new words.
+- **Stories:** no level uses them, so words a minute and the questions are a cleaner before and after. Compare the middle words-a-minute of the three stories.
+- **Worlds 5 to 8** are not on this test. The school's fluency test is the outside check.
+- This is the game's own measure. It has no norms and gives no grade level. Growth between two scans does not prove the game caused it.
+- Tap students get no words-a-minute number. If a student took one scan on the mic and the other by tapping, do not compare the word scores: a tap has a one in three chance of a lucky guess. The record says how each was read.
+- A new device starts over. The Sheet keeps the earliest scan for a code as the Baseline and marks the later one Re-scan, with the reason "end".
 
 ## Do not
 
-- Do not use a scan word anywhere else in the game: no list, tap choice, order, card or passage. `s535.test.mts` checks the levels.
-- Do not change a word, story, question or rule without Claude. A changed word breaks the comparison for every student who already took the start scan.
+- Do not change a word, story, question or rule without Claude. A changed word breaks the comparison for every student who already took the first scan.

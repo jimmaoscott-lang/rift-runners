@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: the Rift Scan is decided; S-554 and S-555 are ready (Opus)
+
+Studio 00ff49b, read only. **Mr. Scott's decision:** keep the World 1 scan, repeat the same test at the end, between levels, finished before the final boss. He turned down new words in World 1 because students would stop trying. He will give a fluency test at school after the game and compare it with the start of the year.
+
+- **Claude's call:** the three parts come after W8-L1, L2 and L3, the mirror of World 1, with 10 cogs a part.
+- **Found:** the game had no automatic end scan at all (`SCAN_AFTER_BOSSES` was empty), and the code could run it only in one sitting.
+- **S-554** is prewritten ([folder](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-554)): unit check 40 of 40, browser 78 of 78 at both sizes, both records land in the Sheet script. It also carries his held note about cogs, which S-535 was going to cover. **S-555** records the three lines.
+- **Cancelled:** S-535 to S-537. The [64-word plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/RIFT-SCAN-64-WORDS-CANCELLED-2026-12-29.md) and its prompts are in the archive.
+- Not tested: the new clips, a real mic, a real Sheet, a Chromebook.
+
+**Start here next (Sonnet):** when S-555 is synced, run `apply_edits_check.py`, `s554.test.mts`, `s554.py` with CLIPS at both sizes, and `clip_scan.py --hear` on the three lines.
+
+---
+
 ## Dec 29, 2026: his listening is all clear, and the boss videos are good
 
 Mr. Scott: all clear on the sound-alike rows (gly, fradmulesh) and the learning card page's gauge lines, and the scenes are good. He had reported the listening before and no session wrote it down, so he was asked twice. **Write his answers into the lists in the same session he gives them.** F4 is closed; the New tags are off the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html). He confirmed it covers **every learning card, as far as he knows**, so the batch check and the older card lines on the checklist are closed. Do not ask again; if he later hears a wrong one, fix that card.

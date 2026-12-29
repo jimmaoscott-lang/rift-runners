@@ -1,0 +1,10 @@
+EDITS FOR src/components/RiftScanScreen.tsx
+Written and tested by Claude on Studio commit 00ff49b.
+1 block. The FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+  const introAudioId = part ? `scan.part${part.part}` : reason === 'start' ? 'scan.intro' : 'scan.introAgain';
+----- REPLACE it with this exact text -----
+  const introAudioId = part ? `scan.part${part.part}of${part.of}` : reason === 'start' ? 'scan.intro' : 'scan.introAgain';
+----- END EDIT -----

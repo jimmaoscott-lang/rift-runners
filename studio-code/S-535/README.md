@@ -1,3 +1,5 @@
+**CANCELLED by Mr. Scott, December 29, 2026. Never copy this folder. The scan is [S-554](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-554).**
+
 # S-535: the grown Rift Scan (64 real words, four stories, four parts)
 
 Written and tested by Claude (Dec 29, 2026) on a scratch copy of the Studio. Base: Studio e979713. S-533 and S-534 change only `CanvasBattleEngine.ts`, so this fits before or after them. Design and words: [RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md).
