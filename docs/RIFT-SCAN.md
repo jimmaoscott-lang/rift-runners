@@ -60,6 +60,18 @@ Mr. Scott asked whether the same test at the end is a fair measure. Claude's ans
 - **Grade level claims** come only from the school's own reading test, given before and after by the teacher. Those scores never go in either repo.
 - The record format does not change (new group ids, one more passage, one more entry in `pieces`).
 
+### Decided Dec 29: every scan word is one the game never uses (Mr. Scott's idea, Claude's call)
+
+Mr. Scott asked whether a better test is words the game has not taught that follow the rules it did teach. Yes. **All 64 words are now unpracticed:** in every group both real words and both made-up words appear in no level, order, card, passage, Seal or tap choice of the game. This replaces "one of the two real words and one of the two made-up words" above.
+
+- **Why:** a gain on these words shows the student learned the rule. The levels already record how a student does on practiced words, so half the scan would repeat what we know. No student has taken the scan, so nothing is lost by changing it.
+- **What stays:** 16 groups, 2 real and 2 made-up words each, the same words at both scans, the stop rules, the four stories, the record format. Every word uses only patterns its group's world has taught.
+- **Real words** are picked to be less common, so fewer students know them by sight. The made-up words stay the cleanest check of the rule.
+- **Group 16 changes:** intercept and transblap (Rift Edge words) are replaced. geomagnetic and autoshog stay.
+- **Cost:** new clips for the new words, and tap choices for each.
+- **Kept out for good:** once chosen, the 64 words go on a "never use" list that every later word, card or passage is checked against.
+- **First look (Studio e979713):** a short try found unused real words for all 16 groups, such as nab, tusk, vine, fudge, croak, velvet and reprint. These are examples; the final words are not chosen.
+
 ### Written Dec 26: the World 8 group and the fourth story (Claude, with Null Field's stage 2)
 
 Text only. Nothing here is built. The prompts wait until groups 13 to 15 and the unpracticed words for groups 1 to 12 are written, because a scan with a gap in the middle would break the stop rule.

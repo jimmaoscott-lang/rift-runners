@@ -16,6 +16,8 @@ Mr. Scott reported both synced and is still playing Heart of the Rift. No game c
 - **His play so far:** two tries at Heart of the Rift inside AI Studio, with S-533 in. Both lost, the second nearly won: "it is beatable for sure". He did not say which difficulty. S-530 stays on hold.
 - **He asked about the final scan.** The Dec 17 and Dec 22 decisions stand ([RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)). No 9th grade scan was ever decided: 9th grade was his goal on Dec 22, and the fourth story is about 6th grade.
 
+- **Decided (his idea):** every Rift Scan word is one the game never uses, real and made-up, in all 16 groups ([RIFT-SCAN.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md), "Decided Dec 29"). Words not chosen yet.
+
 **Start here next (Sonnet):** first run `git ls-remote` on the Studio and look for a commit after e979713. Then follow "Start here next" of the fourth session of Dec 29 below.
 
 ---
