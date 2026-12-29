@@ -1,0 +1,37 @@
+EDITS FOR src/data/ellSpanish.ts  (1 edit)
+Written and tested by Claude on Studio commit 95635ad plus the prompts before S-526. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 2656; inside: export const SPANISH_DEFENDERS: Record<DefenderType, SpanishDefenderInfo> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+  // S-505 (Claude). New lines for the Spanish teacher review.
+  nova: {
+    nameEs: 'Bomba Nova',
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-526 (Claude). New lines for the Spanish teacher review.
+  fortress: {
+    nameEs: 'Fortaleza de Fotones',
+    descEs: 'Alcanza todo el camino desde un solo lugar. Tarda mucho en cargar, y luego una explosión ancha cae sobre el primero de la fila. Ninguna capa ni escudo la puede parar. Cuesta mucho construirla.',
+    spec: {
+      a: {
+        nameEs: 'Fortaleza del Alba',
+        descEs: 'Una explosión mucho más ancha, y carga un poco más rápido.',
+      },
+      b: {
+        nameEs: 'Luz Final',
+        descEs: 'Una explosión enorme en un lugar pequeño. Le pega fuerte al corazón.',
+      },
+    },
+  },
+  // S-505 (Claude). New lines for the Spanish teacher review.
+  nova: {
+    nameEs: 'Bomba Nova',
+----- END EDIT -----

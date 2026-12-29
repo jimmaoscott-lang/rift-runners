@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: Heart of the Rift stage 2, the code and the three batches (Opus)
+
+Studio 95635ad (art only), read only. [Test 246](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts S-522 to S-530](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md) section 1c, [pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-preview.jpg).
+
+- **Written and tested:** S-522 (story cards), S-523 (words, locks, story), S-524 (orders, the last Seal, the Seal screen), S-525 (words3 edits; the 45 clips are AI Studio's), S-526 (Photon Fortress, Rift Champion, the Heart and its call), S-527 (map, waves, health, rifts that take turns), S-528 (scout reports), S-530 (Hard 0.40, on hold). Not prewritten: S-529 (looks).
+- **Our mistake, fixed:** `patch_heart.py` sent the helpers out of the east rift and the pit. The game and the Lab now use the west and the east rift (`HEART_RULES`). Expert, Hard, headroom, robot, Easy plan B and the 68 walls were run again; health stays.
+- **Found in the game:** a long Rift Seal hides its first sentences on the read aloud path (rank 2; today World 7 at the long setting). S-524 fixes every Seal.
+- **Tried and dropped:** a bigger Heart. At 1.5 times its health the robot wins Normal 46%, not 67%.
+- **Tools:** `tools/studio-tests/w8l5/` ([README](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w8l5/README.md)), `tools/robot-voice-test/w8l5/`, `heart_time.mts`, `buylog.mts` and `realgame.py` in `step9w8l5/`. The listening page, the sound-alike page, `clip_scan.py`, `clip_hear.py` and `clip_check.py` now read words3.
+- **Golden battles** of W7-L5, W6-L5 and W4-L5 have moved since they were saved, the same on the untouched Studio. On the checklist.
+- Not tested: audio by ear, a real mic, a Chromebook, a student. Rule 3 and the Test Plans wait for stage 6.
+
+**Start here next (Sonnet, when S-525 is synced):** W8-L5 stage 4. `clip_scan.py`, `clip_hear.py`, `s522_524.test.mts` with CLIPS=1, then rebuild the listening page (extras for the card words of docs/W8-L5-ORDERS.md; the eight parts and two lines are in the ui pack, so they go on the learning card page), the mic test page and the learning card page. If S-529 is synced too, stage 6 is Opus.
+
+---
+
 ## Dec 28, 2026 (nineteenth session): Heart of the Rift stage 1b, the map traced and health set (Opus)
 
 Studio c1281ae (art only), read only. [Test 245](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md) section 1b.

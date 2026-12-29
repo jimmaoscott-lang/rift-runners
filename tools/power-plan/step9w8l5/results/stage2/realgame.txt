@@ -1,0 +1,5 @@
+run 1: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 15 creatures, 23 s, victory; the Heart lived 6 s, fell at 0.08 of the road, called 2 times
+run 1: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 29 s, victory; the Heart lived 19 s, fell at 0.26 of the road, called 2 times
+run 2: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 33 s, victory; the Heart lived 21 s, fell at 0.28 of the road, called 2 times
+run 1: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 56 s, victory; the Heart lived 47 s, fell at 0.8 of the road, called 2 times
+run 2: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 59 s, victory; the Heart lived 51 s, fell at 0.87 of the road, called 2 times

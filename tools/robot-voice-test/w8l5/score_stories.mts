@@ -1,0 +1,9 @@
+// Scores replies-stories.jsonl with the game's own code (S-522). From a Studio copy with S-523: tsx score_stories.mts replies-stories.jsonl
+import * as fs from 'node:fs';
+(globalThis as any).localStorage = { getItem: () => null, setItem() {}, removeItem() {} }; (globalThis as any).window = Object.assign(globalThis, { location: { hostname: 'x.github.io', pathname: '/' } });
+const S: any = await import(process.cwd() + '/src/lib/sealReading.ts'), P: any = await import(process.cwd() + '/src/lib/passageCard.ts'), C: any = await import(process.cwd() + '/src/lib/phraseCard.ts');
+const rows = fs.readFileSync(process.argv[2], 'utf8').trim().split('\n').map((l) => JSON.parse(l)), marks = (r: any) => S.markSentence(C.phraseWords(r.target), r.json.words);
+const by: any = {}, miss: Record<string, number> = {}; for (const id of new Set(rows.map((r) => r.part))) for (const v of new Set(rows.map((r) => r.voice))) { const x = rows.filter((r) => r.part === id && r.voice === v && r.ok === 1).sort((a, b) => a.s - b.s); if (x.length !== 4 || x.some((r) => !r.json.words)) { console.log('not scored', id, v); continue; }
+  const c = P.checkPassage(x.map(marks)), k = String(v).startsWith('lib') ? 'natural' : 'rough'; const b = (by[k] ??= { pass: 0, n: 0, right: 0, total: 0 }); b.n++; b.right += c.right; b.total += c.total; if (c.pass) b.pass++; else console.log('refused', id, v, `${c.right}/${c.total}`, c.missedWords.join(' ')); for (const w of c.missedWords) miss[w] = (miss[w] || 0) + 1; }
+console.log(JSON.stringify(by)); console.log('words missed in right readings', JSON.stringify(Object.fromEntries(Object.entries(miss).sort((a, b) => b[1] - a[1]))));
+let caught = 0, n = 0; for (const r of rows.filter((q) => q.ok === 0 && q.json.words)) { n++; const m = marks(r).find((q: any) => q.w === r.swapped); if (!m.ok) caught++; else console.log('swap not seen', r.said, r.voice); } console.log(`one wrong word: marked ${caught} of ${n}`);

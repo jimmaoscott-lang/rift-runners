@@ -1,0 +1,12 @@
+diff -ru /home/claude/tests/w8l5/s528/src/data/level1.ts /home/claude/tests/w8l5/s530/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-29 01:42:40.000000000 +0000
++++ b/src/data/level1.ts	2026-12-29 01:47:00.894711396 +0000
+@@ -18128,7 +18128,7 @@
+   wavesByDifficulty: { easy: W8_L5_WAVES_EASY },
+   // S-527: health from the smart plans on the traced map (Dec 28; Expert judged with a 95% reader), and 10% more creatures on
+   // Expert. Do not change without Claude.
+-  balance: { easy: 0.22, normal: 0.32, hard: 0.42, expert: 0.45 },
++  balance: { easy: 0.22, normal: 0.32, hard: 0.4, expert: 0.45 }, // S-530: Hard was 0.42
+   countScale: { expert: 1.1 },
+   enemiesSummary: 'Rift Champions in a thick coat and a shell, and the Heart of the Rift that comes up out of the pit',
+ };

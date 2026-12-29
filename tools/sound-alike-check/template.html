@@ -41,7 +41,7 @@ button{font:700 15px Lexend,sans-serif;border-radius:8px;border:0;padding:6px 10
 <script>
 const LEVELS=/*LEVELS*/[];
 const BASE='https://jimmaoscott-lang.github.io/rift-runners-studio/assets/audio/words/';
-let ctx,buf,buf2=null,man={},seq=0,marks={};
+let ctx,buf,bufs={},man={},seq=0,marks={};
 try{marks=JSON.parse(localStorage.getItem('sacMarks')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('sacMarks',JSON.stringify(marks))}catch(e){}}
 async function load(){
@@ -49,15 +49,16 @@ async function load(){
     man=(await (await fetch(BASE+'manifest.json',{cache:'no-store'})).json()).en;
     ctx=new (window.AudioContext||window.webkitAudioContext)();
     buf=await ctx.decodeAudioData(await (await fetch(BASE+'sprite.mp3',{cache:'no-store'})).arrayBuffer());
-    try{const B2=BASE.replace(/words\/$/,'words2/');const m2=(await (await fetch(B2+'manifest.json',{cache:'no-store'})).json()).en;
-      buf2=await ctx.decodeAudioData(await (await fetch(B2+'sprite.mp3',{cache:'no-store'})).arrayBuffer());
-      for(const [k,v] of Object.entries(m2))man[k]=[v[0],v[1],2];}catch(e){}
+    // S-525: and words3. A later file wins; a file that is not there yet is skipped.
+    for(const n of [2,3])try{const B2=BASE.replace(/words\/$/,'words'+n+'/');const m2=(await (await fetch(B2+'manifest.json',{cache:'no-store'})).json()).en;
+      bufs[n]=await ctx.decodeAudioData(await (await fetch(B2+'sprite.mp3',{cache:'no-store'})).arrayBuffer());
+      for(const [k,v] of Object.entries(m2))man[k]=[v[0],v[1],n];}catch(e){}
     document.getElementById('status').textContent='Ready. Press Play row on the first word.';
   }catch(e){document.getElementById('status').textContent='Could not load the game sounds: '+e;}
   render();
 }
 function play(w){return new Promise(res=>{const m=man[w];if(!m||!buf){res();return;}if(ctx.state==='suspended')ctx.resume();
-  const s=ctx.createBufferSource();s.buffer=m[2]===2?buf2:buf;s.connect(ctx.destination);s.onended=res;s.start(0,m[0],m[1]);});}
+  const s=ctx.createBufferSource();s.buffer=m[2]>1?bufs[m[2]]:buf;s.connect(ctx.destination);s.onended=res;s.start(0,m[0],m[1]);});}
 async function playRow(t){const my=++seq;const row=document.querySelector('.row[data-t="'+t+'"]');
   for(const el of row.querySelectorAll('.clip')){if(my!==seq)break;document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));el.classList.add('now');await play(el.dataset.w);await new Promise(r=>setTimeout(r,450));}
   document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));}

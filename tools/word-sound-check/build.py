@@ -29,9 +29,11 @@ dump = json.load(open(sys.argv[1], encoding="utf-8"))
 studio = sys.argv[2]
 man = json.load(open(os.path.join(studio, "public/assets/audio/words/manifest.json"), encoding="utf-8"))["en"]
 # Dec 21 (S-337): Storm Gantry and later clips are in a second sound file, words2. A words2 clip carries a third item, 2.
-_w2 = os.path.join(studio, "public/assets/audio/words2/manifest.json")
-if os.path.exists(_w2):
-    man.update({k: [v[0], v[1], 2] for k, v in json.load(open(_w2, encoding="utf-8"))["en"].items()})
+# Dec 29 (S-525): and a third one, words3, with the item 3. A later file wins.
+for _n in (2, 3):
+    _p = os.path.join(studio, f"public/assets/audio/words{_n}/manifest.json")
+    if os.path.exists(_p):
+        man.update({k: [v[0], v[1], _n] for k, v in json.load(open(_p, encoding="utf-8"))["en"].items()})
 
 levels = []
 for lid in dump["order"]:

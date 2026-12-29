@@ -1,0 +1,193 @@
+EDITS FOR src/data/level1.ts  (6 edits)
+Written and tested by Claude on Studio commit 95635ad plus the prompts before S-526. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 155; inside: export type DefenderType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'photon'
+  | 'photonspire'
+  | 'starfall'
+  | 'nova';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- REPLACE it with this exact text -----
+  | 'photon'
+  | 'photonspire'
+  | 'starfall'
+  | 'nova'
+  | 'fortress';
+
+export interface DefenderDef {
+  id: DefenderType;
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 263; inside: export type CreatureType =) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  | 'rifthydra'
+  | 'shadelord'
+  | 'gloommoth'
+  | 'prismdrake';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- REPLACE it with this exact text -----
+  | 'rifthydra'
+  | 'shadelord'
+  | 'gloommoth'
+  | 'prismdrake'
+  | 'riftchampion'
+  | 'heartrift';
+
+export interface CreatureDef {
+  id: CreatureType;
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 3012; inside: export const DEFENDERS: Record<DefenderType, DefenderDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- REPLACE it with this exact text -----
+      },
+    },
+  },
+  // S-526: Photon Fortress (World 8 Level 5), the last tower. Its reach is 30 (780 px): from a
+  // spot near the middle of the map it covers the whole road. It loads for about eight seconds, then one wide
+  // blast of light lands on its target, ground or air. Its damage is true damage: no coat or shell takes anything off it. It can not aim
+  // at a hidden creature, and its blast hurts one that stands near its target. No limit on how many (Mr. Scott, Dec 28, after the balance
+  // test). Both specialties open with the tower. The planned numbers (Power Plan, locked Dec 9), with Final Light's blast 5 wide (planned
+  // 4 was weaker than the tower it is built on). The Balance Lab fights it as behavior 'ember' with true damage. Do not change without Claude.
+  fortress: {
+    id: 'fortress',
+    name: 'Photon Fortress',
+    shortName: 'Fortress',
+    desc: 'It can reach the whole road from one spot. It takes a long time to load, and then one wide blast lands on the leader. No coat and no shell can stop it. It takes a lot of cash to build one.',
+    kind: 'tower',
+    cost: 360,
+    up: [240, 360],
+    behavior: 'ember',
+    damageType: 'true',
+    levels: [
+      { dmg: 159, range: 30, rate: 0.12, splash: 6 },
+      { dmg: 229, range: 30, rate: 0.12, splash: 6 },
+      { dmg: 318, range: 30, rate: 0.12, splash: 6 },
+    ],
+    spec: {
+      a: {
+        id: 'a',
+        name: 'Dawn Fortress',
+        desc: 'A much wider blast, and it loads a bit faster.',
+        cost: 450,
+        stats: { dmg: 339.2, range: 30, rate: 0.13, splash: 8 },
+      },
+      b: {
+        id: 'b',
+        name: 'Final Light',
+        desc: 'One huge blast on a tight spot. It hits the heart hard.',
+        cost: 450,
+        stats: { dmg: 583, range: 30, rate: 0.12, splash: 5 },
+      },
+    },
+  },
+};
+
+// S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 3173; inside: export const KEEPER_RULES = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  sandSeconds: 3,
+} as const;
+
+/** S-362: towers that start on "strong" (the biggest creature). Every other tower starts on "first". Game and Lab. */
+export function startTargetMode(type: string): 'strong' | 'first' {
+  return type === 'rail' || type === 'orbital' ? 'strong' : 'first';
+----- REPLACE it with this exact text -----
+  sandSeconds: 3,
+} as const;
+
+// S-526 (Claude, W8-L5 brief; Mr. Scott, Dec 28): the Heart of the Rift's call. Under each of these shares of its health one Rift Champion
+// steps out of each of these roads' rifts: 0 is the west rift, 1 the east rift. The game engine and the Balance Lab both read this. Do not
+// change without Claude.
+export const HEART_RULES = {
+  callAt: [0.66, 0.33],
+  callRoads: [0, 1],
+  callHp: 1,
+} as const;
+
+/** S-362: towers that start on "strong" (the biggest creature). Every other tower starts on "first". Game and Lab. */
+export function startTargetMode(type: string): 'strong' | 'first' {
+  return type === 'rail' || type === 'orbital' ? 'strong' : 'first';
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 3241; inside: export const ALL_DEFENDER_ORDER: DefenderType[] = [) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  'photonspire',
+  'starfall',
+  'nova',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- REPLACE it with this exact text -----
+  'photonspire',
+  'starfall',
+  'nova',
+  'fortress',
+];
+
+export const CREATURES: Record<CreatureType, CreatureDef> = {
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 4211; inside: export const CREATURES: Record<CreatureType, CreatureDef> = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    flying: true,
+    armor: 0.3,
+    laserResist: 1,
+  },
+};
+
+----- REPLACE it with this exact text -----
+    flying: true,
+    armor: 0.3,
+    laserResist: 1,
+  },
+  // S-526: World 8 Level 5 creatures. The Rift Champion walks in a thick coat (45% off every hit) and a shell (shielded, the S-255 rule),
+  // the planned numbers (Power Plan, locked Dec 9). The Heart of the Rift is the last boss: a coat, a shell and the call (HEART_RULES); no
+  // Golem or net can hold it. Health 6,000 from the smart plans (planned 12,000). Do not change without Claude.
+  riftchampion: {
+    id: 'riftchampion',
+    name: 'Rift Champion',
+    hp: 900,
+    speed: 1.1,
+    anchor: 5,
+    shards: 18,
+    hit: 18,
+    size: 1.2,
+    armor: 0.45,
+    shielded: true,
+  },
+  heartrift: {
+    id: 'heartrift',
+    name: 'The Heart of the Rift',
+    hp: 6000,
+    speed: 0.38,
+    anchor: 25,
+    shards: 200,
+    hit: 18,
+    size: 1.6,
+    isBoss: true,
+    slowResist: 0.7,
+    gravityResist: 0.95,
+    armor: 0.5,
+    shielded: true,
+    noHold: true,
+  },
+};
+
+----- END EDIT -----

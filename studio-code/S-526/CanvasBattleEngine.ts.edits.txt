@@ -1,0 +1,784 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (33 edits)
+Written and tested by Claude on Studio commit 95635ad plus the prompts before S-526. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 33 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 33 (near line 20) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  ERUPTION_RULES,
+  OVERLORD_RULES,
+  KEEPER_RULES,
+  startTargetMode,
+  HARPOON_RULES,
+  HEALER_RULES,
+----- REPLACE it with this exact text -----
+  ERUPTION_RULES,
+  OVERLORD_RULES,
+  KEEPER_RULES,
+  HEART_RULES,
+  startTargetMode,
+  HARPOON_RULES,
+  HEALER_RULES,
+----- END EDIT -----
+
+===== EDIT 2 of 33 (near line 493; inside: interface RingEffect {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  starfallStyle?: boolean;
+  /** S-508 look-only flags: the Nova Bomb's ring, pale blue with a dark blue edge so it shows on the pale road (novaTight for Nova Shell). */
+  novaStyle?: boolean;
+  novaTight?: boolean;
+}
+
+----- REPLACE it with this exact text -----
+  starfallStyle?: boolean;
+  /** S-508 look-only flags: the Nova Bomb's ring, pale blue with a dark blue edge so it shows on the pale road (novaTight for Nova Shell). */
+  novaStyle?: boolean;
+  /** S-526 look-only flag: the Photon Fortress's ring, pale gold with a dark brown edge so it shows on the pale road. */
+  fortressStyle?: boolean;
+  novaTight?: boolean;
+}
+
+----- END EDIT -----
+
+===== EDIT 3 of 33 (near line 801; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  private wraithBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number; solidVis: number }> = [];
+  private hulkBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+  private nullSwarmBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+  private mirrorKnightBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+  private hydraBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+  private shadeLordBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number; alpha: number }> = [];
+  private mothBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+----- REPLACE it with this exact text -----
+  private wraithBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number; solidVis: number }> = [];
+  private hulkBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+  private nullSwarmBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+  private mirrorKnightBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number; champion?: boolean }> = []; // S-526: champion
+  private heartBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = []; // S-526
+  private hydraBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+  private shadeLordBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number; alpha: number }> = [];
+  private mothBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+----- END EDIT -----
+
+===== EDIT 4 of 33 (near line 2735; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const blast = !opts?.isDot && Boolean((DEFENDERS as Record<string, any>)[hitBy]?.levels?.[2]?.splash);
+    const shieldHit = Boolean(cfg.shielded) && dType !== 'electric' && dType !== 'laser' && dType !== 'true' && !blast;
+    if (shieldHit) {
+      if (cr.type === 'overlord' || cr.type === 'vaultkeeper') {
+        // S-365 and S-367 look (S-437: the Vault Keeper too): brighten the Overlord's shell ring softly for ~0.3s, at most once a second of real time at
+        // any battle speed, however many towers hit it. In calm motion the ring stays steady.
+        if (!this.isCalmMotion() && this.clock - (cr.shellRingAt ?? -9) >= 1) {
+----- REPLACE it with this exact text -----
+    const blast = !opts?.isDot && Boolean((DEFENDERS as Record<string, any>)[hitBy]?.levels?.[2]?.splash);
+    const shieldHit = Boolean(cfg.shielded) && dType !== 'electric' && dType !== 'laser' && dType !== 'true' && !blast;
+    if (shieldHit) {
+      if (cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'heartrift') {
+        // S-365 and S-367 look (S-437: the Vault Keeper too): brighten the Overlord's shell ring softly for ~0.3s, at most once a second of real time at
+        // any battle speed, however many towers hit it. In calm motion the ring stays steady.
+        if (!this.isCalmMotion() && this.clock - (cr.shellRingAt ?? -9) >= 1) {
+----- END EDIT -----
+
+===== EDIT 5 of 33 (near line 2889; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          ? '#e4c38c'
+          : cr.type === 'vaultkeeper'
+          ? '#fcd34d'
+          : cr.type === 'riftwraith' || cr.type === 'voidhulk' || cr.type === 'nullswarm' || cr.type === 'mirrorknight' || cr.type === 'rifthydra' || cr.type === 'shadelord' || cr.type === 'gloommoth' || cr.type === 'prismdrake'
+          ? '#a78bfa'
+          : '#a3e635';
+      if (cr.type !== 'crystalspider' && cr.type !== 'shadowtwin' && cr.type !== 'vaultkeeper' && cr.type !== 'riftwraith' && cr.type !== 'voidhulk' && cr.type !== 'nullswarm' && cr.type !== 'mirrorknight' && cr.type !== 'rifthydra' && cr.type !== 'shadelord' && cr.type !== 'gloommoth' && cr.type !== 'prismdrake') {
+        this.spawnBurst(cr.x, cr.y - 12, burstCol, cr.type === 'overlord' ? (this.isCalmMotion() ? 0 : 12) : cfg.isBoss ? 36 : 14);
+      }
+      if (killPay > 0) this.spawnFloatingText(cr.x, cr.y - 52, `+${killPay}`, '#38e0ff', cfg.isBoss ? 1.35 : 0.95);
+----- REPLACE it with this exact text -----
+          ? '#e4c38c'
+          : cr.type === 'vaultkeeper'
+          ? '#fcd34d'
+          : cr.type === 'riftwraith' || cr.type === 'voidhulk' || cr.type === 'nullswarm' || cr.type === 'mirrorknight' || cr.type === 'rifthydra' || cr.type === 'shadelord' || cr.type === 'gloommoth' || cr.type === 'prismdrake' || cr.type === 'riftchampion' || cr.type === 'heartrift'
+          ? '#a78bfa'
+          : '#a3e635';
+      if (cr.type !== 'crystalspider' && cr.type !== 'shadowtwin' && cr.type !== 'vaultkeeper' && cr.type !== 'riftwraith' && cr.type !== 'voidhulk' && cr.type !== 'nullswarm' && cr.type !== 'mirrorknight' && cr.type !== 'rifthydra' && cr.type !== 'shadelord' && cr.type !== 'gloommoth' && cr.type !== 'prismdrake' && cr.type !== 'riftchampion' && cr.type !== 'heartrift') {
+        this.spawnBurst(cr.x, cr.y - 12, burstCol, cr.type === 'overlord' ? (this.isCalmMotion() ? 0 : 12) : cfg.isBoss ? 36 : 14);
+      }
+      if (killPay > 0) this.spawnFloatingText(cr.x, cr.y - 52, `+${killPay}`, '#38e0ff', cfg.isBoss ? 1.35 : 0.95);
+----- END EDIT -----
+
+===== EDIT 6 of 33 (near line 3030; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 'THE OVERLORD FALLS!'
+            : cr.type === 'vaultkeeper'
+            ? 'THE KEEPER FALLS!'
+            : 'THORNKING FALLS!';
+        if (cr.type === 'overlord') {
+          // S-365 look: the Overlord drops to one knee and breaks apart over ~1s with a soft blue glow (no white screen, no flash).
+----- REPLACE it with this exact text -----
+            ? 'THE OVERLORD FALLS!'
+            : cr.type === 'vaultkeeper'
+            ? 'THE KEEPER FALLS!'
+            : cr.type === 'heartrift'
+            ? 'THE HEART BREAKS!'
+            : 'THORNKING FALLS!';
+        if (cr.type === 'overlord') {
+          // S-365 look: the Overlord drops to one knee and breaks apart over ~1s with a soft blue glow (no white screen, no flash).
+----- END EDIT -----
+
+===== EDIT 7 of 33 (near line 3067; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            age: 0,
+            life: 1.05,
+          });
+          this.spawnFloatingText(cr.x, cr.y - 96, bossTitle, '#fbbf24', 1.45);
+        } else {
+          this.spawnExplosion(cr.x, cr.y - 26, 175, 'boss', { shake: 15, crater: true });
+----- REPLACE it with this exact text -----
+            age: 0,
+            life: 1.05,
+          });
+          this.spawnFloatingText(cr.x, cr.y - 96, bossTitle, '#fbbf24', 1.45);
+        } else if (cr.type === 'heartrift') {
+          // S-526 look: AI Studio may restyle. The Heart cracks down the middle, and its two halves lean apart and go dark over 1.4 seconds. No
+          // flash, no bright rings, no screen shake.
+          this.heartBreakups.push({ x: cr.x, y: cr.y, facingLeft: cr.vx < -0.05, age: 0, life: 1.4 });
+          this.spawnFloatingText(cr.x, cr.y - 96, bossTitle, '#fbbf24', 1.45);
+        } else {
+          this.spawnExplosion(cr.x, cr.y - 26, 175, 'boss', { shake: 15, crater: true });
+----- END EDIT -----
+
+===== EDIT 8 of 33 (near line 3121; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          age: 0,
+          life: 0.56,
+        });
+      } else if (cr.type === 'mirrorknight') {
+        // S-472 look: Mirror Knight sinks to one knee and its mirrored plates crumble softly over ~0.6s (no bright flash).
+        this.mirrorKnightBreakups.push({
+----- REPLACE it with this exact text -----
+          age: 0,
+          life: 0.56,
+        });
+      } else if (cr.type === 'riftchampion') {
+        // S-526 look: AI Studio may restyle. The Rift Champion sinks to one knee and its plates come apart, as the Mirror Knight's do.
+        this.mirrorKnightBreakups.push({ x: cr.x, y: cr.y, facingLeft: cr.vx < -0.05, age: 0, life: 0.7, champion: true });
+      } else if (cr.type === 'mirrorknight') {
+        // S-472 look: Mirror Knight sinks to one knee and its mirrored plates crumble softly over ~0.6s (no bright flash).
+        this.mirrorKnightBreakups.push({
+----- END EDIT -----
+
+===== EDIT 9 of 33 (near line 3445; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    this.hulkBreakups = [];
+    this.nullSwarmBreakups = [];
+    this.mirrorKnightBreakups = [];
+    this.hydraBreakups = [];
+    this.shadeLordBreakups = [];
+    this.mothBreakups = [];
+----- REPLACE it with this exact text -----
+    this.hulkBreakups = [];
+    this.nullSwarmBreakups = [];
+    this.mirrorKnightBreakups = [];
+    this.heartBreakups = []; // S-526
+    this.hydraBreakups = [];
+    this.shadeLordBreakups = [];
+    this.mothBreakups = [];
+----- END EDIT -----
+
+===== EDIT 10 of 33 (near line 4209; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          cr.sandT = KEEPER_RULES.sandSeconds;
+          this.spawnFloatingText(cr.x, cr.y - 124, 'TURNS TO SAND!', '#f5e1bc', 1.1);
+        }
+      } else if (cr.type === 'ashtitan') {
+        // S-279 The Ashfall Titan. Eruption: under each share of its health in ERUPTION_RULES.callAt it slams the ground.
+        // Fire Elementals climb out beside it, and every tower (not traps) close by freezes.
+----- REPLACE it with this exact text -----
+          cr.sandT = KEEPER_RULES.sandSeconds;
+          this.spawnFloatingText(cr.x, cr.y - 124, 'TURNS TO SAND!', '#f5e1bc', 1.1);
+        }
+      } else if (cr.type === 'heartrift') {
+        // S-526 The Heart of the Rift. The call: under each share of its health in HEART_RULES.callAt one Rift Champion steps out of each
+        // side rift. Same rule as the Balance Lab. No flash and no shake.
+        const k = cr.summonsUsed;
+        if (k < HEART_RULES.callAt.length && cr.hp / Math.max(1, cr.maxHp) < HEART_RULES.callAt[k]) {
+          cr.summonsUsed += 1;
+          for (const road of HEART_RULES.callRoads) {
+            this.spawnCreature('riftchampion', HEART_RULES.callHp, 0, 0, false, road);
+            const at = this.paths[road].pointAt(0.03);
+            this.spawnFloatingText(at.x, at.y + 24, 'CHAMPION!', '#ddd6fe', 1.1);
+          }
+          this.spawnFloatingText(cr.x, cr.y - 128, 'IT CALLS FOR HELP!', '#ddd6fe', 1.1);
+        }
+      } else if (cr.type === 'ashtitan') {
+        // S-279 The Ashfall Titan. Eruption: under each share of its health in ERUPTION_RULES.callAt it slams the ground.
+        // Fire Elementals climb out beside it, and every tower (not traps) close by freezes.
+----- END EDIT -----
+
+===== EDIT 11 of 33 (near line 4865; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            sound.sfx('cannonFire', 60);
+          }
+        }
+      } else if (def.type === 'nova') {
+        // S-505 Nova Bomb: ground and air. One big shell flies in an arc to the creature it picks and bursts over the splash where it
+        // lands. True damage, so no coat, shell or sand cuts it. Target and timing match the Balance Lab (an Ember Cannon shot). Change
+        // no number here without Claude.
+----- REPLACE it with this exact text -----
+            sound.sfx('cannonFire', 60);
+          }
+        }
+      } else if (def.type === 'nova' || def.type === 'fortress') {
+        // S-526: the Photon Fortress fires the same way: its own numbers, a very long reach, and a ball of light in place of a shell.
+        // S-505 Nova Bomb: ground and air. One big shell flies in an arc to the creature it picks and bursts over the splash where it
+        // lands. True damage, so no coat, shell or sand cuts it. Target and timing match the Balance Lab (an Ember Cannon shot). Change
+        // no number here without Claude.
+----- END EDIT -----
+
+===== EDIT 12 of 33 (near line 4894; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+              target,
+              progress: 0,
+              duration: Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
+              arcHeight: 150, // S-505 look: AI Studio may restyle (a high, calm arc)
+              dmg: st.dmg || 193.6,
+              splashRadius: (st.splash || 5) * this.RANGE_UNIT_PX,
+              color: '#bfdbfe',
+----- REPLACE it with this exact text -----
+              target,
+              progress: 0,
+              duration: Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
+              arcHeight: def.type === 'fortress' ? 210 : 150, // S-505 look: AI Studio may restyle (a high, calm arc)
+              dmg: st.dmg || 193.6,
+              splashRadius: (st.splash || 5) * this.RANGE_UNIT_PX,
+              color: '#bfdbfe',
+----- END EDIT -----
+
+===== EDIT 13 of 33 (near line 7690; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          const calm = this.isCalmMotion();
+          const isSupernova = p.sourceDef?.spec === 'a';
+          const isNovaShell = p.sourceDef?.spec === 'b';
+          this.rings.push({
+            x: p.tx,
+            y: p.ty,
+----- REPLACE it with this exact text -----
+          const calm = this.isCalmMotion();
+          const isSupernova = p.sourceDef?.spec === 'a';
+          const isNovaShell = p.sourceDef?.spec === 'b';
+          // S-526 look: AI Studio may restyle. The Photon Fortress: one soft pale gold ring with a dark brown edge, to the exact edge of the blast.
+          if (p.sourceDef?.type === 'fortress')
+            this.rings.push({
+              x: p.tx,
+              y: p.ty,
+              r0: calm ? r : Math.min(22, r * 0.14),
+              r1: r,
+              color: '#fde68a',
+              lineWidth: calm ? 3 : isNovaShell ? 3 : 4,
+              age: 0,
+              life: 0.8,
+              fillAlpha: calm ? 0 : 0.12,
+              still: calm,
+              photonStyle: true,
+              fortressStyle: true,
+            });
+          else
+          this.rings.push({
+            x: p.tx,
+            y: p.ty,
+----- END EDIT -----
+
+===== EDIT 14 of 33 (near line 7708; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          for (const cr of this.creatures) {
+            if (!cr.alive) continue;
+            if (Math.hypot(cr.x - p.tx, cr.y - p.ty) <= r) {
+              this.damageCreature(cr, p.dmg, { damageType: 'true', source: 'nova', sourceDef: p.sourceDef });
+            }
+          }
+          sound.sfx('explosion', 60);
+----- REPLACE it with this exact text -----
+          for (const cr of this.creatures) {
+            if (!cr.alive) continue;
+            if (Math.hypot(cr.x - p.tx, cr.y - p.ty) <= r) {
+              this.damageCreature(cr, p.dmg, { damageType: 'true', source: p.sourceDef?.type === 'fortress' ? 'fortress' : 'nova', sourceDef: p.sourceDef });
+            }
+          }
+          sound.sfx('explosion', 60);
+----- END EDIT -----
+
+===== EDIT 15 of 33 (near line 9106; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      }
+    }
+
+    for (let i = this.mirrorKnightBreakups.length - 1; i >= 0; i--) {
+      const fx = this.mirrorKnightBreakups[i];
+      fx.age += dt;
+----- REPLACE it with this exact text -----
+      }
+    }
+
+    for (let i = this.heartBreakups.length - 1; i >= 0; i--) {
+      const fx = this.heartBreakups[i]; // S-526
+      fx.age += dt;
+      if (fx.age >= fx.life) this.heartBreakups.splice(i, 1);
+    }
+    for (let i = this.mirrorKnightBreakups.length - 1; i >= 0; i--) {
+      const fx = this.mirrorKnightBreakups[i];
+      fx.age += dt;
+----- END EDIT -----
+
+===== EDIT 16 of 33 (near line 9622; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray' || this.buildSel === 'ion' || this.buildSel === 'phasesniper' || this.buildSel === 'photon' || this.buildSel === 'starfall'
+            ? 104
+            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'photonspire' || this.buildSel === 'drone'
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'missile' || this.buildSel === 'plasma' || this.buildSel === 'nova'
+            ? 104
+----- REPLACE it with this exact text -----
+            ? 106
+            : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray' || this.buildSel === 'ion' || this.buildSel === 'phasesniper' || this.buildSel === 'photon' || this.buildSel === 'starfall'
+            ? 104
+            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'photonspire' || this.buildSel === 'fortress' || this.buildSel === 'drone'
+            ? 108
+            : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'missile' || this.buildSel === 'plasma' || this.buildSel === 'nova'
+            ? 104
+----- END EDIT -----
+
+===== EDIT 17 of 33 (near line 9959; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      items.push({ y: fx.y + 1, draw: () => this.drawNullSwarmBreakup(ctx, fx) });
+    }
+
+    for (const fx of this.mirrorKnightBreakups) {
+      items.push({ y: fx.y + 1, draw: () => this.drawMirrorKnightBreakup(ctx, fx) });
+    }
+----- REPLACE it with this exact text -----
+      items.push({ y: fx.y + 1, draw: () => this.drawNullSwarmBreakup(ctx, fx) });
+    }
+
+    for (const fx of this.heartBreakups) items.push({ y: fx.y - 2, draw: () => this.drawHeartBreakup(ctx, fx) }); // S-526
+    for (const fx of this.mirrorKnightBreakups) {
+      items.push({ y: fx.y + 1, draw: () => this.drawMirrorKnightBreakup(ctx, fx) });
+    }
+----- END EDIT -----
+
+===== EDIT 18 of 33 (near line 10811; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion' || def.type === 'phasesniper' || def.type === 'photon' || def.type === 'starfall'
+        ? 104
+        : def.type === 'tesla' || def.type === 'prism' || def.type === 'photonspire'
+        ? 108
+        : def.type === 'drone'
+        ? 76
+----- REPLACE it with this exact text -----
+        ? 106
+        : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion' || def.type === 'phasesniper' || def.type === 'photon' || def.type === 'starfall'
+        ? 104
+        : def.type === 'tesla' || def.type === 'prism' || def.type === 'photonspire' || def.type === 'fortress'
+        ? 108
+        : def.type === 'drone'
+        ? 76
+----- END EDIT -----
+
+===== EDIT 19 of 33 (near line 10933; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            ctx.arc(cx, cy, drawW * (0.035 + loadEase * 0.032), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+----- REPLACE it with this exact text -----
+            ctx.arc(cx, cy, drawW * (0.035 + loadEase * 0.032), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      // S-526 look: AI Studio may restyle. The Photon Fortress's lamp is dark after a shot and grows slowly brighter, once, until the next one.
+      // The dark shade lies over the painted glass and lifts. Off when it is jammed and in calm motion.
+      if (def.type === 'fortress' && (def.jamTimer || 0) <= 0 && !this.isCalmMotion()) {
+        const load = Math.max(0, Math.min(1, 1 - Math.max(0, def.cd) * (this.getDefenderStats(def).rate || 0.12)));
+        const ease = load * load * (3 - 2 * load);
+        const lampW = drawW * 0.3;
+        const lampH = drawH * 0.3;
+        const lampY = -drawH * 0.735;
+        if (ease < 0.98) {
+          ctx.save();
+          ctx.globalAlpha = 0.72 * (1 - ease);
+          ctx.fillStyle = '#1c1917';
+          this.roundRect(ctx, -lampW * 0.5, lampY - lampH * 0.5, lampW, lampH, 4);
+          ctx.fill();
+          ctx.restore();
+        }
+        if (ease > 0.02) {
+          const glow = this.getFortressGlowSprite();
+          const gw = drawW * (0.4 + ease * 0.85);
+          ctx.save();
+          ctx.globalAlpha = 0.06 + ease * 0.6;
+          ctx.drawImage(glow, -gw * 0.5, lampY - gw * 0.5, gw, gw);
+          ctx.restore();
+        }
+      }
+----- END EDIT -----
+
+===== EDIT 20 of 33 (near line 11706; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  // S-508 look: pre-bake one soft pale blue-white core glow for Nova Bomb loading (zero per-frame gradients or shadowBlur).
+  private novaCoreGlowCache: HTMLCanvasElement | null = null;
+  private getNovaCoreGlowSprite(): HTMLCanvasElement {
+    if (this.novaCoreGlowCache) return this.novaCoreGlowCache;
+    const size = 40;
+----- REPLACE it with this exact text -----
+
+  // S-508 look: pre-bake one soft pale blue-white core glow for Nova Bomb loading (zero per-frame gradients or shadowBlur).
+  private novaCoreGlowCache: HTMLCanvasElement | null = null;
+  // S-526 look: the soft gold light round the Photon Fortress's lamp, drawn once and reused.
+  private fortressGlowCache: HTMLCanvasElement | null = null;
+  private getFortressGlowSprite(): HTMLCanvasElement {
+    if (this.fortressGlowCache) return this.fortressGlowCache;
+    const off = document.createElement('canvas');
+    off.width = 96;
+    off.height = 96;
+    const c = off.getContext('2d')!;
+    const grad = c.createRadialGradient(48, 48, 2, 48, 48, 48);
+    grad.addColorStop(0, 'rgba(255, 251, 235, 0.95)');
+    grad.addColorStop(0.34, 'rgba(253, 230, 138, 0.62)');
+    grad.addColorStop(0.7, 'rgba(251, 191, 36, 0.2)');
+    grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+    c.fillStyle = grad;
+    c.fillRect(0, 0, 96, 96);
+    this.fortressGlowCache = off;
+    return off;
+  }
+
+  private getNovaCoreGlowSprite(): HTMLCanvasElement {
+    if (this.novaCoreGlowCache) return this.novaCoreGlowCache;
+    const size = 40;
+----- END EDIT -----
+
+===== EDIT 21 of 33 (near line 12689; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    ctx.restore();
+  }
+
+  // S-472 look: Mirror Knight sinks to one knee and its mirrored plates crumble softly over ~0.6s (no bright flash; calm motion fades gently in place).
+  private drawMirrorKnightBreakup(
+    ctx: CanvasRenderingContext2D,
+    fx: { x: number; y: number; facingLeft: boolean; age: number; life: number }
+  ) {
+    const sprite = this.sprites?.sprites['mirrorknight'];
+    if (!sprite) return;
+    const calm = this.isCalmMotion();
+    const p = Math.max(0, Math.min(1, fx.age / Math.max(0.01, fx.life)));
+----- REPLACE it with this exact text -----
+    ctx.restore();
+  }
+
+  // S-526 look: AI Studio may restyle. The Heart of the Rift falls in two halves that lean apart, sink a little and fade. Calm motion: it fades in place.
+  private drawHeartBreakup(ctx: CanvasRenderingContext2D, fx: { x: number; y: number; facingLeft: boolean; age: number; life: number }) {
+    const sprite = this.sprites?.sprites['heartrift'];
+    if (!sprite) return;
+    const p = Math.max(0, Math.min(1, fx.age / Math.max(0.01, fx.life)));
+    const drawH = 156;
+    const drawW = drawH * (sprite.width / Math.max(1, sprite.height));
+    const lean = this.isCalmMotion() ? 0 : p * p;
+    ctx.save();
+    ctx.translate(fx.x, fx.y);
+    if (fx.facingLeft) ctx.scale(-1, 1);
+    ctx.globalAlpha = Math.max(0, 1 - p * p);
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(side * lean * 26, lean * 12);
+      ctx.rotate(side * lean * 0.34);
+      ctx.beginPath();
+      ctx.rect(side < 0 ? -drawW * 0.6 : 0, -drawH, drawW * 0.6, drawH * 1.2);
+      ctx.clip();
+      ctx.drawImage(sprite.canvas, -drawW * 0.5, -drawH * 0.9, drawW, drawH);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // S-472 look: Mirror Knight sinks to one knee and its mirrored plates crumble softly over ~0.6s (no bright flash; calm motion fades gently in place).
+  private drawMirrorKnightBreakup(
+    ctx: CanvasRenderingContext2D,
+    fx: { x: number; y: number; facingLeft: boolean; age: number; life: number; champion?: boolean }
+  ) {
+    const sprite = this.sprites?.sprites[fx.champion ? 'riftchampion' : 'mirrorknight']; // S-526
+    if (!sprite) return;
+    const calm = this.isCalmMotion();
+    const p = Math.max(0, Math.min(1, fx.age / Math.max(0.01, fx.life)));
+----- END EDIT -----
+
+===== EDIT 22 of 33 (near line 13210; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const isSlowed = cr.slowTimer > 0;
+
+    const shadowR =
+      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper'
+        ? 52
+        : cr.type === 'voidhulk'
+        ? 52
+----- REPLACE it with this exact text -----
+    const isSlowed = cr.slowTimer > 0;
+
+    const shadowR =
+      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+        ? 52
+        : cr.type === 'voidhulk'
+        ? 52
+----- END EDIT -----
+
+===== EDIT 23 of 33 (near line 13262; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 15
+        : cr.type === 'nullswarm'
+        ? 18
+        : cr.type === 'mirrorknight'
+        ? 26
+        : cr.type === 'tombswarm'
+        ? 15
+----- REPLACE it with this exact text -----
+        ? 15
+        : cr.type === 'nullswarm'
+        ? 18
+        : cr.type === 'mirrorknight' || cr.type === 'riftchampion'
+        ? 26
+        : cr.type === 'tombswarm'
+        ? 15
+----- END EDIT -----
+
+===== EDIT 24 of 33 (near line 13322; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          ? `rgba(251, 146, 60, ${pulse.toFixed(2)})`
+          : cr.type === 'overlord'
+          ? 'rgba(147, 197, 253, 0.8)' // S-362: a steady pale blue ring
+          : `rgba(192, 132, 252, ${pulse.toFixed(2)})`;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+----- REPLACE it with this exact text -----
+          ? `rgba(251, 146, 60, ${pulse.toFixed(2)})`
+          : cr.type === 'overlord'
+          ? 'rgba(147, 197, 253, 0.8)' // S-362: a steady pale blue ring
+          : cr.type === 'heartrift'
+          ? 'rgba(196, 181, 253, 0.8)' // S-526: a steady pale violet ring
+          : `rgba(192, 132, 252, ${pulse.toFixed(2)})`;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+----- END EDIT -----
+
+===== EDIT 25 of 33 (near line 13364; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 'rgba(28, 12, 8, 0.62)'
+        : cr.type === 'fireelemental'
+        ? 'rgba(154, 52, 18, 0.42)'
+        : cr.type === 'obsidianknight' || cr.type === 'mirrorknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'vaultguardian' || cr.type === 'voidhulk' || cr.type === 'rifthydra' || cr.type === 'shadelord' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
+        ? 'rgba(15, 10, 24, 0.56)'
+        : cr.type === 'emberhound'
+        ? 'rgba(28, 14, 10, 0.42)'
+----- REPLACE it with this exact text -----
+        ? 'rgba(28, 12, 8, 0.62)'
+        : cr.type === 'fireelemental'
+        ? 'rgba(154, 52, 18, 0.42)'
+        : cr.type === 'obsidianknight' || cr.type === 'mirrorknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'heartrift' || cr.type === 'riftchampion' || cr.type === 'vaultguardian' || cr.type === 'voidhulk' || cr.type === 'rifthydra' || cr.type === 'shadelord' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
+        ? 'rgba(15, 10, 24, 0.56)'
+        : cr.type === 'emberhound'
+        ? 'rgba(28, 14, 10, 0.42)'
+----- END EDIT -----
+
+===== EDIT 26 of 33 (near line 13482; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? 0
+        : -Math.pow(Math.abs(Math.sin(cr.animPhase * 0.42)), 0.72) * 3.4
+      : cr.type === 'vaultkeeper'
+      ? calmLocomotion
+        ? 0
+        : 2.6 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.3)), 0.56) * 3.8
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? 0
+        : -Math.pow(Math.abs(Math.sin(cr.animPhase * 0.42)), 0.72) * 3.4
+      : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+      ? calmLocomotion
+        ? 0
+        : 2.6 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.3)), 0.56) * 3.8
+----- END EDIT -----
+
+===== EDIT 27 of 33 (near line 13540; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? 0
+        : -Math.abs(Math.sin(cr.animPhase * 0.6)) * 3.2
+      : cr.type === 'mirrorknight'
+      ? calmLocomotion
+        ? 0
+        : 1.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.44)), 0.55) * 2.2
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? 0
+        : -Math.abs(Math.sin(cr.animPhase * 0.6)) * 3.2
+      : cr.type === 'mirrorknight' || cr.type === 'riftchampion'
+      ? calmLocomotion
+        ? 0
+        : 1.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.44)), 0.55) * 2.2
+----- END EDIT -----
+
+===== EDIT 28 of 33 (near line 13654; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.42) * 0.028
+      : cr.type === 'vaultkeeper'
+      ? calmLocomotion
+        ? 0
+        : (facingLeft ? -0.024 : 0.024) + Math.sin(cr.animPhase * 0.3) * 0.026
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.42) * 0.028
+      : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+      ? calmLocomotion
+        ? 0
+        : (facingLeft ? -0.024 : 0.024) + Math.sin(cr.animPhase * 0.3) * 0.026
+----- END EDIT -----
+
+===== EDIT 29 of 33 (near line 13710; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.6) * 0.03
+      : cr.type === 'mirrorknight'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.44) * 0.011
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.6) * 0.03
+      : cr.type === 'mirrorknight' || cr.type === 'riftchampion'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.44) * 0.011
+----- END EDIT -----
+
+===== EDIT 30 of 33 (near line 13797; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? 144
+        : cr.type === 'ashtitan' || cr.type === 'overlord'
+        ? 150
+        : cr.type === 'vaultkeeper'
+        ? 156
+        : cr.type === 'gunship'
+        ? 82
+        : cr.type === 'vaultdrake' || cr.type === 'prismdrake'
+----- REPLACE it with this exact text -----
+        ? 144
+        : cr.type === 'ashtitan' || cr.type === 'overlord'
+        ? 150
+        : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+        ? 156
+        : cr.type === 'riftchampion'
+        ? 112
+        : cr.type === 'gunship'
+        ? 82
+        : cr.type === 'vaultdrake' || cr.type === 'prismdrake'
+----- END EDIT -----
+
+===== EDIT 31 of 33 (near line 14991; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        ? -8
+        : 0);
+    // S-442: near the top of the map the Vault Keeper's name and health bar slide down, so the top bar never covers them.
+    if (cr.type === 'vaultkeeper') {
+      const nameTop = this.worldToScreen(cr.x, cr.y + barY - 20).y;
+      const perUnit = (this.worldToScreen(cr.x, cr.y + 100).y - this.worldToScreen(cr.x, cr.y).y) / 100;
+      if (perUnit > 0 && nameTop < 46) barY += (46 - nameTop) / perUnit;
+----- REPLACE it with this exact text -----
+        ? -8
+        : 0);
+    // S-442: near the top of the map the Vault Keeper's name and health bar slide down, so the top bar never covers them.
+    if (cr.type === 'vaultkeeper' || cr.type === 'heartrift') {
+      const nameTop = this.worldToScreen(cr.x, cr.y + barY - 20).y;
+      const perUnit = (this.worldToScreen(cr.x, cr.y + 100).y - this.worldToScreen(cr.x, cr.y).y) / 100;
+      if (perUnit > 0 && nameTop < 46) barY += (46 - nameTop) / perUnit;
+----- END EDIT -----
+
+===== EDIT 32 of 33 (near line 15116; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  private drawProjectiles(ctx: CanvasRenderingContext2D) {
+    for (const p of this.projectiles) {
+      if (p.kind === 'nova') {
+        // S-508 look (replaces S-505 look): dark smoky glass sphere with pale blue-white core and dark edge
+        // stamped from a cached offscreen sprite (Supernova 'a' slightly larger, Nova Shell 'b' smaller & denser),
+----- REPLACE it with this exact text -----
+
+  private drawProjectiles(ctx: CanvasRenderingContext2D) {
+    for (const p of this.projectiles) {
+      if (p.kind === 'nova' && p.sourceDef?.type === 'fortress') {
+        // S-526 look: AI Studio may restyle. A round ball of pale gold light with a dark edge, and a soft shadow where it will land. No blink.
+        const size = p.sourceDef.spec === 'b' ? 13 : p.sourceDef.spec === 'a' ? 19 : 16;
+        const prog = Math.max(0, Math.min(1, p.progress));
+        ctx.save();
+        ctx.fillStyle = `rgba(41, 28, 8, ${(this.isCalmMotion() ? 0.22 : 0.1 + 0.26 * prog).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(p.tx, p.ty + 8, size * 1.5, size * 0.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        for (const [color, rad] of [['#3f2a07', size + 2.4], ['#f59e0b', size], ['#fde68a', size * 0.74], ['#fffbeb', size * 0.42]] as Array<[string, number]>) {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        continue;
+      }
+      if (p.kind === 'nova') {
+        // S-508 look (replaces S-505 look): dark smoky glass sphere with pale blue-white core and dark edge
+        // stamped from a cached offscreen sprite (Supernova 'a' slightly larger, Nova Shell 'b' smaller & denser),
+----- END EDIT -----
+
+===== EDIT 33 of 33 (near line 18430; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        // No white flash, no shadowBlur. Calm motion (r.still): one thin static ring at exact r1.
+        const fade = Math.max(0, 1 - t * t);
+        ctx.shadowBlur = 0;
+        if (r.novaStyle) {
+          // S-508 look (replaces S-505 look): wide soft pale blue ring opening to exact blast edge r1 with a light inner wash,
+          // backed by a crisp deep-blue edge so students see pale blue cleanly on the pale road (contrast >= 2.4).
+----- REPLACE it with this exact text -----
+        // No white flash, no shadowBlur. Calm motion (r.still): one thin static ring at exact r1.
+        const fade = Math.max(0, 1 - t * t);
+        ctx.shadowBlur = 0;
+        if (r.fortressStyle) {
+          // S-526 look: AI Studio may restyle. Never flashes, no shadowBlur.
+          if (r.fillAlpha && !r.still && rad > 2) {
+            ctx.globalAlpha = fade * r.fillAlpha;
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath();
+            ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          for (const [color, wide, a] of [['#3f2a07', r.lineWidth + 4.2, 0.8], [r.color, r.lineWidth, 0.95]] as Array<[string, number, number]>) {
+            ctx.globalAlpha = fade * a;
+            ctx.strokeStyle = color;
+            ctx.lineWidth = wide;
+            ctx.beginPath();
+            ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+          continue;
+        }
+        if (r.novaStyle) {
+          // S-508 look (replaces S-505 look): wide soft pale blue ring opening to exact blast edge r1 with a light inner wash,
+          // backed by a crisp deep-blue edge so students see pale blue cleanly on the pale road (contrast >= 2.4).
+----- END EDIT -----

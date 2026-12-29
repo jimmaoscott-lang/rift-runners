@@ -82,6 +82,20 @@ Wins of 120 fresh rolls. Expert 0.45 with a 95% reader, Hard 0.42 with an 80% re
 - **Final waves and health:** `tools/power-plan/step9w8l5/waves_traced.json` (the drafted waves, new health). Raw output: `results/traced/`.
 - **Not done:** nothing was played in a browser, because the picture is not wired into a level. The robot's Easy number has four seeds. Stage 2 runs `spot_check.py` and `engine_grid.py`. The Heart's 6,000 and the champions' call were not varied again on the painting.
 
+## 1c. Stage 2: the code and the prompts (Dec 29, Claude, Opus)
+
+Built and tested on a scratch copy of Studio 95635ad ([pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-preview.jpg)). Prompts S-522 to S-530 are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); every check is in [Test 246](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). **Where this section and an older one differ, this one is right.**
+
+- **Health and waves did not change.** The Lab patch of stages 1 and 1b sent the Heart's helpers out of the east rift and the pit (roads 1 and 2). The game sends them out of the west rift and the east rift (roads 0 and 1), as the card says. Measured again: plan A wins Expert 112 of 120 (114 before) and Hard 118 (120 before); headroom 1.53; robot on Normal 67.1%.
+- **The Photon Fortress does not reach the whole map from any spot.** Reach 30 is 780 pixels: from near the middle it covers the whole road. Sections "Where the level stands", 3 and 14 say more than that. The numbers and the card text are right.
+- **The Heart's 6,000 stays.** At 9,000 the robot wins Normal 46% (67% at 6,000), and careless plan B on Easy falls from 112 to 43 of 120.
+- **The rifts:** before a wave both are dim and look the same. In the wave the open one glows, and one label between them says "The west rift is open", "The east rift is open" or "Both rifts are open". The light in the pit swells slowly.
+- **The champion's card:** "A slow ring gives each tower more time to hit it" now opens the "what beats it" half of the card.
+- **Story card, settled on the way:** a part counts as four words and a right first answer as a fifth, in crystals, in the word count to the next wave and toward the lock, so crystals a word stay the same. After one wrong answer the story opens with the clue sentence lit; after two the answer is given. The finished card shows the clue. By tap a wrong first answer counts as one missed read toward the lock. "Hear the last part" is free, so a student who comes back another day can catch up. A part never comes with two to five words left before a wave. About 5.5 parts a battle.
+- **The Seal screen** is fixed for every Seal (Test 246, problem 1).
+- **Clips: 45,** as section 10 counted: 35 words (words3) and 10 for ui.
+- **Not prewritten:** S-529, the looks.
+
 ## 2. How the waves come in
 
 | Wave | Rift | The scout report before it |
@@ -273,7 +287,7 @@ The 35: aimed, alive, asleep, began, blinked, boots, break, champion, champions,
 
 - **Why:** words2 is at 19.09 MB and the game's own check stops it at 20. This level needs only 35 word clips (about 0.4 MB), and they would just fit. **words3 is still the right move now,** because the Rift Scan's new words and any later re-records come after it, and a file that runs over mid-batch costs a whole sitting.
 - **How it works:** the game already reads a list of sound files, and a clip in a later file wins. words3 is one more name on that list. words2 is closed at 20,016,237 bytes and never changes again. Every new word clip and every word recorded again goes in words3.
-- **Written and tested (Claude, Dec 28):** [studio-code/W8-L5-words3](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/W8-L5-words3), two small edits. `tools/studio-tests/w8l5/words3_test.py` 10 of 10 on a scratch copy with a stand-in file: every older word keeps its file, new words play from words3, a word recorded again wins, a missing words3 is skipped, and the check refuses any change to words2.
+- **Written and tested (Claude, Dec 28):** [studio-code/S-525](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-525), two small edits. `tools/studio-tests/w8l5/words3_test.py` 10 of 10 on a scratch copy with a stand-in file: every older word keeps its file, new words play from words3, a word recorded again wins, a missing words3 is skipped, and the check refuses any change to words2.
 - **One rule for stage 2:** the two edits and the first 35 clips go in the same prompt. The check fails if words3 is on the list and the file is not there.
 - The story parts and rule lines go in the ui file as before (13.1 MB).
 

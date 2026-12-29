@@ -1,15 +1,18 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 28, 2026 (Studio c1281ae).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio 95635ad).
 
-**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) is closed. One level is left: the World 8 boss. Its map is painted and traced and its health is set. Claude's prompts are next.
+**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) is closed. One level is left: the World 8 boss. Your four pictures are in, and Claude's prompts are ready to run.
 
 ## World 8 Level 5, Heart of the Rift (the last level, do this first)
 
 - [x] R1. (Done Dec 28) Answer Claude's five questions at the end of the [Heart of the Rift brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md). "Yes to all" works.
 - [x] R2. (Done Dec 28: it follows the sketch, no redo, [traced picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-traced.jpg)) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L5-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-sketch.png)), sync, and tell Claude.
-- [ ] R3. Any time before the World batch: the last two pictures, Rift Champion and the Heart of the Rift ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), pieces W8-L5-C and W8-L5-D). The Photon Fortress is in and passes.
-- [ ] R4. Wait for Claude's three batches of prompts (Words, World, Fixes).
+- [x] R3. (Done Dec 28, both match the art list) The last two pictures, Rift Champion and the Heart of the Rift.
+- [x] R4. (Done Dec 29, [Test 246](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [what it looks like](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-preview.jpg)) Claude's three batches are written.
+- [ ] R5. **Batch A, Words.** In AI Studio say "Run S-522", then "Run S-523", "Run S-524" and "Run S-525", one at a time, and check each "Done when" list ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). S-525 uses voice time; if it stops early, sync what it has and say "Run S-525" again later. Sync after S-525, then tell Claude.
+- [ ] R6. **Batch B, World.** "Run S-526", "Run S-527", "Run S-528", then sync. "Run S-529" (the looks), then sync. You can do this before or after you listen to the clips. Then tell Claude.
+- [ ] R7. Do not run S-530. It is on hold in case Hard is too hard.
 
 ## World 8 Level 4, Blackout Hollow (closed Dec 28)
 

@@ -59,7 +59,7 @@ def measure(x, start, dur):
 
 packs = {}
 for key in sys.argv[2:]:
-    order = ["ui"] if key.startswith("rule.") else ["words2", "words"]
+    order = ["ui"] if key.startswith("rule.") else ["words3", "words2", "words"]
     for pack in order:
         if pack not in packs:
             packs[pack] = load(pack)

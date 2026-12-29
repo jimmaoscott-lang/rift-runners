@@ -4,6 +4,45 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 246: the last level's code and prompts are written and tested; a Seal screen problem found (Studio 95635ad, December 29)
+
+Stage 2 of Heart of the Rift (W8-L5). Everything ran on a scratch copy of the Studio; nothing is in the game yet. [Pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-preview.jpg), [prompts S-522 to S-530](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md) section 1c. The sync 95635ad holds Mr. Scott's last two pictures (Rift Champion and the Heart): 512 x 512, 38 and 45 KB, both match the art list.
+
+**Ranked**
+1. **(Rank 2, sure, fixed by S-524) A long Rift Seal hides its first sentences while a student reads aloud.** The student taps "Read it aloud" at the bottom of the page, so the page is scrolled down, and the lit sentence is off the top of the screen. Last Seal, long, at 1366 x 768: 4 of 12 sentences hidden. Normal length on a zoomed Chromebook (1093 x 614): 2 of 8. In the game today only the long setting has it: World 7, 3 of 12 sentences hidden at 1366 x 768. At normal length the World 3, 6 and 7 Seals are fine, also at 1093 x 614. After the fix every sentence and the Next button show at every size tried, on the World 3, 7 and 8 Seals.
+2. **(Rank 3, sure, ours, fixed) The balance runs sent the Heart's helpers out of the wrong place.** Claude's stage 1 Lab patch used the east rift and the pit; the design and the card say the west rift and the east rift. Built the right way and measured again: health does not change (table below).
+3. **(Rank 4, sure, ours, fixed) "It reaches the whole map" was wrong for the Photon Fortress.** Its reach is 780 pixels. From a spot near the middle it covers the whole road; from a corner it does not. The card is right as written. The balance was run with the real reach.
+4. **(Rank 4, open, not from this work) Saved golden battles of Keeper Throne (3), Overlord Spire (5) and The Leviathan Deep (1) no longer match.** The untouched Studio gives the same answers, so an older change moved them. Look for the cause in a quiet session.
+
+| Check | Result |
+|---|---|
+| Lint, build, edit files against the tested files | pass, all eight folders |
+| `s522_524.test.mts`, `s526_528.test.mts` | 11 of 11, 7 of 7 |
+| Story card, words and rule cards in the browser, 1366 x 768 and 1093 x 614 | all pass (90 checks a size) |
+| Tower, champion, Heart, map, waves, rifts, reports, Seal, both sizes (badges also at 1366 x 650 and 1093 x 500) | all pass |
+| Built level against the Lab level | 80 battles, 0 different |
+| Tower ground, game against trace | 1,477 spots, 0 differ |
+| **The real game in the browser, plan A** | Easy 1 of 1, Normal 2 of 2, Hard 2 of 2, Anchor 20 of 20 each time |
+| Robot voices on the eight story parts | 48 of 48 right readings pass; 24 of 24 wrong words are marked |
+| words3 (the third sound file) with a stand-in | 10 of 10 |
+| Older levels | words, waves, orders, Seals and five test battles the same |
+
+**Balance with the call fixed**
+
+| | Health | Result | Band |
+|---|---|---|---|
+| Easy | 0.22 | careless plan B 112 of 120; robot 95.2% | as decided in stage 1b |
+| Normal | 0.32 | robot 67.1% | 60 to 70 |
+| Hard | 0.42 | plans A, E, F3 and X each 118 of 120 with an 80% reader; headroom 1.53, 1.51, 1.51 (A, E, F3) | 37 of 40; 1.35 to 1.55 |
+| Expert | 0.45 | plan A 112 of 120, F3 112, E 111, C 82, X 81 | best plan 36 to 38 of 40 |
+| Walls | Expert | 68 of 68 lose; top trap 20% | limit 35% |
+
+**Does the Heart feel big enough on Normal?** With a very good plan it lives about 20 seconds and falls a quarter of the way down. Claude tried 1.5 times its health: the good plans still win every time, and the robot drops from 67% to 46%. So for an average player the Heart already decides the battle. Its health stays. If it feels small to Mr. Scott, that is his plan being strong.
+
+**Not tested:** Claude's code in AI Studio's hands, any new clip by ear, a real mic, a Chromebook, a student. Rule 3 and the Test Plans were not run again after the call fix (stage 6 runs them). The looks of S-529 do not exist yet.
+
+---
+
 ## Test 245: the Heart of the Rift map is painted and traced; health set on it (Studio c1281ae, December 28)
 
 The sync holds two pictures and two log lines, no code. Stage 1b of W8-L5. Everything is in the [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md), section 1b.

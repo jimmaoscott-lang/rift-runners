@@ -1,5 +1,5 @@
 """words3_test.py SCRATCH: checks the words3 change on a scratch copy that holds the Studio's src, scripts and public/assets/audio.
-Run after studio-code/W8-L5-words3/apply.py. Makes a stand-in words3 pack (35 card words of the Heart of the Rift, each a real clip cut out of
+Run after s525_patch.py. Makes a stand-in words3 pack (35 card words of the Heart of the Rift, each a real clip cut out of
 words2), then: the game's merge finds every key in its own file; one re-recorded key wins from words3; a missing words3 is skipped;
 npm run check:audio reports no new problem; and it refuses an append to words2, a key in two packs and a missing pack."""
 import json, os, re, subprocess, sys, shutil, tempfile

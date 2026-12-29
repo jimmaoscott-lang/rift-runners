@@ -1,0 +1,1 @@
+smart/B_traced.json easy 0.22 wins 112/120 Anchor left 18.3 leaks {'riftchampion': 0.3, 'jettrooper': 0.1, 'nullswarm': 0.1}

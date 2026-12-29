@@ -1,0 +1,740 @@
+diff -ru /home/claude/tests/w8l5/s524/src/balance/planned/plannedLevels.ts /home/claude/tests/w8l5/s526/src/balance/planned/plannedLevels.ts
+--- a/src/balance/planned/plannedLevels.ts	2026-12-29 01:12:14.000000000 +0000
++++ b/src/balance/planned/plannedLevels.ts	2026-12-29 01:42:40.609634394 +0000
+@@ -194,7 +194,7 @@
+ // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
+ // Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198), the Cryo Cannon the eighth (S-235; the Net Boat was the seventh), the Rocket Launcher the ninth (S-248), the Prism Tower the tenth (S-255).
+ export const BUILT_AT_PLAN_LOCK: DefenderType[] = ALL_DEFENDER_ORDER.filter(
+-  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile' && t !== 'orbital' && t !== 'chrono' && t !== 'arclance' && t !== 'gammaray' && t !== 'ion' && t !== 'phasesniper' && t !== 'photon' && t !== 'photonspire' && t !== 'starfall' && t !== 'nova'
++  (t) => t !== 'flak' && t !== 'flame' && t !== 'harpoon' && t !== 'laser' && t !== 'mortar' && t !== 'fog' && t !== 'net' && t !== 'cryo' && t !== 'rocket' && t !== 'prism' && t !== 'plasma' && t !== 'drone' && t !== 'sonic' && t !== 'radar' && t !== 'missile' && t !== 'orbital' && t !== 'chrono' && t !== 'arclance' && t !== 'gammaray' && t !== 'ion' && t !== 'phasesniper' && t !== 'photon' && t !== 'photonspire' && t !== 'starfall' && t !== 'nova' && t !== 'fortress'
+ );
+ 
+ /**
+diff -ru /home/claude/tests/w8l5/s524/src/balance/sim.ts /home/claude/tests/w8l5/s526/src/balance/sim.ts
+--- a/src/balance/sim.ts	2026-12-29 01:12:14.000000000 +0000
++++ b/src/balance/sim.ts	2026-12-29 01:42:40.609105116 +0000
+@@ -33,6 +33,7 @@
+   ERUPTION_RULES,
+   OVERLORD_RULES,
+   KEEPER_RULES,
++  HEART_RULES,
+   startTargetMode,
+   HERO_POWERS,
+   HeroPowerId,
+@@ -2531,6 +2532,13 @@
+           cr.summonsUsed += 1;
+           cr.sandUntil = this.simClock + KEEPER_RULES.sandSeconds;
+         }
++      } else if (cr.type === 'heartrift') {
++        // S-526 The call (as in the game): under each share in HEART_RULES.callAt a Rift Champion steps out of each side rift.
++        const k = cr.summonsUsed;
++        if (k < HEART_RULES.callAt.length && cr.hp / Math.max(1, cr.maxHp) < HEART_RULES.callAt[k]) {
++          cr.summonsUsed += 1;
++          for (const road of HEART_RULES.callRoads) this.spawnCreature('riftchampion', HEART_RULES.callHp, 0, 0, false, road);
++        }
+       } else if (cr.type === 'ironwarden') {
+         // Iron Warden boss: Iron Aegis shield slam + Cinder Imp summons (lines 2238-2278)
+         cr.abilityCd -= dt;
+diff -ru /home/claude/tests/w8l5/s524/src/balance/testPlans.ts /home/claude/tests/w8l5/s526/src/balance/testPlans.ts
+--- a/src/balance/testPlans.ts	2026-12-29 01:12:14.000000000 +0000
++++ b/src/balance/testPlans.ts	2026-12-29 01:42:40.609538438 +0000
+@@ -92,6 +92,7 @@
+   photonspire: 'a',
+   starfall: 'a',
+   nova: 'a',
++  fortress: 'b',
+   shocktrap: 'a',
+ };
+ 
+@@ -189,6 +190,9 @@
+   // S-505: a wide blast and a slow tower for the moths, as their card says; what hits the sky without a beam for the drake.
+   gloommoth: ['nova', 'chrono', 'mortar'],
+   prismdrake: ['gammaray', 'sonic', 'arclance'],
++  // S-526: what goes past the champion's shell and what goes past the Heart's, as their cards say.
++  riftchampion: ['gammaray', 'arclance', 'nova'],
++  heartrift: ['fortress', 'phasesniper', 'arclance'],
+ };
+ 
+ /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
+diff -ru /home/claude/tests/w8l5/s524/src/components/BattleHUD.tsx /home/claude/tests/w8l5/s526/src/components/BattleHUD.tsx
+--- a/src/components/BattleHUD.tsx	2026-12-29 01:12:14.000000000 +0000
++++ b/src/components/BattleHUD.tsx	2026-12-29 01:42:40.608094497 +0000
+@@ -1113,7 +1113,7 @@
+             </button>
+           </div>
+ 
+-          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'radar', 'missile', 'orbital', 'arclance', 'gammaray', 'ion', 'phasesniper', 'photon', 'photonspire', 'starfall', 'nova'].includes(snap.selectedDef.type) && (
++          {['archer', 'lens', 'ember', 'tesla', 'rail', 'acid', 'foam', 'flak', 'flame', 'harpoon', 'laser', 'mortar', 'cryo', 'rocket', 'prism', 'plasma', 'drone', 'radar', 'missile', 'orbital', 'arclance', 'gammaray', 'ion', 'phasesniper', 'photon', 'photonspire', 'starfall', 'nova', 'fortress'].includes(snap.selectedDef.type) && (
+             <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
+               <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                 <span className="inline-flex items-center gap-1 text-cyan-200">
+diff -ru /home/claude/tests/w8l5/s524/src/data/ellSpanish.ts /home/claude/tests/w8l5/s526/src/data/ellSpanish.ts
+--- a/src/data/ellSpanish.ts	2026-12-29 01:42:40.000000000 +0000
++++ b/src/data/ellSpanish.ts	2026-12-29 01:42:40.610093109 +0000
+@@ -2656,6 +2656,21 @@
+       },
+     },
+   },
++  // S-526 (Claude). New lines for the Spanish teacher review.
++  fortress: {
++    nameEs: 'Fortaleza de Fotones',
++    descEs: 'Alcanza todo el camino desde un solo lugar. Tarda mucho en cargar, y luego una explosión ancha cae sobre el primero de la fila. Ninguna capa ni escudo la puede parar. Cuesta mucho construirla.',
++    spec: {
++      a: {
++        nameEs: 'Fortaleza del Alba',
++        descEs: 'Una explosión mucho más ancha, y carga un poco más rápido.',
++      },
++      b: {
++        nameEs: 'Luz Final',
++        descEs: 'Una explosión enorme en un lugar pequeño. Le pega fuerte al corazón.',
++      },
++    },
++  },
+   // S-505 (Claude). New lines for the Spanish teacher review.
+   nova: {
+     nameEs: 'Bomba Nova',
+diff -ru /home/claude/tests/w8l5/s524/src/data/intel.ts /home/claude/tests/w8l5/s526/src/data/intel.ts
+--- a/src/data/intel.ts	2026-12-29 01:12:14.000000000 +0000
++++ b/src/data/intel.ts	2026-12-29 01:42:40.609747884 +0000
+@@ -377,6 +377,21 @@
+     esDoes: 'El robot que manda en la fortaleza. Es enorme y lento, con una capa de metal y un escudo. Si lo hieres, envía una escolta que vuela a su lado.',
+     esBeats: 'Un rayo puede atravesar el escudo. Nadie puede sujetarlo.',
+   },
++  // S-526 (Claude, W8-L5 brief). New Spanish lines for the Spanish teacher review.
++  heartrift: {
++    id: 'heartrift',
++    does: 'The beast that opens each rift. It comes up out of the pit in the final wave. It is huge and slow, and a thick shell stops most of each shot. When it is hurt, it sends for help: champions march out of the west rift and the east rift.',
++    beats: 'A photon blast goes past the shell. Keep some towers on the last road for the champions.',
++    esDoes: 'La bestia que abre cada rift. Sale del pozo en la última oleada. Es enorme y lenta, y un escudo grueso para casi todo cada disparo. Cuando la hieres, pide ayuda: salen campeones del rift del oeste y del rift del este.',
++    esBeats: 'Una explosión de fotones atraviesa el escudo. Deja algunas torres en el último camino para los campeones.',
++  },
++  riftchampion: {
++    id: 'riftchampion',
++    does: 'The strongest beast that fights for the heart. It has a thick coat and a shell, so most shots do not hurt it much.',
++    beats: 'A slow ring gives each tower more time to hit it. A zap, a beam or a photon blast goes past the shell.',
++    esDoes: 'La bestia más fuerte que pelea por el corazón. Tiene una capa gruesa y un escudo, así que casi ningún disparo le hace mucho daño.',
++    esBeats: 'Un anillo que frena les da a las torres más tiempo para darle. Una descarga eléctrica, un rayo láser o una explosión de fotones atraviesan el escudo.',
++  },
+   // S-505 (Claude, W8-L4 brief). New Spanish lines for the Spanish teacher review.
+   gloommoth: {
+     id: 'gloommoth',
+diff -ru /home/claude/tests/w8l5/s524/src/data/level1.ts /home/claude/tests/w8l5/s526/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-29 01:42:40.000000000 +0000
++++ b/src/data/level1.ts	2026-12-29 01:42:40.607569675 +0000
+@@ -155,7 +155,8 @@
+   | 'photon'
+   | 'photonspire'
+   | 'starfall'
+-  | 'nova';
++  | 'nova'
++  | 'fortress';
+ 
+ export interface DefenderDef {
+   id: DefenderType;
+@@ -263,7 +264,9 @@
+   | 'rifthydra'
+   | 'shadelord'
+   | 'gloommoth'
+-  | 'prismdrake';
++  | 'prismdrake'
++  | 'riftchampion'
++  | 'heartrift';
+ 
+ export interface CreatureDef {
+   id: CreatureType;
+@@ -3012,6 +3015,44 @@
+       },
+     },
+   },
++  // S-526: Photon Fortress (World 8 Level 5), the last tower. Its reach is 30 (780 px): from a
++  // spot near the middle of the map it covers the whole road. It loads for about eight seconds, then one wide
++  // blast of light lands on its target, ground or air. Its damage is true damage: no coat or shell takes anything off it. It can not aim
++  // at a hidden creature, and its blast hurts one that stands near its target. No limit on how many (Mr. Scott, Dec 28, after the balance
++  // test). Both specialties open with the tower. The planned numbers (Power Plan, locked Dec 9), with Final Light's blast 5 wide (planned
++  // 4 was weaker than the tower it is built on). The Balance Lab fights it as behavior 'ember' with true damage. Do not change without Claude.
++  fortress: {
++    id: 'fortress',
++    name: 'Photon Fortress',
++    shortName: 'Fortress',
++    desc: 'It can reach the whole road from one spot. It takes a long time to load, and then one wide blast lands on the leader. No coat and no shell can stop it. It takes a lot of cash to build one.',
++    kind: 'tower',
++    cost: 360,
++    up: [240, 360],
++    behavior: 'ember',
++    damageType: 'true',
++    levels: [
++      { dmg: 159, range: 30, rate: 0.12, splash: 6 },
++      { dmg: 229, range: 30, rate: 0.12, splash: 6 },
++      { dmg: 318, range: 30, rate: 0.12, splash: 6 },
++    ],
++    spec: {
++      a: {
++        id: 'a',
++        name: 'Dawn Fortress',
++        desc: 'A much wider blast, and it loads a bit faster.',
++        cost: 450,
++        stats: { dmg: 339.2, range: 30, rate: 0.13, splash: 8 },
++      },
++      b: {
++        id: 'b',
++        name: 'Final Light',
++        desc: 'One huge blast on a tight spot. It hits the heart hard.',
++        cost: 450,
++        stats: { dmg: 583, range: 30, rate: 0.12, splash: 5 },
++      },
++    },
++  },
+ };
+ 
+ // S-235 (Claude, W5-L1 brief): how long a Cryo Cannon shell slows the ground creatures in its blast. A creature with
+@@ -3173,6 +3214,15 @@
+   sandSeconds: 3,
+ } as const;
+ 
++// S-526 (Claude, W8-L5 brief; Mr. Scott, Dec 28): the Heart of the Rift's call. Under each of these shares of its health one Rift Champion
++// steps out of each of these roads' rifts: 0 is the west rift, 1 the east rift. The game engine and the Balance Lab both read this. Do not
++// change without Claude.
++export const HEART_RULES = {
++  callAt: [0.66, 0.33],
++  callRoads: [0, 1],
++  callHp: 1,
++} as const;
++
+ /** S-362: towers that start on "strong" (the biggest creature). Every other tower starts on "first". Game and Lab. */
+ export function startTargetMode(type: string): 'strong' | 'first' {
+   return type === 'rail' || type === 'orbital' ? 'strong' : 'first';
+@@ -3241,6 +3291,7 @@
+   'photonspire',
+   'starfall',
+   'nova',
++  'fortress',
+ ];
+ 
+ export const CREATURES: Record<CreatureType, CreatureDef> = {
+@@ -4212,6 +4263,37 @@
+     armor: 0.3,
+     laserResist: 1,
+   },
++  // S-526: World 8 Level 5 creatures. The Rift Champion walks in a thick coat (45% off every hit) and a shell (shielded, the S-255 rule),
++  // the planned numbers (Power Plan, locked Dec 9). The Heart of the Rift is the last boss: a coat, a shell and the call (HEART_RULES); no
++  // Golem or net can hold it. Health 6,000 from the smart plans (planned 12,000). Do not change without Claude.
++  riftchampion: {
++    id: 'riftchampion',
++    name: 'Rift Champion',
++    hp: 900,
++    speed: 1.1,
++    anchor: 5,
++    shards: 18,
++    hit: 18,
++    size: 1.2,
++    armor: 0.45,
++    shielded: true,
++  },
++  heartrift: {
++    id: 'heartrift',
++    name: 'The Heart of the Rift',
++    hp: 6000,
++    speed: 0.38,
++    anchor: 25,
++    shards: 200,
++    hit: 18,
++    size: 1.6,
++    isBoss: true,
++    slowResist: 0.7,
++    gravityResist: 0.95,
++    armor: 0.5,
++    shielded: true,
++    noHold: true,
++  },
+ };
+ 
+ export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
+diff -ru /home/claude/tests/w8l5/s524/src/data/loadoutGroups.ts /home/claude/tests/w8l5/s526/src/data/loadoutGroups.ts
+--- a/src/data/loadoutGroups.ts	2026-12-29 01:12:14.000000000 +0000
++++ b/src/data/loadoutGroups.ts	2026-12-29 01:42:40.608183253 +0000
+@@ -16,7 +16,7 @@
+ 
+ export const LOADOUT_GROUPS: LoadoutGroup[] = [
+   { id: 'light', name: 'Light', nameEs: 'Luz', hint: 'Beams and blasts of light.', hintEs: 'Rayos y destellos de luz.',
+-    members: ['laser', 'prism', 'orbital', 'ion', 'photon', 'photonspire', 'starfall'] },
++    members: ['laser', 'prism', 'orbital', 'ion', 'photon', 'photonspire', 'starfall', 'fortress'] },
+   { id: 'blast', name: 'Blast', nameEs: 'Explosión', hint: 'Shells, rockets and fire that hit a pack.', hintEs: 'Proyectiles, cohetes y fuego que golpean a un grupo.',
+     members: ['ember', 'flak', 'flame', 'mortar', 'rocket', 'plasma', 'missile', 'nova'] },
+   { id: 'zap', name: 'Zap', nameEs: 'Descarga', hint: 'Electric hits.', hintEs: 'Golpes eléctricos.',
+diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claude/tests/w8l5/s526/src/game/CanvasBattleEngine.ts
+--- a/src/game/CanvasBattleEngine.ts	2026-12-29 01:12:14.000000000 +0000
++++ b/src/game/CanvasBattleEngine.ts	2026-12-29 01:42:40.679620783 +0000
+@@ -20,6 +20,7 @@
+   ERUPTION_RULES,
+   OVERLORD_RULES,
+   KEEPER_RULES,
++  HEART_RULES,
+   startTargetMode,
+   HARPOON_RULES,
+   HEALER_RULES,
+@@ -493,6 +494,8 @@
+   starfallStyle?: boolean;
+   /** S-508 look-only flags: the Nova Bomb's ring, pale blue with a dark blue edge so it shows on the pale road (novaTight for Nova Shell). */
+   novaStyle?: boolean;
++  /** S-526 look-only flag: the Photon Fortress's ring, pale gold with a dark brown edge so it shows on the pale road. */
++  fortressStyle?: boolean;
+   novaTight?: boolean;
+ }
+ 
+@@ -801,7 +804,8 @@
+   private wraithBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number; solidVis: number }> = [];
+   private hulkBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+   private nullSwarmBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+-  private mirrorKnightBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
++  private mirrorKnightBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number; champion?: boolean }> = []; // S-526: champion
++  private heartBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = []; // S-526
+   private hydraBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+   private shadeLordBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number; alpha: number }> = [];
+   private mothBreakups: Array<{ x: number; y: number; facingLeft: boolean; age: number; life: number }> = [];
+@@ -2735,7 +2739,7 @@
+     const blast = !opts?.isDot && Boolean((DEFENDERS as Record<string, any>)[hitBy]?.levels?.[2]?.splash);
+     const shieldHit = Boolean(cfg.shielded) && dType !== 'electric' && dType !== 'laser' && dType !== 'true' && !blast;
+     if (shieldHit) {
+-      if (cr.type === 'overlord' || cr.type === 'vaultkeeper') {
++      if (cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'heartrift') {
+         // S-365 and S-367 look (S-437: the Vault Keeper too): brighten the Overlord's shell ring softly for ~0.3s, at most once a second of real time at
+         // any battle speed, however many towers hit it. In calm motion the ring stays steady.
+         if (!this.isCalmMotion() && this.clock - (cr.shellRingAt ?? -9) >= 1) {
+@@ -2889,10 +2893,10 @@
+           ? '#e4c38c'
+           : cr.type === 'vaultkeeper'
+           ? '#fcd34d'
+-          : cr.type === 'riftwraith' || cr.type === 'voidhulk' || cr.type === 'nullswarm' || cr.type === 'mirrorknight' || cr.type === 'rifthydra' || cr.type === 'shadelord' || cr.type === 'gloommoth' || cr.type === 'prismdrake'
++          : cr.type === 'riftwraith' || cr.type === 'voidhulk' || cr.type === 'nullswarm' || cr.type === 'mirrorknight' || cr.type === 'rifthydra' || cr.type === 'shadelord' || cr.type === 'gloommoth' || cr.type === 'prismdrake' || cr.type === 'riftchampion' || cr.type === 'heartrift'
+           ? '#a78bfa'
+           : '#a3e635';
+-      if (cr.type !== 'crystalspider' && cr.type !== 'shadowtwin' && cr.type !== 'vaultkeeper' && cr.type !== 'riftwraith' && cr.type !== 'voidhulk' && cr.type !== 'nullswarm' && cr.type !== 'mirrorknight' && cr.type !== 'rifthydra' && cr.type !== 'shadelord' && cr.type !== 'gloommoth' && cr.type !== 'prismdrake') {
++      if (cr.type !== 'crystalspider' && cr.type !== 'shadowtwin' && cr.type !== 'vaultkeeper' && cr.type !== 'riftwraith' && cr.type !== 'voidhulk' && cr.type !== 'nullswarm' && cr.type !== 'mirrorknight' && cr.type !== 'rifthydra' && cr.type !== 'shadelord' && cr.type !== 'gloommoth' && cr.type !== 'prismdrake' && cr.type !== 'riftchampion' && cr.type !== 'heartrift') {
+         this.spawnBurst(cr.x, cr.y - 12, burstCol, cr.type === 'overlord' ? (this.isCalmMotion() ? 0 : 12) : cfg.isBoss ? 36 : 14);
+       }
+       if (killPay > 0) this.spawnFloatingText(cr.x, cr.y - 52, `+${killPay}`, '#38e0ff', cfg.isBoss ? 1.35 : 0.95);
+@@ -3030,6 +3034,8 @@
+             ? 'THE OVERLORD FALLS!'
+             : cr.type === 'vaultkeeper'
+             ? 'THE KEEPER FALLS!'
++            : cr.type === 'heartrift'
++            ? 'THE HEART BREAKS!'
+             : 'THORNKING FALLS!';
+         if (cr.type === 'overlord') {
+           // S-365 look: the Overlord drops to one knee and breaks apart over ~1s with a soft blue glow (no white screen, no flash).
+@@ -3068,6 +3074,11 @@
+             life: 1.05,
+           });
+           this.spawnFloatingText(cr.x, cr.y - 96, bossTitle, '#fbbf24', 1.45);
++        } else if (cr.type === 'heartrift') {
++          // S-526 look: AI Studio may restyle. The Heart cracks down the middle, and its two halves lean apart and go dark over 1.4 seconds. No
++          // flash, no bright rings, no screen shake.
++          this.heartBreakups.push({ x: cr.x, y: cr.y, facingLeft: cr.vx < -0.05, age: 0, life: 1.4 });
++          this.spawnFloatingText(cr.x, cr.y - 96, bossTitle, '#fbbf24', 1.45);
+         } else {
+           this.spawnExplosion(cr.x, cr.y - 26, 175, 'boss', { shake: 15, crater: true });
+           this.rings.push({
+@@ -3121,6 +3132,9 @@
+           age: 0,
+           life: 0.56,
+         });
++      } else if (cr.type === 'riftchampion') {
++        // S-526 look: AI Studio may restyle. The Rift Champion sinks to one knee and its plates come apart, as the Mirror Knight's do.
++        this.mirrorKnightBreakups.push({ x: cr.x, y: cr.y, facingLeft: cr.vx < -0.05, age: 0, life: 0.7, champion: true });
+       } else if (cr.type === 'mirrorknight') {
+         // S-472 look: Mirror Knight sinks to one knee and its mirrored plates crumble softly over ~0.6s (no bright flash).
+         this.mirrorKnightBreakups.push({
+@@ -3445,6 +3459,7 @@
+     this.hulkBreakups = [];
+     this.nullSwarmBreakups = [];
+     this.mirrorKnightBreakups = [];
++    this.heartBreakups = []; // S-526
+     this.hydraBreakups = [];
+     this.shadeLordBreakups = [];
+     this.mothBreakups = [];
+@@ -4209,6 +4224,19 @@
+           cr.sandT = KEEPER_RULES.sandSeconds;
+           this.spawnFloatingText(cr.x, cr.y - 124, 'TURNS TO SAND!', '#f5e1bc', 1.1);
+         }
++      } else if (cr.type === 'heartrift') {
++        // S-526 The Heart of the Rift. The call: under each share of its health in HEART_RULES.callAt one Rift Champion steps out of each
++        // side rift. Same rule as the Balance Lab. No flash and no shake.
++        const k = cr.summonsUsed;
++        if (k < HEART_RULES.callAt.length && cr.hp / Math.max(1, cr.maxHp) < HEART_RULES.callAt[k]) {
++          cr.summonsUsed += 1;
++          for (const road of HEART_RULES.callRoads) {
++            this.spawnCreature('riftchampion', HEART_RULES.callHp, 0, 0, false, road);
++            const at = this.paths[road].pointAt(0.03);
++            this.spawnFloatingText(at.x, at.y + 24, 'CHAMPION!', '#ddd6fe', 1.1);
++          }
++          this.spawnFloatingText(cr.x, cr.y - 128, 'IT CALLS FOR HELP!', '#ddd6fe', 1.1);
++        }
+       } else if (cr.type === 'ashtitan') {
+         // S-279 The Ashfall Titan. Eruption: under each share of its health in ERUPTION_RULES.callAt it slams the ground.
+         // Fire Elementals climb out beside it, and every tower (not traps) close by freezes.
+@@ -4865,7 +4893,8 @@
+             sound.sfx('cannonFire', 60);
+           }
+         }
+-      } else if (def.type === 'nova') {
++      } else if (def.type === 'nova' || def.type === 'fortress') {
++        // S-526: the Photon Fortress fires the same way: its own numbers, a very long reach, and a ball of light in place of a shell.
+         // S-505 Nova Bomb: ground and air. One big shell flies in an arc to the creature it picks and bursts over the splash where it
+         // lands. True damage, so no coat, shell or sand cuts it. Target and timing match the Balance Lab (an Ember Cannon shot). Change
+         // no number here without Claude.
+@@ -4894,7 +4923,7 @@
+               target,
+               progress: 0,
+               duration: Math.max(0.28, Math.min(0.58, Math.hypot(target.x - def.pad.x, target.y - def.pad.y) / 560)),
+-              arcHeight: 150, // S-505 look: AI Studio may restyle (a high, calm arc)
++              arcHeight: def.type === 'fortress' ? 210 : 150, // S-505 look: AI Studio may restyle (a high, calm arc)
+               dmg: st.dmg || 193.6,
+               splashRadius: (st.splash || 5) * this.RANGE_UNIT_PX,
+               color: '#bfdbfe',
+@@ -7690,6 +7719,23 @@
+           const calm = this.isCalmMotion();
+           const isSupernova = p.sourceDef?.spec === 'a';
+           const isNovaShell = p.sourceDef?.spec === 'b';
++          // S-526 look: AI Studio may restyle. The Photon Fortress: one soft pale gold ring with a dark brown edge, to the exact edge of the blast.
++          if (p.sourceDef?.type === 'fortress')
++            this.rings.push({
++              x: p.tx,
++              y: p.ty,
++              r0: calm ? r : Math.min(22, r * 0.14),
++              r1: r,
++              color: '#fde68a',
++              lineWidth: calm ? 3 : isNovaShell ? 3 : 4,
++              age: 0,
++              life: 0.8,
++              fillAlpha: calm ? 0 : 0.12,
++              still: calm,
++              photonStyle: true,
++              fortressStyle: true,
++            });
++          else
+           this.rings.push({
+             x: p.tx,
+             y: p.ty,
+@@ -7708,7 +7754,7 @@
+           for (const cr of this.creatures) {
+             if (!cr.alive) continue;
+             if (Math.hypot(cr.x - p.tx, cr.y - p.ty) <= r) {
+-              this.damageCreature(cr, p.dmg, { damageType: 'true', source: 'nova', sourceDef: p.sourceDef });
++              this.damageCreature(cr, p.dmg, { damageType: 'true', source: p.sourceDef?.type === 'fortress' ? 'fortress' : 'nova', sourceDef: p.sourceDef });
+             }
+           }
+           sound.sfx('explosion', 60);
+@@ -9106,6 +9152,11 @@
+       }
+     }
+ 
++    for (let i = this.heartBreakups.length - 1; i >= 0; i--) {
++      const fx = this.heartBreakups[i]; // S-526
++      fx.age += dt;
++      if (fx.age >= fx.life) this.heartBreakups.splice(i, 1);
++    }
+     for (let i = this.mirrorKnightBreakups.length - 1; i >= 0; i--) {
+       const fx = this.mirrorKnightBreakups[i];
+       fx.age += dt;
+@@ -9622,7 +9673,7 @@
+             ? 106
+             : this.buildSel === 'rail' || this.buildSel === 'harpoon' || this.buildSel === 'laser' || this.buildSel === 'arclance' || this.buildSel === 'gammaray' || this.buildSel === 'ion' || this.buildSel === 'phasesniper' || this.buildSel === 'photon' || this.buildSel === 'starfall'
+             ? 104
+-            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'photonspire' || this.buildSel === 'drone'
++            : this.buildSel === 'tesla' || this.buildSel === 'prism' || this.buildSel === 'photonspire' || this.buildSel === 'fortress' || this.buildSel === 'drone'
+             ? 108
+             : this.buildSel === 'ember' || this.buildSel === 'acid' || this.buildSel === 'foam' || this.buildSel === 'flak' || this.buildSel === 'flame' || this.buildSel === 'mortar' || this.buildSel === 'cryo' || this.buildSel === 'rocket' || this.buildSel === 'missile' || this.buildSel === 'plasma' || this.buildSel === 'nova'
+             ? 104
+@@ -9959,6 +10010,7 @@
+       items.push({ y: fx.y + 1, draw: () => this.drawNullSwarmBreakup(ctx, fx) });
+     }
+ 
++    for (const fx of this.heartBreakups) items.push({ y: fx.y - 2, draw: () => this.drawHeartBreakup(ctx, fx) }); // S-526
+     for (const fx of this.mirrorKnightBreakups) {
+       items.push({ y: fx.y + 1, draw: () => this.drawMirrorKnightBreakup(ctx, fx) });
+     }
+@@ -10811,7 +10863,7 @@
+         ? 106
+         : def.type === 'rail' || def.type === 'harpoon' || def.type === 'laser' || def.type === 'arclance' || def.type === 'gammaray' || def.type === 'ion' || def.type === 'phasesniper' || def.type === 'photon' || def.type === 'starfall'
+         ? 104
+-        : def.type === 'tesla' || def.type === 'prism' || def.type === 'photonspire'
++        : def.type === 'tesla' || def.type === 'prism' || def.type === 'photonspire' || def.type === 'fortress'
+         ? 108
+         : def.type === 'drone'
+         ? 76
+@@ -10937,6 +10989,32 @@
+         }
+       }
+ 
++      // S-526 look: AI Studio may restyle. The Photon Fortress's lamp is dark after a shot and grows slowly brighter, once, until the next one.
++      // The dark shade lies over the painted glass and lifts. Off when it is jammed and in calm motion.
++      if (def.type === 'fortress' && (def.jamTimer || 0) <= 0 && !this.isCalmMotion()) {
++        const load = Math.max(0, Math.min(1, 1 - Math.max(0, def.cd) * (this.getDefenderStats(def).rate || 0.12)));
++        const ease = load * load * (3 - 2 * load);
++        const lampW = drawW * 0.3;
++        const lampH = drawH * 0.3;
++        const lampY = -drawH * 0.735;
++        if (ease < 0.98) {
++          ctx.save();
++          ctx.globalAlpha = 0.72 * (1 - ease);
++          ctx.fillStyle = '#1c1917';
++          this.roundRect(ctx, -lampW * 0.5, lampY - lampH * 0.5, lampW, lampH, 4);
++          ctx.fill();
++          ctx.restore();
++        }
++        if (ease > 0.02) {
++          const glow = this.getFortressGlowSprite();
++          const gw = drawW * (0.4 + ease * 0.85);
++          ctx.save();
++          ctx.globalAlpha = 0.06 + ease * 0.6;
++          ctx.drawImage(glow, -gw * 0.5, lampY - gw * 0.5, gw, gw);
++          ctx.restore();
++        }
++      }
++
+       // S-365 look: Orbital Laser dish glows softly in the same steady blue while its beam is on (no blink, no shadowBlur).
+       if (def.type === 'orbital' && this.isOrbitalBeamOn(def)) {
+         const dishY = -drawH * 0.53;
+@@ -11706,6 +11784,25 @@
+ 
+   // S-508 look: pre-bake one soft pale blue-white core glow for Nova Bomb loading (zero per-frame gradients or shadowBlur).
+   private novaCoreGlowCache: HTMLCanvasElement | null = null;
++  // S-526 look: the soft gold light round the Photon Fortress's lamp, drawn once and reused.
++  private fortressGlowCache: HTMLCanvasElement | null = null;
++  private getFortressGlowSprite(): HTMLCanvasElement {
++    if (this.fortressGlowCache) return this.fortressGlowCache;
++    const off = document.createElement('canvas');
++    off.width = 96;
++    off.height = 96;
++    const c = off.getContext('2d')!;
++    const grad = c.createRadialGradient(48, 48, 2, 48, 48, 48);
++    grad.addColorStop(0, 'rgba(255, 251, 235, 0.95)');
++    grad.addColorStop(0.34, 'rgba(253, 230, 138, 0.62)');
++    grad.addColorStop(0.7, 'rgba(251, 191, 36, 0.2)');
++    grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
++    c.fillStyle = grad;
++    c.fillRect(0, 0, 96, 96);
++    this.fortressGlowCache = off;
++    return off;
++  }
++
+   private getNovaCoreGlowSprite(): HTMLCanvasElement {
+     if (this.novaCoreGlowCache) return this.novaCoreGlowCache;
+     const size = 40;
+@@ -12689,12 +12786,37 @@
+     ctx.restore();
+   }
+ 
++  // S-526 look: AI Studio may restyle. The Heart of the Rift falls in two halves that lean apart, sink a little and fade. Calm motion: it fades in place.
++  private drawHeartBreakup(ctx: CanvasRenderingContext2D, fx: { x: number; y: number; facingLeft: boolean; age: number; life: number }) {
++    const sprite = this.sprites?.sprites['heartrift'];
++    if (!sprite) return;
++    const p = Math.max(0, Math.min(1, fx.age / Math.max(0.01, fx.life)));
++    const drawH = 156;
++    const drawW = drawH * (sprite.width / Math.max(1, sprite.height));
++    const lean = this.isCalmMotion() ? 0 : p * p;
++    ctx.save();
++    ctx.translate(fx.x, fx.y);
++    if (fx.facingLeft) ctx.scale(-1, 1);
++    ctx.globalAlpha = Math.max(0, 1 - p * p);
++    for (const side of [-1, 1]) {
++      ctx.save();
++      ctx.translate(side * lean * 26, lean * 12);
++      ctx.rotate(side * lean * 0.34);
++      ctx.beginPath();
++      ctx.rect(side < 0 ? -drawW * 0.6 : 0, -drawH, drawW * 0.6, drawH * 1.2);
++      ctx.clip();
++      ctx.drawImage(sprite.canvas, -drawW * 0.5, -drawH * 0.9, drawW, drawH);
++      ctx.restore();
++    }
++    ctx.restore();
++  }
++
+   // S-472 look: Mirror Knight sinks to one knee and its mirrored plates crumble softly over ~0.6s (no bright flash; calm motion fades gently in place).
+   private drawMirrorKnightBreakup(
+     ctx: CanvasRenderingContext2D,
+-    fx: { x: number; y: number; facingLeft: boolean; age: number; life: number }
++    fx: { x: number; y: number; facingLeft: boolean; age: number; life: number; champion?: boolean }
+   ) {
+-    const sprite = this.sprites?.sprites['mirrorknight'];
++    const sprite = this.sprites?.sprites[fx.champion ? 'riftchampion' : 'mirrorknight']; // S-526
+     if (!sprite) return;
+     const calm = this.isCalmMotion();
+     const p = Math.max(0, Math.min(1, fx.age / Math.max(0.01, fx.life)));
+@@ -13210,7 +13332,7 @@
+     const isSlowed = cr.slowTimer > 0;
+ 
+     const shadowR =
+-      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper'
++      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+         ? 52
+         : cr.type === 'voidhulk'
+         ? 52
+@@ -13262,7 +13384,7 @@
+         ? 15
+         : cr.type === 'nullswarm'
+         ? 18
+-        : cr.type === 'mirrorknight'
++        : cr.type === 'mirrorknight' || cr.type === 'riftchampion'
+         ? 26
+         : cr.type === 'tombswarm'
+         ? 15
+@@ -13322,6 +13444,8 @@
+           ? `rgba(251, 146, 60, ${pulse.toFixed(2)})`
+           : cr.type === 'overlord'
+           ? 'rgba(147, 197, 253, 0.8)' // S-362: a steady pale blue ring
++          : cr.type === 'heartrift'
++          ? 'rgba(196, 181, 253, 0.8)' // S-526: a steady pale violet ring
+           : `rgba(192, 132, 252, ${pulse.toFixed(2)})`;
+       ctx.lineWidth = 4;
+       ctx.beginPath();
+@@ -13364,7 +13488,7 @@
+         ? 'rgba(28, 12, 8, 0.62)'
+         : cr.type === 'fireelemental'
+         ? 'rgba(154, 52, 18, 0.42)'
+-        : cr.type === 'obsidianknight' || cr.type === 'mirrorknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'vaultguardian' || cr.type === 'voidhulk' || cr.type === 'rifthydra' || cr.type === 'shadelord' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
++        : cr.type === 'obsidianknight' || cr.type === 'mirrorknight' || cr.type === 'rockcharger' || cr.type === 'riotmech' || cr.type === 'stormmech' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'heartrift' || cr.type === 'riftchampion' || cr.type === 'vaultguardian' || cr.type === 'voidhulk' || cr.type === 'rifthydra' || cr.type === 'shadelord' || cr.type === 'runegolem' || cr.type === 'gildedbeetle'
+         ? 'rgba(15, 10, 24, 0.56)'
+         : cr.type === 'emberhound'
+         ? 'rgba(28, 14, 10, 0.42)'
+@@ -13482,7 +13606,7 @@
+       ? calmLocomotion
+         ? 0
+         : -Math.pow(Math.abs(Math.sin(cr.animPhase * 0.42)), 0.72) * 3.4
+-      : cr.type === 'vaultkeeper'
++      : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+       ? calmLocomotion
+         ? 0
+         : 2.6 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.3)), 0.56) * 3.8
+@@ -13540,7 +13664,7 @@
+       ? calmLocomotion
+         ? 0
+         : -Math.abs(Math.sin(cr.animPhase * 0.6)) * 3.2
+-      : cr.type === 'mirrorknight'
++      : cr.type === 'mirrorknight' || cr.type === 'riftchampion'
+       ? calmLocomotion
+         ? 0
+         : 1.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.44)), 0.55) * 2.2
+@@ -13654,7 +13778,7 @@
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.42) * 0.028
+-      : cr.type === 'vaultkeeper'
++      : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+       ? calmLocomotion
+         ? 0
+         : (facingLeft ? -0.024 : 0.024) + Math.sin(cr.animPhase * 0.3) * 0.026
+@@ -13710,7 +13834,7 @@
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.6) * 0.03
+-      : cr.type === 'mirrorknight'
++      : cr.type === 'mirrorknight' || cr.type === 'riftchampion'
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.44) * 0.011
+@@ -13797,8 +13921,10 @@
+         ? 144
+         : cr.type === 'ashtitan' || cr.type === 'overlord'
+         ? 150
+-        : cr.type === 'vaultkeeper'
++        : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+         ? 156
++        : cr.type === 'riftchampion'
++        ? 112
+         : cr.type === 'gunship'
+         ? 82
+         : cr.type === 'vaultdrake' || cr.type === 'prismdrake'
+@@ -14991,7 +15117,7 @@
+         ? -8
+         : 0);
+     // S-442: near the top of the map the Vault Keeper's name and health bar slide down, so the top bar never covers them.
+-    if (cr.type === 'vaultkeeper') {
++    if (cr.type === 'vaultkeeper' || cr.type === 'heartrift') {
+       const nameTop = this.worldToScreen(cr.x, cr.y + barY - 20).y;
+       const perUnit = (this.worldToScreen(cr.x, cr.y + 100).y - this.worldToScreen(cr.x, cr.y).y) / 100;
+       if (perUnit > 0 && nameTop < 46) barY += (46 - nameTop) / perUnit;
+@@ -15116,6 +15242,24 @@
+ 
+   private drawProjectiles(ctx: CanvasRenderingContext2D) {
+     for (const p of this.projectiles) {
++      if (p.kind === 'nova' && p.sourceDef?.type === 'fortress') {
++        // S-526 look: AI Studio may restyle. A round ball of pale gold light with a dark edge, and a soft shadow where it will land. No blink.
++        const size = p.sourceDef.spec === 'b' ? 13 : p.sourceDef.spec === 'a' ? 19 : 16;
++        const prog = Math.max(0, Math.min(1, p.progress));
++        ctx.save();
++        ctx.fillStyle = `rgba(41, 28, 8, ${(this.isCalmMotion() ? 0.22 : 0.1 + 0.26 * prog).toFixed(3)})`;
++        ctx.beginPath();
++        ctx.ellipse(p.tx, p.ty + 8, size * 1.5, size * 0.8, 0, 0, Math.PI * 2);
++        ctx.fill();
++        for (const [color, rad] of [['#3f2a07', size + 2.4], ['#f59e0b', size], ['#fde68a', size * 0.74], ['#fffbeb', size * 0.42]] as Array<[string, number]>) {
++          ctx.fillStyle = color;
++          ctx.beginPath();
++          ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
++          ctx.fill();
++        }
++        ctx.restore();
++        continue;
++      }
+       if (p.kind === 'nova') {
+         // S-508 look (replaces S-505 look): dark smoky glass sphere with pale blue-white core and dark edge
+         // stamped from a cached offscreen sprite (Supernova 'a' slightly larger, Nova Shell 'b' smaller & denser),
+@@ -18430,6 +18574,26 @@
+         // No white flash, no shadowBlur. Calm motion (r.still): one thin static ring at exact r1.
+         const fade = Math.max(0, 1 - t * t);
+         ctx.shadowBlur = 0;
++        if (r.fortressStyle) {
++          // S-526 look: AI Studio may restyle. Never flashes, no shadowBlur.
++          if (r.fillAlpha && !r.still && rad > 2) {
++            ctx.globalAlpha = fade * r.fillAlpha;
++            ctx.fillStyle = '#fef3c7';
++            ctx.beginPath();
++            ctx.arc(rx, ry, rad, 0, Math.PI * 2);
++            ctx.fill();
++          }
++          for (const [color, wide, a] of [['#3f2a07', r.lineWidth + 4.2, 0.8], [r.color, r.lineWidth, 0.95]] as Array<[string, number, number]>) {
++            ctx.globalAlpha = fade * a;
++            ctx.strokeStyle = color;
++            ctx.lineWidth = wide;
++            ctx.beginPath();
++            ctx.arc(rx, ry, rad, 0, Math.PI * 2);
++            ctx.stroke();
++          }
++          ctx.restore();
++          continue;
++        }
+         if (r.novaStyle) {
+           // S-508 look (replaces S-505 look): wide soft pale blue ring opening to exact blast edge r1 with a light inner wash,
+           // backed by a crisp deep-blue edge so students see pale blue cleanly on the pale road (contrast >= 2.4).
+diff -ru /home/claude/tests/w8l5/s524/src/game/sprites.ts /home/claude/tests/w8l5/s526/src/game/sprites.ts
+--- a/src/game/sprites.ts	2026-12-29 01:42:40.000000000 +0000
++++ b/src/game/sprites.ts	2026-12-29 01:42:40.680562315 +0000
+@@ -66,6 +66,9 @@
+   | 'nova'
+   | 'gloommoth'
+   | 'prismdrake'
++  | 'fortress'
++  | 'riftchampion'
++  | 'heartrift'
+   | 'gildedbeetle'
+   | 'crystalspider'
+   | 'ashtitan'
+@@ -240,6 +243,9 @@
+   nova: '/src/assets/images/sprite_nova_bomb_1798404861982.jpg', // S-505
+   gloommoth: '/src/assets/images/sprite_gloom_moth_1798404982204.jpg', // S-505
+   prismdrake: '/src/assets/images/sprite_prism_drake_1798405163249.jpg', // S-505
++  fortress: '/src/assets/images/sprite_photon_fortress_1798502295624.jpg', // S-526
++  riftchampion: '/src/assets/images/sprite_rift_champion_1798502549541.jpg', // S-526
++  heartrift: '/src/assets/images/sprite_heart_of_the_rift_1798502726035.jpg', // S-526
+   ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
+   fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
+   shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',
+@@ -330,6 +336,8 @@
+   vaultdrake: [[0.678, 0.699]],
+   // S-491: between the Rift Hydra's necks, and behind its front leg.
+   rifthydra: [[0.678, 0.222], [0.513, 0.316], [0.451, 0.775]],
++  // S-526: between the Rift Champion's body and its staff.
++  riftchampion: [[0.643, 0.546]],
+ };
+ 
+ function cutoutWhiteBackground(img: HTMLImageElement, maxDim = 320, holes: [number, number][] = []): SpriteAsset {

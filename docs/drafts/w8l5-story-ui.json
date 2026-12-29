@@ -1,0 +1,43 @@
+{
+ "_note": "S-525: 8 whole story parts and 2 lines for the ui pack. The key is the clip id. say = the text to give the voice, with its marks.",
+ "story.w8r01.v1": {
+  "say": "Do you remember the first rift? It opened in the thorn woods on a quiet night, and a monster with a crown of thorns came out. We had a map, a lamp and four towers. It was the first battle for each one of us.",
+  "kind": "story part"
+ },
+ "story.w8r02.v1": {
+  "say": "The next rift took us down to a dark foundry under the ground. A beast with a thick coat of metal stopped each shot we tried. Suddenly the captain held up a hand. \"Look first,\" the captain said. \"Then pick a tower.\"",
+  "kind": "story part"
+ },
+ "story.w8r03.v1": {
+  "say": "Then we went up into the ice. It was impossible to see past the end of my hand. A dragon landed on the road, and we had to interrupt it before its breath could freeze the camp. \"Keep the lamp lit,\" the captain said, and we did.",
+  "kind": "story part"
+ },
+ "story.w8r04.v1": {
+  "say": "At the coast, whole towns had sunk under the sea. The biologist watched the waves with a telescope each morning. One day a wave came up and did not go back down. Then it blinked.",
+  "kind": "story part"
+ },
+ "story.w8r05.v1": {
+  "say": "The road to the volcano was so hot that it melted my boots. A giant stood up from the forge, and ash came down like rain. \"At least it is not cold,\" the cook said. The whole crew groaned, and then we got back to work.",
+  "kind": "story part"
+ },
+ "story.w8r06.v1": {
+  "say": "Next we went up past the clouds. The sky fortress had powerful jets at each gate, and invisible beasts hid in the mist. The strongest tower we had could not hit one of them. Then a scout switched on the radar.",
+  "kind": "story part"
+ },
+ "story.w8r07.v1": {
+  "say": "The vault was the quiet part of the trip. We had time to explore each room and inspect each old stone. Then the keeper stood up from its throne and turned to sand. How do you fight sand? With light.",
+  "kind": "story part"
+ },
+ "story.w8r08.v1": {
+  "say": "Now we are at the core, where each rift began. The biologist let a microphone down into the pit on a long rope. It did not pick up wind, and it did not pick up a drum. It picked up a beat, and the beat is getting faster.",
+  "kind": "story part"
+ },
+ "rule.road_so_far.v1": {
+  "say": "A story has parts. Think back to the last part before you begin the next one.",
+  "kind": "card line"
+ },
+ "rule.look_back.v1": {
+  "say": "You can look back at the story to find the answer.",
+  "kind": "card line"
+ }
+}

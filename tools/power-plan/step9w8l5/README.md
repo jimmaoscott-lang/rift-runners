@@ -48,3 +48,15 @@ Studio c1281ae. `patch_heart.py SCRATCH`, then `ground.py SCRATCH` (the traced t
 | `p120.sh` | Like `p40.sh` on 120 fresh rolls |
 | `mkwalls_traced.py`, `gh.sh` (`WALLS=` folder) | 68 walls: the sketch's kinds plus stacks of three and four Photon Fortresses |
 | `results/traced/` | `robot_final.txt`, `easy_B.txt`, `x40_first.txt`, `smart_table.txt` (Easy at 0.24, Hard at 0.40), `hr1/` to `hr4/` (headroom; `hr4` is Hard 0.42 on 120 rolls), `slow_needed.txt`, `fortress_stack.txt`, `heart_probe.txt`, `tp/`, `gh/`, `r3.txt`, `map.txt` |
+
+## Stage 2 (Dec 29)
+
+Studio 95635ad with S-522 to S-528. **`patch_heart.py` is fixed:** every run above sent the helpers out of roads 1 and 2 (the east rift and the pit). It now uses roads 0 and 1 (west and east), as the game does; `HEART_ROADS=1,2` fights the old way.
+
+| File | What it is |
+|---|---|
+| `results/stage2/` | `p120.txt` (Expert 0.45 and Hard 0.42 on 120 rolls), `headroom_hard042.txt`, `easy_B.txt`, `robot.txt` (Normal 8 seeds, Easy 4), `ground_hold.txt`, `bigger_heart.txt` (the Heart at 9,000), `realgame.txt` |
+| `heart_time.mts` | How long the Heart lives and how far it gets, 24 rolls of the built level |
+| `buylog.mts`, `realgame.py` | The real game in headless Chrome, as in `../step9w8l4/short/` (README there). `DIFF=Normal RUNS=2` |
+
+`BUILT=1` makes `plan.mts` fight the level as the game file has it. `p40.sh` reads an empty reader setting as 95%; `p120.sh` reads it as the Lab's own number for the difficulty.

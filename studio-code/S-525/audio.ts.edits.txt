@@ -1,0 +1,24 @@
+EDITS FOR src/lib/audio.ts  (1 edit)
+Written and tested by Claude on Studio commit 95635ad plus the prompts before S-525. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 96; inside: export function mp3ClipRange(L: Mp3Layout, startSec: number, durSec: number) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+// S-337: word clips live in more than one sound file ("packs"). The AI Studio sync stops carrying a sound
+// file past about 33 MB, so words/ is closed at 33,162,477 bytes and new clips go in the last pack listed here.
+// A key in a later pack wins, so a clip recorded again also goes in the newest pack. A missing pack is skipped.
+export const WORD_PACKS = ['words', 'words2'];
+
+/** Puts the later packs' clips into the first pack's manifest; each one keeps the sound file it lives in. */
+export function mergeWordPacks(base: Manifest, packs: Array<{ dir: string; manifest: Manifest | null }>): Manifest {
+----- REPLACE it with this exact text -----
+// S-337: word clips live in more than one sound file ("packs"). The AI Studio sync stops carrying a sound
+// file past about 33 MB, so words/ is closed at 33,162,477 bytes and new clips go in the last pack listed here.
+// A key in a later pack wins, so a clip recorded again also goes in the newest pack. A missing pack is skipped.
+export const WORD_PACKS = ['words', 'words2', 'words3'];
+
+/** Puts the later packs' clips into the first pack's manifest; each one keeps the sound file it lives in. */
+export function mergeWordPacks(base: Manifest, packs: Array<{ dir: string; manifest: Manifest | null }>): Manifest {
+----- END EDIT -----

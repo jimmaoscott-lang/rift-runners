@@ -1,0 +1,255 @@
+EDITS FOR src/game/CanvasBattleEngine.ts  (8 edits)
+Written and tested by Claude on Studio commit 95635ad plus the prompts before S-527. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 8 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 8 (near line 708; inside: constructor(uvs: [number, number][]) {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  }
+}
+
+export class BattleEngine {
+  private container: HTMLElement;
+  private canvas: HTMLCanvasElement;
+----- REPLACE it with this exact text -----
+  }
+}
+
+/** S-527: where the shared rift label sits on Heart of the Rift: on the rock above the east half of the road, clear of both rifts and of the
+ *  Heart's name when it comes up out of the pit. */
+const RIFT_TURNS_LABEL = { x: 905, y: 122 };
+
+export class BattleEngine {
+  private container: HTMLElement;
+  private canvas: HTMLCanvasElement;
+----- END EDIT -----
+
+===== EDIT 2 of 8 (near line 1283; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      };
+    }
+    if (this.riftsPos.some((rp) => Math.hypot(wx - rp.x, wy - rp.y) < 72)) {
+      return { x: wx, y: wy, s: 0, valid: false, reason: 'Too close to Rift', kind: 'tower' };
+    }
+    if (Math.hypot(wx - this.campPos.x, wy - this.campPos.y) < 78) {
+      return { x: wx, y: wy, s: 0, valid: false, reason: 'Too close to Anchor', kind: 'tower' };
+----- REPLACE it with this exact text -----
+      };
+    }
+    if (this.riftsPos.some((rp) => Math.hypot(wx - rp.x, wy - rp.y) < 72)) {
+      // S-527: the third road of Heart of the Rift starts in the pit.
+      const inPit = Boolean(this.level.pitLight) && Math.hypot(wx - this.riftsPos[2].x, wy - this.riftsPos[2].y) < 72;
+      return { x: wx, y: wy, s: 0, valid: false, reason: inPit ? 'No tower can stand on the pit' : 'Too close to Rift', kind: 'tower' };
+    }
+    if (Math.hypot(wx - this.campPos.x, wy - this.campPos.y) < 78) {
+      return { x: wx, y: wy, s: 0, valid: false, reason: 'Too close to Anchor', kind: 'tower' };
+----- END EDIT -----
+
+===== EDIT 3 of 8 (near line 2406; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    for (let k = 1; k < this.paths.length; k++) {
+      if (!this.riftOpened[k] && this.spawnQueue.some((tk) => tk.path === k)) {
+        this.riftOpened[k] = true;
+        this.flashRift(k);
+        this.riftOpenLineAt = 4.0;
+      }
+    }
+
+    this.rings.push({
+      x: this.riftPos.x,
+      y: this.riftPos.y,
+      r0: 18,
+      r1: 150,
+      color: this.bonusActive ? '#38e0ff' : '#e879f9',
+      lineWidth: 5,
+      age: 0,
+      life: 0.75,
+    });
+
+    sound.setMusic('battle');
+    sound.sfx('waveStart');
+----- REPLACE it with this exact text -----
+    for (let k = 1; k < this.paths.length; k++) {
+      if (!this.riftOpened[k] && this.spawnQueue.some((tk) => tk.path === k)) {
+        this.riftOpened[k] = true;
+        if (this.level.riftsTakeTurns) continue; // S-527: the glow and the label say which rift is open
+        this.flashRift(k);
+        this.riftOpenLineAt = 4.0;
+      }
+    }
+
+    // S-527: with rifts that take turns the ring opens at each rift that sends creatures in this wave.
+    for (const rp of this.level.riftsTakeTurns ? this.riftsPos.filter((_r, k) => k < 2 && this.spawnQueue.some((tk) => tk.path === k)) : [this.riftPos])
+      this.rings.push({
+        x: rp.x,
+        y: rp.y,
+        r0: 18,
+        r1: 150,
+        color: this.bonusActive ? '#38e0ff' : '#e879f9',
+        lineWidth: 5,
+        age: 0,
+        life: 0.75,
+      });
+
+    sound.setMusic('battle');
+    sound.sfx('waveStart');
+----- END EDIT -----
+
+===== EDIT 4 of 8 (near line 9337; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    this.drawRiverShimmer(ctx);
+
+    // 3. Swirling Rift Portal vortex at upper-left
+    this.drawRiftPortal(ctx);
+    // S-161: a second rift shows once it has opened. S-161 look: AI Studio may restyle.
+    for (let k = 1; k < this.riftsPos.length; k++) {
+      if (this.riftOpened[k] && !this.sharesFirstRift(k)) this.drawRiftPortal(ctx, this.riftsPos[k]);
+    }
+
+----- REPLACE it with this exact text -----
+    this.drawRiverShimmer(ctx);
+
+    // 3. Swirling Rift Portal vortex at upper-left
+    if (this.level.riftsTakeTurns) this.drawRiftTurns(ctx); // S-527
+    else this.drawRiftPortal(ctx);
+    // S-161: a second rift shows once it has opened. S-161 look: AI Studio may restyle.
+    for (let k = 1; k < this.riftsPos.length && !this.level.riftsTakeTurns; k++) {
+      if (this.riftOpened[k] && !this.sharesFirstRift(k)) this.drawRiftPortal(ctx, this.riftsPos[k]);
+    }
+
+----- END EDIT -----
+
+===== EDIT 5 of 8 (near line 9402; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+      ctx.lineTo(x + pt.tx * rp.len * 0.5, y + pt.ty * rp.len * 0.5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+----- REPLACE it with this exact text -----
+      ctx.lineTo(x + pt.tx * rp.len * 0.5, y + pt.ty * rp.len * 0.5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // S-527: is rift k open now? In a wave, while it still has creatures to send or one of its creatures is close to it.
+  private riftIsOpen(k: number): boolean {
+    if (this.phase !== 'wave') return false;
+    return this.spawnQueue.some((tk) => tk.path === k) || this.creatures.some((cr) => cr.alive && cr.pathIdx === k && cr.s < 0.12);
+  }
+
+  // S-527 look: AI Studio may restyle. Rifts that take turns (Heart of the Rift). Between waves both swirls are dim and look the same. The
+  // rift that sends creatures in this wave grows bright over about half a second, and fades when its last one is out. The pit has no swirl:
+  // a soft violet light at its bottom swells slowly, once in 2.6 seconds (steady in calm motion). Nothing blinks.
+  private riftGlow: number[] = [0, 0];
+  private riftGlowAt = 0;
+  private drawRiftTurns(ctx: CanvasRenderingContext2D) {
+    const step = Math.max(0, Math.min(0.1, this.clock - this.riftGlowAt)) / 0.5;
+    this.riftGlowAt = this.clock;
+    for (let k = 0; k < 2; k++) {
+      this.riftGlow[k] = Math.max(0, Math.min(1, this.riftGlow[k] + (this.riftIsOpen(k) ? step : -step)));
+      ctx.save();
+      ctx.globalAlpha = 0.16 + 0.84 * this.riftGlow[k];
+      this.drawRiftPortal(ctx, this.riftsPos[k]);
+      ctx.restore();
+    }
+    const pit = this.level.pitLight;
+    if (!pit) return;
+    const beat = this.isCalmMotion() ? 0.5 : 0.5 + 0.5 * Math.sin((this.clock * Math.PI * 2) / 2.6);
+    ctx.save();
+    ctx.translate(pit.at[0] * MAP_W, pit.at[1] * MAP_H);
+    ctx.scale(1, pit.ry / pit.rx);
+    const r = pit.rx * (1.05 + 0.12 * beat);
+    const g = ctx.createRadialGradient(0, 0, 4, 0, 0, r);
+    g.addColorStop(0, `rgba(237, 233, 254, ${(0.34 + 0.24 * beat).toFixed(3)})`);
+    g.addColorStop(0.55, `rgba(167, 139, 250, ${(0.2 + 0.16 * beat).toFixed(3)})`);
+    g.addColorStop(1, 'rgba(139, 92, 246, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+----- END EDIT -----
+
+===== EDIT 6 of 8 (near line 19497; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        : this.finalWave
+        ? 'The Rift · final wave ready'
+        : 'The Rift · quiet';
+    const riftLabelY = this.riftPos.y - 62 < 130 ? this.riftPos.y + 74 : this.riftPos.y - 62;
+    // S-363: on Overlord Spire the label sits to the right of the gate, clear of the road and the boss's name bar.
+    const riftBesideGate = this.level.id === 'w6-l5';
+----- REPLACE it with this exact text -----
+        : this.finalWave
+        ? 'The Rift · final wave ready'
+        : 'The Rift · quiet';
+    // S-527: two rifts that take turns share one label between them. In a wave it says which one is open.
+    if (this.level.riftsTakeTurns) {
+      const west = this.riftIsOpen(0);
+      const east = this.riftIsOpen(1);
+      this.drawWorldPill(
+        ctx,
+        RIFT_TURNS_LABEL.x,
+        RIFT_TURNS_LABEL.y,
+        west && east ? 'Both rifts are open' : west ? 'The west rift is open' : east ? 'The east rift is open' : this.phase === 'wave' ? 'The rifts · dark' : this.finalWave ? 'The rifts · final wave ready' : 'The rifts · quiet',
+        '#d946ef',
+        '#fdf4ff'
+      );
+    }
+    const riftLabelY = this.riftPos.y - 62 < 130 ? this.riftPos.y + 74 : this.riftPos.y - 62;
+    // S-363: on Overlord Spire the label sits to the right of the gate, clear of the road and the boss's name bar.
+    const riftBesideGate = this.level.id === 'w6-l5';
+----- END EDIT -----
+
+===== EDIT 7 of 8 (near line 19505; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    // S-457: on Rift Edge it sits on the bare rock to the left of the first rift, above the second road, so it covers no creature.
+    // S-470: Null Field the same. S-484: Hydra Pools too. S-506: Blackout Hollow too.
+    const riftOnRock = this.level.id === 'w8-l1' || this.level.id === 'w8-l2' || this.level.id === 'w8-l3' || this.level.id === 'w8-l4';
+    this.drawWorldPill(
+      ctx,
+      riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : riftOnRock ? this.riftPos.x - 189 : this.riftPos.x + 28,
+      riftBesideGate ? this.riftPos.y + 20 : riftOnWall ? this.riftPos.y + 42 : riftOnRock ? riftLabelY - 19 : riftLabelY,
+----- REPLACE it with this exact text -----
+    // S-457: on Rift Edge it sits on the bare rock to the left of the first rift, above the second road, so it covers no creature.
+    // S-470: Null Field the same. S-484: Hydra Pools too. S-506: Blackout Hollow too.
+    const riftOnRock = this.level.id === 'w8-l1' || this.level.id === 'w8-l2' || this.level.id === 'w8-l3' || this.level.id === 'w8-l4';
+    if (!this.level.riftsTakeTurns) this.drawWorldPill(
+      ctx,
+      riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : riftOnRock ? this.riftPos.x - 189 : this.riftPos.x + 28,
+      riftBesideGate ? this.riftPos.y + 20 : riftOnWall ? this.riftPos.y + 42 : riftOnRock ? riftLabelY - 19 : riftLabelY,
+----- END EDIT -----
+
+===== EDIT 8 of 8 (near line 19530; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    const anchorLeftOfWarden = this.level.id === 'w8-l1';
+    // S-470: on Null Field the road comes in from above and the Warden stands on the right, so the badge sits under the lamp's foot, a little to the left.
+    const anchorUnderLamp = this.level.id === 'w8-l2';
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      anchorBesideLamp ? this.campPos.x - 140 : anchorRightOfLamp ? this.campPos.x + 200 : anchorLeftOfWarden ? this.campPos.x - 226 : anchorUnderLamp ? this.campPos.x - 60 : this.campPos.x,
+      anchorRightOfLamp ? this.campPos.y - 54 : anchorLeftOfWarden ? this.campPos.y - 76 : anchorUnderLamp ? this.campPos.y + 90 : anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
+      anchorLabel,
+      this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+      '#ecfeff'
+----- REPLACE it with this exact text -----
+    const anchorLeftOfWarden = this.level.id === 'w8-l1';
+    // S-470: on Null Field the road comes in from above and the Warden stands on the right, so the badge sits under the lamp's foot, a little to the left.
+    const anchorUnderLamp = this.level.id === 'w8-l2';
+    // S-527: Heart of the Rift: the road comes in from the right and the Warden stands there too, so the badge sits to the left of the crates.
+    const anchorLeftOfCrates = this.level.id === 'w8-l5';
+    const anchorLabel = `♦ Rift Anchor ${this.anchor}/${this.level.anchor}`;
+    this.drawWorldPill(
+      ctx,
+      anchorLeftOfCrates ? this.campPos.x - 182 : anchorBesideLamp ? this.campPos.x - 140 : anchorRightOfLamp ? this.campPos.x + 200 : anchorLeftOfWarden ? this.campPos.x - 226 : anchorUnderLamp ? this.campPos.x - 60 : this.campPos.x,
+      anchorLeftOfCrates ? this.campPos.y - 6 : anchorRightOfLamp ? this.campPos.y - 54 : anchorLeftOfWarden ? this.campPos.y - 76 : anchorUnderLamp ? this.campPos.y + 90 : anchorBesideLamp ? this.campPos.y - (this.level.id === 'w7-l2' ? 92 : 66) : this.level.id === 'w3-l2' || this.level.id === 'w5-l2' || this.level.id === 'w7-l1' || this.level.id === 'w5-l4' || this.level.id === 'w6-l1' || this.level.id === 'w6-l2' || this.level.id === 'w6-l3' || this.level.id === 'w6-l4' ? this.campPos.y - 66 : this.level.id === 'w6-l5' ? this.campPos.y + 138 : this.campPos.y + 44,
+      anchorLabel,
+      this.anchor <= 6 ? '#fb7185' : '#38e0ff',
+      '#ecfeff'
+----- END EDIT -----

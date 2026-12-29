@@ -20,3 +20,8 @@
 - Dec 27 (latest), **the blend fix works in play:** 4 right words refused of 485, against 39 of 826 before ([Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 - Dec 28, **S-518 and S-519 pass; his listening is done.** All passages and card lines are OK. One clip of 74 is wrong: "photocopies" lost its f. S-520 fixes it with no voice time ([Test 240](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Golden plans are saved. The level closes when he reports Expert.
 - Dec 28, **Blackout Hollow passes stage 6; health stays 0.30 / 0.40 / 0.56 / 0.58** ([Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
+
+## Moved December 29 (Test 246)
+
+- Dec 28, **he won Hard at Blackout Hollow with 20 of 20 on the Anchor** once he used Chrono Towers ([Test 243](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [his board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-hard.jpg)). Hard is locked at 0.56. A Frost Totem works in its place.
+- Dec 28, **a passage read could be clicked past by accident** (his play). S-521 fixes it: a gold "Read it again" card before reads 2 and 3 ([Test 241](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).

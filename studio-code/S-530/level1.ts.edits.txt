@@ -1,0 +1,24 @@
+EDITS FOR src/data/level1.ts  (1 edit)
+Written and tested by Claude on Studio commit 95635ad plus the prompts before S-530. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 18128; inside: export const W8_LEVEL5: LevelConfig = {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  wavesByDifficulty: { easy: W8_L5_WAVES_EASY },
+  // S-527: health from the smart plans on the traced map (Dec 28; Expert judged with a 95% reader), and 10% more creatures on
+  // Expert. Do not change without Claude.
+  balance: { easy: 0.22, normal: 0.32, hard: 0.42, expert: 0.45 },
+  countScale: { expert: 1.1 },
+  enemiesSummary: 'Rift Champions in a thick coat and a shell, and the Heart of the Rift that comes up out of the pit',
+};
+----- REPLACE it with this exact text -----
+  wavesByDifficulty: { easy: W8_L5_WAVES_EASY },
+  // S-527: health from the smart plans on the traced map (Dec 28; Expert judged with a 95% reader), and 10% more creatures on
+  // Expert. Do not change without Claude.
+  balance: { easy: 0.22, normal: 0.32, hard: 0.4, expert: 0.45 }, // S-530: Hard was 0.42
+  countScale: { expert: 1.1 },
+  enemiesSummary: 'Rift Champions in a thick coat and a shell, and the Heart of the Rift that comes up out of the pit',
+};
+----- END EDIT -----
