@@ -2,6 +2,16 @@
 
 The current plan, December 29, 2026. Reading-instruction calls by Claude, with Mr. Scott's decisions named. How it got here: [history](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/RIFT-SCAN-HISTORY-2026-12-29.md). Built from prompts S-535 to S-537 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Until they are run, the game still has the older 48-word scan.
 
+## Open decision: nothing here is approved to build (Mr. Scott, Dec 29: "I want to sleep on that")
+
+The rest of this page describes choice 1. He does not want to go back and change the scans, and he is not sure the read is accurate without it. Do not push him. It must be settled before the first tracked student takes the scan.
+
+1. **Change both scans** (Claude's pick; written as S-535 to S-537). A true before and after on words nobody practiced, through World 8. Costs: 109 recordings, listening, and a fourth part in World 1.
+2. **Change only the final scan.** World 1 stays. The new words at the end show whether rules carry over, with no starting score to compare. If he picks this, the final scan should keep the old 48 words too, or nothing can be compared. New prompts needed.
+3. **Change neither.** No work. The start is a fair read through World 4, and the end score is raised by practice on those same words. Growth in Worlds 5 to 8 does not show.
+
+None of the three gives a grade level. That comes from the school's own reading test.
+
 ## What it is
 
 A calm screen, framed as a gear check. No battle, no timer, no score for the student. It has two parts: single words, then short stories with two questions each. The numbers go only to the teacher's Sheet.
