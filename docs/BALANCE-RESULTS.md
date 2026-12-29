@@ -2,6 +2,10 @@
 
 Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE.md`.
 
+## W8-L5 Heart of the Rift on the traced map (December 28, 2026; stage 1b, scratch copy of Studio c1281ae)
+
+Health: Easy 0.22 at half counts, Normal 0.32, Hard 0.42, Expert 0.45 with 10% more creatures (sketch 0.22 / 0.32 / 0.36 / 0.39). Robot Easy 95.0% (4 seeds), Normal 67.1% (8), Hard 0% at 0.40 (8). Hard headroom on 120 rolls: A 1.53, E (no Photon Fortress) 1.50, F3 (three of them) 1.50, X (no Chrono Tower) 1.35. Expert, 120 fresh rolls with a 95% reader: A 114, F3 112, E 107, C (no Nova Bomb) 85, X 79, careless B 0. Intel cards win 8, 8 and 0 of 8 on Easy, Normal and Hard. Ground-hold check passes (68 walls lose). Rule 3: passes for 15 towers at Hard 0.26 (worst Arc Lance, 6.0 under). Coverage 0.98. Raw: `tools/power-plan/step9w8l5/results/traced/`. Full numbers: [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md), section 1b.
+
 ## W8-L4 Blackout Hollow as built (December 28, 2026; stage 6, Studio a7ee3c8)
 
 Health unchanged: 0.30 / 0.40 / 0.56 / 0.58 with 10% more creatures on Expert. Expert, 40 rolls with a 95% reader: A 38, E (no Starfall Array) 36, C (no Nova Bomb) 0, careless B 0. Hard, 40 rolls: A 40, E 40, C 32; headroom 1.42. Robot Easy 94.0% (4 seeds), Normal 62.2% (8), Hard 0.5% (8). Ground-hold check passes (38 walls lose). Raw: `tools/power-plan/step9w8l4/results/stage6/`. Details: [Test 239](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).

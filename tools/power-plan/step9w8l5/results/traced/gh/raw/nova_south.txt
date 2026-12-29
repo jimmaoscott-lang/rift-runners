@@ -1,0 +1,23 @@
+Ground-hold check, w8-l5, Expert health 0.45, trapPower {"chrono":0.4,"gammaray":0.5}
+PASS wall  nova_south: wins 0/10, Anchor 0
+PASS share nova_south: top trap fog 12%  {"nova":86,"fog":12,"spike":1,"shocktrap":1}
+PASS wall  nova_south_radar: wins 0/10, Anchor 0
+PASS share nova_south_radar: top trap fog 11%  {"nova":86,"fog":11,"radar":2,"spike":1,"shocktrap":0}
+PASS wall  nova_west: wins 0/10, Anchor 0
+PASS share nova_west: top trap fog 6%  {"nova":92,"fog":6,"spike":1,"shocktrap":1,"meteor":1}
+PASS wall  nova_west_radar: wins 0/10, Anchor 0
+PASS share nova_west_radar: top trap fog 5%  {"nova":91,"fog":5,"radar":2,"spike":1,"meteor":1,"shocktrap":0}
+PASS wall  phasesniper3_south: wins 0/10, Anchor 0
+PASS share phasesniper3_south: top trap fog 15%  {"phasesniper":79,"fog":15,"shocktrap":3,"spike":2}
+PASS wall  phasesniper3_south_radar: wins 0/10, Anchor 0
+PASS share phasesniper3_south_radar: top trap fog 9%  {"phasesniper":85,"fog":9,"shocktrap":3,"spike":2,"radar":1}
+PASS wall  phasesniper3_west: wins 0/10, Anchor 0
+PASS share phasesniper3_west: top trap fog 9%  {"phasesniper":87,"fog":9,"shocktrap":2,"spike":2}
+PASS wall  phasesniper3_west_radar: wins 0/10, Anchor 0
+PASS share phasesniper3_west_radar: top trap fog 6%  {"phasesniper":87,"fog":6,"radar":3,"shocktrap":2,"spike":1}
+PASS wall  photon_south: wins 0/10, Anchor 0
+PASS share photon_south: top trap shocktrap 3%  {"photon":95,"shocktrap":3,"spike":2}
+PASS wall  photon_south_radar: wins 0/10, Anchor 0
+PASS share photon_south_radar: top trap spike 1%  {"photon":97,"radar":2,"spike":1}
+PASS plan A A_traced: wins 8/8, Anchor 19, top tower nova 39%  {"nova":39,"phasesniper":14,"starfall":12,"missile":12,"fortress":12,"orbital":5,"chrono":4,"fog":2,"gravity":1,"meteor":1}
+GROUND-HOLD CHECK PASSES

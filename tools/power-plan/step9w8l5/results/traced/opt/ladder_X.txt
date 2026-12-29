@@ -1,0 +1,4 @@
+tX expert 0.33 best 815.9
+tX expert 0.35 best 818.8
+tX expert 0.37 best 816.5
+tX expert 0.39 best 819.3

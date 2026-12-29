@@ -1,0 +1,23 @@
+Ground-hold check, w8-l5, Expert health 0.45, trapPower {"chrono":0.4,"gammaray":0.5}
+PASS wall  chrono2_nova2_west: wins 0/10, Anchor 0
+PASS share chrono2_nova2_west: top trap fog 4%  {"nova":77,"chrono":15,"fog":4,"shocktrap":2,"spike":2,"meteor":1}
+PASS wall  chrono2_nova2_west_radar: wins 0/10, Anchor 0
+PASS share chrono2_nova2_west_radar: top trap fog 4%  {"nova":72,"chrono":17,"fog":4,"radar":2,"spike":2,"shocktrap":2,"meteor":1}
+PASS wall  chrono2_star2_south: wins 0/10, Anchor 0
+PASS share chrono2_star2_south: top trap fog 7%  {"starfall":75,"chrono":12,"fog":7,"shocktrap":3,"spike":3}
+PASS wall  chrono2_star2_south_radar: wins 0/10, Anchor 0
+PASS share chrono2_star2_south_radar: top trap fog 5%  {"starfall":70,"chrono":16,"fog":5,"radar":3,"spike":3,"shocktrap":2,"meteor":1}
+PASS wall  chrono2_star2_west: wins 0/10, Anchor 0
+PASS share chrono2_star2_west: top trap fog 6%  {"starfall":74,"chrono":15,"fog":6,"shocktrap":3,"spike":2,"meteor":1}
+PASS wall  chrono2_star2_west_radar: wins 0/10, Anchor 0
+PASS share chrono2_star2_west_radar: top trap fog 3%  {"starfall":76,"chrono":14,"radar":3,"fog":3,"spike":2,"shocktrap":2,"meteor":0}
+PASS wall  flame_south: wins 0/10, Anchor 0
+PASS share flame_south: top trap fog 12%  {"flame":83,"fog":12,"shocktrap":3,"spike":2}
+PASS wall  flame_south_radar: wins 0/10, Anchor 0
+PASS share flame_south_radar: top trap fog 8%  {"flame":83,"fog":8,"radar":5,"shocktrap":2,"spike":2}
+PASS wall  flame_west: wins 0/10, Anchor 0
+PASS share flame_west: top trap fog 15%  {"flame":80,"fog":15,"shocktrap":3,"spike":2}
+PASS wall  flame_west_radar: wins 0/10, Anchor 0
+PASS share flame_west_radar: top trap fog 11%  {"flame":80,"fog":11,"radar":5,"shocktrap":3,"spike":1}
+PASS plan A A_traced: wins 8/8, Anchor 19, top tower nova 39%  {"nova":39,"phasesniper":14,"starfall":12,"missile":12,"fortress":12,"orbital":5,"chrono":4,"fog":2,"gravity":1,"meteor":1}
+GROUND-HOLD CHECK PASSES

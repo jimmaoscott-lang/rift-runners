@@ -1,0 +1,16 @@
+A expert 0.45 0.95 bossMax 8775 at 0.6365758574999962 sec 35 win True waves 7
+A expert 0.45 0.95 bossMax 8775 at 0.8869771900000017 sec 46 win True waves 7
+A expert 0.45 0.95 bossMax 10179 at 0.9341066900000028 sec 48 win True waves 8
+A expert 0.45 0.95 bossMax 8775 at 0.5300172074999947 sec 30 win True waves 7
+F3 expert 0.45 0.95 bossMax 8775 at 0.6201035224999958 sec 34 win True waves 7
+F3 expert 0.45 0.95 bossMax 8775 at 0.7088046899999978 sec 38 win True waves 7
+F3 expert 0.45 0.95 bossMax 10179 at 0.8199268550000002 sec 43 win True waves 8
+F3 expert 0.45 0.95 bossMax 8775 at 0.5764225224999948 sec 32 win True waves 7
+A hard 0.42 0.8 bossMax 8740 at 0.44141270249999953 sec 28 win True waves 8
+A hard 0.42 0.8 bossMax 8740 at 0.4730522719999995 sec 30 win True waves 8
+A hard 0.42 0.8 bossMax 8740 at 0.5354762875000018 sec 34 win True waves 8
+A hard 0.42 0.8 bossMax 7535 at 0.4054975154999996 sec 26 win True waves 7
+A normal 0.32 0.6 bossMax 4655 at 0.2232168592499987 sec 16 win True waves 10
+A normal 0.32 0.6 bossMax 4151 at 0.1985971556249989 sec 17 win True waves 9
+A normal 0.32 0.6 bossMax 4655 at 0.23962999499999857 sec 17 win True waves 10
+A normal 0.32 0.6 bossMax 4151 at 0.2000892588749989 sec 17 win True waves 9

@@ -4,6 +4,28 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 245: the Heart of the Rift map is painted and traced; health set on it (Studio c1281ae, December 28)
+
+The sync holds two pictures and two log lines, no code. Stage 1b of W8-L5. Everything is in the [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md), section 1b.
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| What changed since eabd3b4 | the map, the Photon Fortress picture, AI Studio's log. Nothing is wired in, as planned |
+| The painting against the sketch | follows it; every road leg within about 20 px. No redo |
+| Traced ground | 1,477 tower spots, none on the road, the pit, the rifts, crystals, lamp or crates ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-traced.jpg)) |
+| Photon Fortress picture | passes its art list check |
+| Health | Easy 0.22, Normal 0.32, Hard 0.42, Expert 0.45 |
+| Ground-hold, Rule 3, Test Plans | pass |
+
+**Found and fixed on our side:** two wide open cracks in the painting (not on the sketch) take no tower. One line of the Rift Seal said no light could reach the bottom of the pit, and the painted pit has a light in it: it now says "no rope".
+
+**To watch at the play check (sure of the numbers, not of the feel):** on Normal a very good plan drops the Heart after 17 seconds, a fifth of the way down the road. If the last boss feels small on Normal, more health for the Heart is the first thing to try.
+
+**Not tested:** the map in a browser (it is in no level yet), audio, the mic, a Chromebook.
+
+---
+
 ## Test 244: S-521 and S-520 pass; Blackout Hollow (W8-L4) is closed (Studio eabd3b4, December 28)
 
 Mr. Scott closed the level. He has not finished Expert and will come back if there is a problem. No rank 1 or 2 problem is open.

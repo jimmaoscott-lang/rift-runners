@@ -361,7 +361,7 @@ The map: the innermost shelf of rock, with a deep round pit in the middle. Two r
 
 **Order for W8-L5 (map first):** the map (W8-L5-A) comes first, in its own short sitting, and is synced so Claude can trace it (stage 1b). The three sprites (W8-L5-B to D) can be banked any time before the World sitting. All four pieces together are under 0.7 MB and 4 files.
 
-### [ ] W8-L5-A. Map: Heart of the Rift
+### [x] W8-L5-A. Map: Heart of the Rift (painted and synced Dec 28, Studio c1281ae; traced, no redo)
 
 - **Where used:** the battlefield of W8-L5. Claude traces the roads, the pit and the tower ground on it (stage 1b), so the shapes must follow the layout below and the sketch [docs/W8-L5-map-sketch.png](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-sketch.png) (grey brown = rock for towers, dark violet = the open rift and the pit, tan = the roads, small arrows = the way creatures walk; the short pale violet piece is the Heart's way out of the pit).
 - **Layout (fractions of width and height, 0,0 is the top left):**
@@ -384,7 +384,7 @@ Style lock: match the drawing quality of src/assets/images/map_w4_l1_saltglass_s
 Save as src/assets/images/map_w8_l5_heart_of_the_rift_<number>.jpg, 1400 x 782 JPG, under 300 KB.
 ```
 
-### [ ] W8-L5-B. Photon Fortress (tower sprite)
+### [x] W8-L5-B. Photon Fortress (tower sprite) (synced Dec 28, passes)
 
 - **Where used:** the last new tower in the game (code id `fortress`, cost 360). Tower bar, Loadout, Level Report, Intel and the map.
 - **Must show:** the usual barrel base with iron bands and one purple rift gem, wider than on any other tower; on top, a small round fortress of dark steel and pale stone with four short battlements, and in its middle one tall lamp of white gold light behind thin steel ribs, like a lighthouse.

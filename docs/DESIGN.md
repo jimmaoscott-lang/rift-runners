@@ -1348,6 +1348,7 @@ World 5 after S-512 (cancelled): 24 made-up words (was 89), drawn 15% of the tim
 - **The last Rift Seal, "The Last Rift":** 61, 107 and 149 words (Mr. Scott's World 8 number is 150). Three, four and five questions.
 - **Heart words:** none new. The World 8 heart words in the plan (victory, legend, journey) were never taught in a level, so no card uses them.
 - **Reading text:** [docs/W8-L5-ORDERS.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-ORDERS.md), built by `tools/battle-orders/w8l5_text.py`; checked at `w8-boss`, 0 flags.
+- **Stage 1b (the painted map, Dec 28, Claude):** health Easy 0.22, Normal 0.32, Hard 0.42, Expert 0.45; no limit on the Photon Fortress; the painting's two wide open cracks take no tower. In the Rift Seal "no light could reach the bottom" became "no rope could reach the bottom", because the pit has a light in it.
 - **Names on the cards:** "the heart", "the champion", "the photon fortress" or "the fortress", "the pit", "the west rift", "the east rift", "the last road", "the intersection". The checker cannot read anchor, only, both, around, above, called or climbed, so no card uses them.
 
 ## Word clip voices (Dec 21, 2026)

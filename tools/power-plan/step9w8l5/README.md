@@ -34,3 +34,17 @@ A (one Photon Fortress), E (no Photon Fortress), C (no Nova Bomb), B (careless),
 `m1.txt` to `m3.txt`, `map_pick.txt` (map); `s1/` Normal, `s2/` Easy 0.22 and Hard 0.34, `s3/` Hard 0.26 (robot); `x40_*.txt` (Expert on 40 fresh rolls); `hr1/` to `hr4/` (headroom; `hr4` is the final one, `hr1` to `hr3` are earlier plans); `gh/` (walls, the check, the wall search); `tp/` (Test Plans); `r3/`, `r3.txt` (Rule 3 at Hard 0.26); `slow_needed.txt`, `expert_nochrono.txt`; `heart_call.txt`; `solo_*.txt`; `opt/` (search logs).
 
 Speeds here: a robot cell 8 to 40 seconds a seed, a plan search step about half a second on 12 rolls, four processes side by side.
+
+## Stage 1b: the painted map (Dec 28)
+
+Studio c1281ae. `patch_heart.py SCRATCH`, then `ground.py SCRATCH` (the traced tower ground), then `source ./env_traced.sh`. Trace tools: `../../placement/w8l5/`.
+
+| File | What it is |
+|---|---|
+| `map_traced.json`, `waves_traced.json` | The painted map; the drafted waves with health 0.22 / 0.32 / 0.42 / 0.45 |
+| `smart/*_traced.json` | A (one Photon Fortress), F3 (three), E (none), C (no Nova Bomb), X_nochrono (two Frost Totems), H (the 12-piece Hard plan), H_foamonly (Fire Foam is its only slow tower), B (careless) |
+| `smart/tries_traced/` | Search steps. `t*` round 1 on 8 rolls, `u2F*` and `u3*` round 2 on 16 rolls, `slow_*` and `s_*` Hard with one kind of slow tower. A is `u3L1_0.48`, F3 `u2F_0.46`, E `u3L0_0.46`, C `u3C_0.42`, X `u3X_0.42`, H `tH_0.56`, H_foamonly `s_foam_0.36` |
+| `chain_traced0.sh` to `chain_traced3.sh` | 0 robot; 1 plan searches; 2 Hard with one slow tower; 2b one search on 16 rolls; 2c the plans that leave a tower out; 3 every check at the final health |
+| `p120.sh` | Like `p40.sh` on 120 fresh rolls |
+| `mkwalls_traced.py`, `gh.sh` (`WALLS=` folder) | 68 walls: the sketch's kinds plus stacks of three and four Photon Fortresses |
+| `results/traced/` | `robot_final.txt`, `easy_B.txt`, `x40_first.txt`, `smart_table.txt` (Easy at 0.24, Hard at 0.40), `hr1/` to `hr4/` (headroom; `hr4` is Hard 0.42 on 120 rolls), `slow_needed.txt`, `fortress_stack.txt`, `heart_probe.txt`, `tp/`, `gh/`, `r3.txt`, `map.txt` |

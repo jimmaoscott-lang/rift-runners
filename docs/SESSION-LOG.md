@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 28, 2026 (nineteenth session): Heart of the Rift stage 1b, the map traced and health set (Opus)
+
+Studio c1281ae (art only), read only. [Test 245](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md) section 1b.
+
+- **The painting follows the sketch; no redo.** 1,477 tower spots, coverage 0.98. Two wide open cracks that the sketch did not have take no tower. [Picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-traced.jpg).
+- **Health:** 0.22 / 0.32 / 0.42 / 0.45 (sketch 0.22 / 0.32 / 0.36 / 0.39). Hard and Expert rose mostly because the plan searches got better.
+- **No must-have tower.** Three Photon Fortresses win no more than one, so no limit. Expert can be won two times in three without a Chrono Tower. Hard still asks for a slow ring (Chrono or Frost).
+- **Checks:** 68 walls lose, Rule 3 passes, Intel cards win Normal 8 of 8.
+- **Text:** one word in the Rift Seal (light to rope), 0 flags.
+- **For later levels' tools:** search plans on 16 rolls (`chain_traced2b.sh`), not 8, and judge on 120 fresh ones (`p120.sh`). Plans that won 8 of 8 often won only 25 to 32 of 40.
+- Not done: a browser, audio, the mic; the Heart's 6,000 and its call were not varied on the painting.
+
+**Start here next (Opus):** stage 2. Map fields in `tools/power-plan/step9w8l5/map_traced.json`, tower ground in `tools/placement/w8l5/buildGround_w8l5.ts`, waves and health in `waves_traced.json`, the call in `patch_heart.py`, words3 in `studio-code/W8-L5-words3`. Run `spot_check.py` and `engine_grid.py`. Watch the Heart on Normal (Test 245).
+
+---
+
 ## Dec 28, 2026 (eighteenth session): the brief for the last level, Heart of the Rift (Opus)
 
 Studio eabd3b4, read only, unchanged since Test 244, so no build test this session. [Brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md).

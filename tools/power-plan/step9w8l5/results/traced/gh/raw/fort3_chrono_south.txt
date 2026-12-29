@@ -1,0 +1,23 @@
+Ground-hold check, w8-l5, Expert health 0.45, trapPower {"chrono":0.4,"gammaray":0.5}
+PASS wall  fort3_chrono_south: wins 0/10, Anchor 0
+PASS share fort3_chrono_south: top trap spike 2%  {"fortress":66,"chrono":29,"shocktrap":2,"spike":2,"fog":2}
+PASS wall  fort3_chrono_south_radar: wins 0/10, Anchor 0
+PASS share fort3_chrono_south_radar: top trap spike 2%  {"fortress":65,"chrono":29,"radar":2,"spike":2,"fog":1}
+PASS wall  fort3_chrono_west: wins 0/10, Anchor 0
+PASS share fort3_chrono_west: top trap shocktrap 2%  {"fortress":65,"chrono":32,"shocktrap":2,"spike":1}
+PASS wall  fort3_chrono_west_radar: wins 0/10, Anchor 0
+PASS share fort3_chrono_west_radar: top trap spike 1%  {"fortress":63,"chrono":32,"radar":3,"spike":1}
+PASS wall  fort4_south: wins 0/10, Anchor 0
+PASS share fort4_south: top trap spike 3%  {"fortress":94,"spike":3,"shocktrap":3}
+PASS wall  fort4_south_radar: wins 0/10, Anchor 0
+PASS share fort4_south_radar: top trap spike 3%  {"fortress":96,"spike":3,"radar":1}
+PASS wall  fort4_west: wins 0/10, Anchor 0
+PASS share fort4_west: top trap shocktrap 4%  {"fortress":92,"shocktrap":4,"spike":3,"fog":2}
+PASS wall  fort4_west_radar: wins 0/10, Anchor 0
+PASS share fort4_west_radar: top trap spike 3%  {"fortress":90,"radar":6,"spike":3,"fog":2}
+PASS wall  fort_nova2_south: wins 0/10, Anchor 0
+PASS share fort_nova2_south: top trap fog 3%  {"nova":53,"fortress":37,"fog":3,"chrono":3,"spike":2,"shocktrap":1,"meteor":1}
+PASS wall  fort_nova2_south_radar: wins 0/10, Anchor 0
+PASS share fort_nova2_south_radar: top trap spike 2%  {"nova":53,"fortress":35,"chrono":3,"fog":2,"radar":2,"spike":2,"meteor":1,"shocktrap":1}
+PASS plan A A_traced: wins 8/8, Anchor 19, top tower nova 39%  {"nova":39,"phasesniper":14,"starfall":12,"missile":12,"fortress":12,"orbital":5,"chrono":4,"fog":2,"gravity":1,"meteor":1}
+GROUND-HOLD CHECK PASSES

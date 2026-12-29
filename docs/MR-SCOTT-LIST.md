@@ -1,14 +1,15 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 28, 2026 (Studio eabd3b4).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 28, 2026 (Studio c1281ae).
 
-**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) is closed. One level is left: the World 8 boss. Its brief is written: your five answers are in, and the map is next.
+**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) is closed. One level is left: the World 8 boss. Its map is painted and traced and its health is set. Claude's prompts are next.
 
 ## World 8 Level 5, Heart of the Rift (the last level, do this first)
 
 - [x] R1. (Done Dec 28) Answer Claude's five questions at the end of the [Heart of the Rift brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md). "Yes to all" works.
-- [ ] R2. Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L5-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-sketch.png)), sync, and tell Claude.
-- [ ] R3. Any time before the World batch: the three pictures, Photon Fortress, Rift Champion and the Heart of the Rift (same art list, W8-L5-B to D).
+- [x] R2. (Done Dec 28: it follows the sketch, no redo, [traced picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-traced.jpg)) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L5-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-sketch.png)), sync, and tell Claude.
+- [ ] R3. Any time before the World batch: the last two pictures, Rift Champion and the Heart of the Rift ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), pieces W8-L5-C and W8-L5-D). The Photon Fortress is in and passes.
+- [ ] R4. Wait for Claude's three batches of prompts (Words, World, Fixes).
 
 ## World 8 Level 4, Blackout Hollow (closed Dec 28)
 

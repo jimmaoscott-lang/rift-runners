@@ -1,0 +1,26 @@
+smart/A_traced.json easy 0.24 wins of 40: 40 Anchor left 20 leaks {} dmg {'phasesniper': 30, 'missile': 2
+smart/A_traced.json normal 0.32 wins of 40: 40 Anchor left 20 leaks {} dmg {'nova': 29, 'phasesniper': 23
+smart/A_traced.json hard 0.4 wins of 40: 40 Anchor left 20 leaks {} dmg {'nova': 36, 'phasesniper': 16, '
+smart/A_traced.json expert 0.45 wins 114/120 Anchor left 17.7 leaks {'jettrooper': 0.5, 'shadelord': 0.2,
+smart/F3_traced.json easy 0.24 wins of 40: 40 Anchor left 20 leaks {} dmg {'phasesniper': 28, 'fortress':
+smart/F3_traced.json normal 0.32 wins of 40: 40 Anchor left 20 leaks {} dmg {'fortress': 26, 'phasesniper
+smart/F3_traced.json hard 0.4 wins of 40: 40 Anchor left 20 leaks {} dmg {'nova': 30, 'fortress': 24, 'ph
+smart/F3_traced.json expert 0.45 wins 112/120 Anchor left 16.9 leaks {'jettrooper': 0.7, 'nullswarm': 0.3
+smart/E_traced.json easy 0.24 wins of 40: 40 Anchor left 20 leaks {} dmg {'nova': 34, 'phasesniper': 34, 
+smart/E_traced.json normal 0.32 wins of 40: 40 Anchor left 20 leaks {} dmg {'nova': 44, 'phasesniper': 23
+smart/E_traced.json hard 0.4 wins of 40: 40 Anchor left 19.9 leaks {'riftchampion': 0} dmg {'nova': 51, '
+smart/E_traced.json expert 0.45 wins 107/120 Anchor left 14.6 leaks {'shadelord': 0.5, 'riftchampion': 0.
+smart/C_traced.json easy 0.24 wins of 40: 40 Anchor left 20 leaks {} dmg {'fortress': 29, 'phasesniper': 
+smart/C_traced.json normal 0.32 wins of 40: 40 Anchor left 20 leaks {} dmg {'fortress': 32, 'starfall': 2
+smart/C_traced.json hard 0.4 wins of 40: 40 Anchor left 19.9 leaks {'shadelord': 0} dmg {'fortress': 32, 
+smart/C_traced.json expert 0.45 wins 85/120 Anchor left 12.6 leaks {'prismdrake': 0.7, 'jettrooper': 0.5,
+smart/X_nochrono_traced.json easy 0.24 wins of 40: 40 Anchor left 20 leaks {} dmg {'phasesniper': 29, 'no
+smart/X_nochrono_traced.json normal 0.32 wins of 40: 40 Anchor left 20 leaks {} dmg {'nova': 29, 'phasesn
+smart/X_nochrono_traced.json hard 0.4 wins of 40: 40 Anchor left 19.7 leaks {'jettrooper': 0.1} dmg {'nov
+smart/X_nochrono_traced.json expert 0.45 wins 79/120 Anchor left 7.8 leaks {'jettrooper': 1.4, 'nullswarm
+smart/B_traced.json easy 0.24 wins of 40: 38 Anchor left 16.8 leaks {'riftchampion': 0.5, 'nullswarm': 0.
+smart/B_traced.json normal 0.32 wins of 40: 0 Anchor left 0 leaks {'shadelord': 3.1, 'gloommoth': 1.9, 'n
+smart/B_traced.json hard 0.4 wins of 40: 0 Anchor left 0 leaks {'nullswarm': 4.6, 'jettrooper': 3.9, 'glo
+smart/B_traced.json expert 0.45 wins 0/120 Anchor left 0 leaks {'jettrooper': 6, 'nullswarm': 5.7, 'gloom
+smart/H_traced.json hard 0.4 wins 120/120 Anchor left 19.8 leaks {'prismdrake': 0, 'jettrooper': 0, 
+smart/H_foamonly_traced.json hard 0.4 wins 81/120 Anchor left 12 leaks {'prismdrake': 1.1, 'nullswar

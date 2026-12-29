@@ -1,0 +1,3 @@
+tC expert 0.39 best 715.9
+tC expert 0.41 best 715.8
+tC expert 0.43 best 815.3

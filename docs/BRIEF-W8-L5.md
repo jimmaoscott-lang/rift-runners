@@ -1,6 +1,6 @@
 # W8-L5 Heart of the Rift: last level brief (stage 1)
 
-Written December 28, 2026 (Claude, Opus). Studio eabd3b4, read only. All numbers come from the Balance Lab on a scratch copy with the planned tower, creature and boss added. The map here is a sketch; stage 1b repeats the health runs on Mr. Scott's painted map. Lab tools: `tools/power-plan/step9w8l5/` ([README](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/power-plan/step9w8l5/README.md)).
+Written December 28, 2026 (Claude, Opus). Studio eabd3b4, read only. All numbers come from the Balance Lab on a scratch copy with the planned tower, creature and boss added. The map here is a sketch; stage 1b (section 1b) repeats the health runs on Mr. Scott's painted map, and its numbers are the ones to build. Lab tools: `tools/power-plan/step9w8l5/` ([README](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/power-plan/step9w8l5/README.md)).
 
 Heart of the Rift is the fifth level of World 8 and the last level of the game (41 of 41). It is the World 8 boss. Two rifts feed one road that winds round a deep pit, and the last boss comes up out of the pit. The words review every way the game teaches to read a long word, the Forge tells one story in eight parts, and the last Rift Seal ends it.
 
@@ -10,13 +10,13 @@ Heart of the Rift is the fifth level of World 8 and the last level of the game (
 |---|---|
 | Level | W8-L5 Heart of the Rift, World 8: The Rift Core (last boss) |
 | Reading lesson | Story cards: "The Road So Far", eight parts, one question about meaning after each. Words: four locks, one for each way to read a long word. No new word |
-| Map | Own map, sketch below. **Two rifts, one last road, and a pit in the middle that takes no tower** |
+| Map | Own map, painted and traced ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-traced.jpg), section 1b; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-sketch.png), section 1). **Two rifts, one last road, and a pit in the middle that takes no tower** |
 | New tower | Photon Fortress (reaches the whole map, slow, one wide blast) |
 | New creature | Rift Champion (armor and a shell) |
 | Boss | The Heart of the Rift. At two thirds and at one third of its health it calls a champion out of each side rift |
 | Waves | 7. **Waves 1 to 5 come from one rift each, and the scout report says which** |
 | Start | 940 crystals (the plan's number) |
-| Draft health (on the sketch) | Easy 0.22 with half the creatures, Normal 0.32, Hard 0.36, Expert 0.39 with 10% more creatures |
+| Health (on the painted map, section 1b) | Easy 0.22 with half the creatures, Normal 0.32, Hard 0.42, Expert 0.45 with 10% more creatures (sketch: 0.22, 0.32, 0.36, 0.39) |
 | Boss health | 6,000 (the plan said 12,000; the Vault Keeper has 4,400) |
 | Level-only settings | Chrono Tower harm 0.4 and Gamma Ray glow 0.5, as on the last three levels. Road traps at full power. No Net Boat (no deep water) |
 
@@ -30,6 +30,57 @@ Picture: [docs/W8-L5-map-sketch.png](https://github.com/jimmaoscott-lang/rift-ru
 - **Coverage score 0.91** (band 0.9 to 1.1). Roads 2,253 and 2,238 px. About 1,640 tower spots. **Two strong places, far apart:** around (0.38, 0.41), between the pit and the west bend, and around (0.59, 0.71), between the last two legs. A medium tower sees 39% of the road from the best spot. The best Starfall Array spot sees 59% (limit 60).
 - **The game can already do this.** Three roads, and wave groups that name their road, are in the game since Gilded Crypt. The pit is a no-build shape.
 - **Tries** (`results/m1.txt` to `m3.txt`): 24 sketches with three rifts in a row and no pit. A Starfall Array saw 61 to 85% of the road, too strong. Putting the pit on the best spot fixed it (48 and 54 sizes). Moving both rifts to the north edge brought the score into the band.
+
+## 1b. Stage 1b: the traced map (Dec 28, Claude)
+
+Mr. Scott painted the map and synced it with the Photon Fortress picture (Studio c1281ae, art only; the map is 1400 x 782, 173 KB; lint and build pass). **Where this section and the sketch numbers in sections 1, 3 and 5 to 9 differ, this section is the one to build.**
+
+- **The painting follows the sketch; no redo.** Two rifts, two short roads that meet at the top middle, one last road, and the pit inside its first bend with the broken steps on the north rim. The road stands out from the rock.
+- **1,477 tower spots by the Lab's count** ([picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-traced.jpg)). No tower on the open rift, the two swirls, the pit, the three crystal clusters, the lamp or the crates. **The painting has two wide open cracks that the sketch did not (west and east). They take no tower either,** because a tower on one would look like it hangs in the air. Thin cracks and loose stones are ground. Trace tools: `tools/placement/w8l5/`.
+- **Roads (painting px):** west rift at x 294 and east rift at x 1106, both down to y 164 and in to x 700; then the last road down to y 258, west to x 433, down to y 477, east to x 966, down to y 633, west to the lamp at (630, 633). Each is 2,033 px long, and 76% of it is the last road. The Heart starts at the foot of the steps (692, 335), climbs them and joins the last road: 1,515 px. Worst turn 55 degrees in 20 px (limit 180). Anchor (0.45, 0.809), Warden (0.51, 0.866).
+- **Coverage score 0.98** (band 0.9 to 1.1; sketch 0.91). The two strong places are where the sketch had them: west of the pit around (0.38, 0.39), and between the last two legs around (0.58, 0.71). The best Starfall Array spot sees 62% of the road (Claude's own limit is 60). It stays, because the Starfall deals 12% of the best plan's damage, and leaving it out costs the robot nothing that counts (Rule 3 below).
+
+### Health on the real map
+
+| | Health | What set it | Band |
+|---|---|---|---|
+| Easy | **0.22** (as drafted), half the creatures | Careless plan B wins 114 of 120, the same share as on the sketch. Robot 95.0% (4 seeds) | 32 to 36 of 40; robot 85 to 95 |
+| Normal | **0.32** (as drafted) | Robot 67.1% (8 seeds) | 60 to 70 |
+| Hard | **0.42** (draft 0.36) | Plan A with an 80% reader: 120 of 120, headroom 1.53 | 37 of 40; 1.35 to 1.55 |
+| Expert | **0.45** (draft 0.39), 10% more creatures | Plan A wins 114 of 120 (38 of 40) with a 95% reader | best plan 36 to 38 |
+
+- **Hard and Expert went up because Claude found better plans,** more than because the painting is easier. The sketch plan A moved to the painting wins 36 of 40 at the old Expert number (38 on the sketch). The new searches ran on 16 word rolls in place of 8, because many plans that won 8 of 8 won only 25 to 32 of 40 fresh rolls.
+- **Easy** stays a little over its band for the reason in section 7: the last level should be winnable by a student who plans least. At 0.24 plan B wins 110 of 120 and the robot 94.8%.
+- **Hard neighbors:** at 0.40 the best plans read 1.56 and 1.57, just over the band. The robot wins no Hard battle at 0.40 (8 seeds; Blackout Hollow 0.5%): **unplanned play does not win Hard here.** If Mr. Scott's play finds Hard too hard, 0.40 is the next number down, then 0.38.
+- **Expert neighbors, plan A on 120 rolls:** 117 at 0.42, 115 at 0.44, 114 at 0.45, 109 at 0.46, 99 at 0.48.
+- **The Heart** has about 8,800 health on Expert and falls 53 to 93% of the way down the road, after 30 to 48 seconds. On Hard it falls 41 to 54% of the way. **On Normal the best plan drops it after 17 seconds, a fifth of the way down.** That is a very good plan; most students will see more of it. Mr. Scott's Normal game is the check on whether the last boss feels big enough.
+
+### No tower is a must-have
+
+Wins of 120 fresh rolls. Expert 0.45 with a 95% reader, Hard 0.42 with an 80% reader.
+
+| Plan | What it is | Expert | Hard |
+|---|---|---|---|
+| A (`A_traced.json`) | 16 pieces, one Photon Fortress: 2 Chrono Towers, 2 Nova Bombs, 2 Orbital Lasers, 2 Missile Silos, Phase Sniper, Starfall Array and six more | 114 | 120 (headroom 1.53) |
+| F3 | 21 pieces, **three Photon Fortresses** | 112 | 120 (1.50) |
+| E | 20 pieces, **no Photon Fortress** | 107 | 120 (1.50) |
+| C | 18 pieces, **no Nova Bomb** | 85 | 40 of 40 at 0.40 (1.42) |
+| X | 18 pieces, **no Chrono Tower**, two Frost Totems | 79 | 120 (1.35) |
+| B | The careless plan | 0 | 0 of 40 at 0.40 |
+
+- **No limit on the Photon Fortress: confirmed on the painting.** Three win no more than one. Four in a far corner with one Chrono Tower win Easy 39 of 40, Normal 1 and Hard 0. The walls with three and with four Fortresses lose every battle.
+- **Expert no longer leans on the Chrono Tower.** The best plan without one wins about two times in three (none at the draft number on the sketch).
+- **Hard still asks for a slow ring.** Two Frost Totems do it as well as a Chrono Tower. With a search built round each of the other slow towers alone, wins of 40 at 0.40: Fire Foam 25 to 27, Sonic Cannon 16, Cryo Cannon 1, no slow tower 13. At 0.42 Fire Foam alone wins 70 of 120. So the slow line stays first on the champion's card (section 8).
+
+### The checks
+
+- **Ground-hold check (Expert 0.45): passes.** All 68 walls lose 10 of 10. Top road trap share 20% (Poison Fog; limit 35). Plan A wins 8 of 8, top tower the Nova Bomb at 39% (limit 60). 400 more versions of each of four walls: none wins.
+- **Rule 3 (limit 15 under the control):** passes for all 15 towers, with no limit on the Photon Fortress. Run at Hard 0.26, as on the sketch, because the robot wins nothing at the real Hard number (control 25.5%, four seeds). Lowest: Arc Lance 6.0 under, Cryo Cannon 2.5 (two seeds), Chrono Tower 2.2. The Photon Fortress is 1.0 under. The Nova Bomb, Phase Sniper and Starfall Array are over the control.
+- **Test Plans:** Easy 0.22: Intel cards, One of each and six more win 8 of 8, Build only 0, random plans 31 of 40. Normal 0.32: **Intel cards 8 of 8,** Last stand 8, Gravity cluster 4, One of each 4, random plans 5 of 40. Hard 0.42: every plan 0, as on the last three levels.
+- **One word changed in the Rift Seal** (Normal and Long). "A pit so deep that no light could reach the bottom" is now "no rope could reach the bottom", because the painted pit has a pale light at its bottom, as the art list asked. No question uses the line. 0 flags.
+- **The Photon Fortress picture passes** its art list check (512 x 512, 28 KB, a small round castle with a lamp).
+- **Final waves and health:** `tools/power-plan/step9w8l5/waves_traced.json` (the drafted waves, new health). Raw output: `results/traced/`.
+- **Not done:** nothing was played in a browser, because the picture is not wired into a level. The robot's Easy number has four seeds. Stage 2 runs `spot_check.py` and `engine_grid.py`. The Heart's 6,000 and the champions' call were not varied again on the painting.
 
 ## 2. How the waves come in
 
@@ -115,7 +166,7 @@ Normal, Hard and Expert list (Expert sends 10% more of each). `tools/power-plan/
 7. **words3** (section 11).
 8. Boss bar, Final Wave only group, Rift Seal: the code of the last bosses. `SEAL_LEVEL_IDS` already lists w8-l5. The title screen's boss list needs it added.
 
-## 7. Health (draft, on the sketch)
+## 7. Health (draft, on the sketch; section 1b has the numbers to build)
 
 | | Health | What set it | Band |
 |---|---|---|---|
@@ -233,7 +284,7 @@ The 35: aimed, alive, asleep, began, blinked, boots, break, champion, champions,
 ## 13. What was not done or not tested
 
 - Nothing was built or played in a browser. Not tested: audio, the real mic, a Chromebook.
-- Every number is on the sketch. Stage 1b repeats them on the painted map.
+- Every number outside section 1b is on the sketch.
 - The Lab does not know whether a student read the scout report. Every plan here is fixed before the battle, so the numbers say the level can be won without the report. They cannot say how much reading it helps.
 - The story card exists nowhere yet. Stage 2 writes and tests it. The reading pay with story cards was not run in the Lab.
 - Only two wave mixes were tried. The robot's Easy number has four seeds.

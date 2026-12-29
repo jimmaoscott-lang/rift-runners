@@ -254,7 +254,7 @@ The rifts went dark, and the long road was quiet at last.
 ### Normal
 We came to the core before sunrise, and no one spoke.
 Two rifts glowed at the edge, one in the west and one in the east.
-Between them lay a pit so deep that no light could reach the bottom.
+Between them lay a pit so deep that no rope could reach the bottom.
 All day the swarms came down the road, and all day the towers held.
 Then the ground shook, and the heart of the rift came up out of the pit.
 It was completely dark, with one bright crack down the middle.
@@ -264,7 +264,7 @@ The rifts went dark, and the long road was quiet at last.
 ### Long
 We came to the core before sunrise, and no one spoke.
 Two rifts glowed at the edge, one in the west and one in the east.
-Between them lay a pit so deep that no light could reach the bottom.
+Between them lay a pit so deep that no rope could reach the bottom.
 All day the swarms came down the road, and all day the towers held.
 Then the ground shook, and the heart of the rift came up out of the pit.
 It was completely dark, with one bright crack down the middle.
