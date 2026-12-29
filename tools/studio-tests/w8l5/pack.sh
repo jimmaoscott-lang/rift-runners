@@ -2,7 +2,7 @@
 # Makes studio-code/S-### from two chained copies: edit files for changed files, whole new files, a patch, and the check.
 # Usage: pack.sh PREV_COPY THIS_COPY ### [COMMIT]
 set -e
-P=$1; T=$2; N=$3; C=${4:-95635ad}; R=$(cd "$(dirname "$0")/../../.." && pwd); D=$R/studio-code/S-$N; mkdir -p $D
+P=$1; T=$2; N=$3; C=${4:-c9ece64}; R=$(cd "$(dirname "$0")/../../.." && pwd); D=$R/studio-code/S-$N; mkdir -p $D
 rm -f $D/*.edits.txt $D/*.patch
 cd $T; for f in $(find src scripts -type f | sort); do
   if [ ! -f $P/$f ]; then cp $f $D/; echo "new $f"

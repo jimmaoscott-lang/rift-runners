@@ -3,6 +3,7 @@
 Every patch script changes a scratch copy, never the Studio. Chain them in number order: s522, s523, s524, s525, s526, s527 (it runs `s527_badges.py`), s528, s530 (on hold, on top of s528). The new files of S-522 are in `new/`. All text comes from `tools/battle-orders/w8l5_text.py`.
 
 - `mkcopies.sh STUDIO OUT 522 523 524 526 527 528` makes the copies; `pack.sh PREV THIS ### [COMMIT]` makes `studio-code/S-###` and runs `apply_edits_check.py`. S-525 also edits two Studio docs and a script, so its edit files were made with `tools/power-plan/round3/make_edits.py`.
+- Stage 4: `cardwords.mts tools/word-sound-check/extras docs/W8-L5-ORDERS.md` (run from the Studio root) makes the listening page extra `x00000000000000.json`; it goes last. The story parts and lines are on the learning card page (`dump_rules.mts` adds them).
 - `cliplists.py STUDIO [--write]`: `docs/drafts/w8l5-card-ipa.json` (35 words, words3) and `w8l5-story-ui.json` (8 parts, 2 lines), and the new keys in `docs/word-ipa.json`.
 - `s522_524.test.mts` and `s526_528.test.mts`: rule tests, run from the Studio root with BASE and DOC set (WORLD=1 after S-527, CLIPS=1 after S-525). `words3_test.py SCRATCH`: the third sound file with a stand-in.
 - `built_vs_draft.mts LAB_COPY BUILT_COPY` (PLANS=A runs one plan). LAB_COPY = the Studio with `patch_heart.py` and `ground.py` from `tools/power-plan/step9w8l5/`. 80 of 80 the same.

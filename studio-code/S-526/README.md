@@ -1,8 +1,8 @@
 # S-526: Photon Fortress, Rift Champion and the Heart of the Rift
 
-Written and tested by Claude (Dec 29, 2026) on a scratch copy of the Studio. Base: Studio 95635ad with S-524.
+Written and tested by Claude (Dec 29, 2026) on a scratch copy of the Studio. Base: Studio c9ece64 (S-522 to S-525 are in).
 
-> **WAIT (Dec 29).** Mr. Scott picked a new look for the last boss, the Rift Behemoth. `sprites.ts.edits.txt` still names the old picture. Claude puts the new file name in when the picture is synced.
+The last boss uses Mr. Scott's Rift Behemoth picture (`sprite_rift_behemoth_1798512013508.jpg`, synced in c9ece64). The white gap between its front and back legs is cleared; the glowing crack stays.
 
 ## What it adds
 - The Photon Fortress: a very long reach, one shot about every eight seconds, one wide blast of true damage. The Balance Lab fights it as the Ember Cannon's shot.

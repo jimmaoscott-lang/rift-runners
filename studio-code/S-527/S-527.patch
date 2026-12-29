@@ -1,6 +1,6 @@
-diff -ru /home/claude/tests/w8l5/s526/src/data/buildGround.ts /home/claude/tests/w8l5/s527/src/data/buildGround.ts
---- a/src/data/buildGround.ts	2026-12-29 01:42:40.000000000 +0000
-+++ b/src/data/buildGround.ts	2026-12-29 02:19:16.488455130 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/data/buildGround.ts /tmp/claude-0/s/210509839700/scratchpad/c/s527/src/data/buildGround.ts
+--- a/src/data/buildGround.ts	2026-12-29 02:47:49.000000000 +0000
++++ b/src/data/buildGround.ts	2026-12-29 02:52:28.712930657 +0000
 @@ -3831,8 +3831,99 @@
      [0, 145],
    ];
@@ -103,9 +103,9 @@ diff -ru /home/claude/tests/w8l5/s526/src/data/buildGround.ts /home/claude/tests
  
  // Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
  export const BUILD_PADS: Record<string, Array<[number, number]>> = {
-diff -ru /home/claude/tests/w8l5/s526/src/data/level1.ts /home/claude/tests/w8l5/s527/src/data/level1.ts
---- a/src/data/level1.ts	2026-12-29 02:19:16.190609962 +0000
-+++ b/src/data/level1.ts	2026-12-29 02:19:16.482942889 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/data/level1.ts /tmp/claude-0/s/210509839700/scratchpad/c/s527/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-29 02:52:28.184751147 +0000
++++ b/src/data/level1.ts	2026-12-29 02:52:28.706602206 +0000
 @@ -403,6 +403,10 @@
    vowels: PatternKey[];
    /** S-276: locks by sound. A word of the pattern on the left counts toward the lock on the right. */
@@ -379,9 +379,9 @@ diff -ru /home/claude/tests/w8l5/s526/src/data/level1.ts /home/claude/tests/w8l5
  };
  
  // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
-diff -ru /home/claude/tests/w8l5/s526/src/game/CanvasBattleEngine.ts /home/claude/tests/w8l5/s527/src/game/CanvasBattleEngine.ts
---- a/src/game/CanvasBattleEngine.ts	2026-12-29 02:19:16.260453393 +0000
-+++ b/src/game/CanvasBattleEngine.ts	2026-12-29 02:19:16.528755144 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/game/CanvasBattleEngine.ts /tmp/claude-0/s/210509839700/scratchpad/c/s527/src/game/CanvasBattleEngine.ts
+--- a/src/game/CanvasBattleEngine.ts	2026-12-29 02:52:28.312687221 +0000
++++ b/src/game/CanvasBattleEngine.ts	2026-12-29 02:52:28.768192989 +0000
 @@ -708,6 +708,10 @@
    }
  }
@@ -543,9 +543,9 @@ diff -ru /home/claude/tests/w8l5/s526/src/game/CanvasBattleEngine.ts /home/claud
        anchorLabel,
        this.anchor <= 6 ? '#fb7185' : '#38e0ff',
        '#ecfeff'
-diff -ru /home/claude/tests/w8l5/s526/src/game/sprites.ts /home/claude/tests/w8l5/s527/src/game/sprites.ts
---- a/src/game/sprites.ts	2026-12-29 02:19:16.261491116 +0000
-+++ b/src/game/sprites.ts	2026-12-29 02:19:16.488780030 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/game/sprites.ts /tmp/claude-0/s/210509839700/scratchpad/c/s527/src/game/sprites.ts
+--- a/src/game/sprites.ts	2026-12-29 02:52:28.315338925 +0000
++++ b/src/game/sprites.ts	2026-12-29 02:52:28.713465760 +0000
 @@ -174,7 +174,7 @@
    'w8-l2': '/src/assets/images/map_w8_l2_null_field_1798314298586.jpg', // S-470
    'w8-l3': '/src/assets/images/map_w8_l3_hydra_pools_1798349751704.jpg', // S-484

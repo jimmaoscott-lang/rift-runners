@@ -1,6 +1,6 @@
 # S-527: Heart of the Rift map, waves and health
 
-Written and tested by Claude (Dec 29, 2026) on a scratch copy of the Studio. Base: Studio 95635ad with S-526.
+Written and tested by Claude (Dec 29, 2026) on a scratch copy of the Studio. Base: Studio c9ece64 with S-526.
 
 ## What it adds
 - The traced map with three roads (west rift, east rift, the Heart's way out of the pit), its tower ground, seven waves and Easy's own list, health 0.22 / 0.32 / 0.42 / 0.45, 940 crystals.

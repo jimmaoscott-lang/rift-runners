@@ -424,7 +424,7 @@ Make a game sprite of a Rift Champion creature for a teen fantasy tower defense 
 Make a game sprite of the final boss of a teen fantasy tower defense game, in the same style as the other boss sprites in src/assets/images/ (the newest sprite_vault_keeper_ file). A huge rounded mass of black crystal and dark rock, taller than it is wide, like a giant closed geode that has stood up and walks on four short thick legs of broken stone. Its surface is sharp, dark facets of black and deep violet crystal. One bright jagged crack of white and pale violet light runs down its middle from top to bottom. Four or five loose shards of black crystal float close around its top. It has no head, no face, no eyes, no mouth and no arms. Very heavy, old and cold. It must not look like a body part: no heart shape, no veins, no flesh, nothing wet, no blood. No fire, no red glow, no runes, no metal, no skull. Moving to the right, seen from the side and a little above. Every part and every shard has a dark ink outline, so nothing fades into the background. Hand-inked dark outline, rich painterly color, serious fantasy style, not cute. Single subject on a pure white #FFFFFF background, no glow outside the dark outline, no shadow, no ground, no text, closed dark outline all around. Save as src/assets/images/sprite_heart_of_the_rift_<number>.jpg, 512 x 512 JPG, under 120 KB.
 ```
 
-### [ ] W8-L5-E. The Heart of the Rift, the Rift Behemoth look (boss sprite)
+### [x] W8-L5-E. The Heart of the Rift, the Rift Behemoth look (boss sprite) (synced Dec 29, passes, Test 248)
 
 Mr. Scott picked this look on December 29. The name in the game stays The Heart of the Rift.
 

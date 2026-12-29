@@ -1,6 +1,6 @@
 # S-530: Heart of the Rift Hard health 0.42 to 0.40 (ON HOLD)
 
-Written and tested by Claude (Dec 29, 2026) on a scratch copy of the Studio. Base: Studio 95635ad with S-528.
+Written and tested by Claude (Dec 29, 2026) on a scratch copy of the Studio. Base: Studio c9ece64 with S-528.
 
 ## What it adds
 - One number. Only if Mr. Scott finds Hard too hard. In the Lab the best plans then read a headroom of 1.56 and 1.57 (the band is 1.35 to 1.55).

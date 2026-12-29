@@ -1,8 +1,8 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio 95635ad).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio c9ece64).
 
-**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) is closed. One level is left: the World 8 boss. Your four pictures are in, and Claude's prompts are ready to run.
+**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) is closed. One level is left: the World 8 boss. Its words, story and pictures are in. Batch B, the world, is ready to run.
 
 ## World 8 Level 5, Heart of the Rift (the last level, do this first)
 
@@ -10,9 +10,13 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R2. (Done Dec 28: it follows the sketch, no redo, [traced picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-traced.jpg)) Paint the map in its own short sitting ([World 8 art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L5-A; [sketch](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-map-sketch.png)), sync, and tell Claude.
 - [x] R3. (Done Dec 28, both match the art list) The last two pictures, Rift Champion and the Heart of the Rift.
 - [x] R4. (Done Dec 29, [Test 246](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [what it looks like](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-preview.jpg)) Claude's three batches are written.
-- [ ] R5. **Batch A, Words.** In AI Studio say "Run S-522", then "Run S-523", "Run S-524" and "Run S-525", one at a time, and check each "Done when" list ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). S-525 uses voice time; if it stops early, sync what it has and say "Run S-525" again later. Sync after S-525, then tell Claude.
-- [ ] R5b. **Make the new boss picture, the Rift Behemoth** ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L5-E; copy the art request into AI Studio). Any time, before or after Batch A. If it comes out round or looks like the Void Hulk, the piece has one line to paste for a second try. Sync, then tell Claude.
-- [ ] R6. **Batch B, World. Wait for Claude's go** (S-526 needs the new picture's file name). Then "Run S-526", "Run S-527", "Run S-528", sync, "Run S-529" (the looks), sync.
+- [x] R5. (Done Dec 29, passes, [Test 248](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch A, Words: S-522 to S-525.
+- [x] R5b. (Done Dec 29, passes on the first try, [see him in the game](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-behemoth.jpg)) The new boss picture, the Rift Behemoth.
+- [ ] R6. **Batch B, World: go** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Check each "Done when" list.
+  1. Say "Run S-531" (one missing sound), then sync.
+  2. Say "Run S-526", then "Run S-527", then "Run S-528", one at a time, then sync.
+  3. Say "Run S-529" (the looks), then sync and tell Claude.
+- [ ] R6b. Any time, listen to the new sounds. On the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick **Changed only** ("sunk" is there after S-531). On the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), hear the eight story parts and two lines it opens on. Send Claude Copy my list from each.
 - [ ] R7. Do not run S-530. It is on hold in case Hard is too hard.
 
 ## World 8 Level 4, Blackout Hollow (closed Dec 28)

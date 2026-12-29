@@ -4,6 +4,34 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 248: the Rift Behemoth is in and Batch A passes; one clip, "sunk", is missing (Studio c9ece64, December 29)
+
+One sync brought the new boss picture and S-522 to S-525. Lint and build pass. [What the Behemoth looks like in the game](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-behemoth.jpg).
+
+**The picture (W8-L5-E): passes, no second try.** 512 x 512, 59 KB, white background, one crack, high head, a mane and horns no other creature has, and easy to tell from the Void Hulk at 64 pixels. `sprite_holes.py` finds three closed pale spots: two are the glowing crack and stay, one is white background between the legs. S-526 now clears that one and names the new file. S-526 to S-528 and S-530 are packed again on Studio c9ece64. Only the picture line, that one spot and a comment changed.
+
+**Ranked**
+1. **(Rank 3, sure) "sunk" has no clip.** AI Studio left it out after five tries that failed its check. Students meet it in story part 4 ("whole towns had sunk under the sea"). The whole part reads it aloud, but a tap on the word has no recording of its own. Fixed by S-531: the word is cut from story part 4, in the game's own voice, with no voice credits. The game's checker scores the cut 98 and hears the u of "sun".
+2. **(Rank 4, sure) Three new clips start a little late:** glowed (0.29 seconds of quiet first), picked (0.24) and famous (0.23). Nothing is cut. Mr. Scott's ear decides whether it bothers him.
+
+| Check | Result |
+|---|---|
+| Studio against studio-code S-522 to S-525 | equal in every code file; the eight BUILD.md lines are in |
+| `s522_524.test.mts` with CLIPS=1 | 11 of 12; the one FAIL is "sunk" |
+| Clips | words3 34 new, ui 10 new; no older clip changed; words and words2 closed at the right size |
+| The game's speech checker | 34 of 34 word clips heard right; the ten story and card lines word for word, none missing or changed |
+| Batch A in the browser, 12 parts, 1366 x 768 and 1093 x 614 | all pass |
+| Batch B on a scratch copy with the new picture | 11 parts at both sizes and the boss again at 1366 x 650 and 1093 x 500: all pass |
+| `s526_528.test.mts` | 7 of 7 |
+| "sunk" added on a scratch copy | words3 34 to 35 clips, no FAIL line for it |
+| Sound pages rebuilt | listening page (36 under Changed only), learning card page (opens on the ten new lines), mic test page: load and work at 1366 x 768 and 1093 x 614 |
+
+The health runs and the full battles of [Test 246](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md) were not run again, because no number changed. On a short Chromebook screen (1093 x 500) the "Wave cleared" message can cover the top of the mane for a moment.
+
+Not tested: audio by ear, a real mic, a Chromebook, a student. The walk, the call and the fall are still plain stand-ins until S-529.
+
+---
+
 ## Test 247: Mr. Scott won Blackout Hollow on Expert, Anchor 1 of 20 (played December 29; Lab on Studio 95635ad)
 
 [His board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-expert.jpg). His words: "after a bunch of tries, here is my plan that won expert, i had to stack decay and the ice towers that drain health and block with gollum on full power."

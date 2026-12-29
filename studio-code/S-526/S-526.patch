@@ -1,6 +1,6 @@
-diff -ru /home/claude/tests/w8l5/s524/src/balance/planned/plannedLevels.ts /home/claude/tests/w8l5/s526/src/balance/planned/plannedLevels.ts
---- a/src/balance/planned/plannedLevels.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/balance/planned/plannedLevels.ts	2026-12-29 02:19:16.192459819 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/cur/src/balance/planned/plannedLevels.ts /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/balance/planned/plannedLevels.ts
+--- a/src/balance/planned/plannedLevels.ts	2026-12-29 02:47:49.000000000 +0000
++++ b/src/balance/planned/plannedLevels.ts	2026-12-29 02:52:28.188550568 +0000
 @@ -194,7 +194,7 @@
  // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
  // Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198), the Cryo Cannon the eighth (S-235; the Net Boat was the seventh), the Rocket Launcher the ninth (S-248), the Prism Tower the tenth (S-255).
@@ -10,9 +10,9 @@ diff -ru /home/claude/tests/w8l5/s524/src/balance/planned/plannedLevels.ts /home
  );
  
  /**
-diff -ru /home/claude/tests/w8l5/s524/src/balance/sim.ts /home/claude/tests/w8l5/s526/src/balance/sim.ts
---- a/src/balance/sim.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/balance/sim.ts	2026-12-29 02:19:16.191941369 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/cur/src/balance/sim.ts /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/balance/sim.ts
+--- a/src/balance/sim.ts	2026-12-29 02:47:49.000000000 +0000
++++ b/src/balance/sim.ts	2026-12-29 02:52:28.187456828 +0000
 @@ -33,6 +33,7 @@
    ERUPTION_RULES,
    OVERLORD_RULES,
@@ -35,9 +35,9 @@ diff -ru /home/claude/tests/w8l5/s524/src/balance/sim.ts /home/claude/tests/w8l5
        } else if (cr.type === 'ironwarden') {
          // Iron Warden boss: Iron Aegis shield slam + Cinder Imp summons (lines 2238-2278)
          cr.abilityCd -= dt;
-diff -ru /home/claude/tests/w8l5/s524/src/balance/testPlans.ts /home/claude/tests/w8l5/s526/src/balance/testPlans.ts
---- a/src/balance/testPlans.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/balance/testPlans.ts	2026-12-29 02:19:16.192322384 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/cur/src/balance/testPlans.ts /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/balance/testPlans.ts
+--- a/src/balance/testPlans.ts	2026-12-29 02:47:49.000000000 +0000
++++ b/src/balance/testPlans.ts	2026-12-29 02:52:28.188354597 +0000
 @@ -92,6 +92,7 @@
    photonspire: 'a',
    starfall: 'a',
@@ -56,9 +56,9 @@ diff -ru /home/claude/tests/w8l5/s524/src/balance/testPlans.ts /home/claude/test
  };
  
  /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
-diff -ru /home/claude/tests/w8l5/s524/src/components/BattleHUD.tsx /home/claude/tests/w8l5/s526/src/components/BattleHUD.tsx
---- a/src/components/BattleHUD.tsx	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/components/BattleHUD.tsx	2026-12-29 02:19:16.191043003 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/cur/src/components/BattleHUD.tsx /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/components/BattleHUD.tsx
+--- a/src/components/BattleHUD.tsx	2026-12-29 02:47:49.000000000 +0000
++++ b/src/components/BattleHUD.tsx	2026-12-29 02:52:28.185654881 +0000
 @@ -1113,7 +1113,7 @@
              </button>
            </div>
@@ -68,9 +68,9 @@ diff -ru /home/claude/tests/w8l5/s524/src/components/BattleHUD.tsx /home/claude/
              <div className="mt-2 rounded-xl border border-cyan-500/30 bg-slate-950/70 p-1.5">
                <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
                  <span className="inline-flex items-center gap-1 text-cyan-200">
-diff -ru /home/claude/tests/w8l5/s524/src/data/ellSpanish.ts /home/claude/tests/w8l5/s526/src/data/ellSpanish.ts
---- a/src/data/ellSpanish.ts	2026-12-29 01:42:40.000000000 +0000
-+++ b/src/data/ellSpanish.ts	2026-12-29 02:19:16.192919888 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/cur/src/data/ellSpanish.ts /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/data/ellSpanish.ts
+--- a/src/data/ellSpanish.ts	2026-12-29 02:47:49.000000000 +0000
++++ b/src/data/ellSpanish.ts	2026-12-29 02:52:28.189468878 +0000
 @@ -2656,6 +2656,21 @@
        },
      },
@@ -93,9 +93,9 @@ diff -ru /home/claude/tests/w8l5/s524/src/data/ellSpanish.ts /home/claude/tests/
    // S-505 (Claude). New lines for the Spanish teacher review.
    nova: {
      nameEs: 'Bomba Nova',
-diff -ru /home/claude/tests/w8l5/s524/src/data/intel.ts /home/claude/tests/w8l5/s526/src/data/intel.ts
---- a/src/data/intel.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/data/intel.ts	2026-12-29 02:19:16.192590636 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/cur/src/data/intel.ts /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/data/intel.ts
+--- a/src/data/intel.ts	2026-12-29 02:47:49.000000000 +0000
++++ b/src/data/intel.ts	2026-12-29 02:52:28.188800826 +0000
 @@ -377,6 +377,21 @@
      esDoes: 'El robot que manda en la fortaleza. Es enorme y lento, con una capa de metal y un escudo. Si lo hieres, envía una escolta que vuela a su lado.',
      esBeats: 'Un rayo puede atravesar el escudo. Nadie puede sujetarlo.',
@@ -118,9 +118,9 @@ diff -ru /home/claude/tests/w8l5/s524/src/data/intel.ts /home/claude/tests/w8l5/
    // S-505 (Claude, W8-L4 brief). New Spanish lines for the Spanish teacher review.
    gloommoth: {
      id: 'gloommoth',
-diff -ru /home/claude/tests/w8l5/s524/src/data/level1.ts /home/claude/tests/w8l5/s526/src/data/level1.ts
---- a/src/data/level1.ts	2026-12-29 01:42:40.000000000 +0000
-+++ b/src/data/level1.ts	2026-12-29 02:19:16.190609962 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/cur/src/data/level1.ts /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/data/level1.ts
+--- a/src/data/level1.ts	2026-12-29 02:47:49.000000000 +0000
++++ b/src/data/level1.ts	2026-12-29 02:52:28.184751147 +0000
 @@ -155,7 +155,8 @@
    | 'photon'
    | 'photonspire'
@@ -249,9 +249,9 @@ diff -ru /home/claude/tests/w8l5/s524/src/data/level1.ts /home/claude/tests/w8l5
  };
  
  export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
-diff -ru /home/claude/tests/w8l5/s524/src/data/loadoutGroups.ts /home/claude/tests/w8l5/s526/src/data/loadoutGroups.ts
---- a/src/data/loadoutGroups.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/data/loadoutGroups.ts	2026-12-29 02:19:16.191111523 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/cur/src/data/loadoutGroups.ts /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/data/loadoutGroups.ts
+--- a/src/data/loadoutGroups.ts	2026-12-29 02:47:49.000000000 +0000
++++ b/src/data/loadoutGroups.ts	2026-12-29 02:52:28.185759481 +0000
 @@ -16,7 +16,7 @@
  
  export const LOADOUT_GROUPS: LoadoutGroup[] = [
@@ -261,9 +261,9 @@ diff -ru /home/claude/tests/w8l5/s524/src/data/loadoutGroups.ts /home/claude/tes
    { id: 'blast', name: 'Blast', nameEs: 'Explosión', hint: 'Shells, rockets and fire that hit a pack.', hintEs: 'Proyectiles, cohetes y fuego que golpean a un grupo.',
      members: ['ember', 'flak', 'flame', 'mortar', 'rocket', 'plasma', 'missile', 'nova'] },
    { id: 'zap', name: 'Zap', nameEs: 'Descarga', hint: 'Electric hits.', hintEs: 'Golpes eléctricos.',
-diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claude/tests/w8l5/s526/src/game/CanvasBattleEngine.ts
---- a/src/game/CanvasBattleEngine.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/game/CanvasBattleEngine.ts	2026-12-29 02:19:16.260453393 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/cur/src/game/CanvasBattleEngine.ts /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/game/CanvasBattleEngine.ts
+--- a/src/game/CanvasBattleEngine.ts	2026-12-29 02:47:49.000000000 +0000
++++ b/src/game/CanvasBattleEngine.ts	2026-12-29 02:52:28.312687221 +0000
 @@ -20,6 +20,7 @@
    ERUPTION_RULES,
    OVERLORD_RULES,
@@ -705,9 +705,9 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claud
          if (r.novaStyle) {
            // S-508 look (replaces S-505 look): wide soft pale blue ring opening to exact blast edge r1 with a light inner wash,
            // backed by a crisp deep-blue edge so students see pale blue cleanly on the pale road (contrast >= 2.4).
-diff -ru /home/claude/tests/w8l5/s524/src/game/sprites.ts /home/claude/tests/w8l5/s526/src/game/sprites.ts
---- a/src/game/sprites.ts	2026-12-29 01:42:40.000000000 +0000
-+++ b/src/game/sprites.ts	2026-12-29 02:19:16.261491116 +0000
+diff -ru /tmp/claude-0/s/210509839700/scratchpad/cur/src/game/sprites.ts /tmp/claude-0/s/210509839700/scratchpad/c/s526/src/game/sprites.ts
+--- a/src/game/sprites.ts	2026-12-29 02:47:49.000000000 +0000
++++ b/src/game/sprites.ts	2026-12-29 02:52:28.315338925 +0000
 @@ -66,6 +66,9 @@
    | 'nova'
    | 'gloommoth'
@@ -724,16 +724,17 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/sprites.ts /home/claude/tests/w8l
    prismdrake: '/src/assets/images/sprite_prism_drake_1798405163249.jpg', // S-505
 +  fortress: '/src/assets/images/sprite_photon_fortress_1798502295624.jpg', // S-526
 +  riftchampion: '/src/assets/images/sprite_rift_champion_1798502549541.jpg', // S-526
-+  heartrift: '/src/assets/images/sprite_heart_of_the_rift_1798502726035.jpg', // S-526
++  heartrift: '/src/assets/images/sprite_rift_behemoth_1798512013508.jpg', // S-526
    ashtitan: '/src/assets/images/sprite_ash_titan_1797526822645.jpg',
    fireelemental: '/src/assets/images/sprite_fire_elemental_1797526916910.jpg',
    shocktrap: '/src/assets/images/sprite_shock_trap_1797476106988.jpg',
-@@ -330,6 +336,8 @@
+@@ -330,6 +336,9 @@
    vaultdrake: [[0.678, 0.699]],
    // S-491: between the Rift Hydra's necks, and behind its front leg.
    rifthydra: [[0.678, 0.222], [0.513, 0.316], [0.451, 0.775]],
-+  // S-526: between the Rift Champion's body and its staff.
++  // S-526: between the Rift Champion's body and its staff; between the Heart's front and back legs.
 +  riftchampion: [[0.643, 0.546]],
++  heartrift: [[0.469, 0.828]],
  };
  
  function cutoutWhiteBackground(img: HTMLImageElement, maxDim = 320, holes: [number, number][] = []): SpriteAsset {

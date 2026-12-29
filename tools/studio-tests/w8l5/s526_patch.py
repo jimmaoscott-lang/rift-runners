@@ -5,9 +5,9 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from rep import rep
 R = sys.argv[1]
-# The Heart's picture. Mr. Scott picked the Rift Behemoth look (Dec 29); until that file is synced this names the old one. Change it, look for closed
-# white gaps with ../sprite_holes.py, and pack S-526 again. HEART_H: how tall it is drawn (the Void Hulk is 130, the Vault Keeper 156).
-HEART_PIC = os.environ.get('HEART_PIC', 'sprite_heart_of_the_rift_1798502726035.jpg'); HEART_H = 184
+# The Heart's picture: the Rift Behemoth look (Mr. Scott, Dec 29). sprite_holes.py finds three closed pale spots: two are the glowing crack and stay,
+# one is white background between the legs and is cleared below. HEART_H: how tall it is drawn (the Void Hulk is 130, the Vault Keeper 156).
+HEART_PIC = os.environ.get('HEART_PIC', 'sprite_rift_behemoth_1798512013508.jpg'); HEART_H = 184
 def repn(path, old, new, n):
     p = f'{R}/{path}'; s = open(p, encoding='utf8').read(); assert s.count(old) == n, (path, s.count(old), old[:90]); open(p, 'w', encoding='utf8').write(s.replace(old, new))
 L = 'src/data/level1.ts'
@@ -361,5 +361,5 @@ rep(R, SP, "  | 'gloommoth'\n  | 'prismdrake'\n", "  | 'gloommoth'\n  | 'prismdr
 row = re.search(r"^  prismdrake: '.*\n", open(f'{R}/{SP}', encoding='utf8').read(), re.M).group(0)
 rep(R, SP, row, row + "  fortress: '/src/assets/images/sprite_photon_fortress_1798502295624.jpg', // S-526\n  riftchampion: '/src/assets/images/sprite_rift_champion_1798502549541.jpg', // S-526\n  heartrift: '/src/assets/images/" + HEART_PIC + "', // S-526\n")
 
-rep(R, SP, "  rifthydra: [[0.678, 0.222], [0.513, 0.316], [0.451, 0.775]],\n", "  rifthydra: [[0.678, 0.222], [0.513, 0.316], [0.451, 0.775]],\n  // S-526: between the Rift Champion's body and its staff.\n  riftchampion: [[0.643, 0.546]],\n")
+rep(R, SP, "  rifthydra: [[0.678, 0.222], [0.513, 0.316], [0.451, 0.775]],\n", "  rifthydra: [[0.678, 0.222], [0.513, 0.316], [0.451, 0.775]],\n  // S-526: between the Rift Champion's body and its staff; between the Heart's front and back legs.\n  riftchampion: [[0.643, 0.546]],\n  heartrift: [[0.469, 0.828]],\n")
 print('S-526 applied')

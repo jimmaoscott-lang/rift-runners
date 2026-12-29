@@ -77,6 +77,179 @@ Claude tests after: Studio equals studio-code/S-521; `words_all.sh` all parts at
 
 ---
 
+## S-522: Story cards
+
+Status: tested (Dec 29, Studio c9ece64, Test 248)
+Prewritten code: yes, [studio-code/S-522](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-522)
+Goes with: W8-L5 stage 3 (Build A, Words). First in the batch. No sync.
+
+Why: Hydra Pools had sentences and Blackout Hollow had passages read three times. The last level has a story in parts: new text each time, with one question about what it means.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-522: story cards. Do only this task. The Studio must have S-521 or later.
+
+This is prewritten code: copy studio-code/S-522 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/StoryCard.tsx, src/data/stories.ts, src/lib/storyCard.ts: new files, copy them whole.
+- src/components/RuneForgePanel.tsx: use the .edits.txt file with the same name.
+Do not copy S-522.patch.
+Leave alone: every other file. The phrase cards of Rift Edge and Null Field, the sentence cards of Hydra Pools and the passage cards of Blackout Hollow must look and work as before. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- A story card is one part of a story, four sentences long, read once. Parts come in order, with 2 to 4 words between them, and the place is kept on the device. After the last part the story starts over on "Read it again". (Mr. Scott and Claude, Dec 29, S-522)
+- Each part has one question about what it means, the same on the mic and by tap. Looking back is free and a wrong answer takes no crystals away. After one wrong answer the clue sentence lights up; after two the answer is given. (Mr. Scott and Claude, Dec 29, S-522)
+- A part counts and pays as four words, and a right first answer as one more. Pay never depends on speed. (Claude, Dec 29, S-522)
+- Nothing on a story card plays by itself. (Mr. Scott and Claude, Dec 29, S-522)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-522: story cards (studio-code/S-522)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Blackout Hollow and forge words until a passage card comes. It looks and works as before.
+3. Do not sync yet. Run S-523.
+
+Claude tests after: Studio equals studio-code/S-522; `s522_524.test.mts` after S-524; `w8l5_words_play.py` at both sizes.
+
+---
+
+## S-523: Heart of the Rift words, locks and story
+
+Status: tested (Dec 29, Studio c9ece64, Test 248)
+Prewritten code: yes, [studio-code/S-523](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-523)
+Goes with: W8-L5 stage 3 (Build A, Words). Run after S-522. No sync.
+
+Why: The last level: 64 words from Worlds 6, 7 and 8, four locks, and the story "The Road So Far", which retells the student's own trip through the eight worlds.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-523: Heart of the Rift words, locks and story. Do only this task. S-522 must already be built.
+
+This is prewritten code: copy studio-code/S-523 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/TitleScreen.tsx, src/data/buildGround.ts, src/data/ellSpanish.ts, src/data/level1.ts, src/data/stories.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
+Do not copy S-523.patch.
+Leave alone: every other file. Do not change any picture. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- World 8 Level 5 is Heart of the Rift, the last level of the game and the World 8 boss. (Mr. Scott and Claude, Dec 28, S-523)
+- Heart of the Rift has 64 real words and 8 made-up words, all from the levels that taught them. No new word. Its four Rift Locks are the four ways to read a long word: beats (World 6), endings and prefixes (World 7), Latin parts and Greek parts (World 8). Made-up words are tap only and 1 word in 10. (Claude, Dec 28, S-523)
+- The story of Heart of the Rift is "The Road So Far", eight parts, one for each world. Its words come only from Claude's list. (Mr. Scott and Claude, Dec 28, S-523)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-523: Heart of the Rift words, locks and story (studio-code/S-523)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. World 8 on the title screen shows a fifth level, Heart of the Rift, marked as a boss.
+3. Open it. It borrows the Blackout Hollow map for now. The locks say beats, endings, Latin and Greek.
+4. Forge words until a story card comes: "The Road So Far, Part 1 of 8". Read it, then answer the question. The card shows the clue from the story. A few words later Part 2 comes. It has no recorded voice yet.
+5. Do not sync yet. Run S-524.
+
+Claude tests after: Studio equals studio-code/S-523; `s522_524.test.mts` after S-524.
+
+---
+
+## S-524: Heart of the Rift battle orders, the last Rift Seal, and a Seal screen that keeps its buttons in sight
+
+Status: tested (Dec 29, Studio c9ece64, Test 248)
+Prewritten code: yes, [studio-code/S-524](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-524)
+Goes with: W8-L5 stage 3 (Build A, Words). Run after S-523. No sync. Test 246, problem 1.
+
+Why: 48 battle orders and the last Rift Seal, "The Last Rift". It is the longest one, and Claude found that a long Seal hides its first sentences while a student reads aloud. This fixes the screen for every Seal in the game.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-524: Heart of the Rift battle orders, the last Rift Seal, and a Seal screen that keeps its buttons in sight. Do only this task. S-523 must already be built.
+
+This is prewritten code: copy studio-code/S-524 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/components/RiftSealScreen.tsx, src/data/battleOrders.ts, src/data/riftSeal.ts: use the .edits.txt file with the same name.
+Do not copy S-524.patch or s522_524.test.mts.
+Leave alone: every other file. Every older Rift Seal keeps its words, questions and pay. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- The Rift Seal screen: the text scrolls in its own box, the title and the buttons always stay on the screen, and the sentence to read comes into view. (Claude, Dec 29, S-524)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-524: Heart of the Rift battle orders and the last Rift Seal; the Seal screen keeps its buttons in sight (studio-code/S-524)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Heart of the Rift: a battle order opens before Wave 3.
+3. Do not sync yet. Run S-525.
+
+Claude tests after: Studio equals studio-code/S-524; `s522_524.test.mts` 11 of 11; `seal_aloud.py` on the World 3, 7 and 8 Seals; `w8l5_world_play.py` part s.
+
+---
+
+## S-525: Heart of the Rift clips and the third word sound file
+
+Status: tested (Dec 29, Studio c9ece64, Test 248: 44 of 45 clips; "sunk" comes with S-531)
+Prewritten code: yes for the four small edits, [studio-code/S-525](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-525); the clips are yours
+Goes with: W8-L5 stage 3 (Build A, Words). Run after S-524. **Sync now.** Uses voice credits.
+
+Why: Students hear each word on a card, each part of the story and two card lines. The second word sound file is almost at its size limit, so new words start a third one.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-525: start the third word sound file (words3) and record 45 clips: 35 words for words3 and 10 for ui. Do only this task. S-524 must already be built.
+
+PART 1, the code. This is prewritten: copy studio-code/S-525 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; each FIND appears once. Do not retype or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/lib/audio.ts, scripts/check-audio.mjs, docs/VOICE-RECORDING.md, BUILD.md: use the .edits.txt file with the same name.
+After this edit npm run check:audio fails until words3 exists. That is expected. Go on with Part 2 before you stop.
+
+PART 2, the clips.
+How to spend the voice time. Do this before anything else, because the time may run out:
+- First look in the manifests. A key on these lists that is already there is done: skip it. If good takes from an earlier try are still in your workspace, use them and do not record them again.
+- Order: the word "champion" first, and pack it at once, so words3 exists. Then the eight story parts, then the two card lines, then the other 34 words. Pack each story part as soon as it passes.
+- Save as you go. After every 6 clips that pass, clean them, add them to the end of the sound file and the manifest, and check that the file still loads. Never hold more than 6 finished clips that are not packed.
+- One pass over the whole list first, at most 2 tries a key. Then go back to the ones that failed, up to the number of tries given below.
+- If the voice limit stops you, stop there. Leave the packed files whole, run steps 5 and 6, and tell Mr. Scott how many keys are done and the names of the keys that are left.
+
+Files to change in Part 2: public/assets/audio/words3/sprite.mp3 and manifest.json (new), public/assets/audio/ui/sprite.mp3 and manifest.json, docs/SESSION-LOG.md.
+Leave alone: every other file, every other clip, public/assets/audio/words/ (closed) and public/assets/audio/words2/ (closed at 20016237 bytes), the "es" Spanish audio, UI sounds and older rule clips.
+
+Voice Leda for every clip, American English, normal speed. Record with the process in docs/VOICE-RECORDING.md.
+1. words3 is a new file of the same kind as words2: one sprite.mp3 (24,000 Hz, mono, 64 kbps constant bit rate, the same Info header) and one manifest.json with the same shape: {"sprite": "/assets/audio/words3/sprite.mp3", "en": {...}, "es": {}}. Start it with 0.3 seconds of silence.
+2. Single words, 35, into words3. The list is docs/drafts/w8l5-card-ipa.json in the rift-runners repo. Record every key except _note, using the key exactly as the clip name. "ipa" is how it must sound.
+   Watch these:
+   - champion is CHAMP-ee-un, champions adds a z sound. jagged is two beats, JAG-id. famous is FAY-muss. inland is IN-lund. alive is uh-LIVE. tonight is tuh-NITE.
+   - blinked ends in the sounds k and t, picked in k and t, switched and watched in ch and t: one beat each. aimed, crossed (ends in t), drowned, glowed and hummed are one beat each.
+   - boots, counts, fights and rifts end in the s sound. clouds, hums, lands, runners and towns end in the z sound. Keep the last sound in each.
+   - break rhymes with "make". learn is one beat. sunk ends in the sounds ng and k.
+3. The blind check for a word must match the "ipa" part by part: the same vowels, the same ending, no missing or extra sound, no pause. A weak vowel may be /ə/, /ʌ/ or /ɪ/. Up to 5 tries per key; if a key still fails, leave it out, finish the rest and name it in your reply. A one-word clip must be shorter than 2.2 seconds after cleaning. Clean them the same way as the other word clips: sound starts within 0.03 seconds, 0.12 seconds of quiet after it ends, never cut while still sounding, peak at -3 dB.
+4. Ten clips for the ui pack, at its end. The text is also in docs/drafts/w8l5-story-ui.json. The clip id comes first; give the voice only the text after it, with its marks.
+   story.w8r01.v1: Do you remember the first rift? It opened in the thorn woods on a quiet night, and a monster with a crown of thorns came out. We had a map, a lamp and four towers. It was the first battle for each one of us.
+   story.w8r02.v1: The next rift took us down to a dark foundry under the ground. A beast with a thick coat of metal stopped each shot we tried. Suddenly the captain held up a hand. "Look first," the captain said. "Then pick a tower."
+   story.w8r03.v1: Then we went up into the ice. It was impossible to see past the end of my hand. A dragon landed on the road, and we had to interrupt it before its breath could freeze the camp. "Keep the lamp lit," the captain said, and we did.
+   story.w8r04.v1: At the coast, whole towns had sunk under the sea. The biologist watched the waves with a telescope each morning. One day a wave came up and did not go back down. Then it blinked.
+   story.w8r05.v1: The road to the volcano was so hot that it melted my boots. A giant stood up from the forge, and ash came down like rain. "At least it is not cold," the cook said. The whole crew groaned, and then we got back to work.
+   story.w8r06.v1: Next we went up past the clouds. The sky fortress had powerful jets at each gate, and invisible beasts hid in the mist. The strongest tower we had could not hit one of them. Then a scout switched on the radar.
+   story.w8r07.v1: The vault was the quiet part of the trip. We had time to explore each room and inspect each old stone. Then the keeper stood up from its throne and turned to sand. How do you fight sand? With light.
+   story.w8r08.v1: Now we are at the core, where each rift began. The biologist let a microphone down into the pit on a long rope. It did not pick up wind, and it did not pick up a drum. It picked up a beat, and the beat is getting faster.
+   rule.road_so_far.v1: "A story has parts. Think back to the last part before you begin the next one."
+   rule.look_back.v1: "You can look back at the story to find the answer."
+   Read each story part the way a good reader reads aloud to a friend: smooth, clear, at an easy speed, the whole part in one take. Follow the marks. A short pause at a comma. The voice drops at a period and goes up at the end of a yes or no question. Words in quotation marks sound the way that person would say them, and the tag after them ("the captain said") is plain. Leave about 0.4 seconds between two sentences. a is said "uh" and the is said "thuh" ("thee" before a vowel is fine).
+   The blind check must hear every word, in order, with none missing or changed. Each part runs about 12 to 22 seconds. Do not cut a part at a pause.
+5. Run npm run check:audio. words/ must still be closed at 33162477 bytes and words2/ at 20016237 bytes with 1705 "en" clips. words3/sprite.mp3 must show 35 "en" clips when all are in. ui/manifest.json must have 212 "en" clips (202 before). If you stopped early, each count is lower by exactly the number of keys you name as left. None of the new keys may appear on a FAIL line.
+6. Run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-525: words3, the third word sound file, with 35 Heart of the Rift words; eight story parts and two card lines (ui)" with the check:audio summary, the sizes of words3/sprite.mp3 and ui/sprite.mp3 in bytes, and any key that needed more than 2 tries.
+
+Must keep working: tapping any word, choice, sound tile and rune in every level; slow blend; rule cards; passage cards; speech checking; Spanish clips; save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass; AI Studio says words3 has 35 clips and ui has 212, and words2 did not change. If it stopped early, sync what it has, and say "Run S-525" again when your voice time is back.
+2. In Heart of the Rift, tap the speaker on a story card: the whole part plays, read smoothly.
+3. Open an older level and tap a word: you still hear it.
+4. **Sync now.** Then tell Claude, so the listening page can be rebuilt.
+
+Claude tests after: Studio equals studio-code/S-525; `clip_scan.py`; words and words2 unchanged; words3 has exactly the 35 keys and ui the 10 new ids; the parts on the `/passage` checker; `s522_524.test.mts` with CLIPS=1; rebuild the listening page, the mic test page and the learning card page (stage 4).
+
+---
+
 ## S-520: "photocopies" with its first sound back
 
 Status: tested (Dec 28, Studio eabd3b4, Test 244)

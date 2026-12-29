@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026 (second session): the Rift Behemoth and Batch A pass; Batch B is ready (Opus)
+
+Studio c9ece64, read only. [Test 248](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **The picture passes.** One white gap between the legs is cleared in S-526 (`SPRITE_HOLES`, heartrift); the two other pale spots are the crack. HEART_PIC is set in `s526_patch.py`; S-526 to S-528 and S-530 are packed again on c9ece64 (`pack.sh` now has that commit as its default). The WAIT note is gone.
+- **S-522 to S-525 equal the tested code** and moved to the [prompts archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+- **"sunk" is missing** (failed AI Studio's check five times). S-531 cuts it from story.w8r04.v1 in the ui pack; tried on a scratch copy.
+- **Stage 4 done:** listening page (new section, `w8l5/cardwords.mts`, extras `x00000000000000.json`, last in the order; built with NEW_AS_CHANGED=1), learning card page (`dump_rules.mts` and `build.py` now know story parts; NEED = the ten new lines) and mic test page.
+- Not tested: audio by ear, a real mic, a Chromebook, a student.
+
+**Start here next (Opus, when S-529 is synced):** W8-L5 stage 6. Compare with studio-code (S-526 to S-528), `clip_scan.py` against c9ece64 for "sunk", `built_vs_draft.mts`, `engine_grid.py`, `world_all.sh` at both sizes, `realgame.py`, the looks of S-529, Rule 3 and the Test Plans. Then Batch C with his listening list.
+
+---
+
 ## Dec 29, 2026: Heart of the Rift stage 2, the code and the three batches (Opus)
 
 Studio 95635ad (art only), read only. [Test 246](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts S-522 to S-530](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md) section 1c, [pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-preview.jpg).

@@ -116,7 +116,7 @@ for (aid, line), keys in entries.items():
             if tip and tip not in tl:
                 tl.append(tip)
         rows = EXTRA_ROWS.get(k) or [(r.get("shortLabel") or k, r["show"], r["word"], r.get("sound") or r.get("shortLabel") or k)]
-        line_only = k == "phrase" or k.startswith(("mark_", "passage_"))  # Dec 27: the game plays only the line on a phrase or sentence card, so no example word
+        line_only = k == "phrase" or k.startswith(("mark_", "passage_", "story_"))  # Dec 27: the game plays only the line on a phrase or sentence card, so no example word
         if line_only:
             rows = []
         pats.append({"key": k, "label": r["label"], "rows": [list(x) for x in rows],

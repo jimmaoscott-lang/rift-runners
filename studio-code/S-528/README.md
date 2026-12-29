@@ -1,6 +1,6 @@
 # S-528: Heart of the Rift scout reports
 
-Written and tested by Claude (Dec 29, 2026) on a scratch copy of the Studio. Base: Studio 95635ad with S-527.
+Written and tested by Claude (Dec 29, 2026) on a scratch copy of the Studio. Base: Studio c9ece64 with S-527.
 
 ## What it adds
 - Seven scout report texts (Wave 7 has two). Each says which rift is next, or leaves the clue that tells it.
