@@ -41,7 +41,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] L7b. (Done Dec 28, passes, [Test 244](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-520, the photocopies sound.
 - [ ] L7d. When convenient, on the [listening page](https://jimmaoscott-lang.github.io/rift-runners/word-sound-check.html), tick **Changed only** and hear two sounds: "photocopies" (a clear f) and "thy" ("thee" with the th of thin). Tell Claude only if one is wrong.
 - [x] L8a. (Done Dec 28: Hard won with 20 on the Anchor, [Test 243](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [his board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-hard.jpg)) Win Hard. Hard is locked.
-- [ ] L8. When convenient: finish Blackout Hollow on Expert. Tell Claude only if there is a problem.
+- [x] L8. (Done Dec 29: Expert won with 1 on the Anchor, [Test 247](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [your board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-expert.jpg)) Win Expert. Expert is locked.
 
 ## World 5 cutscenes (new, Dec 27)
 

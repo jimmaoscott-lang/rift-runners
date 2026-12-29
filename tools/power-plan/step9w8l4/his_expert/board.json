@@ -1,0 +1,121 @@
+[
+ {
+  "type": "frost",
+  "position": {
+   "u": 0.5541,
+   "v": 0.3848
+  },
+  "level": 3,
+  "spec": "b"
+ },
+ {
+  "type": "frost",
+  "position": {
+   "u": 0.6152,
+   "v": 0.3024
+  },
+  "level": 3,
+  "spec": "a"
+ },
+ {
+  "type": "frost",
+  "position": {
+   "u": 0.7476,
+   "v": 0.3246
+  },
+  "level": 3,
+  "spec": "b"
+ },
+ {
+  "type": "frost",
+  "position": {
+   "u": 0.7778,
+   "v": 0.3822
+  },
+  "level": 3,
+  "spec": "b"
+ },
+ {
+  "type": "chrono",
+  "position": {
+   "u": 0.7299,
+   "v": 0.3914
+  },
+  "level": 3,
+  "spec": "b"
+ },
+ {
+  "type": "chrono",
+  "position": {
+   "u": 0.6932,
+   "v": 0.3822
+  },
+  "level": 1
+ },
+ {
+  "type": "golem",
+  "position": {
+   "u": 0.613,
+   "v": 0.4476
+  },
+  "level": 3,
+  "spec": "b"
+ },
+ {
+  "type": "nova",
+  "position": {
+   "u": 0.5636,
+   "v": 0.5079
+  },
+  "level": 3
+ },
+ {
+  "type": "nova",
+  "position": {
+   "u": 0.6497,
+   "v": 0.5
+  },
+  "level": 2
+ },
+ {
+  "type": "nova",
+  "position": {
+   "u": 0.7101,
+   "v": 0.5
+  },
+  "level": 2
+ },
+ {
+  "type": "nova",
+  "position": {
+   "u": 0.7859,
+   "v": 0.5026
+  },
+  "level": 2
+ },
+ {
+  "type": "harpoon",
+  "position": {
+   "u": 0.6615,
+   "v": 0.3691
+  },
+  "level": 1
+ },
+ {
+  "type": "radar",
+  "position": {
+   "u": 0.5195,
+   "v": 0.5
+  },
+  "level": 1
+ },
+ {
+  "type": "arclance",
+  "position": {
+   "u": 0.3635,
+   "v": 0.5327
+  },
+  "level": 3,
+  "spec": "a"
+ }
+]

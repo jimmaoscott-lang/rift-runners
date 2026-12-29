@@ -25,3 +25,4 @@
 
 - Dec 28, **he won Hard at Blackout Hollow with 20 of 20 on the Anchor** once he used Chrono Towers ([Test 243](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [his board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-hard.jpg)). Hard is locked at 0.56. A Frost Totem works in its place.
 - Dec 28, **a passage read could be clicked past by accident** (his play). S-521 fixes it: a gold "Read it again" card before reads 2 and 3 ([Test 241](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
+- Dec 28, **Blackout Hollow is closed.** S-520 and S-521 pass ([Test 244](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).

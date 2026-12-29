@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 247: Mr. Scott won Blackout Hollow on Expert, Anchor 1 of 20 (played December 29; Lab on Studio 95635ad)
+
+[His board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-expert.jpg). His words: "after a bunch of tries, here is my plan that won expert, i had to stack decay and the ice towers that drain health and block with gollum on full power."
+
+The star colors give the upgrades: three Blizzard Totems and one Glacier Totem, a Chrono Tower with Decay Field and a second one at Level 1, a Quake Golem, four Nova Bombs (one at Level 3, three at Level 2), an Arc Spear, a Radar Tower and a Harpoon Gun. All four locks were full.
+
+- **Expert is locked at 0.58 (Claude).** All four health numbers of Blackout Hollow are now final: 0.30 / 0.40 / 0.56 / 0.58.
+- **The Lab agrees that it is a close plan.** All 14 spots are legal where the picture shows them. The picture does not show his buying order, so 200 orders were tried: the best win 15 of 40 with a 95% reader. Claude's plan A wins 38 of 40.
+
+| His board in the Lab, Expert 0.58 (the best order of each of four sets) | Wins of 40 |
+|---|---|
+| As he built it | 7, 5, 15, 15 |
+| Without the four Frost Totems | 0, 0, 0, 0 |
+| Without the Golem | 0, 1, 0, 0 |
+| Without the four Nova Bombs | 0, 0, 0, 0 |
+| Without the two Chrono Towers | 17, 7, 8, 9 |
+
+- **What did the work:** the Frost Totems and the Golem held the creatures in place, and the Nova Bombs did about 80 to 85% of the harm. The drain itself is small: the Totems 1 to 6%, the Chrono Towers 5 to 10%. The Frost Totems already slow the same stretch, so the Chrono Towers added little here.
+- **Two ways to win Expert now:** plan A leans on Teslas and a Chrono Tower, his on cold, a Golem and Novas. Both need Nova Bombs, as the brief says.
+- **The same stack does not hold Heart of the Rift.** On Expert there it wins 0 of 40 in all 120 orders tried, and cold towers with two Golems and nothing else win 0 of 40. Nothing to change before Batch B.
+
+Limits: spots are read off a picture, his order is not known, and the Lab does not know how he used hero powers. Tools: `tools/power-plan/step9w8l4/his_expert/` (`board.mts`, `his_plan_expert.json`, `results.txt`).
+
+---
+
 ## Test 246: the last level's code and prompts are written and tested; a Seal screen problem found (Studio 95635ad, December 29)
 
 Stage 2 of Heart of the Rift (W8-L5). Everything ran on a scratch copy of the Studio; nothing is in the game yet. [Pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-preview.jpg), [prompts S-522 to S-530](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md) section 1c. The sync 95635ad holds Mr. Scott's last two pictures (Rift Champion and the Heart): 512 x 512, 38 and 45 KB, both match the art list.

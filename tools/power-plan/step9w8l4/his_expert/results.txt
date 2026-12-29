@@ -1,0 +1,61 @@
+== Blackout Hollow, orders from RNG=7
+w8-l4 moved to legal ground: none
+orders tried 50 ; wins of 6, best first: 2 1 1 1 1 1 1 0 0 0 0 0
+order: wins of 40 5 Anchor 0.8 {"nova":81,"chrono":6,"frost":6,"harpoon":4,"radar":2,"meteor":1,"arclance":1}
+order: wins of 40 5 Anchor 0.7 {"nova":85,"chrono":10,"harpoon":2,"golem":2,"meteor":1,"radar":1,"frost":1}
+order: wins of 40 1 Anchor 0 {"nova":78,"frost":6,"chrono":5,"harpoon":5,"radar":4,"golem":1,"meteor":1}
+no Blizzard or Glacier: wins of 40 0, Anchor 0
+no Chrono: wins of 40 7, Anchor 1.1
+no Golem: wins of 40 1, Anchor 0.2
+no Nova: wins of 40 0, Anchor 0
+no Arc Lance: wins of 40 11, Anchor 1.5
+== Blackout Hollow, orders from RNG=8
+w8-l4 moved to legal ground: none
+orders tried 50 ; wins of 6, best first: 3 1 1 1 1 1 0 0 0 0 0 0
+order: wins of 40 15 Anchor 3.6 {"nova":84,"chrono":5,"harpoon":4,"golem":3,"frost":2,"radar":2,"meteor":1}
+order: wins of 40 2 Anchor 0.2 {"nova":83,"chrono":8,"harpoon":4,"frost":3,"radar":1,"golem":1,"meteor":1}
+order: wins of 40 2 Anchor 0.1 {"nova":83,"chrono":9,"harpoon":3,"frost":2,"radar":1,"golem":1,"meteor":1}
+no Blizzard or Glacier: wins of 40 0, Anchor 0
+no Chrono: wins of 40 8, Anchor 1
+no Golem: wins of 40 0, Anchor 0
+no Nova: wins of 40 0, Anchor 0
+no Arc Lance: wins of 40 22, Anchor 3.7
+== Blackout Hollow, orders from RNG=9
+w8-l4 moved to legal ground: none
+orders tried 50 ; wins of 6, best first: 5 1 0 0 0 0 0 0 0 0 0 0
+order: wins of 40 15 Anchor 2.3 {"nova":85,"chrono":5,"frost":3,"harpoon":3,"golem":2,"radar":1,"meteor":1}
+order: wins of 40 11 Anchor 1.5 {"nova":80,"chrono":6,"frost":4,"golem":4,"harpoon":4,"radar":1,"meteor":1}
+order: wins of 40 1 Anchor 0 {"nova":80,"harpoon":7,"chrono":7,"golem":2,"radar":2,"meteor":1,"frost":1}
+no Blizzard or Glacier: wins of 40 0, Anchor 0
+no Chrono: wins of 40 9, Anchor 1.2
+no Golem: wins of 40 0, Anchor 0
+no Nova: wins of 40 0, Anchor 0
+no Arc Lance: wins of 40 14, Anchor 1.4
+== Blackout Hollow, orders from RNG=10
+w8-l4 moved to legal ground: none
+orders tried 50 ; wins of 6, best first: 2 1 1 1 1 0 0 0 0 0 0 0
+order: wins of 40 7 Anchor 1.3 {"nova":85,"chrono":8,"harpoon":3,"frost":2,"radar":1,"golem":1,"meteor":1}
+order: wins of 40 3 Anchor 0.3 {"nova":80,"chrono":9,"harpoon":4,"frost":3,"golem":2,"radar":1,"meteor":1}
+order: wins of 40 2 Anchor 0.3 {"nova":84,"chrono":9,"golem":2,"harpoon":2,"frost":1,"radar":1,"meteor":1}
+no Blizzard or Glacier: wins of 40 0, Anchor 0
+no Chrono: wins of 40 17, Anchor 2.7
+no Golem: wins of 40 0, Anchor 0
+no Nova: wins of 40 0, Anchor 0
+no Arc Lance: wins of 40 9, Anchor 1.3
+== Heart of the Rift, the same stack
+w8-l5 moved to legal ground: chrono 19 px, nova 19 px, radar 38 px
+orders tried 60 ; wins of 6, best first: 0 0 0 0 0 0 0 0 0 0 0 0
+order: wins of 40 0 Anchor 0 {"nova":81,"harpoon":9,"arclance":4,"chrono":4,"meteor":1,"golem":1,"frost":0}
+order: wins of 40 0 Anchor 0 {"nova":82,"chrono":6,"harpoon":4,"golem":4,"arclance":2,"frost":1,"meteor":1}
+order: wins of 40 0 Anchor 0 {"nova":78,"chrono":8,"harpoon":6,"golem":2,"arclance":2,"frost":1,"meteor":1}
+w8-l5 moved to legal ground: chrono 19 px, nova 19 px, radar 38 px
+orders tried 60 ; wins of 6, best first: 0 0 0 0 0 0 0 0 0 0 0 0
+order: wins of 40 0 Anchor 0 {"radar":58,"harpoon":24,"chrono":15,"arclance":3}
+order: wins of 40 0 Anchor 0 {"golem":74,"harpoon":26}
+order: wins of 40 0 Anchor 0 {"nova":83,"arclance":5,"frost":5,"golem":3,"harpoon":2,"chrono":2,"meteor":1}
+== Heart of the Rift, cold towers and Golems only
+w8-l5 moved to legal ground: chrono 19 px
+orders tried 60 ; wins of 6, best first: 0 0 0 0 0 0 0 0 0 0 0 0
+order: wins of 40 0 Anchor 0 {"chrono":52,"golem":48}
+order: wins of 40 0 Anchor 0 {"chrono":68,"frost":27,"golem":5}
+order: wins of 40 0 Anchor 0 {"frost":60,"golem":32,"chrono":8}

@@ -16,6 +16,8 @@ Studio 95635ad (art only), read only. [Test 246](https://github.com/jimmaoscott-
 - **Golden battles** of W7-L5, W6-L5 and W4-L5 have moved since they were saved, the same on the untouched Studio. On the checklist.
 - Not tested: audio by ear, a real mic, a Chromebook, a student. Rule 3 and the Test Plans wait for stage 6.
 
+- **Then: he won Blackout Hollow on Expert ([Test 247](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)),** Anchor 1 of 20. Expert locked at 0.58. His board in the Lab wins at most 15 of 40; Frost Totems, the Golem and the Novas are each needed. The same stack wins nothing on Heart of the Rift.
+
 **Start here next (Sonnet, when S-525 is synced):** W8-L5 stage 4. `clip_scan.py`, `clip_hear.py`, `s522_524.test.mts` with CLIPS=1, then rebuild the listening page (extras for the card words of docs/W8-L5-ORDERS.md; the eight parts and two lines are in the ui pack, so they go on the learning card page), the mic test page and the learning card page. If S-529 is synced too, stage 6 is Opus.
 
 ---

@@ -77,6 +77,8 @@ Four lighter versions of Waves 2 and 3 were tried for the student who only follo
 - **Final waves and health:** `tools/power-plan/step9w8l4/waves_traced.json`. Raw output: `results/traced/`.
 - **Not done:** the wall search was not repeated. Nova Shell, the weaker specialty, is still open: plan A never earns enough on Expert to buy either one, so its runs say nothing about it. The Easy robot has four seeds. Nothing was played in a browser: the picture is not wired into a level. Stage 2 runs `spot_check.py` and `engine_grid.py` (the Python rule counts 872 spots, the Lab 849).
 
+> **Dec 29:** Mr. Scott won Expert at 0.58 with 1 of 20 on the Anchor ([Test 247](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [his board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L4-winning-plan-expert.jpg)). All four health numbers are final.
+
 ## 1c. Stage 2: the code and the prompts (Dec 27, Claude, Opus)
 
 Built and tested on a scratch copy of Studio 0f2983e. Prompts S-500 to S-509 are on the [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md); every check is in [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md).
