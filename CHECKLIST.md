@@ -323,7 +323,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Spanish teacher review: Vault Gate lines (five ending tips, intel, scenes, scout questions)
   - [ ] Overlord Spire: Mr. Scott's winning Expert plan is saved (tools/power-plan/step9w6l5/smart/scott_x4.json) but its Lab replay loses around Wave 5; ask him for a Level Report screenshot next time he wins, then make it the saved best plan
   - [ ] Spanish teacher review: the new Overlord Spire lines (intel, scenes, scout questions)
-  - [ ] W6-L5 boss victory video (Mr. Scott, when convenient; no flashes)
+  - [ ] W6-L5 boss victory video: Claude made it from Mr. Scott's clip and tested it on a scratch copy (Dec 29, `studio-code/S-550/`). Left: Mr. Scott runs [S-550](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and syncs, then Claude tests
 - [ ] Scout report questions all ask the same thing (Mr. Scott, Dec 18, from his testing): every report asks "What will come first?", and most reports open with "First up is...", so after a minute a student just hunts for the word after "first" and stops reading the rest. Change them up. Claude's plan (reading-instruction call, record it in docs/DESIGN.md):
 - [x] Battle orders: can any be answered without reading the whole sentence? (Claude, Dec 24, Test 183) Yes; fixes written as S-413
   - [ ] Check the battle orders the same way: can any be answered from one word's place without reading the sentence?

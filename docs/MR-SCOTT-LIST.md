@@ -26,7 +26,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] F7. Last prompt before release: take out Builder Mode and the difficulty dials.
 
 **Your call, not holding anything up**
-- Cutscenes for Worlds 6 to 8 (they have none of their own yet), and the boss win videos still waiting for your clips.
+- [ ] **Ready now, about 5 minutes: the World 6 boss win video (S-550).** [Download the video](https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-550/w6-boss-victory.mp4), attach it in a new AI Studio chat, paste [S-550](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), then sync. Win Overlord Spire once and listen to it.
+- Cutscenes for Worlds 6 to 8 (they have none of their own yet), and the boss win videos still waiting for your clips (Worlds 7 and 8).
 - **Skin shop art, whenever you have spare AI Studio time** (ready now): 24 requests in three batches on the [skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md). Do Batch 1 first and sync after each batch. Show your son the list; he can cross out or add.
 - The Spanish teacher's review, and music.
 - **Two things you asked to be reminded of once the levels were built:** a batch check of the learning cards on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), and the robot voice mic test (Claude runs it; say "run the robot voice mic test").

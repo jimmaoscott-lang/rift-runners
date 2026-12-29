@@ -4,6 +4,12 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: World 6 boss victory video, S-550 (Opus)
+
+Mr. Scott's one clip (15 s, 1280 x 720, 11.9 MB) made into `studio-code/S-550/w6-boss-victory.mp4`: nothing cut, two-pass H.264 1650k with AAC 128k 44.1 kHz, loudnorm I=-15.5 (result -15.8 LUFS, same as World 5), 0.6 s fade out, 3,334,983 bytes. Largest full-frame brightness jump 3.5 of 255 (limit 51). Counted per spot on the screen, more than 3 flashes in a second covers 7 percent at most (World 5 video 11, World 4 video 10). Scratch copy of Studio 412fd10 with the file and one line in App.tsx: lint, build, new `tools/studio-tests/s550_w6_video.py` 14 of 14 at 1366 x 768 and 1093 x 614. Sound not heard by Claude. The number skips to S-550 because another session was writing S-538 to S-541. Next: Mr. Scott runs [S-550](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md) and syncs; Claude tests.
+
+---
+
 ## Dec 29, 2026: S-538 to S-541 pass; three sound pages rebuilt (Opus)
 
 Studio 3cea847, read only. [Test 255](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Prompts moved to the archive.
