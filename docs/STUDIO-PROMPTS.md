@@ -106,7 +106,7 @@ Claude tests after: only those two places changed; `s529_looks.py` all parts at 
 
 ---
 
-# Waiting for Mr. Scott's yes: the Rift Scan
+# ON HOLD, Mr. Scott decides Dec 30: the Rift Scan
 
 **S-535 to S-537 WAIT for Mr. Scott's yes (Dec 29): they change the World 1 scan as well as the final one. Do not run them until this line is gone.**
 

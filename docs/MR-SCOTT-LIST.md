@@ -9,7 +9,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 **Must be done first**
 - [ ] F1. Heart of the Rift: S-534, sync, your play (R6d and R8 below), Claude's test.
 - [ ] F2. The Rift Scan. Claude's part is done: [the 64 words and the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md). After F1's sync:
-  - [ ] **On hold while you sleep on it.** The [three choices](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md) are at the top of the plan page. Decide before the first tracked student. F1, F3 and F4 do not wait for it. Skip F2a to F2c until then.
+  - [ ] **On hold: you decide tomorrow, Dec 30.** The [three choices](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md) are at the top of the plan page. Decide before the first tracked student. F1, F3 and F4 do not wait for it. Skip F2a to F2c until then.
   - [ ] F2a. Say "Run S-535". Then say "Run S-536" (68 recordings, uses voice credits). Then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
   - [ ] F2b. Say "Run S-537" (41 recordings). Then sync, and tell Claude. It can wait for another day.
   - [ ] F2c. Claude tests it and puts the 105 new sounds on the listening page. Then you listen.

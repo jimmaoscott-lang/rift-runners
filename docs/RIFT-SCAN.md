@@ -2,7 +2,7 @@
 
 The current plan, December 29, 2026. Reading-instruction calls by Claude, with Mr. Scott's decisions named. How it got here: [history](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/RIFT-SCAN-HISTORY-2026-12-29.md). Built from prompts S-535 to S-537 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Until they are run, the game still has the older 48-word scan.
 
-## Open decision: nothing here is approved to build (Mr. Scott, Dec 29: "I want to sleep on that")
+## Open decision: nothing here is approved to build (Mr. Scott, Dec 29: ON HOLD; he thinks about it tonight and decides tomorrow, Dec 30)
 
 The rest of this page describes choice 1. He does not want to go back and change the scans, and he is not sure the read is accurate without it. Do not push him. It must be settled before the first tracked student takes the scan.
 
