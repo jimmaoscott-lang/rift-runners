@@ -1,5 +1,7 @@
 # The Rift Scan (the baseline)
 
+**Newest decisions, Dec 29:** 64 real words the game never uses, 4 in each of 16 groups, no made-up words. Where an older part of this page says otherwise, this wins.
+
 Decided by Claude, December 13, 2026 (reading-instruction call). Plan context: `docs/TEACHER-REPORT.md`. Record format: `scan` records in that file. Prompts: S-219 (logic and data, prewritten) and S-220 (the screen) in the next batch.
 
 ## What it is
@@ -71,6 +73,16 @@ Mr. Scott asked whether a better test is words the game has not taught that foll
 - **Cost:** new clips for the new words, and tap choices for each.
 - **Kept out for good:** once chosen, the 64 words go on a "never use" list that every later word, card or passage is checked against.
 - **First look (Studio e979713):** a short try found unused real words for all 16 groups, such as nab, tusk, vine, fudge, croak, velvet and reprint. These are examples; the final words are not chosen.
+
+### Decided Dec 29, later: real words only, no made-up words (Mr. Scott)
+
+Mr. Scott: made-up words can be said in odd ways, and his students avoid reading, so most real words will be new to them in print anyway. Claude agrees. **All 64 scan words are real words the game never uses, 4 in each group.** This replaces every "2 real, 2 made-up" on this page, and autoshog is dropped.
+
+- **Why it works:** a less common real word the student has not seen in print has to be sounded out, the same job a made-up word did. It has one correct reading, and the mic can check it in every world. Made-up words are tap only from World 5.
+- **What we give up:** made-up words are the usual way to rule out sight reading. Some students will know some of these words by sight, or guess from the first letters.
+- **How the words are picked to cover that:** less common words; no word with two accepted readings; no word that reads right by the first letters alone when it can be avoided; tap choices that differ from the word only in the pattern being tested. Classroom-safe check as always.
+- **Record:** each group is now "right of 4". The scan record and the Sheet script change with it, in the same new Sheet version as the Seal tap score fix, so Mr. Scott pastes the script once.
+- **The game's own made-up words (runes) do not change.** This is about the scan only.
 
 ### Written Dec 26: the World 8 group and the fourth story (Claude, with Null Field's stage 2)
 
