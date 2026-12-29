@@ -171,6 +171,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Any time, not holding anything up
 
+- [ ] 4a. When you finish playtesting, download the Levels, Missed words and Scans tabs of your Sheet again and attach all three to a new Claude session.
+- [ ] 4b. **Wait for Claude first.** When Claude says the new Sheet script is ready, paste it into your Sheet and deploy it as a new version ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), last line of the page). It makes the Seal column show the score, such as "1 of 3".
 - [ ] 5. On hold until all the worlds are finished (Mr. Scott, Dec 24): have Claude rebuild the [Spanish review page](https://jimmaoscott-lang.github.io/rift-runners/spanish-review.html) with every Spanish line, then send it to the Spanish teacher.
 - [ ] 6. Email IT about the blocked addresses, a student login and a test Chromebook, if you have not. Details: [IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md).
 - [ ] 7. Clips for the Overlord Spire victory video.
@@ -186,6 +188,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Claude's jobs (nothing for you to do)
 
+- From your World 5 and 6 play (Dec 29): the Sheet script shows the real Seal tap score; new wrong choices for gly (not gry) and fradmulesh (not fradnulesh).
 - Mic rules: World 6 second pass written (S-406); Worlds 1 to 5 vowels written (S-411, Test 181). Still open, mic only: sh for ch and v for b in World 5. Azure's answer does not show them, so tap mode is the firm check.
 
 Everything else on the long [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md) is Claude's record, on hold, or for later.

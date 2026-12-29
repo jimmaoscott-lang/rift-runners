@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: his Sheet data read; three fixes put on the lists
+
+No game change, no build, no test run. He attached his three Sheet files (they are not in the repo).
+
+- **New in the Sheet:** records 39 to 57 (World 5, World 6 and Blackout Hollow). The full test report waits for his newest files after more playtesting.
+- **Put on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md):** the Sheet shows "tap check right" for any Seal tap score above 0; gly and gry sound alike; fradmulesh and fradnulesh sound alike.
+- **For the next balance look, no change now:** on Hard, Lava Steps (W5-L2) took him three tries and ended with 6 on the Anchor, and Skyport Docks (W6-L1) ended with 2.
+
+**Start here next (Sonnet):** when his newest Sheet files arrive, write the report and do the three fixes.
+
+---
+
 ## Dec 29, 2026 (fourth session): S-532 passes, Heart of the Rift stage 6 (Opus)
 
 Studio e979713, read only. [Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S529-looks.jpg).

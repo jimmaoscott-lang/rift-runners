@@ -26,4 +26,5 @@ Updated December 29, 2026. Newest Studio commit: e979713 (S-532). **The last lev
 - **Claude (Opus), a quiet session:** screen the made-up words of Worlds 1 to 4 and 6 to 8 with the easy-to-say rule, and voice-test wrong readings of the World 5 words ([Test 230](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 2).
 - **Claude (Sonnet), a quiet session:** the World 5 made-up words the sweep flagged ([Test 229](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 3): nine-voice test, new checker spellings, one prompt.
 - **Claude, a quiet session:** golden plans for Worlds 4 to 7 with robot v3.3.
+- **Claude (Sonnet), when Mr. Scott sends his newest Sheet files:** write up records 39 and later, then the three small fixes from his play: the Seal tap score in the Sheet script, and new wrong choices for gly and fradmulesh ([checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md)).
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).
