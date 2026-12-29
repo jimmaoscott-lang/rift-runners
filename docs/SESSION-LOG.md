@@ -20,6 +20,8 @@ Mr. Scott reported both synced and is still playing Heart of the Rift. No game c
 
 - **Decided (Mr. Scott):** the 41 levels are the whole game and their words stay as they are; only balance may still move. The two wide made-up word jobs on STATUS are parked. The two sound-alike tap choices he found himself (gly, fradmulesh) are still open.
 
+- **He asked what is left.** The answer is the new "finish list" at the top of [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md), F1 to F7. The [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md) still has about 170 open boxes and many look old: clean it up in a quiet session.
+
 **Start here next (Sonnet):** first run `git ls-remote` on the Studio and look for a commit after e979713. Then follow "Start here next" of the fourth session of Dec 29 below.
 
 ---

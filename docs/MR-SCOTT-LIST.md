@@ -4,6 +4,21 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 **Where the game is:** all 41 levels are built. 40 are closed. The last one, Heart of the Rift, passed Claude's test ([Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) and needs two small repairs and your play.
 
+## The finish list (Dec 29: what stands between now and the first student)
+
+**Must be done first**
+- [ ] F1. Heart of the Rift: S-534, sync, your play (R6d and R8 below), Claude's test.
+- [ ] F2. The Rift Scan: Claude chooses the 64 words and writes the prompts ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)); you run them and listen.
+- [ ] F3. One new Sheet script from Claude: the Seal score, the scan as "right of 4", and the word "true". You paste it once.
+- [ ] F4. Your three notes held from Dec 27: the crystal speedometer voice, the learning card timing, and telling students they earn cogs before the scans. Claude writes the prompts.
+- [ ] F5. Your full play as a student with a code on a fresh device. Then send Claude the three Sheet files.
+- [ ] F6. IT: the blocked addresses, a student login, and a real student Chromebook to test on (6 and 9 below).
+- [ ] F7. Last prompt before release: take out Builder Mode and the difficulty dials.
+
+**Your call, not holding anything up**
+- Cutscenes for Worlds 6 to 8 (they have none of their own yet), and the boss win videos still waiting for your clips.
+- The skin shop art, the Spanish teacher's review, and music.
+
 ## World 8 Level 5, Heart of the Rift (the last level, do this first)
 
 - [x] R1. (Done Dec 28) Answer Claude's five questions at the end of the [Heart of the Rift brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md). "Yes to all" works.
