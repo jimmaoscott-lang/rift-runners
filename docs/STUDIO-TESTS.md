@@ -4,6 +4,69 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 251: S-532 passes, and Heart of the Rift stage 6 passes with three small repairs (Studio e979713, December 29)
+
+S-526 to S-529 and S-532 are in, and the published site has them. No rank 1 problem is open. Health does not change. [What the looks look like, good and bad](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S529-looks.jpg).
+
+**Ranked**
+1. **(Rank 2, sure, seen in the game, fixed by S-533) A win can cut off the end of the story.** When the Heart is the last to fall, the "Rift Sealed!" card comes up after 1.5 seconds. The fall lasts 1.85 seconds, and the light in the pit goes out after that. In the real game with Claude's plan the Heart is the very last to fall on Hard (2 of 2) and Expert; on Normal two champions fall after it. S-533 lets the card wait up to 2.7 seconds, only for this boss. Our miss: Claude asked for a longer fall in S-529 and did not check it against the end card.
+2. **(Rank 3, sure, fixed by S-534) The falling Heart has holes.** From the first moment a square hole beside its head shows the ground, and a gap opens in its chest. The opening crack is a thick black rod with round ends.
+3. **(Rank 4, sure, fixed by S-534) The crack turns into two smooth bars** under two thirds and under one third of its health. They cover the painted, jagged crack.
+
+**S-532, the soft computer voice**
+
+| Check | Result |
+|---|---|
+| What changed | only `audio.ts`, `BUILD.md` and the log |
+| `s532/stale_tap.py` (the file's version tag changes in the middle of play) | PASS: every tap plays the recording. It failed on a417283 |
+| Live site, Skyport Docks, three quick first taps | three recordings, 0 computer voice |
+
+**The code**
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| S-526, S-527 and S-528 against studio-code | the same, byte for byte |
+| S-529, the whole change read | drawing only, all in `CanvasBattleEngine.ts`; no damage, range, timing, target or number moved |
+| `s526_528.test.mts`; `s522_524.test.mts` with clips | 7 of 7; 11 of 11 |
+| The built level against the Lab level its health was set on | 96 battles, 0 different |
+| Older levels, saved plans on 95635ad and this build | 40 levels, 674 battles, 0 different |
+| Tower ground, game against trace | 1,477 spots, 0 differ |
+
+**Played in the browser**
+
+| Check | 1366 x 768 | 1093 x 614 | 1366 x 650 | 1093 x 500 |
+|---|---|---|---|---|
+| Map, placement, waves, rifts, the Heart (a, g, h) | 32 of 32 | 32 of 32 | 32 of 32 | 32 of 32 |
+| Easy and Expert waves, Fortress, champion, calm motion, scout report, last Seal (e, f, p, m, r, c, s) | 27 of 27 | 27 of 27 | not run | not run |
+| Words, story cards by tap and by mic, text sizes | 98 of 98 | not run again | not run | not run |
+
+**The looks (S-529)**, new test `s529_looks.py`, normal and calm motion
+
+| Check | Result |
+|---|---|
+| Photon Fortress | the lamp is dark after a shot and grows brighter, once; one ring a shot to the exact edge of the blast, 0.8 seconds |
+| The ring on the pale road | stands out by 3.1 to 4.0 at 1366 x 768 and 2.6 to 4.3 at a Chromebook's real pixel count (goal 2.4) |
+| The Heart | climbs out of the pit in about one second; heavy four-legged walk; the call is two thin lines, gone in 0.5 seconds; its crack widens slowly, once each time |
+| Rift Champion | steady march; one soft shield shine at most every 0.75 seconds; falls in 0.7 seconds |
+| The two rifts | before a wave they are the same picture; the open one is clearly brighter |
+| Flashes, shaking screen | none |
+| Drawing time | ten champions, the Heart and three Fortresses 0.6 ms a frame here (older ones 0.5); a full Wave 7 0.5 |
+
+**Balance, the two runs still owed after the call fix of Test 246**
+
+| Check | Result |
+|---|---|
+| Rule 3 (15 towers, each left out, at Hard 0.26) | passes, the same picture as before the fix; the largest drop is 6 points (Arc Lance), and no tower is a must-have |
+| Test Plans | Intel cards plan wins Easy 8 of 8, Normal 8 of 8, Hard 0 of 8, as on the last levels |
+| Plan A in the real game, no hero powers, no reading in waves | Easy 1 of 1, Normal 2 of 2, Hard 2 of 2, each with 20 of 20 on the Anchor; Expert 2 of 4 |
+
+Expert is tight: the Heart falls in the last tenth of the road. In the Lab, with hero powers, plan A wins 112 of 120 (Test 246).
+
+**Not tested:** audio by ear, a real mic, a Chromebook, a student.
+
+---
+
 ## Test 250: the soft computer voice on a first tap, found and fixed by S-532 (Studio a417283, December 29)
 
 Mr. Scott: on tap only words in several worlds, a quick tap on the first choice sometimes plays a soft computer voice, and a moment later the same choice plays Leda.

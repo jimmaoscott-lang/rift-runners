@@ -1,8 +1,8 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio 58a433c).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio e979713).
 
-**Where the game is:** 40 of 41 levels are built. Blackout Hollow (World 8 Level 4) is closed. One level is left: the World 8 boss. Its words, story and pictures are in. Batch B, the world, is synced and waits for Claude's test.
+**Where the game is:** all 41 levels are built. 40 are closed. The last one, Heart of the Rift, passed Claude's test ([Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) and needs two small repairs and your play.
 
 ## World 8 Level 5, Heart of the Rift (the last level, do this first)
 
@@ -12,8 +12,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R4. (Done Dec 29, [Test 246](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [what it looks like](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-preview.jpg)) Claude's three batches are written.
 - [x] R5. (Done Dec 29, passes, [Test 248](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch A, Words: S-522 to S-525.
 - [x] R5b. (Done Dec 29, passes on the first try, [see him in the game](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-behemoth.jpg)) The new boss picture, the Rift Behemoth.
-- [x] R6. (Synced Dec 29, Studio 58a433c; Claude tests it next) Batch B, World: S-526 to S-529.
-- [ ] R6c. **Say "Run S-532", then sync** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). It stops the soft computer voice on a first tap. Then play as usual; if you hear that voice again, write down the word and the level.
+- [x] R6. (Done Dec 29, passes, [Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch B, World: S-526 to S-529.
+- [x] R6c. (Done Dec 29, passes, [Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-532, the soft computer voice. If you ever hear that voice again, write down the word and the level.
+- [ ] R6d. **Batch C: say "Run S-533", then "Run S-534", then sync** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). S-533 makes the end card wait until the Heart has fallen. S-534 repairs the holes in its fall and its crack ([pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S529-looks.jpg)).
+- [ ] R8. **Play Heart of the Rift** after that sync, on Normal and on Expert (a win on Hard opens Expert), and read 10 words or story parts on the mic. Tell Claude only what goes wrong. Two things to feel for: is the Heart big enough on Normal, and does its fall feel like the end of the game?
 - [x] R6a. (Done Dec 29, passes, [Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-531, the sound "sunk".
 - [x] R6b. (Done Dec 29, none wrong, [Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The new Heart of the Rift sounds.
 - [ ] R7. Do not run S-530. It is on hold in case Hard is too hard.

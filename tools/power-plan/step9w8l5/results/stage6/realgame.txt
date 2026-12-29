@@ -1,0 +1,24 @@
+== easy
+run 1: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 15 creatures, 23 s, victory; the Heart lived 8 s, fell at 0.11 of the road, called 2 times
+== normal
+run 1: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 31 s, victory; the Heart lived 20 s, fell at 0.28 of the road, called 2 times
+run 2: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 30 s, victory; the Heart lived 19 s, fell at 0.26 of the road, called 2 times
+== hard
+run 1: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 57 s, victory; the Heart lived 48 s, fell at 0.81 of the road, called 2 times
+run 2: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 61 s, victory; the Heart lived 52 s, fell at 0.91 of the road, called 2 times
+== expert
+run 1: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 33 creatures, 59 s, victory; the Heart lived 50 s, fell at 0.98 of the road, called 2 times
+run 1: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 33 creatures, 55 s, victory; the Heart lived 47 s, fell at 0.91 of the road, called 2 times
+run 1: LOST in wave 7, Anchor 0 of 20; lost by wave [0, 0, 0, 0, 0, 0, 20]; last wave 33 creatures, 59 s, done; the Heart lived 51 s, fell at 1 of the road, called 2 times
+run 1: LOST in wave 7, Anchor 0 of 20; lost by wave [0, 0, 0, 0, 0, 0, 20]; last wave 33 creatures, 59 s, done; the Heart lived 51 s, fell at 1 of the road, called 1 times
+== who falls last (Hard 2 runs, Expert, Normal 2 runs)
+   last five to fall: ['riftchampion', 'riftchampion', 'riftchampion', 'riftchampion', 'heartrift']
+run 1: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 60 s, victory; the Heart lived 51 s, fell at 0.88 of the road, called 2 times
+   last five to fall: ['riftchampion', 'riftchampion', 'riftchampion', 'riftchampion', 'heartrift']
+run 2: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 54 s, victory; the Heart lived 45 s, fell at 0.76 of the road, called 2 times
+   last five to fall: ['riftchampion', 'riftchampion', 'riftchampion', 'riftchampion', 'heartrift']
+run 1: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 33 creatures, 58 s, victory; the Heart lived 49 s, fell at 0.96 of the road, called 2 times
+   last five to fall: ['jettrooper', 'riftchampion', 'heartrift', 'riftchampion', 'riftchampion']
+run 1: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 34 s, victory; the Heart lived 22 s, fell at 0.3 of the road, called 2 times
+   last five to fall: ['jettrooper', 'jettrooper', 'heartrift', 'riftchampion', 'riftchampion']
+run 2: WON, Anchor 20 of 20; lost by wave [0, 0, 0, 0, 0, 0, 0]; last wave 28 creatures, 29 s, victory; the Heart lived 18 s, fell at 0.24 of the road, called 2 times

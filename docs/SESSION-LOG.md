@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026 (fourth session): S-532 passes, Heart of the Rift stage 6 (Opus)
+
+Studio e979713, read only. [Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md), [pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S529-looks.jpg).
+
+- **S-532 passes,** in the version tag test and on the live site.
+- **S-526 to S-529 pass.** Three small repairs: the end card comes before the Heart's fall is over (S-533, one line, tried on a scratch copy), and holes and plain bars in the Heart's fall and crack (S-534, look only; the two hole numbers were tried on a scratch copy).
+- **Rule 3 and the Test Plans** were run again after the call fix: the same answers. Results in `tools/power-plan/step9w8l5/results/stage6/`.
+- **New test:** `tools/studio-tests/w8l5/looks_all.sh` and `s529_looks.py` ([README](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/studio-tests/w8l5/README.md)). Parts w and f fail until S-533 and S-534 are in.
+- **Two traps for the next tester:** make the Lab copy for `built_vs_draft.mts` from Studio 95635ad (a later one has a stand-in tower ground); a crowd walking out of a rift reads as flicker on every level.
+- `realgame.py` can now fight Expert (it opens Hard and switches, because Expert opens only after a win on Hard).
+- Not tested: audio by ear, a real mic, a Chromebook, a student.
+
+**Start here next (Sonnet, when S-533 and S-534 are synced):** check that only those places changed, run `looks_all.sh` at both sizes, look at the pictures of the crack and the fall, then stage 9 with his play result: save the golden plans (Studio copy with `allEvaluated`, four `DIFFS` runs, plus smart plans A, E and F3) and close W8-L5. After that the game has all 41 levels: remind him of the World 5 learning cards, the robot voice mic test and the Rift Scan groups (checklist).
+
+---
+
 ## Dec 29, 2026 (third session): the soft computer voice, S-532 (Opus)
 
 Studio a417283, read only. [Test 250](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).

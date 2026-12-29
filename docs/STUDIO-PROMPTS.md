@@ -4,9 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** S-532 (word sounds), then sync. S-526 to S-529 are built and wait for Claude's test: do not run them again. S-530 is ON HOLD.
+**Ready:** S-533, then S-534, then sync. S-530 is ON HOLD.
 
-S-478 to S-508, S-510, S-511 and S-515 to S-525 and S-531 are built and tested (S-487, S-509 and S-512 to S-514 are cancelled). Do not run them again.
+S-478 to S-508, S-510, S-511 and S-515 to S-529, S-531 and S-532 are built and tested (S-487, S-509 and S-512 to S-514 are cancelled). Do not run them again.
 
 S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md). The older prompts at the bottom of this page (S-185 and below) are optional or on hold.
 
@@ -28,193 +28,87 @@ CLAUDE TESTS AFTER:
 
 ---
 
-# Ready now
+# Ready now: Batch C, Heart of the Rift
 
-## S-532: Word sounds never use an out-of-date saved copy
+Two small prompts from Claude's test ([Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S529-looks.jpg)). Run S-533, then S-534, then sync once.
+
+## S-533: The end card waits for the Heart's fall
 
 Status: ready
 Prewritten code: the one line is in the prompt
-Goes with: [Test 250](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. Run it alone, then sync.
+Goes with: [Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. First in the batch. No sync.
 
-Why: The first tap on a new word sometimes plays the soft computer voice, and the next tap plays Leda. The browser's saved copy of the sound file was out of date.
+Why: When the Heart is the last to fall, the "Rift Sealed!" card comes up after 1.5 seconds. The fall lasts 1.85 seconds and the light in the pit goes out after that. So a student misses the end of the story.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-532: Word sounds never use an out-of-date saved copy. Do only this task.
+Task S-533: The end card waits for the Heart's fall. Do only this task.
 
-Change only src/lib/audio.ts, in the function fetchRangeRetry.
+Change only src/game/CanvasBattleEngine.ts, in the function beginVictoryHold.
 
 FIND (it appears once):
-      const res = await fetch(url, { headers: { Range: range } });
+    this.victoryHoldTimer = 1.5;
 
 REPLACE with these two lines:
-      // S-532: skip the browser's saved copy. When the file's version tag changes, a saved copy makes the server send the whole file, and the word falls to the computer voice.
-      const res = await fetch(url, { headers: { Range: range }, cache: 'no-store' });
+    // S-533: when the Heart of the Rift falls last, the end card waits until its fall is over and the light in the pit is out.
+    this.victoryHoldTimer = Math.max(1.5, ...this.heartBreakups.map((fx) => 2.7 - fx.age));
 
-If the FIND line is not in the file, stop and tell Mr. Scott. Do not change anything else. The three tries, the computer voice backup, the 80 saved clips, speech checking, voice fits, Spanish supports and save data must keep working. Do not record or change any sound file.
+If the FIND line is not in the file, stop and tell Mr. Scott. Do not change anything else. Every older level keeps its 1.5 seconds. Speech checking, voice fits, Spanish supports, save data, stars and rewards must work as before.
 
 Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Word sounds are always asked for fresh from the server, never from the browser's saved copy, so a sync never makes a word play in the computer voice. (Claude, Dec 29, S-532)
+- When the Heart of the Rift is the last to fall, the end card waits up to 2.7 seconds, so its fall and the dark pit are seen first. Every other win waits 1.5 seconds. (Claude, Dec 29, S-533)
 
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-532: word sounds skip the browser's saved copy."
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-533: the end card waits for the Heart's fall."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. On a tap only word, tapping sounds 1, 2 and 3 plays the recorded voice each time.
-3. Sync now. Then play as usual and tap sound 1 quickly on new words. If the computer voice comes back, write down the word and the level for Claude.
+2. Do not sync yet. Run S-534.
 
-Claude tests after: only `audio.ts`, BUILD.md and the log changed; `tools/studio-tests/s532/stale_tap.py` on the new build says PASS (it says FAIL on a417283); one word plays on the live site.
+Claude tests after: only that line changed in the code; `s529_looks.py` part w, normal and calm; an older boss level still waits 1.5 seconds.
 
 ---
 
-# Batch B, World: Heart of the Rift
+## S-534: The Heart's crack and its fall, small repairs
 
-S-526 to S-529 are built and synced (Studio 58a433c). Do not run them again. Claude tests them next.
+Status: ready
+Prewritten code: no (look only; two exact numbers are in the prompt)
+Goes with: [Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problems 2 and 3. Run after S-533. **Sync now.**
 
-## S-526: Photon Fortress, Rift Champion and the Heart of the Rift
-
-Status: built (Studio 58a433c), not tested yet
-Prewritten code: yes, [studio-code/S-526](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-526)
-Goes with: W8-L5 stage 5 (Build B, World). First in the batch. S-524 must be built. No sync.
-
-Why: The last tower, the last new creature and the last boss, with your three pictures.
+Why: The fall shows a square hole beside the beast's head and a gap in its chest, and the crack is drawn as a thick rod. The rest of S-529 is good and stays.
 
 PASTE INTO AI STUDIO:
 
 ```
-Task S-526: Photon Fortress, Rift Champion and the Heart of the Rift. Do only this task. S-524 must already be built.
+Task S-534: The Heart's crack and its fall, small repairs. Do only this task. S-533 must already be built.
 
-This is prewritten code: copy studio-code/S-526 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/components/BattleHUD.tsx, src/game/CanvasBattleEngine.ts, src/game/sprites.ts, src/data/ellSpanish.ts, src/data/intel.ts, src/data/level1.ts, src/data/loadoutGroups.ts, src/balance/sim.ts, src/balance/testPlans.ts, src/balance/planned/plannedLevels.ts: use the .edits.txt file with the same name.
-Do not copy S-526.patch.
-Leave alone: every other file. Do not change any picture. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
+Change only src/game/CanvasBattleEngine.ts, only these two places: the function drawHeartBreakup (the fall), and the block in the creature drawing that starts with the comment "S-529 look: Heart of the Rift's ONE bright brow-to-chest crack".
 
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- The Photon Fortress loads for about eight seconds, then one wide blast of light lands on the leader, on the ground or in the air. No coat and no shell takes anything off it. From a spot near the middle it reaches the whole road. It can not aim at a hidden creature. No limit on how many. Both specialties, Dawn Fortress and Final Light, are open from the start. (Mr. Scott and Claude, Dec 28, S-526)
-- The Rift Champion walks in a thick coat and a shell. Zaps, beams and blasts of light go past the shell. (Claude, Dec 28, S-526)
-- The Heart of the Rift is the last boss, with 6,000 health. It looks like the Rift Behemoth: a colossal four-legged beast of black crystal with horns, a mane of crystal blades and one bright crack down its chest, drawn taller than any other boss. (Mr. Scott, Dec 29) When it falls under two thirds and again under one third of its health, one champion steps out of the west rift and one out of the east rift. No tower can hold it in place. (Mr. Scott, Dec 28, S-526)
+1. The hole beside the head. In drawHeartBreakup, in the list manePieces, the second piece (x0: -drawW * 0.04, y0: -drawH * 0.98) is too short. Change its h from drawH * 0.36 to drawH * 0.56.
+2. The gap in the chest. In drawHeartBreakup, part 3 (chest and shoulders), the two halves move apart and the ground shows between them. Before the loop that draws the two halves, draw the same part of the picture once in one piece behind them: clip to rect(-drawW * 0.08, -drawH * 0.52, drawW * 0.63, drawH * 0.3), with alpha bodyAlpha, moved by translate(0, shoulderSink + bodyBreak * 12), with no turn and no side move.
+3. The opening crack in the fall (part 6). Today it is a thick black line with round ends. Draw a jagged tear in its place: one filled dark shape (#0d0a14) with sharp corners, a point at each end, and at most 7 wide at the chest. It lies exactly on top of the painted bright crack, on the brow and on the chest, and moves with the piece it lies on. As it opens, the painted light under it goes dark, so no bright violet is left on the beast when its front legs fold. The tear fades together with the head and the body. It never stays behind alone.
+4. The crack while it walks. Under two thirds and under one third of its health the crack turns into two smooth bars that cover the painted crack. Draw it jagged in place of the bars: sharp corners, a point at each end, the small painted side branches still showing. At most 4 wide under two thirds and at most 6 wide under one third. No round line ends. Keep the slow change, once each time, and the steady light.
 
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-526: Photon Fortress, Rift Champion and the Heart of the Rift, with their three pictures (studio-code/S-526)."
+Nothing else about the fall changes: the same length (1.85 seconds), the same order, the same shards. No flash, no bright burst, no shaking screen. Follow the calm motion setting as it is now: in calm motion the beast fades in place. No new shadowBlur and no blur filters.
+Do not change any damage, health, timing, number, creature, wave, sound or word. Leave the climb, the walk, the call, the Rift Champion, the Photon Fortress, the rifts and the pit as they are. Leave every other file alone, except docs/SESSION-LOG.md.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-534: the Heart's crack is jagged, and its fall has no holes."
 ```
 
 Done when (Mr. Scott checks):
 1. Lint and build pass.
-2. Open Blackout Hollow and Keeper Throne: they look and play as before. The new tower shows after S-527.
-3. Do not sync yet. Run S-527.
+2. When the Heart is under one third of its health, its crack looks like a real, jagged crack.
+3. When it falls, you never see the ground through its body before it breaks into shards.
+4. **Sync now.** Then play the level (his list, R8).
 
-Claude tests after: Studio equals studio-code/S-526; `s526_528.test.mts` after S-528; `w8l5_world_play.py` parts f, h, m and r at both sizes.
-
----
-
-## S-527: Heart of the Rift map, waves and health
-
-Status: built (Studio 58a433c), not tested yet
-Prewritten code: yes, [studio-code/S-527](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-527)
-Goes with: W8-L5 stage 5 (Build B, World). Run after S-526. No sync.
-
-Why: Your painted map with its tower ground, seven waves, the health the smart plans set, and two rifts that take turns.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-527: Heart of the Rift map, waves and health. Do only this task. S-526 must already be built.
-
-This is prewritten code: copy studio-code/S-527 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/game/CanvasBattleEngine.ts, src/data/buildGround.ts, src/data/level1.ts, src/game/sprites.ts: use the .edits.txt file with the same name.
-Do not copy S-527.patch.
-Leave alone: every other file. The Heart of the Rift painting is already in src/assets/images; do not change it. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
-- Heart of the Rift has two rifts, west and east. Their roads meet at the top and become one last road around a deep pit. No tower stands on the pit. Waves 1 to 5 come from one rift each, and the scout report says which. The Heart comes up out of the pit in the Final Wave. (Mr. Scott and Claude, Dec 28, S-527)
-- Before a wave both rifts look the same, so only the scout report tells which one is next. In the wave the open rift glows, and the label says which one is open. (Mr. Scott and Claude, Dec 29, S-527)
-- Heart of the Rift health: Easy 0.22 with its own smaller waves, Normal 0.32, Hard 0.42, Expert 0.45 with 10% more creatures; 940 start crystals. The Chrono Tower does two fifths of its harm here, and the Gamma Ray's glow does half. (Claude, Dec 28, smart plans on the traced map, S-527)
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-527: Heart of the Rift map, waves and health (studio-code/S-527)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Open Heart of the Rift: your own map, two dim rifts, a soft light in the pit, and the label "The rifts · quiet".
-3. Start Wave 1: the west rift glows and the label says "The west rift is open". In Wave 2 the east rift glows.
-4. Try to place a tower on the pit: the game says "No tower can stand on the pit".
-5. Do not sync yet. Run S-528.
-
-Claude tests after: Studio equals studio-code/S-527; `built_vs_draft.mts` 0 different; `engine_grid.py` 0 differ; `w8l5_world_play.py` parts a, e, g and v, also at 1366 x 650 and 1093 x 500; `realgame.py` on Normal and Hard.
+Claude tests after: only those two places changed; `s529_looks.py` all parts at both sizes (part f counts holes: 0 wanted, 989 to 2,584 today); pictures of the crack and the fall.
 
 ---
 
-## S-528: Heart of the Rift scout reports
+# On hold: Heart of the Rift balance
 
-Status: built (Studio 58a433c), not tested yet
-Prewritten code: yes, [studio-code/S-528](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-528)
-Goes with: W8-L5 stage 5 (Build B, World). Run after S-527. **Sync now.**
-
-Why: The scout report tells which rift is next, so a student who reads it can build on the right side in time.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-528: Heart of the Rift scout reports. Do only this task. S-527 must already be built.
-
-This is prewritten code: copy studio-code/S-528 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
-- src/data/scoutReports.ts: use the .edits.txt file with the same name.
-Do not copy S-528.patch or s526_528.test.mts.
-Leave alone: every other file. Every older level's scout reports must stay as they are. Speech checking, voice fits, Spanish supports, save data and every older level must work as before.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-528: Heart of the Rift scout reports (studio-code/S-528)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. Play Heart of the Rift to Wave 2: a scout report opens that starts "The west rift is dark now" and asks which rift is next.
-3. **Sync now.** Then run S-529.
-
-Claude tests after: Studio equals studio-code/S-528; `s526_528.test.mts` 7 of 7; `tools/studio-tests/w8l5/world_all.sh` at both sizes.
-
----
-
-## S-529: Heart of the Rift looks
-
-Status: built (Studio 58a433c), not tested yet
-Prewritten code: no (look only)
-Goes with: W8-L5 stage 5 (Build B, World). Run after S-528 is synced. **Sync now.**
-
-Why: Claude's code draws a plain ball and ring, gives the two new creatures the walks of older ones, and lets the great beast fall in two flat halves. This is the last boss of the game. The look is AI Studio's job.
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-529: Heart of the Rift looks. Do only this task. S-528 must already be built and synced.
-
-All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-526 look" and "S-527 look".
-1. The Heart of the Rift. It is a colossal four-legged beast of black crystal with great horns, a mane of long crystal blades and one bright crack from its brow down its chest. Slow, heavy, proud steps: a front leg and the back leg across from it move together, the shoulders roll, and the body settles with weight after each step. The head stays high and turns a little as it walks. The blades of the mane shift a little, a moment after each step, and the loose shards drift. The tail sways slowly. The light in the crack is steady at full health and a little wider under two thirds and under one third of its health: a slow change, once each time. When it first shows, it climbs up out of the pit over about 1 second, from behind the pit's front edge: horns and mane first, then its front claws on the rim. It must never be mixed up with the Void Hulk, which walks on this level too: keep it much taller, with only the one crack.
-2. The call. When the Heart calls for help, one thin pale violet line of light runs from the Heart to each side rift and fades once in 0.5 seconds. Keep the words "IT CALLS FOR HELP!" and "CHAMPION!".
-3. The fall of the Heart. It stops and raises its head. The crack opens from its brow down through its chest, the light in it fades to nothing, its front legs fold, and the whole beast comes apart like dark glass: the mane first, then the body, into large dull black shards that sink and fade over about 1.8 seconds. Then the light in the pit goes out for the rest of the battle. This is the end of the whole story: calm and big, with no flash, no white screen, no bright burst and no shaking screen. Keep the words "THE HEART BREAKS!".
-4. The Rift Champion. A broad fighter in dark violet plates with a plain crowned helm, a round shield and a staff. A proud, steady march: a firm step, the staff touches the ground with every second step, the shield stays in front. When a shot is cut by its shell, the shield edge shines softly once. A fallen champion sinks to one knee, leans on its staff, and its plates come apart into a few dull pieces that fade over about 0.7 seconds.
-5. The Photon Fortress. While it loads, its lamp grows slowly brighter, once, so a student can see when the next shot is near; it is dark again after the shot. Keep the dark shade over the glass: without it the change can not be seen. The shot is a round ball of pale gold light with a dark edge, in a high calm arc, with a soft shadow where it will land. Where it lands, one wide soft pale gold ring opens to the exact edge of the blast and fades once in 0.8 seconds, with a light wash inside. Keep the dark brown edge under the ring: without it students can not see pale gold on the pale road. Dawn Fortress (specialty A): a larger ball and ring. Final Light (specialty B): a smaller, denser ball and a tight ring.
-6. The rifts and the pit. The two rifts must look the same before a wave, and dim. The open rift is clearly brighter. The light in the pit swells slowly, no faster than once in 2.6 seconds. Keep the label and its words.
-No flashing: nothing may blink, flash the screen, or brighten and fade fast. Follow the calm motion setting (this.isCalmMotion()): a still ring, no glow that grows, no sway, a steady light in the pit, and creatures that fade in place when they fall. Keep it light enough for a school Chromebook: no new blur filters, no new shadowBlur on anything drawn every frame, and reuse offscreen pictures for tints and edges.
-Do not change any damage, range, timing of a shot, target, health, number, creature, wave, sound or word. Do not change when the Heart calls or which rifts the champions come from. Do not change riftIsOpen. Do not move the Rift Anchor badge or the rift label. Do not change the four pictures. Do not change src/components/StoryCard.tsx. Leave every other file alone, except docs/SESSION-LOG.md. Every older level must look as before.
-
-Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-529: Heart of the Rift looks (the Heart, its call and its fall, Rift Champion, Photon Fortress, rifts and pit)."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass.
-2. The Heart feels heavy and huge, and its fall feels like the end of the game. No flash anywhere.
-3. You can see the Photon Fortress load, and you can see its gold ring on the pale road.
-4. Before a wave you can not tell from the picture which rift is next.
-5. **Sync now.** Then tell Claude (stage 6).
-
-Claude tests after: only the two files changed; every number the same (`built_vs_draft.mts`, `s526_528.test.mts`); `w8l5_world_play.py` all parts at both sizes; a looks test for the load, the rings, the fall and calm motion; drawing cost.
-
----
-
-# Batch C, Fixes and balance: Heart of the Rift
-
-Claude adds the re-records and fixes here after your listening list and the stage 6 test. One balance step is written ahead and waits.
+One balance step is written ahead and waits.
 
 ## S-530: Heart of the Rift Hard health 0.42 to 0.40
 
