@@ -4,6 +4,23 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: S-533 and S-534 pass, Heart of the Rift is closed (Opus)
+
+Studio 412fd10, read only. [Test 253](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S534-looks.jpg). **All 41 levels are closed.**
+
+- **Both prompts pass** with `looks_all.sh` at both sizes. The end card waits 2.7 seconds when the Heart falls last, and still 1.5 seconds in the two other cases tested. The fall has 0 holes and the crack is jagged.
+- **Trap:** part g (the ring's contrast) fails at 1093 x 614 unless `DSF=1.25` is set, on this build and the last. The README now says so.
+- **Golden plans saved:** `golden_412fd10_w8l5`, with smart plans A, E, F3, H, C and B. New tool `golden_smart.ts` adds smart plans to a golden set.
+- **His Expert board** was run in the Lab: 0 wins in 160 buying orders, 10 of 16 with 3,000 more start crystals. Expert stays 0.45 on the smart plans. The question to him is R10 on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
+- **A fix to an earlier entry:** two gold dots over a tower mean Level 2. On his board one Orbital Laser and one Photon Fortress are Level 2; the entry below calls them Level 3.
+- S-530 is cancelled. The three prompts are in the archive.
+- **Reminders given to him:** the learning card batch, the robot voice mic test, the Rift Scan decision of Dec 30.
+- Not tested: audio by ear, a real mic, a Chromebook, a student.
+
+**Start here next (Sonnet):** ask what he decided about the scan. Then one batch of prompts: the crystal speedometer voice (robot voice, talks over other speech), the learning card timing (start with soft c), and new wrong choices for gly (W6-L2) and fradmulesh (W6-L4). All are on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).
+
+---
+
 ## Dec 29, 2026: 24 skin art requests in three batches (Opus)
 
 Mr. Scott asked for many more skins, liked the list and asked for all three batches. Studio e979713, read only. No game change and no prompt sent.

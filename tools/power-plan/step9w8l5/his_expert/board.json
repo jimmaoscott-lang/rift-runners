@@ -1,0 +1,145 @@
+[
+ {
+  "type": "chrono",
+  "position": {
+   "u": 0.383,
+   "v": 0.3999
+  },
+  "level": 3,
+  "spec": "b"
+ },
+ {
+  "type": "chrono",
+  "position": {
+   "u": 0.5545,
+   "v": 0.7258
+  },
+  "level": 3,
+  "spec": "b"
+ },
+ {
+  "type": "tesla",
+  "position": {
+   "u": 0.3661,
+   "v": 0.5438
+  },
+  "level": 3,
+  "spec": "b"
+ },
+ {
+  "type": "tesla",
+  "position": {
+   "u": 0.3988,
+   "v": 0.6931
+  },
+  "level": 3,
+  "spec": "a"
+ },
+ {
+  "type": "tesla",
+  "position": {
+   "u": 0.4864,
+   "v": 0.6976
+  },
+  "level": 3,
+  "spec": "b"
+ },
+ {
+  "type": "flak",
+  "position": {
+   "u": 0.5975,
+   "v": 0.7062
+  },
+  "level": 3,
+  "spec": "b"
+ },
+ {
+  "type": "orbital",
+  "position": {
+   "u": 0.6144,
+   "v": 0.5425
+  },
+  "level": 3,
+  "spec": "a"
+ },
+ {
+  "type": "orbital",
+  "position": {
+   "u": 0.6983,
+   "v": 0.5425
+  },
+  "level": 2
+ },
+ {
+  "type": "orbital",
+  "position": {
+   "u": 0.5923,
+   "v": 0.3639
+  },
+  "level": 1
+ },
+ {
+  "type": "orbital",
+  "position": {
+   "u": 0.6339,
+   "v": 0.4064
+  },
+  "level": 1
+ },
+ {
+  "type": "orbital",
+  "position": {
+   "u": 0.663,
+   "v": 0.5
+  },
+  "level": 1
+ },
+ {
+  "type": "fortress",
+  "position": {
+   "u": 0.7667,
+   "v": 0.6898
+  },
+  "level": 2
+ },
+ {
+  "type": "fortress",
+  "position": {
+   "u": 0.3503,
+   "v": 0.6878
+  },
+  "level": 1
+ },
+ {
+  "type": "fortress",
+  "position": {
+   "u": 0.6542,
+   "v": 0.6898
+  },
+  "level": 1
+ },
+ {
+  "type": "arclance",
+  "position": {
+   "u": 0.4426,
+   "v": 0.2749
+  },
+  "level": 1
+ },
+ {
+  "type": "arclance",
+  "position": {
+   "u": 0.5438,
+   "v": 0.305
+  },
+  "level": 1
+ },
+ {
+  "type": "radar",
+  "position": {
+   "u": 0.4415,
+   "v": 0.6767
+  },
+  "level": 1
+ }
+]

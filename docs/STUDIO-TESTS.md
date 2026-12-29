@@ -4,6 +4,32 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 253: S-533 and S-534 pass; Heart of the Rift (W8-L5) is closed, and all 41 levels are closed (Studio 412fd10, December 29)
+
+One sync brought both prompts, and the published site has them. Mr. Scott played the level: "it is good". No rank 1 or 2 problem is open on it. Health does not change. [What the crack and the fall look like now](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S534-looks.jpg).
+
+**Ranked**
+1. **(Rank 4, sure in the Lab, no change) His Expert win does not confirm the Expert health.** [His board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-winning-plan-expert.jpg) (17 towers, read off the picture) wins 0 of 160 buying orders in the Lab. With 3,000 more start crystals it wins 10 of 16. So he had more crystals than the Lab's reader earns, or a better order than Claude tried. He played in Builder Mode, where the playtest buttons pay for words with one press; Claude does not know if he used them. Expert stays 0.45, because it was set with smart plans, and those still win.
+2. **(Rank 5, sure, no prompt) Two small marks in the Heart's fall.** A hairline shows in its mane, and once it breaks apart the fading pieces have straight edges, for well under a second. Before it breaks there is no hole.
+
+| Check | Result |
+|---|---|
+| What changed | only `CanvasBattleEngine.ts` (the end card line, the fall, the crack), `BUILD.md` and the log. No number of the battle moved |
+| Lint, build | pass; the published game file has the same name as Claude's own build |
+| `looks_all.sh` at 1366 x 768, normal and calm | 65 of 65 |
+| `looks_all.sh` at 1093 x 614, normal and calm | 64 of 65; the ring check passes at a Chromebook's real pixel count, as in Test 251 |
+| Holes in the falling Heart | 0 (989 to 2,584 before) |
+| End card when the Heart falls last | after 2.7 seconds, the fall over and the pit dark |
+| End card when a Rift Champion falls last, and on Keeper Throne (W7-L5) | after 1.5 seconds, as before |
+| The crack under two thirds and one third | jagged, with pointed ends, and it widens slowly, once each time |
+| Smart plans, 20 rolls | A: Normal 20, Hard 20, Expert 19. E: 20 and 20. F3: 20 and 19. H (Hard): 20. C (no Nova Bomb, Expert): 16. Careless B (Expert): 0 |
+
+**Golden plans saved** (`tools/studio-tests/golden_412fd10_w8l5.json`). The robot's own best Easy plan wins only 3 of 20 there. It is a thin plan of seven towers that was lucky on five rolls. On Easy, 95% of the robot's plans win, so this is the tool and not the level.
+
+**Not tested:** audio by ear, a real mic, a Chromebook, a student. He did not say which difficulties he played after the sync, or whether he read on the mic.
+
+---
+
 ## Test 252: the grown Rift Scan and Sheet script version 2, on a scratch copy (Studio e979713, December 29); prompts S-535 to S-537
 
 No new sync to test: the Studio still ends at S-532. This is Claude's own test of new code before Mr. Scott runs it. [The 64 words and the plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md).

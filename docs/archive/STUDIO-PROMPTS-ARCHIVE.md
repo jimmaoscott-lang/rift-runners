@@ -34,6 +34,121 @@ Prompts that were tested or cancelled. Kept for history. Do not run any of these
 
 <!-- Moved December 28, 2026 (Test 239): S-503 to S-508, S-510, S-511 and S-515 to S-517, all tested, and S-512 to S-514, cancelled. -->
 
+<!-- Moved December 29, 2026 (Test 253): S-533 and S-534, tested, and S-530, not run. -->
+
+# Batch C, Heart of the Rift (tested)
+
+Two small prompts from Claude's test ([Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S529-looks.jpg)). Run S-533, then S-534, then sync once.
+
+## S-533: The end card waits for the Heart's fall
+
+Status: tested (Test 253)
+Prewritten code: the one line is in the prompt
+Goes with: [Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1. First in the batch. No sync.
+
+Why: When the Heart is the last to fall, the "Rift Sealed!" card comes up after 1.5 seconds. The fall lasts 1.85 seconds and the light in the pit goes out after that. So a student misses the end of the story.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-533: The end card waits for the Heart's fall. Do only this task.
+
+Change only src/game/CanvasBattleEngine.ts, in the function beginVictoryHold.
+
+FIND (it appears once):
+    this.victoryHoldTimer = 1.5;
+
+REPLACE with these two lines:
+    // S-533: when the Heart of the Rift falls last, the end card waits until its fall is over and the light in the pit is out.
+    this.victoryHoldTimer = Math.max(1.5, ...this.heartBreakups.map((fx) => 2.7 - fx.age));
+
+If the FIND line is not in the file, stop and tell Mr. Scott. Do not change anything else. Every older level keeps its 1.5 seconds. Speech checking, voice fits, Spanish supports, save data, stars and rewards must work as before.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- When the Heart of the Rift is the last to fall, the end card waits up to 2.7 seconds, so its fall and the dark pit are seen first. Every other win waits 1.5 seconds. (Claude, Dec 29, S-533)
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-533: the end card waits for the Heart's fall."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Do not sync yet. Run S-534.
+
+Claude tests after: only that line changed in the code; `s529_looks.py` part w, normal and calm; an older boss level still waits 1.5 seconds.
+
+---
+
+## S-534: The Heart's crack and its fall, small repairs
+
+Status: tested (Test 253)
+Prewritten code: no (look only; two exact numbers are in the prompt)
+Goes with: [Test 251](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problems 2 and 3. Run after S-533. **Sync now.**
+
+Why: The fall shows a square hole beside the beast's head and a gap in its chest, and the crack is drawn as a thick rod. The rest of S-529 is good and stays.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-534: The Heart's crack and its fall, small repairs. Do only this task. S-533 must already be built.
+
+Change only src/game/CanvasBattleEngine.ts, only these two places: the function drawHeartBreakup (the fall), and the block in the creature drawing that starts with the comment "S-529 look: Heart of the Rift's ONE bright brow-to-chest crack".
+
+1. The hole beside the head. In drawHeartBreakup, in the list manePieces, the second piece (x0: -drawW * 0.04, y0: -drawH * 0.98) is too short. Change its h from drawH * 0.36 to drawH * 0.56.
+2. The gap in the chest. In drawHeartBreakup, part 3 (chest and shoulders), the two halves move apart and the ground shows between them. Before the loop that draws the two halves, draw the same part of the picture once in one piece behind them: clip to rect(-drawW * 0.08, -drawH * 0.52, drawW * 0.63, drawH * 0.3), with alpha bodyAlpha, moved by translate(0, shoulderSink + bodyBreak * 12), with no turn and no side move.
+3. The opening crack in the fall (part 6). Today it is a thick black line with round ends. Draw a jagged tear in its place: one filled dark shape (#0d0a14) with sharp corners, a point at each end, and at most 7 wide at the chest. It lies exactly on top of the painted bright crack, on the brow and on the chest, and moves with the piece it lies on. As it opens, the painted light under it goes dark, so no bright violet is left on the beast when its front legs fold. The tear fades together with the head and the body. It never stays behind alone.
+4. The crack while it walks. Under two thirds and under one third of its health the crack turns into two smooth bars that cover the painted crack. Draw it jagged in place of the bars: sharp corners, a point at each end, the small painted side branches still showing. At most 4 wide under two thirds and at most 6 wide under one third. No round line ends. Keep the slow change, once each time, and the steady light.
+
+Nothing else about the fall changes: the same length (1.85 seconds), the same order, the same shards. No flash, no bright burst, no shaking screen. Follow the calm motion setting as it is now: in calm motion the beast fades in place. No new shadowBlur and no blur filters.
+Do not change any damage, health, timing, number, creature, wave, sound or word. Leave the climb, the walk, the call, the Rift Champion, the Photon Fortress, the rifts and the pit as they are. Leave every other file alone, except docs/SESSION-LOG.md.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-534: the Heart's crack is jagged, and its fall has no holes."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. When the Heart is under one third of its health, its crack looks like a real, jagged crack.
+3. When it falls, you never see the ground through its body before it breaks into shards.
+4. **Sync now.** Then play the level (his list, R8).
+
+Claude tests after: only those two places changed; `s529_looks.py` all parts at both sizes (part f counts holes: 0 wanted, 989 to 2,584 today); pictures of the crack and the fall.
+
+---
+
+# On hold: Heart of the Rift balance
+
+One balance step is written ahead and waits.
+
+## S-530: Heart of the Rift Hard health 0.42 to 0.40
+
+Status: NOT RUN. The level closed Dec 29 with Hard at 0.42 (Test 253). Only if Hard turns out too hard
+Prewritten code: yes, [studio-code/S-530](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-530)
+Goes with: W8-L5 stage 7 (Build C). S-528 must be built.
+
+Why: 0.42 is the number the rule for strong players picks. 0.40 is the next step down, just past the edge of that rule.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-530: Heart of the Rift Hard health 0.42 to 0.40. Do only this task. S-528 must already be built.
+
+This is prewritten code: copy studio-code/S-530 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. The .edits.txt files list FIND and REPLACE blocks; apply them in order, each FIND appears once. Do not retype, reorder or change anything. If a FIND is not in the file, stop and tell Mr. Scott.
+- src/data/level1.ts: use the .edits.txt file with the same name.
+Do not copy S-530.patch.
+Leave alone: every other file and every other number.
+
+In "Mr. Scott's decisions" in BUILD.md, in the line that starts "Heart of the Rift health:", change "Hard 0.42" to "Hard 0.40".
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-530: Heart of the Rift Hard health 0.42 to 0.40 (studio-code/S-530)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Heart of the Rift on Hard feels hard and fair.
+
+Claude tests after: Studio equals studio-code/S-530; smart plans on Hard; no other level moved.
+
+---
+
 # World 5: made-up words become tap only (Mr. Scott's choice, Dec 28)
 
 Report: [Test 233](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). No voice time, no balance change.

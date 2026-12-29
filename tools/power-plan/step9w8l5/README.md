@@ -60,3 +60,5 @@ Studio 95635ad with S-522 to S-528. **`patch_heart.py` is fixed:** every run abo
 | `buylog.mts`, `realgame.py` | The real game in headless Chrome, as in `../step9w8l4/short/` (README there). `DIFF=Normal RUNS=2` |
 
 `BUILT=1` makes `plan.mts` fight the level as the game file has it. `p40.sh` reads an empty reader setting as 95%; `p120.sh` reads it as the Lab's own number for the difficulty.
+
+`his_expert/`: Mr. Scott's Expert board of Dec 29 (`board_uv.json` as read off the picture, `board.json` on legal ground), `money.mts` (the board with more start crystals) and `results.txt`.

@@ -1,4 +1,4 @@
-# S-530: Heart of the Rift Hard health 0.42 to 0.40 (ON HOLD)
+# S-530: Heart of the Rift Hard health 0.42 to 0.40 (NOT RUN: the level closed Dec 29 with Hard at 0.42)
 
 Written and tested by Claude (Dec 29, 2026) on a scratch copy of the Studio. Base: Studio c9ece64 with S-528.
 

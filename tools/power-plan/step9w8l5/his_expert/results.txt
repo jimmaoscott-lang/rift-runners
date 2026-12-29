@@ -1,0 +1,24 @@
+Mr. Scott's Expert win on Heart of the Rift (Dec 29, Anchor 4 of 20), read off docs/W8-L5-winning-plan-expert.jpg: 17 towers. Studio 412fd10, health 0.45, 95% reader.
+Orders: ../../step9w8l4/his_expert/board.mts with LEVEL=w8-l5 CFG=board_uv.json, RNG 7 to 10, 40 orders each
+w8-l5 moved to legal ground: none
+orders tried 40 ; wins of 6, best first: 0 0 0 0 0 0 0 0 0 0 0 0
+order: wins of 40 0 Anchor 0 {"orbital":35,"fortress":31,"arclance":29,"radar":4,"chrono":1,"flak":0}
+order: wins of 40 0 Anchor 0 {"fortress":35,"tesla":33,"orbital":32,"radar":1}
+order: wins of 40 0 Anchor 0 {"fortress":59,"orbital":24,"chrono":7,"arclance":4,"tesla":3,"flak":2,"meteor":1}
+w8-l5 moved to legal ground: none
+orders tried 40 ; wins of 6, best first: 0 0 0 0 0 0 0 0 0 0 0 0
+order: wins of 40 0 Anchor 0 {"fortress":50,"tesla":18,"chrono":13,"orbital":10,"arclance":8,"meteor":2,"flak":0}
+order: wins of 40 0 Anchor 0 {"fortress":44,"tesla":28,"orbital":28,"flak":1}
+order: wins of 40 0 Anchor 0 {"orbital":47,"tesla":23,"chrono":21,"fortress":8,"flak":1}
+w8-l5 moved to legal ground: none
+orders tried 40 ; wins of 6, best first: 0 0 0 0 0 0 0 0 0 0 0 0
+order: wins of 40 0 Anchor 0 {"orbital":60,"fortress":24,"arclance":5,"chrono":4,"tesla":4,"flak":4}
+order: wins of 40 0 Anchor 0 {"fortress":41,"orbital":23,"chrono":17,"arclance":12,"tesla":3,"radar":2,"flak":1}
+order: wins of 40 0 Anchor 0 {"orbital":53,"chrono":26,"tesla":8,"fortress":7,"radar":7}
+w8-l5 moved to legal ground: none
+orders tried 40 ; wins of 6, best first: 0 0 0 0 0 0 0 0 0 0 0 0
+order: wins of 40 0 Anchor 0 {"fortress":42,"orbital":23,"tesla":20,"chrono":11,"radar":3,"flak":1,"meteor":0}
+order: wins of 40 0 Anchor 0 {"orbital":59,"fortress":18,"chrono":16,"tesla":6,"radar":2,"flak":0}
+order: wins of 40 0 Anchor 0 {"orbital":54,"fortress":27,"chrono":6,"radar":4,"flak":4,"arclance":3,"tesla":2}
+The same board, key towers first, with more start crystals (money.mts, 16 rolls)
+940: 0 of 16; 1,940: 0; 2,940: 0; 3,940: 10; 4,940: 5; everything bought before Wave 1 with no reading at all: 0
