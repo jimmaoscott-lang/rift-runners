@@ -1,6 +1,6 @@
 diff -ru /home/claude/tests/w8l5/s526/src/data/buildGround.ts /home/claude/tests/w8l5/s527/src/data/buildGround.ts
 --- a/src/data/buildGround.ts	2026-12-29 01:42:40.000000000 +0000
-+++ b/src/data/buildGround.ts	2026-12-29 01:42:40.933288016 +0000
++++ b/src/data/buildGround.ts	2026-12-29 02:19:16.488455130 +0000
 @@ -3831,8 +3831,99 @@
      [0, 145],
    ];
@@ -104,8 +104,8 @@ diff -ru /home/claude/tests/w8l5/s526/src/data/buildGround.ts /home/claude/tests
  // Painted build pads, centre in px on the 1600 x 900 map (W2-L5's twelve rune pads).
  export const BUILD_PADS: Record<string, Array<[number, number]>> = {
 diff -ru /home/claude/tests/w8l5/s526/src/data/level1.ts /home/claude/tests/w8l5/s527/src/data/level1.ts
---- a/src/data/level1.ts	2026-12-29 01:42:40.607569675 +0000
-+++ b/src/data/level1.ts	2026-12-29 01:42:40.929838896 +0000
+--- a/src/data/level1.ts	2026-12-29 02:19:16.190609962 +0000
++++ b/src/data/level1.ts	2026-12-29 02:19:16.482942889 +0000
 @@ -403,6 +403,10 @@
    vowels: PatternKey[];
    /** S-276: locks by sound. A word of the pattern on the left counts toward the lock on the right. */
@@ -380,8 +380,8 @@ diff -ru /home/claude/tests/w8l5/s526/src/data/level1.ts /home/claude/tests/w8l5
  
  // Expert Wave 1 for World 2 (Claude, S-51): main waves with only Wave 1 changed, so early Cinder Imps no longer leak before any plan can build.
 diff -ru /home/claude/tests/w8l5/s526/src/game/CanvasBattleEngine.ts /home/claude/tests/w8l5/s527/src/game/CanvasBattleEngine.ts
---- a/src/game/CanvasBattleEngine.ts	2026-12-29 01:42:40.679620783 +0000
-+++ b/src/game/CanvasBattleEngine.ts	2026-12-29 01:42:40.965636002 +0000
+--- a/src/game/CanvasBattleEngine.ts	2026-12-29 02:19:16.260453393 +0000
++++ b/src/game/CanvasBattleEngine.ts	2026-12-29 02:19:16.528755144 +0000
 @@ -708,6 +708,10 @@
    }
  }
@@ -498,7 +498,7 @@ diff -ru /home/claude/tests/w8l5/s526/src/game/CanvasBattleEngine.ts /home/claud
    private drawRiftPortal(ctx: CanvasRenderingContext2D, at?: Vec2) {
      const { x, y } = at || this.riftPos;
      const pulse = 1 + Math.sin(this.clock * 3.8) * 0.1;
-@@ -19497,6 +19546,19 @@
+@@ -19501,6 +19550,19 @@
          : this.finalWave
          ? 'The Rift · final wave ready'
          : 'The Rift · quiet';
@@ -518,7 +518,7 @@ diff -ru /home/claude/tests/w8l5/s526/src/game/CanvasBattleEngine.ts /home/claud
      const riftLabelY = this.riftPos.y - 62 < 130 ? this.riftPos.y + 74 : this.riftPos.y - 62;
      // S-363: on Overlord Spire the label sits to the right of the gate, clear of the road and the boss's name bar.
      const riftBesideGate = this.level.id === 'w6-l5';
-@@ -19505,7 +19567,7 @@
+@@ -19509,7 +19571,7 @@
      // S-457: on Rift Edge it sits on the bare rock to the left of the first rift, above the second road, so it covers no creature.
      // S-470: Null Field the same. S-484: Hydra Pools too. S-506: Blackout Hollow too.
      const riftOnRock = this.level.id === 'w8-l1' || this.level.id === 'w8-l2' || this.level.id === 'w8-l3' || this.level.id === 'w8-l4';
@@ -527,7 +527,7 @@ diff -ru /home/claude/tests/w8l5/s526/src/game/CanvasBattleEngine.ts /home/claud
        ctx,
        riftBesideGate ? this.riftPos.x + 400 : riftOnWall ? this.riftPos.x + 360 : riftOnRock ? this.riftPos.x - 189 : this.riftPos.x + 28,
        riftBesideGate ? this.riftPos.y + 20 : riftOnWall ? this.riftPos.y + 42 : riftOnRock ? riftLabelY - 19 : riftLabelY,
-@@ -19530,11 +19592,13 @@
+@@ -19534,11 +19596,13 @@
      const anchorLeftOfWarden = this.level.id === 'w8-l1';
      // S-470: on Null Field the road comes in from above and the Warden stands on the right, so the badge sits under the lamp's foot, a little to the left.
      const anchorUnderLamp = this.level.id === 'w8-l2';
@@ -544,8 +544,8 @@ diff -ru /home/claude/tests/w8l5/s526/src/game/CanvasBattleEngine.ts /home/claud
        this.anchor <= 6 ? '#fb7185' : '#38e0ff',
        '#ecfeff'
 diff -ru /home/claude/tests/w8l5/s526/src/game/sprites.ts /home/claude/tests/w8l5/s527/src/game/sprites.ts
---- a/src/game/sprites.ts	2026-12-29 01:42:40.680562315 +0000
-+++ b/src/game/sprites.ts	2026-12-29 01:42:40.933515925 +0000
+--- a/src/game/sprites.ts	2026-12-29 02:19:16.261491116 +0000
++++ b/src/game/sprites.ts	2026-12-29 02:19:16.488780030 +0000
 @@ -174,7 +174,7 @@
    'w8-l2': '/src/assets/images/map_w8_l2_null_field_1798314298586.jpg', // S-470
    'w8-l3': '/src/assets/images/map_w8_l3_hydra_pools_1798349751704.jpg', // S-484

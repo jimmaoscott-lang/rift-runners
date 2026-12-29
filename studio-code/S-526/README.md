@@ -2,6 +2,8 @@
 
 Written and tested by Claude (Dec 29, 2026) on a scratch copy of the Studio. Base: Studio 95635ad with S-524.
 
+> **WAIT (Dec 29).** Mr. Scott picked a new look for the last boss, the Rift Behemoth. `sprites.ts.edits.txt` still names the old picture. Claude puts the new file name in when the picture is synced.
+
 ## What it adds
 - The Photon Fortress: a very long reach, one shot about every eight seconds, one wide blast of true damage. The Balance Lab fights it as the Ember Cannon's shot.
 - The Rift Champion: a coat and a shell. The Heart of the Rift: the last boss. Under two thirds and under one third of its health one champion steps out of the west rift and one out of the east rift (`HEART_RULES`, read by the game and the Lab).

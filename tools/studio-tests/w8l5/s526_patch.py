@@ -5,6 +5,9 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from rep import rep
 R = sys.argv[1]
+# The Heart's picture. Mr. Scott picked the Rift Behemoth look (Dec 29); until that file is synced this names the old one. Change it, look for closed
+# white gaps with ../sprite_holes.py, and pack S-526 again. HEART_H: how tall it is drawn (the Void Hulk is 130, the Vault Keeper 156).
+HEART_PIC = os.environ.get('HEART_PIC', 'sprite_heart_of_the_rift_1798502726035.jpg'); HEART_H = 184
 def repn(path, old, new, n):
     p = f'{R}/{path}'; s = open(p, encoding='utf8').read(); assert s.count(old) == n, (path, s.count(old), old[:90]); open(p, 'w', encoding='utf8').write(s.replace(old, new))
 L = 'src/data/level1.ts'
@@ -322,7 +325,7 @@ rep(R, E, "  // S-472 look: Mirror Knight sinks to one knee and its mirrored pla
     const sprite = this.sprites?.sprites['heartrift'];
     if (!sprite) return;
     const p = Math.max(0, Math.min(1, fx.age / Math.max(0.01, fx.life)));
-    const drawH = 156;
+    const drawH = 184;
     const drawW = drawH * (sprite.width / Math.max(1, sprite.height));
     const lean = this.isCalmMotion() ? 0 : p * p;
     ctx.save();
@@ -345,18 +348,18 @@ rep(R, E, "  // S-472 look: Mirror Knight sinks to one knee and its mirrored pla
   // S-472 look: Mirror Knight sinks to one knee and its mirrored plates crumble softly over ~0.6s (no bright flash; calm motion fades gently in place).
 """)
 rep(R, E, "      if (cr.type === 'overlord' || cr.type === 'vaultkeeper') {\n        // S-365 and S-367 look", "      if (cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'heartrift') {\n        // S-365 and S-367 look")
-rep(R, E, "      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper'\n        ? 52\n", "      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'heartrift'\n        ? 52\n")
+rep(R, E, "      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper'\n        ? 52\n", "      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper'\n        ? 52\n        : cr.type === 'heartrift'\n        ? 72\n")
 rep(R, E, "        : cr.type === 'mirrorknight'\n        ? 26\n", "        : cr.type === 'mirrorknight' || cr.type === 'riftchampion'\n        ? 26\n")
 rep(R, E, "          ? 'rgba(147, 197, 253, 0.8)' // S-362: a steady pale blue ring\n", "          ? 'rgba(147, 197, 253, 0.8)' // S-362: a steady pale blue ring\n          : cr.type === 'heartrift'\n          ? 'rgba(196, 181, 253, 0.8)' // S-526: a steady pale violet ring\n")
 rep(R, E, "cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'vaultguardian' || cr.type === 'voidhulk'", "cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'heartrift' || cr.type === 'riftchampion' || cr.type === 'vaultguardian' || cr.type === 'voidhulk'")
-repn(E, "      : cr.type === 'vaultkeeper'\n      ? calmLocomotion\n", "      : cr.type === 'vaultkeeper' || cr.type === 'heartrift'\n      ? calmLocomotion\n", 2)
+repn(E, "      : cr.type === 'voidhulk'\n      ? calmLocomotion\n", "      : cr.type === 'voidhulk' || cr.type === 'heartrift'\n      ? calmLocomotion\n", 2)  # a heavy walk on four legs
 repn(E, "      : cr.type === 'mirrorknight'\n      ? calmLocomotion\n", "      : cr.type === 'mirrorknight' || cr.type === 'riftchampion'\n      ? calmLocomotion\n", 2)
-rep(R, E, "        : cr.type === 'vaultkeeper'\n        ? 156\n", "        : cr.type === 'vaultkeeper' || cr.type === 'heartrift'\n        ? 156\n        : cr.type === 'riftchampion'\n        ? 112\n")
+rep(R, E, "        : cr.type === 'vaultkeeper'\n        ? 156\n", "        : cr.type === 'vaultkeeper'\n        ? 156\n        : cr.type === 'heartrift'\n        ? 184\n        : cr.type === 'riftchampion'\n        ? 112\n")
 rep(R, E, "    if (cr.type === 'vaultkeeper') {\n      const nameTop", "    if (cr.type === 'vaultkeeper' || cr.type === 'heartrift') {\n      const nameTop")
 SP = 'src/game/sprites.ts'
 rep(R, SP, "  | 'gloommoth'\n  | 'prismdrake'\n", "  | 'gloommoth'\n  | 'prismdrake'\n  | 'fortress'\n  | 'riftchampion'\n  | 'heartrift'\n")
 row = re.search(r"^  prismdrake: '.*\n", open(f'{R}/{SP}', encoding='utf8').read(), re.M).group(0)
-rep(R, SP, row, row + "  fortress: '/src/assets/images/sprite_photon_fortress_1798502295624.jpg', // S-526\n  riftchampion: '/src/assets/images/sprite_rift_champion_1798502549541.jpg', // S-526\n  heartrift: '/src/assets/images/sprite_heart_of_the_rift_1798502726035.jpg', // S-526\n")
+rep(R, SP, row, row + "  fortress: '/src/assets/images/sprite_photon_fortress_1798502295624.jpg', // S-526\n  riftchampion: '/src/assets/images/sprite_rift_champion_1798502549541.jpg', // S-526\n  heartrift: '/src/assets/images/" + HEART_PIC + "', // S-526\n")
 
 rep(R, SP, "  rifthydra: [[0.678, 0.222], [0.513, 0.316], [0.451, 0.775]],\n", "  rifthydra: [[0.678, 0.222], [0.513, 0.316], [0.451, 0.775]],\n  // S-526: between the Rift Champion's body and its staff.\n  riftchampion: [[0.643, 0.546]],\n")
 print('S-526 applied')

@@ -1,6 +1,6 @@
 diff -ru /home/claude/tests/w8l5/s528/src/data/level1.ts /home/claude/tests/w8l5/s530/src/data/level1.ts
---- a/src/data/level1.ts	2026-12-29 01:42:40.000000000 +0000
-+++ b/src/data/level1.ts	2026-12-29 01:47:00.894711396 +0000
+--- a/src/data/level1.ts	2026-12-29 02:19:16.000000000 +0000
++++ b/src/data/level1.ts	2026-12-29 02:19:17.014780637 +0000
 @@ -18128,7 +18128,7 @@
    wavesByDifficulty: { easy: W8_L5_WAVES_EASY },
    // S-527: health from the smart plans on the traced map (Dec 28; Expert judged with a 95% reader), and 10% more creatures on

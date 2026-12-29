@@ -486,7 +486,7 @@ commit gives exactly the file Claude tested.
     const sprite = this.sprites?.sprites['heartrift'];
     if (!sprite) return;
     const p = Math.max(0, Math.min(1, fx.age / Math.max(0.01, fx.life)));
-    const drawH = 156;
+    const drawH = 184;
     const drawW = drawH * (sprite.width / Math.max(1, sprite.height));
     const lean = this.isCalmMotion() ? 0 : p * p;
     ctx.save();
@@ -517,23 +517,23 @@ commit gives exactly the file Claude tested.
     const p = Math.max(0, Math.min(1, fx.age / Math.max(0.01, fx.life)));
 ----- END EDIT -----
 
-===== EDIT 22 of 33 (near line 13210; inside: export class BattleEngine {) =====
+===== EDIT 22 of 33 (near line 13212; inside: export class BattleEngine {) =====
 ----- FIND this exact text (it appears once; keep every space) -----
-    const isSlowed = cr.slowTimer > 0;
-
     const shadowR =
       cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper'
         ? 52
         : cr.type === 'voidhulk'
         ? 52
+        : cr.type === 'rifthydra'
 ----- REPLACE it with this exact text -----
-    const isSlowed = cr.slowTimer > 0;
-
     const shadowR =
-      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper'
         ? 52
+        : cr.type === 'heartrift'
+        ? 72
         : cr.type === 'voidhulk'
         ? 52
+        : cr.type === 'rifthydra'
 ----- END EDIT -----
 
 ===== EDIT 23 of 33 (near line 13262; inside: export class BattleEngine {) =====
@@ -593,26 +593,7 @@ commit gives exactly the file Claude tested.
         ? 'rgba(28, 14, 10, 0.42)'
 ----- END EDIT -----
 
-===== EDIT 26 of 33 (near line 13482; inside: export class BattleEngine {) =====
------ FIND this exact text (it appears once; keep every space) -----
-      ? calmLocomotion
-        ? 0
-        : -Math.pow(Math.abs(Math.sin(cr.animPhase * 0.42)), 0.72) * 3.4
-      : cr.type === 'vaultkeeper'
-      ? calmLocomotion
-        ? 0
-        : 2.6 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.3)), 0.56) * 3.8
------ REPLACE it with this exact text -----
-      ? calmLocomotion
-        ? 0
-        : -Math.pow(Math.abs(Math.sin(cr.animPhase * 0.42)), 0.72) * 3.4
-      : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
-      ? calmLocomotion
-        ? 0
-        : 2.6 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.3)), 0.56) * 3.8
------ END EDIT -----
-
-===== EDIT 27 of 33 (near line 13540; inside: export class BattleEngine {) =====
+===== EDIT 26 of 33 (near line 13540; inside: export class BattleEngine {) =====
 ----- FIND this exact text (it appears once; keep every space) -----
       ? calmLocomotion
         ? 0
@@ -631,26 +612,26 @@ commit gives exactly the file Claude tested.
         : 1.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.44)), 0.55) * 2.2
 ----- END EDIT -----
 
-===== EDIT 28 of 33 (near line 13654; inside: export class BattleEngine {) =====
+===== EDIT 27 of 33 (near line 13588; inside: export class BattleEngine {) =====
 ----- FIND this exact text (it appears once; keep every space) -----
       ? calmLocomotion
         ? 0
-        : Math.sin(cr.animPhase * 0.42) * 0.028
-      : cr.type === 'vaultkeeper'
+        : 2.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.42)), 0.65) * 3.8
+      : cr.type === 'voidhulk'
       ? calmLocomotion
         ? 0
-        : (facingLeft ? -0.024 : 0.024) + Math.sin(cr.animPhase * 0.3) * 0.026
+        : 4.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.34)), 0.52) * 5.8
 ----- REPLACE it with this exact text -----
       ? calmLocomotion
         ? 0
-        : Math.sin(cr.animPhase * 0.42) * 0.028
-      : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+        : 2.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.42)), 0.65) * 3.8
+      : cr.type === 'voidhulk' || cr.type === 'heartrift'
       ? calmLocomotion
         ? 0
-        : (facingLeft ? -0.024 : 0.024) + Math.sin(cr.animPhase * 0.3) * 0.026
+        : 4.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.34)), 0.52) * 5.8
 ----- END EDIT -----
 
-===== EDIT 29 of 33 (near line 13710; inside: export class BattleEngine {) =====
+===== EDIT 28 of 33 (near line 13710; inside: export class BattleEngine {) =====
 ----- FIND this exact text (it appears once; keep every space) -----
       ? calmLocomotion
         ? 0
@@ -669,10 +650,27 @@ commit gives exactly the file Claude tested.
         : Math.sin(cr.animPhase * 0.44) * 0.011
 ----- END EDIT -----
 
-===== EDIT 30 of 33 (near line 13797; inside: export class BattleEngine {) =====
+===== EDIT 29 of 33 (near line 13758; inside: export class BattleEngine {) =====
 ----- FIND this exact text (it appears once; keep every space) -----
-        ? 144
-        : cr.type === 'ashtitan' || cr.type === 'overlord'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.42) * 0.034
+      : cr.type === 'voidhulk'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.34) * 0.036
+----- REPLACE it with this exact text -----
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.42) * 0.034
+      : cr.type === 'voidhulk' || cr.type === 'heartrift'
+      ? calmLocomotion
+        ? 0
+        : Math.sin(cr.animPhase * 0.34) * 0.036
+----- END EDIT -----
+
+===== EDIT 30 of 33 (near line 13799; inside: export class BattleEngine {) =====
+----- FIND this exact text (it appears once; keep every space) -----
         ? 150
         : cr.type === 'vaultkeeper'
         ? 156
@@ -680,11 +678,11 @@ commit gives exactly the file Claude tested.
         ? 82
         : cr.type === 'vaultdrake' || cr.type === 'prismdrake'
 ----- REPLACE it with this exact text -----
-        ? 144
-        : cr.type === 'ashtitan' || cr.type === 'overlord'
         ? 150
-        : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+        : cr.type === 'vaultkeeper'
         ? 156
+        : cr.type === 'heartrift'
+        ? 184
         : cr.type === 'riftchampion'
         ? 112
         : cr.type === 'gunship'

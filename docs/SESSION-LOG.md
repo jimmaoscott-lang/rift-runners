@@ -18,6 +18,8 @@ Studio 95635ad (art only), read only. [Test 246](https://github.com/jimmaoscott-
 
 - **Then: he won Blackout Hollow on Expert ([Test 247](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)),** Anchor 1 of 20. Expert locked at 0.58. His board in the Lab wins at most 15 of 40; Frost Totems, the Golem and the Novas are each needed. The same stack wins nothing on Heart of the Rift.
 
+- **Then: the last boss gets a new look, the Rift Behemoth** (Mr. Scott picked it from four ideas). Art request W8-L5-E; S-526 draws the boss 184 tall with a four-legged walk; S-529 items 1 and 3 rewritten. Tested with the Void Hulk's picture as a stand-in: 1366 x 768 and 1093 x 500 pass. **S-526 to S-529 wait:** when the picture is synced, set HEART_PIC in `s526_patch.py`, check for closed gaps, pack 526 to 530 again (keep the WAIT note out of the S-526 README), and turn the Status lines to ready.
+
 **Start here next (Sonnet, when S-525 is synced):** W8-L5 stage 4. `clip_scan.py`, `clip_hear.py`, `s522_524.test.mts` with CLIPS=1, then rebuild the listening page (extras for the card words of docs/W8-L5-ORDERS.md; the eight parts and two lines are in the ui pack, so they go on the learning card page), the mic test page and the learning card page. If S-529 is synced too, stage 6 is Opus.
 
 ---

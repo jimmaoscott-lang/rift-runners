@@ -11,7 +11,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R3. (Done Dec 28, both match the art list) The last two pictures, Rift Champion and the Heart of the Rift.
 - [x] R4. (Done Dec 29, [Test 246](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [what it looks like](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-preview.jpg)) Claude's three batches are written.
 - [ ] R5. **Batch A, Words.** In AI Studio say "Run S-522", then "Run S-523", "Run S-524" and "Run S-525", one at a time, and check each "Done when" list ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). S-525 uses voice time; if it stops early, sync what it has and say "Run S-525" again later. Sync after S-525, then tell Claude.
-- [ ] R6. **Batch B, World.** "Run S-526", "Run S-527", "Run S-528", then sync. "Run S-529" (the looks), then sync. You can do this before or after you listen to the clips. Then tell Claude.
+- [ ] R5b. **Make the new boss picture, the Rift Behemoth** ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L5-E; copy the art request into AI Studio). Any time, before or after Batch A. If it comes out round or looks like the Void Hulk, the piece has one line to paste for a second try. Sync, then tell Claude.
+- [ ] R6. **Batch B, World. Wait for Claude's go** (S-526 needs the new picture's file name). Then "Run S-526", "Run S-527", "Run S-528", sync, "Run S-529" (the looks), sync.
 - [ ] R7. Do not run S-530. It is on hold in case Hard is too hard.
 
 ## World 8 Level 4, Blackout Hollow (closed Dec 28)

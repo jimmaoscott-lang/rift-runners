@@ -176,7 +176,7 @@ export class BattleEngine {
 
 ----- END EDIT -----
 
-===== EDIT 6 of 8 (near line 19497; inside: export class BattleEngine {) =====
+===== EDIT 6 of 8 (near line 19501; inside: export class BattleEngine {) =====
 ----- FIND this exact text (it appears once; keep every space) -----
         : this.finalWave
         ? 'The Rift · final wave ready'
@@ -206,7 +206,7 @@ export class BattleEngine {
     const riftBesideGate = this.level.id === 'w6-l5';
 ----- END EDIT -----
 
-===== EDIT 7 of 8 (near line 19505; inside: export class BattleEngine {) =====
+===== EDIT 7 of 8 (near line 19509; inside: export class BattleEngine {) =====
 ----- FIND this exact text (it appears once; keep every space) -----
     // S-457: on Rift Edge it sits on the bare rock to the left of the first rift, above the second road, so it covers no creature.
     // S-470: Null Field the same. S-484: Hydra Pools too. S-506: Blackout Hollow too.
@@ -225,7 +225,7 @@ export class BattleEngine {
       riftBesideGate ? this.riftPos.y + 20 : riftOnWall ? this.riftPos.y + 42 : riftOnRock ? riftLabelY - 19 : riftLabelY,
 ----- END EDIT -----
 
-===== EDIT 8 of 8 (near line 19530; inside: export class BattleEngine {) =====
+===== EDIT 8 of 8 (near line 19534; inside: export class BattleEngine {) =====
 ----- FIND this exact text (it appears once; keep every space) -----
     const anchorLeftOfWarden = this.level.id === 'w8-l1';
     // S-470: on Null Field the road comes in from above and the Warden stands on the right, so the badge sits under the lamp's foot, a little to the left.

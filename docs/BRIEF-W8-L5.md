@@ -95,6 +95,7 @@ Built and tested on a scratch copy of Studio 95635ad ([pictures](https://github.
 - **The Seal screen** is fixed for every Seal (Test 246, problem 1).
 - **Clips: 45,** as section 10 counted: 35 words (words3) and 10 for ui.
 - **Not prewritten:** S-529, the looks.
+- **The boss has a new look (Mr. Scott, Dec 29): the Rift Behemoth.** The first picture followed Claude's request and came out like "a big black egg with a crack". The new one is a colossal four-legged beast of black crystal with horns, a mane of blades and one crack from brow to chest ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L5-E). It must look different from the Rock Charger and the Void Hulk. It is drawn 184 tall (156 before) with a heavy four-legged walk. Name, health, call, cards and Seal stay; "completely dark, with one bright crack down the middle" and "broke like glass" still fit. Drawing only: the battles are the same.
 
 ## 2. How the waves come in
 

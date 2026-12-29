@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready, in this order:** Heart of the Rift, the last level. Batch A, Words: S-522, S-523, S-524, S-525, then sync. Batch B, World: S-526, S-527, S-528, then sync; S-529, then sync. S-530 is ON HOLD.
+**Ready, in this order:** Heart of the Rift, the last level. Batch A, Words: S-522, S-523, S-524, S-525, then sync. Batch B, World (S-526 to S-529) WAITS for the new boss picture, the Rift Behemoth ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L5-E). S-530 is ON HOLD.
 
 S-478 to S-508, S-510, S-511 and S-515 to S-521 are built and tested (S-487, S-509 and S-512 to S-514 are cancelled). Do not run them again.
 
@@ -207,11 +207,11 @@ Claude tests after: Studio equals studio-code/S-525; `clip_scan.py`; words and w
 
 # Batch B, World: Heart of the Rift
 
-Run S-526, S-527 and S-528, then sync. Run S-529, then sync. You can run this batch before or after you listen to the clips. Your four pictures are in the project already.
+**Wait for Claude before you run this batch.** You picked a new look for the last boss, the Rift Behemoth (Dec 29). Make that picture first ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-W8.md), piece W8-L5-E), sync, and tell Claude. Claude checks it, puts its file name in S-526 and says go. Then: run S-526, S-527 and S-528, then sync. Run S-529, then sync.
 
 ## S-526: Photon Fortress, Rift Champion and the Heart of the Rift
 
-Status: ready
+Status: WAIT. Do not run yet: it needs the Rift Behemoth picture (W8-L5-E), and Claude puts the file name in
 Prewritten code: yes, [studio-code/S-526](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-526)
 Goes with: W8-L5 stage 5 (Build B, World). First in the batch. S-524 must be built. No sync.
 
@@ -230,7 +230,7 @@ Leave alone: every other file. Do not change any picture. Speech checking, voice
 Add these lines to "Mr. Scott's decisions" in BUILD.md, copied exactly:
 - The Photon Fortress loads for about eight seconds, then one wide blast of light lands on the leader, on the ground or in the air. No coat and no shell takes anything off it. From a spot near the middle it reaches the whole road. It can not aim at a hidden creature. No limit on how many. Both specialties, Dawn Fortress and Final Light, are open from the start. (Mr. Scott and Claude, Dec 28, S-526)
 - The Rift Champion walks in a thick coat and a shell. Zaps, beams and blasts of light go past the shell. (Claude, Dec 28, S-526)
-- The Heart of the Rift is the last boss, with 6,000 health. When it falls under two thirds and again under one third of its health, one champion steps out of the west rift and one out of the east rift. No tower can hold it in place. (Mr. Scott, Dec 28, S-526)
+- The Heart of the Rift is the last boss, with 6,000 health. It looks like the Rift Behemoth: a colossal four-legged beast of black crystal with horns, a mane of crystal blades and one bright crack down its chest, drawn taller than any other boss. (Mr. Scott, Dec 29) When it falls under two thirds and again under one third of its health, one champion steps out of the west rift and one out of the east rift. No tower can hold it in place. (Mr. Scott, Dec 28, S-526)
 
 Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-526: Photon Fortress, Rift Champion and the Heart of the Rift, with their three pictures (studio-code/S-526)."
 ```
@@ -246,7 +246,7 @@ Claude tests after: Studio equals studio-code/S-526; `s526_528.test.mts` after S
 
 ## S-527: Heart of the Rift map, waves and health
 
-Status: ready
+Status: WAIT (runs after S-526)
 Prewritten code: yes, [studio-code/S-527](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-527)
 Goes with: W8-L5 stage 5 (Build B, World). Run after S-526. No sync.
 
@@ -283,7 +283,7 @@ Claude tests after: Studio equals studio-code/S-527; `built_vs_draft.mts` 0 diff
 
 ## S-528: Heart of the Rift scout reports
 
-Status: ready
+Status: WAIT (runs after S-527)
 Prewritten code: yes, [studio-code/S-528](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-528)
 Goes with: W8-L5 stage 5 (Build B, World). Run after S-527. **Sync now.**
 
@@ -313,11 +313,11 @@ Claude tests after: Studio equals studio-code/S-528; `s526_528.test.mts` 7 of 7;
 
 ## S-529: Heart of the Rift looks
 
-Status: ready
+Status: WAIT (runs after S-528)
 Prewritten code: no (look only)
 Goes with: W8-L5 stage 5 (Build B, World). Run after S-528 is synced. **Sync now.**
 
-Why: Claude's code draws a plain ball and ring, gives the two new creatures the walks of older ones, and lets the Heart fall in two flat halves. This is the last boss of the game. The look is AI Studio's job.
+Why: Claude's code draws a plain ball and ring, gives the two new creatures the walks of older ones, and lets the great beast fall in two flat halves. This is the last boss of the game. The look is AI Studio's job.
 
 PASTE INTO AI STUDIO:
 
@@ -325,9 +325,9 @@ PASTE INTO AI STUDIO:
 Task S-529: Heart of the Rift looks. Do only this task. S-528 must already be built and synced.
 
 All drawing is in src/game/CanvasBattleEngine.ts. The places to restyle are marked "S-526 look" and "S-527 look".
-1. The Heart of the Rift. It is a huge walking mass of black crystal on four thick legs, with one bright crack down the middle. Slow, heavy steps: one pair of legs moves, then the other, and the body settles with weight after each step. The loose crystals near its top drift a little. The light in the crack is steady at full health and a little wider under two thirds and under one third of its health: a slow change, once each time. When it first shows, it climbs up out of the pit over about 1 second, from behind the pit's front edge.
+1. The Heart of the Rift. It is a colossal four-legged beast of black crystal with great horns, a mane of long crystal blades and one bright crack from its brow down its chest. Slow, heavy, proud steps: a front leg and the back leg across from it move together, the shoulders roll, and the body settles with weight after each step. The head stays high and turns a little as it walks. The blades of the mane shift a little, a moment after each step, and the loose shards drift. The tail sways slowly. The light in the crack is steady at full health and a little wider under two thirds and under one third of its health: a slow change, once each time. When it first shows, it climbs up out of the pit over about 1 second, from behind the pit's front edge: horns and mane first, then its front claws on the rim. It must never be mixed up with the Void Hulk, which walks on this level too: keep it much taller, with only the one crack.
 2. The call. When the Heart calls for help, one thin pale violet line of light runs from the Heart to each side rift and fades once in 0.5 seconds. Keep the words "IT CALLS FOR HELP!" and "CHAMPION!".
-3. The fall of the Heart. The crack opens, the light in it fades to nothing, and the two halves lean apart and crumble into dull black crystals that sink and fade over about 1.6 seconds. Then the light in the pit goes out for the rest of the battle. This is the end of the whole story: calm and big, with no flash, no white screen, no bright burst and no shaking screen. Keep the words "THE HEART BREAKS!".
+3. The fall of the Heart. It stops and raises its head. The crack opens from its brow down through its chest, the light in it fades to nothing, its front legs fold, and the whole beast comes apart like dark glass: the mane first, then the body, into large dull black shards that sink and fade over about 1.8 seconds. Then the light in the pit goes out for the rest of the battle. This is the end of the whole story: calm and big, with no flash, no white screen, no bright burst and no shaking screen. Keep the words "THE HEART BREAKS!".
 4. The Rift Champion. A broad fighter in dark violet plates with a plain crowned helm, a round shield and a staff. A proud, steady march: a firm step, the staff touches the ground with every second step, the shield stays in front. When a shot is cut by its shell, the shield edge shines softly once. A fallen champion sinks to one knee, leans on its staff, and its plates come apart into a few dull pieces that fade over about 0.7 seconds.
 5. The Photon Fortress. While it loads, its lamp grows slowly brighter, once, so a student can see when the next shot is near; it is dark again after the shot. Keep the dark shade over the glass: without it the change can not be seen. The shot is a round ball of pale gold light with a dark edge, in a high calm arc, with a soft shadow where it will land. Where it lands, one wide soft pale gold ring opens to the exact edge of the blast and fades once in 0.8 seconds, with a light wash inside. Keep the dark brown edge under the ring: without it students can not see pale gold on the pale road. Dawn Fortress (specialty A): a larger ball and ring. Final Light (specialty B): a smaller, denser ball and a tight ring.
 6. The rifts and the pit. The two rifts must look the same before a wave, and dim. The open rift is clearly brighter. The light in the pit swells slowly, no faster than once in 2.6 seconds. Keep the label and its words.

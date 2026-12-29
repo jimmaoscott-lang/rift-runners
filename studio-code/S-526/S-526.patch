@@ -1,6 +1,6 @@
 diff -ru /home/claude/tests/w8l5/s524/src/balance/planned/plannedLevels.ts /home/claude/tests/w8l5/s526/src/balance/planned/plannedLevels.ts
 --- a/src/balance/planned/plannedLevels.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/balance/planned/plannedLevels.ts	2026-12-29 01:42:40.609634394 +0000
++++ b/src/balance/planned/plannedLevels.ts	2026-12-29 02:19:16.192459819 +0000
 @@ -194,7 +194,7 @@
  // the Flamethrower the second (S-152), the Harpoon Gun the third (S-163), the Laser Turret the fourth (S-169), the
  // Tide Mortar the fifth (S-183), the Poison Fog the sixth (S-198), the Cryo Cannon the eighth (S-235; the Net Boat was the seventh), the Rocket Launcher the ninth (S-248), the Prism Tower the tenth (S-255).
@@ -12,7 +12,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/balance/planned/plannedLevels.ts /home
  /**
 diff -ru /home/claude/tests/w8l5/s524/src/balance/sim.ts /home/claude/tests/w8l5/s526/src/balance/sim.ts
 --- a/src/balance/sim.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/balance/sim.ts	2026-12-29 01:42:40.609105116 +0000
++++ b/src/balance/sim.ts	2026-12-29 02:19:16.191941369 +0000
 @@ -33,6 +33,7 @@
    ERUPTION_RULES,
    OVERLORD_RULES,
@@ -37,7 +37,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/balance/sim.ts /home/claude/tests/w8l5
          cr.abilityCd -= dt;
 diff -ru /home/claude/tests/w8l5/s524/src/balance/testPlans.ts /home/claude/tests/w8l5/s526/src/balance/testPlans.ts
 --- a/src/balance/testPlans.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/balance/testPlans.ts	2026-12-29 01:42:40.609538438 +0000
++++ b/src/balance/testPlans.ts	2026-12-29 02:19:16.192322384 +0000
 @@ -92,6 +92,7 @@
    photonspire: 'a',
    starfall: 'a',
@@ -58,7 +58,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/balance/testPlans.ts /home/claude/test
  /** S-163: creatures in a level's waves (every difficulty) that have no INTEL entry. The Lab warns about them. */
 diff -ru /home/claude/tests/w8l5/s524/src/components/BattleHUD.tsx /home/claude/tests/w8l5/s526/src/components/BattleHUD.tsx
 --- a/src/components/BattleHUD.tsx	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/components/BattleHUD.tsx	2026-12-29 01:42:40.608094497 +0000
++++ b/src/components/BattleHUD.tsx	2026-12-29 02:19:16.191043003 +0000
 @@ -1113,7 +1113,7 @@
              </button>
            </div>
@@ -70,7 +70,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/components/BattleHUD.tsx /home/claude/
                  <span className="inline-flex items-center gap-1 text-cyan-200">
 diff -ru /home/claude/tests/w8l5/s524/src/data/ellSpanish.ts /home/claude/tests/w8l5/s526/src/data/ellSpanish.ts
 --- a/src/data/ellSpanish.ts	2026-12-29 01:42:40.000000000 +0000
-+++ b/src/data/ellSpanish.ts	2026-12-29 01:42:40.610093109 +0000
++++ b/src/data/ellSpanish.ts	2026-12-29 02:19:16.192919888 +0000
 @@ -2656,6 +2656,21 @@
        },
      },
@@ -95,7 +95,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/data/ellSpanish.ts /home/claude/tests/
      nameEs: 'Bomba Nova',
 diff -ru /home/claude/tests/w8l5/s524/src/data/intel.ts /home/claude/tests/w8l5/s526/src/data/intel.ts
 --- a/src/data/intel.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/data/intel.ts	2026-12-29 01:42:40.609747884 +0000
++++ b/src/data/intel.ts	2026-12-29 02:19:16.192590636 +0000
 @@ -377,6 +377,21 @@
      esDoes: 'El robot que manda en la fortaleza. Es enorme y lento, con una capa de metal y un escudo. Si lo hieres, envía una escolta que vuela a su lado.',
      esBeats: 'Un rayo puede atravesar el escudo. Nadie puede sujetarlo.',
@@ -120,7 +120,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/data/intel.ts /home/claude/tests/w8l5/
      id: 'gloommoth',
 diff -ru /home/claude/tests/w8l5/s524/src/data/level1.ts /home/claude/tests/w8l5/s526/src/data/level1.ts
 --- a/src/data/level1.ts	2026-12-29 01:42:40.000000000 +0000
-+++ b/src/data/level1.ts	2026-12-29 01:42:40.607569675 +0000
++++ b/src/data/level1.ts	2026-12-29 02:19:16.190609962 +0000
 @@ -155,7 +155,8 @@
    | 'photon'
    | 'photonspire'
@@ -251,7 +251,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/data/level1.ts /home/claude/tests/w8l5
  export const HERO_POWERS: Record<HeroPowerId, HeroPowerDef> = {
 diff -ru /home/claude/tests/w8l5/s524/src/data/loadoutGroups.ts /home/claude/tests/w8l5/s526/src/data/loadoutGroups.ts
 --- a/src/data/loadoutGroups.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/data/loadoutGroups.ts	2026-12-29 01:42:40.608183253 +0000
++++ b/src/data/loadoutGroups.ts	2026-12-29 02:19:16.191111523 +0000
 @@ -16,7 +16,7 @@
  
  export const LOADOUT_GROUPS: LoadoutGroup[] = [
@@ -263,7 +263,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/data/loadoutGroups.ts /home/claude/tes
    { id: 'zap', name: 'Zap', nameEs: 'Descarga', hint: 'Electric hits.', hintEs: 'Golpes eléctricos.',
 diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claude/tests/w8l5/s526/src/game/CanvasBattleEngine.ts
 --- a/src/game/CanvasBattleEngine.ts	2026-12-29 01:12:14.000000000 +0000
-+++ b/src/game/CanvasBattleEngine.ts	2026-12-29 01:42:40.679620783 +0000
++++ b/src/game/CanvasBattleEngine.ts	2026-12-29 02:19:16.260453393 +0000
 @@ -20,6 +20,7 @@
    ERUPTION_RULES,
    OVERLORD_RULES,
@@ -530,7 +530,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claud
 +    const sprite = this.sprites?.sprites['heartrift'];
 +    if (!sprite) return;
 +    const p = Math.max(0, Math.min(1, fx.age / Math.max(0.01, fx.life)));
-+    const drawH = 156;
++    const drawH = 184;
 +    const drawW = drawH * (sprite.width / Math.max(1, sprite.height));
 +    const lean = this.isCalmMotion() ? 0 : p * p;
 +    ctx.save();
@@ -561,16 +561,16 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claud
      if (!sprite) return;
      const calm = this.isCalmMotion();
      const p = Math.max(0, Math.min(1, fx.age / Math.max(0.01, fx.life)));
-@@ -13210,7 +13332,7 @@
-     const isSlowed = cr.slowTimer > 0;
- 
+@@ -13212,6 +13334,8 @@
      const shadowR =
--      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper'
-+      cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+       cr.type === 'ashtitan' || cr.type === 'overlord' || cr.type === 'vaultkeeper'
          ? 52
++        : cr.type === 'heartrift'
++        ? 72
          : cr.type === 'voidhulk'
          ? 52
-@@ -13262,7 +13384,7 @@
+         : cr.type === 'rifthydra'
+@@ -13262,7 +13386,7 @@
          ? 15
          : cr.type === 'nullswarm'
          ? 18
@@ -579,7 +579,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claud
          ? 26
          : cr.type === 'tombswarm'
          ? 15
-@@ -13322,6 +13444,8 @@
+@@ -13322,6 +13446,8 @@
            ? `rgba(251, 146, 60, ${pulse.toFixed(2)})`
            : cr.type === 'overlord'
            ? 'rgba(147, 197, 253, 0.8)' // S-362: a steady pale blue ring
@@ -588,7 +588,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claud
            : `rgba(192, 132, 252, ${pulse.toFixed(2)})`;
        ctx.lineWidth = 4;
        ctx.beginPath();
-@@ -13364,7 +13488,7 @@
+@@ -13364,7 +13490,7 @@
          ? 'rgba(28, 12, 8, 0.62)'
          : cr.type === 'fireelemental'
          ? 'rgba(154, 52, 18, 0.42)'
@@ -597,16 +597,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claud
          ? 'rgba(15, 10, 24, 0.56)'
          : cr.type === 'emberhound'
          ? 'rgba(28, 14, 10, 0.42)'
-@@ -13482,7 +13606,7 @@
-       ? calmLocomotion
-         ? 0
-         : -Math.pow(Math.abs(Math.sin(cr.animPhase * 0.42)), 0.72) * 3.4
--      : cr.type === 'vaultkeeper'
-+      : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
-       ? calmLocomotion
-         ? 0
-         : 2.6 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.3)), 0.56) * 3.8
-@@ -13540,7 +13664,7 @@
+@@ -13540,7 +13666,7 @@
        ? calmLocomotion
          ? 0
          : -Math.abs(Math.sin(cr.animPhase * 0.6)) * 3.2
@@ -615,16 +606,16 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claud
        ? calmLocomotion
          ? 0
          : 1.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.44)), 0.55) * 2.2
-@@ -13654,7 +13778,7 @@
+@@ -13588,7 +13714,7 @@
        ? calmLocomotion
          ? 0
-         : Math.sin(cr.animPhase * 0.42) * 0.028
--      : cr.type === 'vaultkeeper'
-+      : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+         : 2.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.42)), 0.65) * 3.8
+-      : cr.type === 'voidhulk'
++      : cr.type === 'voidhulk' || cr.type === 'heartrift'
        ? calmLocomotion
          ? 0
-         : (facingLeft ? -0.024 : 0.024) + Math.sin(cr.animPhase * 0.3) * 0.026
-@@ -13710,7 +13834,7 @@
+         : 4.2 - Math.pow(Math.abs(Math.sin(cr.animPhase * 0.34)), 0.52) * 5.8
+@@ -13710,7 +13836,7 @@
        ? calmLocomotion
          ? 0
          : Math.sin(cr.animPhase * 0.6) * 0.03
@@ -633,19 +624,27 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claud
        ? calmLocomotion
          ? 0
          : Math.sin(cr.animPhase * 0.44) * 0.011
-@@ -13797,8 +13921,10 @@
-         ? 144
-         : cr.type === 'ashtitan' || cr.type === 'overlord'
+@@ -13758,7 +13884,7 @@
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.42) * 0.034
+-      : cr.type === 'voidhulk'
++      : cr.type === 'voidhulk' || cr.type === 'heartrift'
+       ? calmLocomotion
+         ? 0
+         : Math.sin(cr.animPhase * 0.34) * 0.036
+@@ -13799,6 +13925,10 @@
          ? 150
--        : cr.type === 'vaultkeeper'
-+        : cr.type === 'vaultkeeper' || cr.type === 'heartrift'
+         : cr.type === 'vaultkeeper'
          ? 156
++        : cr.type === 'heartrift'
++        ? 184
 +        : cr.type === 'riftchampion'
 +        ? 112
          : cr.type === 'gunship'
          ? 82
          : cr.type === 'vaultdrake' || cr.type === 'prismdrake'
-@@ -14991,7 +15117,7 @@
+@@ -14991,7 +15121,7 @@
          ? -8
          : 0);
      // S-442: near the top of the map the Vault Keeper's name and health bar slide down, so the top bar never covers them.
@@ -654,7 +653,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claud
        const nameTop = this.worldToScreen(cr.x, cr.y + barY - 20).y;
        const perUnit = (this.worldToScreen(cr.x, cr.y + 100).y - this.worldToScreen(cr.x, cr.y).y) / 100;
        if (perUnit > 0 && nameTop < 46) barY += (46 - nameTop) / perUnit;
-@@ -15116,6 +15242,24 @@
+@@ -15116,6 +15246,24 @@
  
    private drawProjectiles(ctx: CanvasRenderingContext2D) {
      for (const p of this.projectiles) {
@@ -679,7 +678,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claud
        if (p.kind === 'nova') {
          // S-508 look (replaces S-505 look): dark smoky glass sphere with pale blue-white core and dark edge
          // stamped from a cached offscreen sprite (Supernova 'a' slightly larger, Nova Shell 'b' smaller & denser),
-@@ -18430,6 +18574,26 @@
+@@ -18430,6 +18578,26 @@
          // No white flash, no shadowBlur. Calm motion (r.still): one thin static ring at exact r1.
          const fade = Math.max(0, 1 - t * t);
          ctx.shadowBlur = 0;
@@ -708,7 +707,7 @@ diff -ru /home/claude/tests/w8l5/s524/src/game/CanvasBattleEngine.ts /home/claud
            // backed by a crisp deep-blue edge so students see pale blue cleanly on the pale road (contrast >= 2.4).
 diff -ru /home/claude/tests/w8l5/s524/src/game/sprites.ts /home/claude/tests/w8l5/s526/src/game/sprites.ts
 --- a/src/game/sprites.ts	2026-12-29 01:42:40.000000000 +0000
-+++ b/src/game/sprites.ts	2026-12-29 01:42:40.680562315 +0000
++++ b/src/game/sprites.ts	2026-12-29 02:19:16.261491116 +0000
 @@ -66,6 +66,9 @@
    | 'nova'
    | 'gloommoth'
