@@ -14,19 +14,19 @@ One page: what is left for you, in order. Claude updates it at the end of every 
   - [ ] F2b. Say "Run S-537" (41 recordings). Then sync, and tell Claude. It can wait for another day.
   - [ ] F2c. Claude tests it and puts the 105 new sounds on the listening page. Then you listen.
   - If you see a word on the list you do not want your students to meet, tell Claude before you run S-535.
-- [ ] F3. **Ready now, any day, about 5 minutes:** paste the new Sheet script ([steps, part F](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)). Then tell Claude "the Sheet says version 2".
-- [ ] F4. Your two held notes from Dec 27 (the crystal speedometer voice and the learning card lights), and gly and fradmulesh. Built and tested ([Test 255](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Only listening is left.
+- [ ] F3. **Next, about 5 minutes:** paste the new Sheet script ([steps, part F](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)). Then tell Claude "the Sheet says version 2".
+- [x] F4. (Done Dec 29) Your two held notes from Dec 27 (the crystal speedometer voice and the learning card lights), and gly and fradmulesh. Built and tested ([Test 255](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). You listened: all clear.
   - [x] F4a. (Done Dec 29) S-538 and its sync.
   - [x] F4b. (Done Dec 29, all pass) S-539, S-540, S-541 and the sync.
-  - [ ] F4c. **Next, about 2 minutes.** Open the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html) and tick New only. Two rows show: gly and fradmulesh. Press Play row on each. If the choices are easy to tell apart, press All clear. Then press Copy my list and paste it to Claude.
-  - [ ] F4d. **About 1 minute.** Open the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html). It opens on the three crystal gauge lines. Tell Claude only if one sounds wrong.
+  - [x] F4c. (Done Dec 29, all clear) The gly and fradmulesh rows on the sound-alike page.
+  - [x] F4d. (Done Dec 29, all clear) The three crystal gauge lines on the learning card page.
   - (The third is done: each scan part now opens by saying what it earns, in S-535 and S-536.)
 - [ ] F5. Your full play as a student with a code on a fresh device. Then send Claude the three Sheet files.
 - [ ] F6. IT: the blocked addresses, a student login, and a real student Chromebook to test on (6 and 9 below).
 - [ ] F7. Last prompt before release: take out Builder Mode and the difficulty dials.
 
 **Your call, not holding anything up**
-- [x] (Done Dec 29, all pass, [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Four boss win videos without the Rift Warden at the end (S-553). When you next win one of them, listen to the last few seconds. Tell Claude only if the sound cuts off badly.
+- [x] (Done Dec 29, all pass, [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Four boss win videos without the Rift Warden at the end (S-553). You watched them: good.
 - [x] (Done Dec 29, all pass, [Test 258](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The new World 1, World 6 and World 7 boss win videos (S-552, S-550, S-551).
 - Cutscenes for Worlds 6 to 8 (they have none of their own yet), and a World 8 boss win video if you ever want one (there is none yet; no rush).
 - **Skin shop art, whenever you have spare AI Studio time** (ready now): 24 requests in three batches on the [skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md). Do Batch 1 first and sync after each batch. Show your son the list; he can cross out or add.

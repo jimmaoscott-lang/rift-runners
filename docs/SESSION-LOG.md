@@ -4,6 +4,14 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: his listening is all clear, and the boss videos are good
+
+Mr. Scott: all clear on the sound-alike rows (gly, fradmulesh) and the learning card page's gauge lines, and the scenes are good. He had reported the listening before and no session wrote it down, so he was asked twice. **Write his answers into the lists in the same session he gives them.** F4 is closed; the New tags are off the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html). Asked him if "all clear" covers every learning card (the batch check, and CHECKLIST lines for the World 8 rule lines and earlier cards).
+
+**Start here next (Sonnet):** follow his message. If skins are synced, check the pictures and prewrite the shop prompt. Do not push him on the Rift Scan.
+
+---
+
 ## Dec 29, 2026: S-553 passes, the four trimmed boss videos (Opus)
 
 Studio 00ff49b, read only. [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). All four files match in the Studio and on the published site; 28 of 28 at both sizes. New `tools/studio-tests/boss_video_end.py` lets each video play out with no Skip: the results follow by themselves in all four. S-553 is in the archive. No prompt is ready; only S-535 to S-537 (on hold) are left on the prompts page. Sound not heard by Claude.
