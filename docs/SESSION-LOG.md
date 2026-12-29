@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: four prompts for his held notes: the gauge tip, the learning card light, gly and fradmulesh (Opus)
+
+Studio 412fd10, read only, no new commit. [Test 254](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md).
+
+- **S-538** records four clips (three gauge lines, gradmulesh). **S-539** (prewritten): the learning card's light follows the voice. **S-540** (prewritten): the gauge tip waits its turn. **S-541** (prewritten): gly gets sly, fradmulesh gets gradmulesh.
+- **Claude's calls:** the tip's words changed and name no number, because the cap differs by world (40 to 80) and one recording must fit all. A tap on the gauge says "Kill crystals" and leaves the numbers to the eye. The tip follows the battle order rule of S-492.
+- **Found while testing:** the first version of the tip never opened for a reader who forges a word every 2 seconds. Fixed before shipping; `s540_steady.py` guards it.
+- **Trap:** too many browser pages at once make the light test read wrong. Keep `PAR` at 11 or less and use the nearest sound, as the saved script does.
+- **Clip counts moved** in the scan prompts on hold: S-536 now expects 36 and 215 before, S-537 100 before. The S-535 edit blocks still fit after this batch.
+- **The Rift Scan:** asked again; no answer yet when this was written.
+- Not tested: the new clips, audio by ear, a real mic, a Chromebook.
+
+**Start here next (Sonnet):** `git ls-remote` on the Studio. If S-538 to S-541 are in: `apply_edits_check.py` for the three folders, `clip_scan.py --hear` on the four clips, `s539_cards.py` and `s539_taps.py`, `s540_tip.py`, `s540_steady.py` and `s540_mic.py`, then rebuild the listening page, the learning card page and the sound-alike page (`tools/sound-alike-check/new-2026-12-29.json` tags the two rows). If he picked a choice for the Rift Scan, follow it.
+
+---
+
 ## Dec 29, 2026: S-533 and S-534 pass, Heart of the Rift is closed (Opus)
 
 Studio 412fd10, read only. [Test 253](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S534-looks.jpg). **All 41 levels are closed.**

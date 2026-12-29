@@ -1,0 +1,15 @@
+EDITS FOR src/game/CanvasBattleEngine.ts
+S-540: the crystal gauge tip waits its turn and uses the recorded voice (S-539 is already in)
+1 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+    this.externalHold = val;
+----- REPLACE it with this exact text -----
+    this.externalHold = val;
+  }
+
+  // S-540: true while a card, a window or the pause button holds the battle.
+  public isHeld(): boolean {
+    return this.externalHold || this.paused || this.tutorialFreeze;
+----- END EDIT -----

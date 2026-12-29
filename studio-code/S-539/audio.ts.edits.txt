@@ -1,0 +1,321 @@
+EDITS FOR src/lib/audio.ts
+S-539: the learning card's light follows the voice
+20 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+}
+
+class SoundManager {
+  private wordManifest: Manifest = { en: {}, es: {} };
+----- REPLACE it with this exact text -----
+}
+
+/** S-539: on fires when the voice of a clip is heard, off when it goes quiet. */
+export interface SoundCue {
+  on: () => void;
+  off: () => void;
+}
+
+/** S-539: where the voice starts and ends inside a clip, in seconds from the clip's start (clips carry quiet at both ends). */
+export function heardSpan(
+  buf: { sampleRate: number; getChannelData: (c: number) => Float32Array },
+  startSec: number,
+  durSec: number
+): { from: number; to: number } {
+  const data = buf.getChannelData(0);
+  const hop = Math.max(1, Math.floor(buf.sampleRate / 100));
+  const first = Math.floor(startSec * buf.sampleRate);
+  const last = Math.min(data.length, Math.floor((startSec + durSec) * buf.sampleRate));
+  const level: number[] = [];
+  let peak = 0;
+  for (let i = first; i + hop <= last; i += hop) {
+    let sum = 0;
+    for (let j = i; j < i + hop; j++) sum += data[j] * data[j];
+    const v = Math.sqrt(sum / hop);
+    level.push(v);
+    if (v > peak) peak = v;
+  }
+  if (peak <= 0) return { from: 0, to: durSec };
+  const floor = peak * 0.03;
+  let a = 0;
+  while (a < level.length && level[a] <= floor) a++;
+  let z = level.length - 1;
+  while (z > a && level[z] <= floor) z--;
+  return { from: a / 100, to: Math.min(durSec, (z + 1) / 100) };
+}
+
+class SoundManager {
+  private wordManifest: Manifest = { en: {}, es: {} };
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+    entry: ManifestEntry,
+    token?: number
+----- REPLACE it with this exact text -----
+    entry: ManifestEntry,
+    token?: number,
+    cue?: SoundCue
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+      return this.playUrl(`${baseDir}/${entry}`);
+----- REPLACE it with this exact text -----
+      return this.playUrl(`${baseDir}/${entry}`, undefined, cue);
+----- END EDIT -----
+
+===== EDIT 4 =====
+----- FIND this exact text -----
+        src.start(0, safeStart, safeDur);
+----- REPLACE it with this exact text -----
+        src.start(0, safeStart, safeDur);
+        if (cue) {
+          // S-539: the cue fires when the voice is heard, and again when it goes quiet, not when the file is asked for.
+          const heard = heardSpan(buf, safeStart, safeDur);
+          const live = () => token === undefined || token === this.seqToken;
+          window.setTimeout(() => { if (live()) cue.on(); }, heard.from * 1000);
+          window.setTimeout(() => { if (live()) cue.off(); }, heard.to * 1000);
+        }
+----- END EDIT -----
+
+===== EDIT 5 =====
+----- FIND this exact text -----
+    url: string,
+    onProgress?: (pct: number, currentSec: number, durationSec: number) => void
+----- REPLACE it with this exact text -----
+    url: string,
+    onProgress?: (pct: number, currentSec: number, durationSec: number) => void,
+    cue?: SoundCue
+----- END EDIT -----
+
+===== EDIT 6 =====
+----- FIND this exact text -----
+      };
+      el.onended = () => done(true);
+----- REPLACE it with this exact text -----
+      };
+      if (cue) el.onplaying = () => { if (this.activeVoice === el) cue.on(); }; // S-539
+      el.onended = () => done(true);
+----- END EDIT -----
+
+===== EDIT 7 =====
+----- FIND this exact text -----
+    token?: number,
+    lang = 'en-US'
+----- REPLACE it with this exact text -----
+    token?: number,
+    lang = 'en-US',
+    cue?: SoundCue
+----- END EDIT -----
+
+===== EDIT 8 =====
+----- FIND this exact text -----
+        const ok = await this.playUrl(url);
+----- REPLACE it with this exact text -----
+        const ok = await this.playUrl(url, undefined, cue);
+----- END EDIT -----
+
+===== EDIT 9 =====
+----- FIND this exact text -----
+    if (token !== undefined && token !== this.seqToken) return;
+    await this.speakFallback(text, lang);
+----- REPLACE it with this exact text -----
+    if (token !== undefined && token !== this.seqToken) return;
+    cue?.on();
+    await this.speakFallback(text, lang);
+----- END EDIT -----
+
+===== EDIT 10 =====
+----- FIND this exact text -----
+  private async playSyllable(key: string, myToken: number): Promise<void> {
+    const rel = this.syllableClip(key);
+    if (rel) {
+      await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken);
+----- REPLACE it with this exact text -----
+  private async playSyllable(key: string, myToken: number, cue?: SoundCue): Promise<void> {
+    const rel = this.syllableClip(key);
+    if (rel) {
+      await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken, cue);
+----- END EDIT -----
+
+===== EDIT 11 =====
+----- FIND this exact text -----
+      'Reading teacher saying one short part of a longer word, exactly as it is spelled, clearly, with no extra words.',
+      myToken
+----- REPLACE it with this exact text -----
+      'Reading teacher saying one short part of a longer word, exactly as it is spelled, clearly, with no extra words.',
+      myToken,
+      'en-US',
+      cue
+----- END EDIT -----
+
+===== EDIT 12 =====
+----- FIND this exact text -----
+      on?: () => void;
+    }>
+----- REPLACE it with this exact text -----
+      on?: () => void;
+      off?: () => void;
+    }>
+----- END EDIT -----
+
+===== EDIT 13 =====
+----- FIND this exact text -----
+    this.stopSpeaking();
+    const myToken = this.seqToken;
+
+    for (const step of steps) {
+      if (myToken !== this.seqToken) return;
+      if (step.on) step.on();
+      if (step.pause) {
+        await new Promise((r) => setTimeout(r, step.pause));
+        continue;
+      }
+      if (step.snd) {
+----- REPLACE it with this exact text -----
+    this.stopSpeaking();
+    const myToken = this.seqToken;
+    this.preloadSteps(steps); // S-539: every clip of the card is on its way before the first one plays
+
+    for (const step of steps) {
+      if (myToken !== this.seqToken) return;
+      if (step.pause) {
+        step.on?.();
+        await new Promise((r) => setTimeout(r, step.pause));
+        continue;
+      }
+      // S-539: a step's on runs when its voice is heard and its off when the voice goes quiet, once each.
+      const muted = this.voiceGain() <= 0.001;
+      let didOn = false;
+      let didOff = false;
+      const cue: SoundCue = {
+        on: () => {
+          if (didOn || myToken !== this.seqToken) return;
+          didOn = true;
+          step.on?.();
+        },
+        off: () => {
+          if (didOff || !didOn || myToken !== this.seqToken) return;
+          didOff = true;
+          step.off?.();
+        },
+      };
+      if (muted) cue.on();
+      if (step.snd) {
+----- END EDIT -----
+
+===== EDIT 14 =====
+----- FIND this exact text -----
+          await this.playSyllable(key, myToken); // S-287
+        } else if (rel) {
+          await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken);
+        } else {
+----- REPLACE it with this exact text -----
+          await this.playSyllable(key, myToken, cue); // S-287
+        } else if (rel) {
+          await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken, cue);
+        } else {
+----- END EDIT -----
+
+===== EDIT 15 =====
+----- FIND this exact text -----
+            cacheId,
+            spoken,
+            'Phonics teacher pronouncing only one isolated English speech sound clearly and crisply, with no extra words.',
+            myToken
+          );
+        }
+      } else if (step.word) {
+----- REPLACE it with this exact text -----
+            cacheId,
+            spoken,
+            'Phonics teacher pronouncing only one isolated English speech sound clearly and crisply, with no extra words.',
+            myToken,
+            'en-US',
+            cue
+          );
+        }
+      } else if (step.word) {
+----- END EDIT -----
+
+===== EDIT 16 =====
+----- FIND this exact text -----
+        if (rel) {
+          await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken);
+----- REPLACE it with this exact text -----
+        if (rel) {
+          await this.playManifestEntry(this.wordManifest, '/assets/audio/words', rel, myToken, cue);
+----- END EDIT -----
+
+===== EDIT 17 =====
+----- FIND this exact text -----
+            'Clear, natural American English reading teacher pronouncing one single word cleanly with a crisp short vowel and clear consonants.',
+            myToken
+----- REPLACE it with this exact text -----
+            'Clear, natural American English reading teacher pronouncing one single word cleanly with a crisp short vowel and clear consonants.',
+            myToken,
+            'en-US',
+            cue
+----- END EDIT -----
+
+===== EDIT 18 =====
+----- FIND this exact text -----
+          await this.playManifestEntry(this.uiManifest, '/assets/audio/ui', rel, myToken);
+----- REPLACE it with this exact text -----
+          await this.playManifestEntry(this.uiManifest, '/assets/audio/ui', rel, myToken, cue);
+----- END EDIT -----
+
+===== EDIT 19 =====
+----- FIND this exact text -----
+            'Warm, clear, plain-spoken reading coach teaching a teenager a phonics rule. Calm, steady, natural pacing.',
+            myToken
+----- REPLACE it with this exact text -----
+            'Warm, clear, plain-spoken reading coach teaching a teenager a phonics rule. Calm, steady, natural pacing.',
+            myToken,
+            'en-US',
+            cue
+----- END EDIT -----
+
+===== EDIT 20 =====
+----- FIND this exact text -----
+      } else if (step.text) {
+        await this.speakFallback(step.text);
+      }
+    }
+----- REPLACE it with this exact text -----
+      } else if (step.text) {
+        cue.on();
+        await this.speakFallback(step.text);
+      }
+      cue.on(); // a clip that could not play still moves the card on
+      if (!muted) cue.off();
+    }
+  }
+
+  /** S-539: fetches the clips of a sequence ahead of time. Plays nothing. A clip that fails is fetched again on its turn. */
+  private preloadSteps(steps: Array<{ id?: string; word?: string; snd?: string }>): void {
+    if (this.voiceGain() <= 0.001) return;
+    for (const step of steps) {
+      let manifest = this.wordManifest;
+      let rel: ManifestEntry | undefined;
+      if (step.snd) {
+        const raw = step.snd.toLowerCase();
+        const key = raw === 'll' ? 'l' : raw === 'ss' ? 's' : raw === 'ff' ? 'f' : raw === 'zz' ? 'z' : raw;
+        rel = isSyllableSoundKey(key) ? this.syllableClip(key) : this.wordManifest.en[`snd:${key}`];
+      } else if (step.word) {
+        rel = this.wordManifest.en[step.word.toLowerCase()];
+      } else if (step.id) {
+        manifest = this.uiManifest;
+        rel = this.uiManifest.en[step.id];
+      }
+      if (!rel || typeof rel === 'string') continue;
+      const spriteUrl = rel[2] || manifest.sprite;
+      if (!spriteUrl) continue;
+      const [startSec, durSec] = rel;
+      void this.loadSpriteLayout(spriteUrl)
+        .then((layout) => (layout ? this.loadSpriteClip(spriteUrl, layout, startSec, durSec) : null))
+        .catch(() => null);
+    }
+----- END EDIT -----

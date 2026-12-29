@@ -1,0 +1,176 @@
+EDITS FOR src/components/SoundRuleModal.tsx
+S-539: the learning card's light follows the voice
+16 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+import React, { useEffect, useState } from 'react';
+----- REPLACE it with this exact text -----
+import React, { useEffect, useRef, useState } from 'react';
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+  const [ready, setReady] = useState(false);
+
+  const playSequence = (includeRuleLine: boolean) => {
+----- REPLACE it with this exact text -----
+  const [ready, setReady] = useState(false);
+  // S-539: each new sound on this card takes over the light; an older one can no longer change it.
+  const runRef = useRef(0);
+  const lightOff = () => setLitTarget(null);
+
+  // S-539: a tapped line, sound, tile or word is lit only while it is heard.
+  const playOne = (target: 'rule' | 'vowel' | 'keyword' | 'whole' | number, play: () => Promise<void>) => {
+    if (!ready) return;
+    const run = ++runRef.current;
+    setLitTarget(target);
+    void play().then(() => {
+      if (runRef.current === run) lightOff();
+    });
+  };
+
+  const playSequence = (includeRuleLine: boolean) => {
+    const run = ++runRef.current;
+    lightOff();
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+      on?: () => void;
+    }> = [];
+----- REPLACE it with this exact text -----
+      on?: () => void;
+      off?: () => void;
+    }> = [];
+----- END EDIT -----
+
+===== EDIT 4 =====
+----- FIND this exact text -----
+          on: () => setLitTarget('rule'),
+----- REPLACE it with this exact text -----
+          on: () => setLitTarget('rule'),
+          off: lightOff,
+----- END EDIT -----
+
+===== EDIT 5 =====
+----- FIND this exact text -----
+        steps.push({ snd: rowSound, on: () => setLitTarget('vowel') });
+----- REPLACE it with this exact text -----
+        steps.push({ snd: rowSound, on: () => setLitTarget('vowel'), off: lightOff });
+----- END EDIT -----
+
+===== EDIT 6 =====
+----- FIND this exact text -----
+        steps.push({ word: rowWord, on: () => setLitTarget('keyword') });
+----- REPLACE it with this exact text -----
+        steps.push({ word: rowWord, on: () => setLitTarget('keyword'), off: lightOff });
+----- END EDIT -----
+
+===== EDIT 7 =====
+----- FIND this exact text -----
+      steps.push({ snd: sndKey, on: () => setLitTarget(idx) });
+----- REPLACE it with this exact text -----
+      steps.push({ snd: sndKey, on: () => setLitTarget(idx), off: lightOff });
+----- END EDIT -----
+
+===== EDIT 8 =====
+----- FIND this exact text -----
+        window.setTimeout(() => setReady(true), 650);
+      },
+    });
+----- REPLACE it with this exact text -----
+        window.setTimeout(() => setReady(true), 650);
+      },
+      off: lightOff,
+    });
+----- END EDIT -----
+
+===== EDIT 9 =====
+----- FIND this exact text -----
+      clearTimeout(safety);
+----- REPLACE it with this exact text -----
+      clearTimeout(safety);
+      if (runRef.current !== run) return; // S-539: a newer sound owns the light
+      lightOff();
+----- END EDIT -----
+
+===== EDIT 10 =====
+----- FIND this exact text -----
+                ready &&
+                (rule.ruleAudioId
+                  ? sound.speakUI(rule.ruleAudioId, rule.ruleLine)
+                  : sound.speakFallback(rule.ruleLine))
+----- REPLACE it with this exact text -----
+                playOne('rule', () =>
+                  rule.ruleAudioId
+                    ? sound.speakUI(rule.ruleAudioId, rule.ruleLine)
+                    : sound.speakFallback(rule.ruleLine)
+                )
+----- END EDIT -----
+
+===== EDIT 11 =====
+----- FIND this exact text -----
+                type="button"
+                onClick={() => ready && sound.speakPhoneme(rowSound)}
+                className="flex h-11 min-w-11 px-2.5 items-center justify-center rounded-xl border border-amber-400/70 bg-amber-500/20 font-reading text-2xl font-bold text-amber-300 cursor-pointer"
+----- REPLACE it with this exact text -----
+                type="button"
+                onClick={() => playOne('vowel', () => sound.speakPhoneme(rowSound))}
+                className="flex h-11 min-w-11 px-2.5 items-center justify-center rounded-xl border border-amber-400/70 bg-amber-500/20 font-reading text-2xl font-bold text-amber-300 cursor-pointer"
+----- END EDIT -----
+
+===== EDIT 12 =====
+----- FIND this exact text -----
+                type="button"
+                onClick={() => ready && sound.speakPhoneme(rowSound)}
+                className="font-reading text-xl font-bold text-cyan-200 cursor-pointer"
+----- REPLACE it with this exact text -----
+                type="button"
+                onClick={() => playOne('vowel', () => sound.speakPhoneme(rowSound))}
+                className="font-reading text-xl font-bold text-cyan-200 cursor-pointer"
+----- END EDIT -----
+
+===== EDIT 13 =====
+----- FIND this exact text -----
+                onClick={() => ready && sound.speakWord(rowWord)}
+----- REPLACE it with this exact text -----
+                onClick={() => playOne('keyword', () => sound.speakWord(rowWord))}
+----- END EDIT -----
+
+===== EDIT 14 =====
+----- FIND this exact text -----
+                onClick={() => {
+----- REPLACE it with this exact text -----
+                onClick={() => {
+                  runRef.current += 1; // S-539: the Spanish line takes over: no light, and the buttons work
+                  lightOff();
+                  setReady(true);
+----- END EDIT -----
+
+===== EDIT 15 =====
+----- FIND this exact text -----
+                    ready &&
+                    sound.speakPhoneme(
+                      tileSoundKey(soundTiles, idx, {
+                        pattern: String(pattern),
+                        vowelSound,
+                        targetTileIdx: highlightIdx,
+                      })
+----- REPLACE it with this exact text -----
+                    playOne(idx, () =>
+                      sound.speakPhoneme(
+                        tileSoundKey(soundTiles, idx, {
+                          pattern: String(pattern),
+                          vowelSound,
+                          targetTileIdx: highlightIdx,
+                        })
+                      )
+----- END EDIT -----
+
+===== EDIT 16 =====
+----- FIND this exact text -----
+            onClick={() => ready && sound.speakWord(word)}
+----- REPLACE it with this exact text -----
+            onClick={() => playOne('whole', () => sound.speakWord(word))}
+----- END EDIT -----

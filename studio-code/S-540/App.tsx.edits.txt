@@ -1,0 +1,191 @@
+EDITS FOR src/App.tsx
+S-540: the crystal gauge tip waits its turn and uses the recorded voice (S-539 is already in)
+14 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+
+export default function App() {
+----- REPLACE it with this exact text -----
+
+// S-540: the one-time crystal gauge tip (clip tip.killCap.v1). No number, so one recording fits every world.
+const KILL_CAP_TIP = 'When the crystal gauge is full, kills stop paying until the next wave. Read words in the Forge to earn more.';
+const KILL_CAP_TIP_ES = 'Cuando el medidor de cristales está lleno, las bajas dejan de pagar hasta la próxima oleada. Lee palabras en la Forja para ganar más.';
+
+export default function App() {
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+  const [killCapTipCap, setKillCapTipCap] = useState(40);
+----- REPLACE it with this exact text -----
+  const [killCapTipDue, setKillCapTipDue] = useState(false); // S-540: the tip waits for its turn
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+  const pendingKillCapTipRef = useRef<{ wave: number; cap: number } | null>(null);
+----- REPLACE it with this exact text -----
+  const pendingKillCapTipRef = useRef<number | null>(null); // the wave the cap filled in, while the tutorial runs
+----- END EDIT -----
+
+===== EDIT 4 =====
+----- FIND this exact text -----
+      pendingKillCapTipRef.current = null;
+    }
+----- REPLACE it with this exact text -----
+      pendingKillCapTipRef.current = null;
+      setKillCapTipDue(false);
+    }
+----- END EDIT -----
+
+===== EDIT 5 =====
+----- FIND this exact text -----
+    pendingKillCapTipRef.current = null;
+    setKillCapTipOpen(false);
+----- REPLACE it with this exact text -----
+    pendingKillCapTipRef.current = null;
+    setKillCapTipDue(false);
+    setKillCapTipOpen(false);
+----- END EDIT -----
+
+===== EDIT 6 =====
+----- FIND this exact text -----
+  // One-time Kill Crystal Cap tip: pauses battle the first time the wave kill cap fills
+----- REPLACE it with this exact text -----
+  // One-time Kill Crystal Cap tip: due the first time the wave kill cap fills
+----- END EDIT -----
+
+===== EDIT 7 =====
+----- FIND this exact text -----
+    if (progress.seenKillCapTip || killCapTipOpen) return;
+----- REPLACE it with this exact text -----
+    if (progress.seenKillCapTip || killCapTipOpen || killCapTipDue) return;
+----- END EDIT -----
+
+===== EDIT 8 =====
+----- FIND this exact text -----
+
+    const openTipNow = (displayCap: number) => {
+      pendingKillCapTipRef.current = null;
+      setKillCapTipCap(displayCap);
+      setKillCapTipOpen(true);
+      engineRef.current?.setExternalHold(true);
+      sound.sfx('select');
+      void sound.speakNarration(
+        'kill-cap-tip',
+        `Kills pay up to ${displayCap} crystals each wave. Read words in the Forge to earn the rest.`
+      );
+    };
+
+    if (pendingKillCapTipRef.current !== null) {
+      if (tutorialIdx === null && snap.wave > pendingKillCapTipRef.current.wave) {
+        openTipNow(cap > 0 ? cap : pendingKillCapTipRef.current.cap);
+----- REPLACE it with this exact text -----
+
+    if (pendingKillCapTipRef.current !== null) {
+      if (tutorialIdx === null && snap.wave > pendingKillCapTipRef.current) {
+        pendingKillCapTipRef.current = null;
+        setKillCapTipDue(true);
+----- END EDIT -----
+
+===== EDIT 9 =====
+----- FIND this exact text -----
+        pendingKillCapTipRef.current = { wave: snap.wave, cap };
+        return;
+      }
+      openTipNow(cap);
+----- REPLACE it with this exact text -----
+        pendingKillCapTipRef.current = snap.wave;
+        return;
+      }
+      setKillCapTipDue(true);
+----- END EDIT -----
+
+===== EDIT 10 =====
+----- FIND this exact text -----
+    killCapTipOpen,
+    snap.phase,
+----- REPLACE it with this exact text -----
+    killCapTipOpen,
+    killCapTipDue,
+    snap.phase,
+----- END EDIT -----
+
+===== EDIT 11 =====
+----- FIND this exact text -----
+    tutorialIdx,
+  ]);
+
+  // Track most-recently-used defenders so the bottom bar always shows the 6 most recent weapons
+----- REPLACE it with this exact text -----
+    tutorialIdx,
+  ]);
+
+  // S-540: the tip takes its turn. It opens (and holds the battle) only when no voice has spoken for 0.4 seconds, the mic
+  // is closed, no card or window is open and nothing else holds the battle. It never opens on a word in the middle of a try:
+  // like a battle order it waits for that word to be forged, at most 12 seconds, and then has 2.5 seconds to take its turn.
+  const forgeWordBusyRef = useRef(false);
+  const forgeWordDoneAtRef = useRef(0);
+  useEffect(() => {
+    forgeWordBusyRef.current = forgeWordBusy;
+    if (!forgeWordBusy) forgeWordDoneAtRef.current = performance.now();
+  }, [forgeWordBusy]);
+  const killCapTipBlocked =
+    state.scene !== 'battle' ||
+    state.settingsOpen ||
+    ellOpen ||
+    loadoutOpen ||
+    intelOpen ||
+    balanceLabOpen ||
+    sealOpen ||
+    Boolean(activeOrder) ||
+    Boolean(activeScout) ||
+    tutorialIdx !== null ||
+    snap.paused ||
+    snap.phase === 'victory' ||
+    snap.phase === 'done' ||
+    snap.phase === 'milestone';
+  useEffect(() => {
+    if (!killCapTipDue || killCapTipBlocked) return;
+    let quiet = 0;
+    const timer = window.setInterval(() => {
+      const midWord = forgeWordBusyRef.current && performance.now() - forgeWordDoneAtRef.current > 2500;
+      quiet = midWord || sound.isSpeaking() || sound.isMicOpen() || engineRef.current?.isHeld() ? 0 : quiet + 1;
+      if (quiet < 4) return; // the gap after a forged word is 0.7 seconds
+      window.clearInterval(timer);
+      setKillCapTipDue(false);
+      setKillCapTipOpen(true);
+      engineRef.current?.setExternalHold(true);
+      sound.sfx('select');
+      void sound.speakLine('tip.killCap.v1', KILL_CAP_TIP);
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [killCapTipDue, killCapTipBlocked]);
+
+  // Track most-recently-used defenders so the bottom bar always shows the 6 most recent weapons
+----- END EDIT -----
+
+===== EDIT 12 =====
+----- FIND this exact text -----
+                  {`Kills pay up to ${killCapTipCap} crystals each wave. Read words in the Forge to earn the rest.`}
+----- REPLACE it with this exact text -----
+                  {KILL_CAP_TIP}
+----- END EDIT -----
+
+===== EDIT 13 =====
+----- FIND this exact text -----
+                    {`Las bajas dan hasta ${killCapTipCap} cristales por oleada. Lee palabras en la Forja para ganar el resto.`}
+----- REPLACE it with this exact text -----
+                    {KILL_CAP_TIP_ES}
+----- END EDIT -----
+
+===== EDIT 14 =====
+----- FIND this exact text -----
+                  void sound.speakNarration(
+                    'kill-cap-tip',
+                    `Kills pay up to ${killCapTipCap} crystals each wave. Read words in the Forge to earn the rest.`
+                  );
+----- REPLACE it with this exact text -----
+                  void sound.speakLine('tip.killCap.v1', KILL_CAP_TIP);
+----- END EDIT -----

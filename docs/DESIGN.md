@@ -1332,6 +1332,7 @@ Rules for the tap choices of a made-up word (Claude, Dec 28, from Mr. Scott's so
 - A wrong choice must be easy to tell from the right word by ear. Mr. Scott checks every one on the sound-alike page before a level closes.
 - Change the vowel of the loud beat to one far from it: short i against short u or o. Never short a against short o, and never one r-vowel for another when r or l follows.
 - Or change the first consonant of the word. Never a consonant inside a cluster or at the seam of two beats (b and d, p and f, sh and ch, m and n).
+- Dec 29 (S-541): gly takes sly in place of gry, and fradmulesh takes gradmulesh in place of fradnulesh. He had missed both by ear in play. bly and bry, smy and swy, sny and sty break the cluster rule too; he passed them by ear, so they stay unless someone mixes them up.
 
 World 5 after S-512 (cancelled): 24 made-up words (was 89), drawn 15% of the time, the same rate as Worlds 6 to 8. In their place S-514 adds 24 one-syllable real words that students meet in science, social studies and literature (sparse, verge, purge, hoarse), each with a meaning in the tap-for-meaning table. Longer academic words start in World 6, where syllable division is taught.
 

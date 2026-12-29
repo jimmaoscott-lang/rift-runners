@@ -15,7 +15,11 @@ One page: what is left for you, in order. Claude updates it at the end of every 
   - [ ] F2c. Claude tests it and puts the 105 new sounds on the listening page. Then you listen.
   - If you see a word on the list you do not want your students to meet, tell Claude before you run S-535.
 - [ ] F3. **Ready now, any day, about 5 minutes:** paste the new Sheet script ([steps, part F](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)). Then tell Claude "the Sheet says version 2".
-- [ ] F4. Two of your three notes held from Dec 27: the crystal speedometer voice and the learning card timing. Claude writes the prompts. (The third is done: each scan part now opens by saying what it earns, in S-535 and S-536.)
+- [ ] F4. **Ready now.** Your two held notes from Dec 27 (the crystal speedometer voice and the learning card lights), and gly and fradmulesh ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
+  - [ ] F4a. Say "Run S-538" (4 short recordings). Then sync.
+  - [ ] F4b. Say "Run S-539", then "Run S-540", then "Run S-541". Then sync, and tell Claude.
+  - [ ] F4c. After Claude's test: listen to the gly and fradmulesh rows on the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html).
+  - (The third is done: each scan part now opens by saying what it earns, in S-535 and S-536.)
 - [ ] F5. Your full play as a student with a code on a fresh device. Then send Claude the three Sheet files.
 - [ ] F6. IT: the blocked addresses, a student login, and a real student Chromebook to test on (6 and 9 below).
 - [ ] F7. Last prompt before release: take out Builder Mode and the difficulty dials.
@@ -213,7 +217,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Claude's jobs (nothing for you to do)
 
-- From your World 5 and 6 play (Dec 29): new wrong choices for gly (not gry) and fradmulesh (not fradnulesh).
+- (Written Dec 29, S-541) From your World 5 and 6 play (Dec 29): new wrong choices for gly (not gry) and fradmulesh (not fradnulesh).
 - Mic rules: World 6 second pass written (S-406); Worlds 1 to 5 vowels written (S-411, Test 181). Still open, mic only: sh for ch and v for b in World 5. Azure's answer does not show them, so tap mode is the firm check.
 
 Everything else on the long [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md) is Claude's record, on hold, or for later.

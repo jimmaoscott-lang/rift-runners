@@ -1,0 +1,17 @@
+EDITS FOR src/data/level1.ts
+S-541: new wrong choices for gly and fradmulesh
+2 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+  { w: 'gly', kind: 'rune', pattern: 'y_i', tiles: ['gl', 'y'], targetTileIdx: 1, options: ['glee', 'gry'], azureRef: 'gly', noSpeak: true },
+----- REPLACE it with this exact text -----
+  { w: 'gly', kind: 'rune', pattern: 'y_i', tiles: ['gl', 'y'], targetTileIdx: 1, options: ['glee', 'sly'], azureRef: 'gly', noSpeak: true },
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+  { w: 'fradmulesh', kind: 'rune', pattern: 'multi3', tiles: ['frad', 'mu', 'lesh'], targetTileIdx: 1, options: ['fredmulesh', 'fradnulesh'], azureRef: 'fradmulesh', noSpeak: true },
+----- REPLACE it with this exact text -----
+  { w: 'fradmulesh', kind: 'rune', pattern: 'multi3', tiles: ['frad', 'mu', 'lesh'], targetTileIdx: 1, options: ['fredmulesh', 'gradmulesh'], azureRef: 'fradmulesh', noSpeak: true },
+----- END EDIT -----

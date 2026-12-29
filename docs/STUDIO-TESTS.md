@@ -4,6 +4,34 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 254: the learning card's light, the crystal gauge tip, and two wrong choices, on a scratch copy (Studio 412fd10, December 29); prompts S-538 to S-541
+
+No new sync to test. This is Claude's own test of new code before Mr. Scott runs it. Both notes from his December 27 play were reproduced on today's build.
+
+**Ranked**
+1. **(Rank 2, sure, reproduced, fixed by S-539) The learning card's lights do not follow the voice.** The words and the voice are right; the lights are wrong in three ways, on every card. The light comes on when the game asks for a sound, so it is early by the time the download takes: up to 0.75 seconds on soft c with a 0.15 second network. It stays on about a quarter second after each sound, and through "as in". After the last word every tile stays lit, and a tap on one tile plays its sound while all of them stay lit.
+2. **(Rank 2, sure, reproduced, fixed by S-538 and S-540) The first crystal gauge tip is a robot voice over Leda.** The tip has no recording, so the browser's voice says it, and nothing made that voice wait. In the test it talked over the wave line for its full 1.9 seconds.
+3. **(Rank 3, his ear, fixed by S-538 and S-541) gly and gry, fradmulesh and fradnulesh sound the same.** Now sly (already recorded) and gradmulesh (one new clip).
+4. **(Rank 4, sure, no change) On a long learning card the buttons work before the voice ends.** They open after 12 seconds, and soft c takes about 16. That lets a student leave early, so it stays. A tap in the middle now moves the light the right way.
+5. **(Rank 5, watch) Three more made-up words have a wrong choice that changes a sound inside a cluster:** bly and bry, smy and swy, sny and sty. That breaks our own rule. Mr. Scott passed them by ear on December 28, so they stay unless he or a student mixes them up.
+
+| Check | Before | With the new code |
+|---|---|---|
+| Light before the voice, soft c, 0.15 s network | 0.2 to 0.75 seconds on most steps | within 0.03 seconds |
+| All 122 learning cards, 0.1 s network | not run on all | every step lights with its own sound; rows that looked wrong in the first run were run again and pass |
+| After the last word | every tile lit | no tile lit |
+| Tap one tile; two quick taps; a tap in the middle of the voice | the light does not move | only the tapped tile, only while it is heard |
+| Gauge fills while a voice speaks | robot voice over Leda, 1.9 seconds | no overlap; opens after the word is forged, at most 12 seconds |
+| A steady reader, one word every 2 seconds | not run | the tip opens after the next forged word |
+| Mic open for 15 seconds | not run | the tip stays closed, then opens 0.4 seconds after the mic closes |
+| Paused; Level 1 walkthrough running | not run | the tip stays closed |
+| Lint and build; edit files against the tested copy | | pass; equal, all 7 files |
+| Classroom-safe check on sly and gradmulesh | | pass |
+
+**Not tested:** the four new clips (S-538 records them; a stand-in clip was used), audio by ear, a real mic, a Chromebook, a student. The voice tool does not accept this session's key, so nobody has heard Leda say gradmulesh yet. The mic check used the game's own "mic is open" mark.
+
+---
+
 ## Test 253: S-533 and S-534 pass; Heart of the Rift (W8-L5) is closed, and all 41 levels are closed (Studio 412fd10, December 29)
 
 One sync brought both prompts, and the published site has them. Mr. Scott played the level: "it is good". No rank 1 or 2 problem is open on it. Health does not change. [What the crack and the fall look like now](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-S534-looks.jpg).
