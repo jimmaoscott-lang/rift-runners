@@ -6,7 +6,7 @@ Older Lab runs and replaced targets are in `docs/archive/BALANCE-RESULTS-ARCHIVE
 
 Health: Easy 0.22 at half counts, Normal 0.32, Hard 0.42, Expert 0.45 with 10% more creatures (sketch 0.22 / 0.32 / 0.36 / 0.39). Robot Easy 95.0% (4 seeds), Normal 67.1% (8), Hard 0% at 0.40 (8). Hard headroom on 120 rolls: A 1.53, E (no Photon Fortress) 1.50, F3 (three of them) 1.50, X (no Chrono Tower) 1.35. Expert, 120 fresh rolls with a 95% reader: A 114, F3 112, E 107, C (no Nova Bomb) 85, X 79, careless B 0. Intel cards win 8, 8 and 0 of 8 on Easy, Normal and Hard. Ground-hold check passes (68 walls lose). Rule 3: passes for 15 towers at Hard 0.26 (worst Arc Lance, 6.0 under). Coverage 0.98. Raw: `tools/power-plan/step9w8l5/results/traced/`. Full numbers: [brief](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/BRIEF-W8-L5.md), section 1b.
 
-Closed December 29 (Studio 412fd10, Test 253) at the same health. Mr. Scott's Expert board wins 0 of 160 buying orders at 0.45 with a 95% reader, and 10 of 16 with 3,000 more start crystals. Smart plans on 20 rolls: Expert A 19, E 20, F3 19, C 16, B 0. Raw: `tools/power-plan/step9w8l5/his_expert/`.
+Closed December 29 (Studio 412fd10, Test 253) at the same health. Mr. Scott won Expert with 4 of 20 on the Anchor (playtest buttons used as a fluent reader would, difficulty untouched), so Expert 0.45 is locked. In the Lab, with guessed buying orders, his board wins 0 of 160 buying orders at 0.45 with a 95% reader, and 10 of 16 with 3,000 more start crystals. Smart plans on 20 rolls: Expert A 19, E 20, F3 19, C 16, B 0. Raw: `tools/power-plan/step9w8l5/his_expert/`.
 
 ## W8-L4 Blackout Hollow as built (December 28, 2026; stage 6, Studio a7ee3c8)
 

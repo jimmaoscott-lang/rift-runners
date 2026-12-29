@@ -40,7 +40,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] R8a. (Won Dec 29, 4 of 20 on the Anchor, [your board](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-L5-winning-plan-expert.jpg)) Heart of the Rift on Expert.
 - [x] R8. (Done Dec 29: "it is good") Play Heart of the Rift.
 - [ ] R9. Any day, not holding the level: read 10 words or story parts of Heart of the Rift on the mic. Tell Claude only what goes wrong.
-- [ ] R10. One question: on your Expert win, did you use the playtest buttons (1st try, 2nd try) or the difficulty dials? The Lab says that board needs about 3,000 more crystals than a strong reader earns.
+- [x] R10. (Answered Dec 29: playtest buttons used like a fluent reader, difficulty untouched) Your Expert win was fair. Expert is locked at 0.45.
 - [x] R6a. (Done Dec 29, passes, [Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-531, the sound "sunk".
 - [x] R6b. (Done Dec 29, none wrong, [Test 249](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The new Heart of the Rift sounds.
 - [x] R7. S-530 is cancelled. Do not run it. If Hard ever feels too hard, tell Claude.

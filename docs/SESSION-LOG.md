@@ -11,7 +11,7 @@ Studio 412fd10, read only. [Test 253](https://github.com/jimmaoscott-lang/rift-r
 - **Both prompts pass** with `looks_all.sh` at both sizes. The end card waits 2.7 seconds when the Heart falls last, and still 1.5 seconds in the two other cases tested. The fall has 0 holes and the crack is jagged.
 - **Trap:** part g (the ring's contrast) fails at 1093 x 614 unless `DSF=1.25` is set, on this build and the last. The README now says so.
 - **Golden plans saved:** `golden_412fd10_w8l5`, with smart plans A, E, F3, H, C and B. New tool `golden_smart.ts` adds smart plans to a golden set.
-- **His Expert board** was run in the Lab: 0 wins in 160 buying orders, 10 of 16 with 3,000 more start crystals. Expert stays 0.45 on the smart plans. The question to him is R10 on [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
+- **His Expert board** was run in the Lab: 0 wins in 160 buying orders, 10 of 16 with 3,000 more start crystals. He answered the same day: playtest buttons used only as a fluent reader would read between waves, difficulty untouched. That is a fair win, so **Expert 0.45 is played and locked.** The gap is most likely his buying order, which the picture does not show.
 - **A fix to an earlier entry:** two gold dots over a tower mean Level 2. On his board one Orbital Laser and one Photon Fortress are Level 2; the entry below calls them Level 3.
 - S-530 is cancelled. The three prompts are in the archive.
 - **Reminders given to him:** the learning card batch, the robot voice mic test, the Rift Scan decision of Dec 30.
