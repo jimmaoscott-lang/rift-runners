@@ -22,6 +22,7 @@ The star colors give the upgrades: three Blizzard Totems and one Glacier Totem, 
 | Without the two Chrono Towers | 17, 7, 8, 9 |
 
 - **What did the work:** the Frost Totems and the Golem held the creatures in place, and the Nova Bombs did about 80 to 85% of the harm. The drain itself is small: the Totems 1 to 6%, the Chrono Towers 5 to 10%. The Frost Totems already slow the same stretch, so the Chrono Towers added little here.
+- **The game's own report (his screen, same day; the list goes on below the picture):** Chrono Tower 345 slowed, Frost Totem 335 slowed, Nova Bomb 232 kills, Stone Golem 71 stopped, Phase Sniper 9 kills, Arc Lance 6 kills. Got past: 4 Null Swarm, 3 Gloom Moths, 3 Hornet Drones, 1 Prism Drake. It agrees with the Lab that the Novas did nearly all the killing. The two slow counts are about the same, which fits both towers covering the same creatures; a count does not say how much each one slowed them. The Phase Sniper is not on the board picture, so he may have sold it, and the Lab runs above did not have it.
 - **Two ways to win Expert now:** plan A leans on Teslas and a Chrono Tower, his on cold, a Golem and Novas. Both need Nova Bombs, as the brief says.
 - **The same stack does not hold Heart of the Rift.** On Expert there it wins 0 of 40 in all 120 orders tried, and cold towers with two Golems and nothing else win 0 of 40. Nothing to change before Batch B.
 
