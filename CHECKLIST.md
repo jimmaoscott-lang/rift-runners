@@ -143,11 +143,11 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [ ] Claude: test them, put the 105 new sounds on the listening page; then Mr. Scott listens
   - [ ] The first tracked students start only when the game is complete (Mr. Scott, Dec 22). A student may try a level with no student code: no scan, no records
 - [x] W5-L3 brief (stage 1, Opus, Dec 16): docs/BRIEF-W5-L3.md, orders and scout reports (docs/W5-L3-ORDERS.md), art list Level 3, DESIGN.md 24
-  - [ ] Christmas break, Mr. Scott, at his own pace: the mic test page (rebuilt Dec 17 from Studio 409fc2f, World 5 levels in); grirn and war by ear on the listening page; the six new rule cards on the learning card page
+  - [ ] Christmas break, Mr. Scott, at his own pace: the mic test page (rebuilt Dec 17 from Studio 409fc2f, World 5 levels in); grirn and war by ear on the listening page (the rule cards are done: he cleared every learning card, Dec 29)
   - [x] (Written Dec 29 in S-535: the end scan comes after the first win on Heart of the Rift) Later: the final world's boss goes in SCAN_AFTER_BOSSES when it is built
   - [x] (Reminded Dec 29) After World 5: remind Mr. Scott to test the learning cards as a batch (rebuild the learning card page first)
   - [ ] Claude after the sync: test S-284 and S-285 (their CLAUDE TESTS AFTER lists)
-  - [ ] Mr. Scott: listen (listening page, Changed only, now 329 with the 12 S-309 clips) and check the four new learning cards
+  - [x] (Dec 29, Mr. Scott: all clear) Listen (listening page, Changed only, now 329 with the 12 S-309 clips) and check the four new learning cards
   - [ ] Mr. Scott: after S-337 is live, in Storm Gantry tap "Hear the word" and the parts of a long word on the Chromebook
   - [ ] Watch, no change now: Hangar Nine (W6-L2, closed). A wall of 4 Teslas, 2 Sonic Cannons and every road trap, shooters bought first, wins Expert 20 of 30 in the Lab (limit 3 of 10). The other World 6 levels hold. Look at it if students find that wall
   - [ ] Upward stretch at later briefs (DESIGN section 33): W7-L2 one third (done Dec 22, 21 of 64), W7-L3 half (done Dec 23, 33 of 64), W7-L4 half middle school words (done Dec 24, 39 of 64); W7-L4 drops graph and ph (done Dec 24); W8-L1 Latin prefixes (done Dec 25, 42 of 64); W8-L2 Greek parts; World 8 Seals at a 5th to 6th grade level; docs/word-plan.json and docs/WORD-PLAN.md updated level by level
@@ -193,7 +193,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 25, Studio 833e47f, [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: W8-L1 Words batch, S-447 to S-451
   - [x] (Done Dec 25, Studio 0fd7bfc, [Test 204](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md); syl:ma left for S-458) Mr. Scott: S-456, five clips, then sync
   - [x] (Done Dec 25: only "dispute" wrong) Mr. Scott: listen to the 167 new Rift Edge clips
-  - [ ] Mr. Scott: listen to the seven World 8 rule lines ([learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html))
+  - [x] (Dec 29, Mr. Scott: all clear) Listen to the seven World 8 rule lines ([learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html))
   - [x] (Done Dec 25, Studio 25f4324, [Test 202](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: W8-L1 World batch, S-452 to S-454
   - [x] (Done Dec 25, Studio 788dbb5, [Test 203](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-455, the Rift Edge looks
   - [x] (Done Dec 25, [Test 201](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: W8-L1 stage 4 pages (listening, mic test, learning cards)

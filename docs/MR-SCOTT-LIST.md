@@ -31,7 +31,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - Cutscenes for Worlds 6 to 8 (they have none of their own yet), and a World 8 boss win video if you ever want one (there is none yet; no rush).
 - **Skin shop art, whenever you have spare AI Studio time** (ready now): 24 requests in three batches on the [skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md). Do Batch 1 first and sync after each batch. Show your son the list; he can cross out or add.
 - The Spanish teacher's review, and music.
-- **Two things you asked to be reminded of once the levels were built:** a batch check of the learning cards on the [learning card page](https://jimmaoscott-lang.github.io/rift-runners/learning-card-check.html), and the robot voice mic test (Claude runs it; say "run the robot voice mic test").
+- [x] (Dec 29, all clear as far as you know) The batch check of the learning cards.
+- **You asked to be reminded once the levels were built:** the robot voice mic test. Claude runs it; say "run the robot voice mic test".
 
 ## World 8 Level 5, Heart of the Rift (closed Dec 29)
 

@@ -6,7 +6,7 @@ Newest entry at the top. Each session adds one entry.
 
 ## Dec 29, 2026: his listening is all clear, and the boss videos are good
 
-Mr. Scott: all clear on the sound-alike rows (gly, fradmulesh) and the learning card page's gauge lines, and the scenes are good. He had reported the listening before and no session wrote it down, so he was asked twice. **Write his answers into the lists in the same session he gives them.** F4 is closed; the New tags are off the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html). Asked him if "all clear" covers every learning card (the batch check, and CHECKLIST lines for the World 8 rule lines and earlier cards).
+Mr. Scott: all clear on the sound-alike rows (gly, fradmulesh) and the learning card page's gauge lines, and the scenes are good. He had reported the listening before and no session wrote it down, so he was asked twice. **Write his answers into the lists in the same session he gives them.** F4 is closed; the New tags are off the [sound-alike page](https://jimmaoscott-lang.github.io/rift-runners/sound-alike-check.html). He confirmed it covers **every learning card, as far as he knows**, so the batch check and the older card lines on the checklist are closed. Do not ask again; if he later hears a wrong one, fix that card.
 
 **Start here next (Sonnet):** follow his message. If skins are synced, check the pictures and prewrite the shop prompt. Do not push him on the Rift Scan.
 
