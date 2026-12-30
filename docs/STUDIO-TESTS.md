@@ -38,7 +38,7 @@ He asked for a double check. The data is his three Sheet files of December 28: 5
 - World 6: eight real words missed once each (fly, comet, fifty, partner, entry, cruel, protect, altitude). He says it was his reading and the TV. No change.
 - No balance change from one player.
 
-**S-572 on a scratch copy:** 8 of 8 (today's build 3 of 8); five older record tests the same before and after; lint and build pass.
+**S-572 on a scratch copy:** 8 of 8 (today's build 3 of 8); five older record tests the same before and after; lint and build pass. In the browser at 1366 x 768, World 6 Level 2 with its battles won and lost: 18 of 18, no console errors.
 
 **Not tested:** a real mic, a real Sheet row with the new minutes, a Chromebook.
 

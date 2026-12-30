@@ -169,3 +169,4 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `cutscene_crop.py WIDTH HEIGHT PORT [level]` (Dec 29, S-568; env `W`, `STUDIO`, `SHOTS`, `MAXTOP`): how much of a cutscene picture is cut at the top and the bottom while it moves, and that no gap shows. Sizes can run side by side.
 - `cutscenes_world.py` (S-558): run it as two at once, levels `1,2,3` and `4,5`, to finish in under a minute.
 - `cutscene_hear.py STUDIO w7 WORK_FOLDER` (Dec 29, Test 266): one world's cutscene voice clips through the game's speech checker, in 20 seconds. Prints wrong, missing or low words. Keep to about four browsers at once for the other cutscene tests.
+- Test builds: use `npm run build` and serve `dist`. A build with another `--outDir` has no pictures, because the picture copy step always writes to `dist` (Dec 29).
