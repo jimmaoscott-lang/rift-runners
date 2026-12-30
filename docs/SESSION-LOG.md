@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: S-558 to S-561 pass, the World 6 cutscenes; S-568 and S-569 are ready (Opus)
+
+Studio ae48b69, read only. [Test 265](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). All ten pictures looked at ([one sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-cutscenes-looks.jpg)): the look is right, so Batch 2 is released. The four prompts are in the archive.
+
+- **S-568** (prewritten, one line): short screens cut cutscene pictures at the bottom first. The problem is as old as the cutscene player; World 6 made it easy to see.
+- **S-569**: the Hangar Nine victory picture again, with both doors shut, because the words say so.
+- **Batch 2 and 3 prompts changed:** loudness numbers for the voice, a safe area for pictures, creatures keep their body shape, shut doors are painted shut, the scar is old and pale.
+- **Tools:** new `cutscene_crop.py` (how much of a cutscene picture is cut, and no gaps while it moves). `cutscenes_world.py` runs in half the time as two runs side by side, levels 1,2,3 and 4,5.
+- Not tested: the voice by ear, a Chromebook.
+
+**Start here next (Sonnet):** when Batch 2 is synced: `apply_edits_check.py` for S-568, `cutscene_crop.py` at four sizes, look at the S-569 picture, then World 7 the same way as Test 265 (clip check w7, `s558.test.mts` with WORLDS=w7, `W=7 PICS=1 cutscenes_world.py`, each picture against its words). If it passes, release Batch 3.
+
+---
+
 ## Dec 29, 2026: S-557 passes; the World 6 to 8 cutscenes are written, S-558 to S-567 (Opus)
 
 Studio 6325804, read only. [Test 263](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): the captions are in and live, and Mr. Scott says they match her voice. **Mr. Scott's request:** complete the missing cutscenes of Worlds 6 to 8. [Test 264](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): the words are written and tested on a scratch copy.

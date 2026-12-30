@@ -23040,3 +23040,173 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 `apply_edits_check.py`; videoCaptions.ts byte for byte; `tools/studio-tests/video_captions.py` 20 of 20 at 1366 x 768 and 1093 x 500.
+
+<!-- Moved December 29, 2026: S-558 to S-561, the World 6 cutscenes, all pass (Test 265). -->
+
+## Batch 1: World 6
+
+## S-558: The World 6, 7 and 8 cutscene words
+
+Status: tested (Dec 29, Test 265)
+Prewritten code: yes ([studio-code/S-558](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-558): `cutsceneScripts.ts`, `s558.test.mts`; tested on Studio 6325804)
+Goes with: Mr. Scott's request, Dec 29. The words to read first: [cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) (from "W6-L1" down).
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-558: put the World 6, World 7 and World 8 cutscene words in the game. Do only this task. Files: src/data/cutsceneScripts.ts, BUILD.md, docs/SESSION-LOG.md.
+
+This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-558/. Read its README.md first.
+1. Copy studio-code/S-558/cutsceneScripts.ts over src/data/cutsceneScripts.ts exactly. Do not retype, reorder or improve it. Worlds 1 to 5 keep the same words; Worlds 6, 7 and 8 are new.
+2. Do not change src/App.tsx, src/components/CutscenePlayer.tsx, src/data/level1.ts or src/data/ellSpanish.ts.
+3. In BUILD.md, under Mr. Scott's decisions, add: "World 6, 7 and 8 cutscenes (Mr. Scott, Dec 29): each level gets an opening, a victory and a defeat like Worlds 1 to 5: words (S-558), Leda voice lines (S-559, S-562, S-565) and pictures (S-560, S-561, S-563, S-564, S-566, S-567). This is an approved exception to the cutscene pause. The three boss levels (W6-L5, W7-L5, W8-L5) have no victory scene: they keep their boss win videos."
+
+Leave alone: every recorded clip, every picture and video, the captions on the World 8 video, speech checking, words and runes, the battle, the Balance Lab, save data.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-558: World 6, 7 and 8 cutscene words added (studio-code/S-558)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Skyport Docks (World 6 Level 1) with its opening: scene 1 of 2 starts "Welcome to Skyport Zero, Runner."
+3. The scenes say "Voice unavailable" and show World 3 pictures until the voice and picture prompts are run. That is expected.
+
+CLAUDE TESTS AFTER:
+The file equals studio-code/S-558; `s558.test.mts`; `tools/studio-tests/cutscenes_world.py` with W=6, 7 and 8, 62 of 62 each.
+
+---
+
+## S-559: Record the World 6 cutscene voice lines (23 clips). Sync now
+
+Status: tested (Dec 29, Test 265)
+Prewritten code: no (audio only; the lines are in [clips.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-558/clips.json))
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-559: record the Rift Warden's voice lines for the World 6 cutscenes. Do only this task. S-558 must already be built. Files to add: public/assets/audio/tts-cache/Leda_<id>.mp3 (23 new files) and a docs/SESSION-LOG.md entry. Do not change any code.
+
+The lines are in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-558/clips.json. Record every entry of "w6". Use the "text" and "style" of each entry exactly. Use the Leda voice, mono MP3, 64 kbps, the same settings and loudness as the World 5 cutscene clips (S-497). The 23 ids:
+- w6-l01-open-v2-1, w6-l01-open-v2-2, w6-l01-vic-v2-1, w6-l01-vic-v2-2, w6-l01-def-v2-1
+- w6-l02-open-v2-1, w6-l02-open-v2-2, w6-l02-vic-v2-1, w6-l02-vic-v2-2, w6-l02-def-v2-1
+- w6-l03-open-v2-1, w6-l03-open-v2-2, w6-l03-vic-v2-1, w6-l03-vic-v2-2, w6-l03-def-v2-1
+- w6-l04-open-v2-1, w6-l04-open-v2-2, w6-l04-vic-v2-1, w6-l04-vic-v2-2, w6-l04-def-v2-1
+- w6-l05-open-v2-1, w6-l05-open-v2-2, w6-l05-def-v2-1
+
+Letters with a space between them (l e) are read as letter names, one at a time. The example words in the lines (such as sunset, robot, candle) must be clear, because students read them next.
+
+Checks before you finish:
+- Listen to every file to the end. A line of 40 words runs about 13 to 18 seconds. If a clip is cut off, silent, or the voice changes, record it again.
+- Keep each file under 300 KB.
+- If the daily voice limit stops you, stop, name the ids still missing in the session log, and tell Mr. Scott. Do not use a different voice.
+
+Leave alone: every other audio file, every code file, the cutscene words, the pictures and the videos.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-559: 23 Leda cutscene clips recorded for World 6."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. Play the openings of Hangar Nine and Overlord Spire: Leda speaks each scene to the end. No "Voice unavailable".
+
+CLAUDE TESTS AFTER:
+`tools/studio-tests/cutscene_clip_check.py <studio> w6`: 23 good; `s558.test.mts` with CLIPS and WORLDS=w6.
+
+---
+
+## S-560: World 6 cutscene pictures, part 1 (5 pictures). Sync now
+
+Status: tested (Dec 29, Test 265)
+Prewritten code: no (art and five picture lines)
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-560: paint five World 6 cutscene pictures and put them in their scenes. Do only this task. S-558 must already be built. Files: five new pictures in src/assets/images/, the five "image" lines named below in src/data/level1.ts, docs/SESSION-LOG.md.
+
+STYLE, the same for all five. Match the World 5 cutscene pictures. Pass these two pictures as references every time: src/assets/images/cutscene_opening_warden_1795457392314.jpg (the Warden) and src/assets/images/cutscene_w5_l1_opening_1798412845755.jpg (the style, the two people and how they stand).
+- Semi-realistic dark fantasy digital painting, smooth brushwork, cinematic light, rich depth. No black ink outlines, no cel shading, no cartoon look.
+- The Rift Warden: a woman with red hair tied back and a scar over her left eyebrow, steel shoulder plates, a long dark teal coat with crossed brown leather straps, a twisted wooden staff with a glowing cyan crystal.
+- The Runner: a teenager seen only from behind, dark hood up, dark backpack, dark gloves, a glowing cyan rune band on each wrist. No face and no bare hands.
+- World 6 is Skyport Zero, a base that floats in the open sky: old wooden docks and blue-gray steel plates, ropes, crates, brass lamps, bright blue sky and big white clouds. The enemy machines are dark steel with brass bands and purple lights. Warm light from the lamps, cyan light from the staff and bands, purple light from the rifts.
+- Wide picture, 16:9, saved as JPG at 1280 pixels wide, under 250 KB. No words, letters, numbers or buttons in the picture. No blood. Keep faces and important things out of the outer tenth of the picture, because the scene slowly zooms.
+- Copy each creature and tower from its game picture, named below (in src/assets/images/), painted in this style.
+
+THE FIVE PICTURES
+1. cutscene_w6_l1_opening: Skyport Docks. The Warden and the Runner stand in front at the left on a wooden dock high in the sky. Two rope bridges come from two far docks, each with a purple rift, and a tall brass and stone lighthouse with a warm lamp stands on the dock behind them. Two Sky Gliders dive through the clouds (sprite_sky_glider_1797556244181.jpg), one Hover Bot in its pale blue bubble shell walks on a bridge (sprite_hover_bot_1797556363695.jpg), and a Drone Bay stands ready with two small drones in the air (sprite_drone_bay_1797556112105.jpg).
+2. cutscene_w6_l1_victory: the same docks, calm now, in late gold light. The rifts are gone and the lighthouse shines. The Warden and the Runner look across the clouds to a huge steel hangar with its wide doors open and holes in its wooden floor.
+3. cutscene_w6_l2_opening: Hangar Nine. Inside a huge hangar with a floor of planks and steel. Ragged holes in the floor show the sky below. A purple rift glows in each of the two big side doors, and one long runway leads to a small stone radar post with a dish and a warm lamp. One Jet Trooper flies in (sprite_jet_trooper_1797714912478.jpg), one Riot Mech walks behind its tall shield (sprite_riot_mech_1797714983074.jpg), and a Sonic Cannon on the runway sends out pale rings (sprite_sonic_cannon_1797714828016.jpg). The two people stand by the radar post.
+4. cutscene_w6_l2_victory: the hangar is quiet, both side doors are shut, and the dish on the radar post still turns. Through a broken wall the Warden and the Runner look up at a ring of wooden planks high in the white clouds, with one small warm light on it.
+5. cutscene_w6_l3_opening: Cloud Deck. A ring of planks and steel high in thick white mist, around one big ragged hole with open sky below. Two purple rifts glow at the far side, and a brass beacon lamp glows near the front. One Cloud Ray, a pale metal ray, slides half hidden through the mist (sprite_cloud_ray_1797726443490.jpg), one Storm Mech with small sparks on its shoulders walks on the planks (sprite_storm_mech_1797726560912.jpg), and a Radar Tower turns its dish (sprite_radar_tower_1797726016668.jpg). The two people stand by the beacon.
+
+PUT THEM IN. In src/data/level1.ts change only the "image" value of these beats to the new file's path. Change nothing else in the file:
+- w6-l01-open-v1-1 gets picture 1
+- w6-l01-vic-v1-1 gets picture 2
+- w6-l02-open-v1-1 gets picture 3
+- w6-l02-vic-v1-1 gets picture 4
+- w6-l03-open-v1-1 gets picture 5
+
+Leave alone: every other picture, the battle maps, the videos, src/data/cutsceneScripts.ts, the voice clips, the battle and the numbers. Do not delete any old picture.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-560: World 6 cutscene pictures part 1 (l1 opening, l1 victory, l2 opening, l2 victory, l3 opening) painted and wired in."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. The five pictures look like they belong with World 5's, and the Warden looks like herself.
+3. The Runner is always seen from behind with the hood up.
+4. No letters or extra people in any picture. If one is wrong, tell AI Studio which one to paint again.
+
+CLAUDE TESTS AFTER:
+Only the five image lines changed in level1.ts; sizes; Claude looks at each picture; `cutscenes_world.py` with W=6 at both sizes.
+
+---
+
+## S-561: World 6 cutscene pictures, part 2 (5 pictures). Sync now
+
+Status: tested (Dec 29, Test 265)
+Prewritten code: no (art and nine picture lines)
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-561: paint the last five World 6 cutscene pictures and put them in their scenes. Do only this task. S-560 must already be built. Files: five new pictures in src/assets/images/, the nine "image" lines named below in src/data/level1.ts, docs/SESSION-LOG.md.
+
+STYLE, the same for all five. Match the World 5 cutscene pictures. Pass these two pictures as references every time: src/assets/images/cutscene_opening_warden_1795457392314.jpg (the Warden) and the new cutscene_w6_l1_opening picture from S-560 (the style, the two people and the look of this world).
+- Semi-realistic dark fantasy digital painting, smooth brushwork, cinematic light, rich depth. No black ink outlines, no cel shading, no cartoon look.
+- The Rift Warden: a woman with red hair tied back and a scar over her left eyebrow, steel shoulder plates, a long dark teal coat with crossed brown leather straps, a twisted wooden staff with a glowing cyan crystal.
+- The Runner: a teenager seen only from behind, dark hood up, dark backpack, dark gloves, a glowing cyan rune band on each wrist. No face and no bare hands.
+- World 6 is Skyport Zero, a base that floats in the open sky: old wooden docks and blue-gray steel plates, ropes, crates, brass lamps, bright blue sky and big white clouds. The enemy machines are dark steel with brass bands and purple lights. Warm light from the lamps, cyan light from the staff and bands, purple light from the rifts.
+- Wide picture, 16:9, saved as JPG at 1280 pixels wide, under 250 KB. No words, letters, numbers or buttons in the picture. No blood. Keep faces and important things out of the outer tenth of the picture, because the scene slowly zooms.
+- Copy each creature and tower from its game picture, named below (in src/assets/images/), painted in this style.
+
+THE FIVE PICTURES
+1. cutscene_w6_l3_victory: the deck is quiet, the mist is thin and the beacon is bright. The Warden and the Runner look toward a tall steel frame inside a dark storm cloud. A soft glow lights the cloud from inside. Do not paint a bright lightning bolt.
+2. cutscene_w6_l4_opening: Storm Gantry. The top of a tall steel frame in a dark storm sky with rain. Two purple rifts glow at the far end, two walkways meet on one cross beam, and a tall copper storm rod with a glowing glass ball stands in front. One giant Airship drifts in slowly (sprite_airship_1797795752833.jpg), two Hornet Drones fly beside it (sprite_gun_drone_1797795899870.jpg), and a Missile Silo stands open (sprite_missile_silo_1797795611966.jpg). The two people stand by the storm rod in the wind. Do not paint a bright lightning bolt.
+3. cutscene_w6_l4_victory: the storm is moving off and the first sun comes through. The storm rod still stands. The Warden and the Runner look up at a dark stone and steel fortress on a floating rock, with four wide steps of wall and a tall iron gate with a purple glow inside.
+4. cutscene_w6_l5_opening: Overlord Spire. A dark fortress high in the sky, with one pale road that winds down wide terraces from an open iron gate to a brass beacon lamp in front. The Skyport Overlord, a huge robot in black armor with a brass crown and a violet cape, stands in the gate in front of a purple rift (sprite_skyport_overlord_1797947532384.jpg). Two Escort Gunships fly beside it (sprite_escort_gunship_1797947531530.jpg), and an Orbital Laser with a thin pale beam from the sky stands ready (sprite_orbital_laser_1797947532316.jpg). The two people look small in front. Serious and tense, with no gore.
+5. cutscene_w6_defeat: a loss that is not hopeless. A brass lamp on the wooden dock has gone out and only a thin line of smoke rises from it. Purple rift light spreads over the clouds and a few far machine shapes fly past. The Warden kneels on one knee with one hand on the Runner's shoulder, and her staff still glows cyan.
+
+PUT THEM IN. In src/data/level1.ts change only the "image" value of these beats to the new file's path. Change nothing else in the file:
+- w6-l03-vic-v1-1 gets picture 1
+- w6-l04-open-v1-1 gets picture 2
+- w6-l04-vic-v1-1 gets picture 3
+- w6-l05-open-v1-1 gets picture 4
+- w6-l01-def-v1-1, w6-l02-def-v1-1, w6-l03-def-v1-1, w6-l04-def-v1-1, w6-l05-def-v1-1 get picture 5
+
+Leave alone: every other picture, the battle maps, the videos, src/data/cutsceneScripts.ts, the voice clips, the battle and the numbers. Do not touch w6-l05-vic-v1-1 or public/assets/video/w6-boss-victory.mp4. Do not delete any old picture.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-561: World 6 cutscene pictures part 2 (l3 victory, l4 opening, l4 victory, l5 opening, defeat) painted and wired in."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. The five pictures look like they belong with World 5's, and the Warden looks like herself.
+3. The Runner is always seen from behind with the hood up.
+4. No letters or extra people in any picture. If one is wrong, tell AI Studio which one to paint again.
+5. A loss on any World 6 level shows the new defeat picture, and a win on Overlord Spire still plays its video.
+
+CLAUDE TESTS AFTER:
+Only the nine image lines changed in level1.ts; sizes; Claude looks at each picture; `cutscenes_world.py` with W=6 and PICS=1 at both sizes.
+
+---

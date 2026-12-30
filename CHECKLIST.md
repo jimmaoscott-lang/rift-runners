@@ -332,10 +332,10 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27, S-496) World 5 cutscene scripts, all five levels ([scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md))
   - [x] (Done Dec 27, both pass, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-496 and S-497
   - [x] (Done Dec 27, both pass, [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-498 and S-499, the World 5 cutscene pictures
-  - [ ] Worlds 6 to 8 cutscenes (Mr. Scott asked, Dec 29). The words are written ([Test 264](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Prompts S-558 to S-567 are ready ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
-    - [ ] Mr. Scott: Batch 1, World 6: S-558, S-559, S-560, S-561
-    - [ ] Claude: test Batch 1 and look at the ten pictures
-    - [ ] Mr. Scott: Batch 2, World 7: S-562, S-563, S-564
+  - [ ] Worlds 6 to 8 cutscenes (Mr. Scott asked, Dec 29). The words are written ([Test 264](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Prompts S-558 to S-569 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+    - [x] (Done Dec 29) Mr. Scott: Batch 1, World 6: S-558, S-559, S-560, S-561
+    - [x] (Done Dec 29, all pass, [Test 265](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: test Batch 1 and look at the ten pictures
+    - [ ] Mr. Scott: Batch 2: S-568 (heads stay in the picture), S-569 (Hangar Nine victory picture again), then World 7: S-562, S-563, S-564
     - [ ] Mr. Scott: Batch 3, World 8: S-565, S-566, S-567
     - [ ] Claude: test Batches 2 and 3
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)

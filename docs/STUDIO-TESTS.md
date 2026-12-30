@@ -4,6 +4,35 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 265: S-558 to S-561 pass, the World 6 cutscenes (Studio ae48b69, December 29)
+
+The words, the 23 voice clips and the ten pictures are in, and the published site has them. The look matches World 5 ([all ten pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-cutscenes-looks.jpg)). No rank 1 or 2 problem. Batch 2 may start.
+
+**Ranked**
+1. **(Rank 3, sure, older than this batch, fixed by S-568) Short screens cut the heads off.** The game cuts the same amount from the top and the bottom of every cutscene picture. At 1093 x 500 it cuts up to 24 percent off the top: the Skyport Overlord loses his crown, and only the Jet Trooper's legs show. At 1366 x 768 the Jet Trooper's helmet is already cut. This touches all 65 cutscene pictures of the game. With one changed line, the top loses 9 percent at most, and the floor is cut in its place.
+2. **(Rank 3, sure, fixed by S-569) The Hangar Nine victory picture disagrees with the words.** The caption says "Both doors are sealed" and the picture shows a pair of doors wide open. A student who checks the words against the picture gets the wrong answer. One picture is painted again.
+3. **(Rank 4, no change) The Sky Gliders in the first picture look like small dragons.** In the battle they have no legs. The picture is good otherwise, so it stays. The World 7 and 8 prompts now say to keep each creature's body shape.
+4. **(Rank 5, no change) The World 6 voice clips are about 3 dB louder than World 5's** (-15.7 against -19.0 LUFS), and two touch full volume for one to three samples, which nobody can hear. The World 7 and 8 voice prompts now give numbers.
+5. **(Rank 5, no change) In the defeat picture the Warden's scar is on her cheek and a little red.** The next prompts say old and pale.
+
+| Check | Result |
+|---|---|
+| The words file | the same as Claude's, byte for byte |
+| `level1.ts` | only the 14 picture lines changed, each to the right picture; the BUILD.md line is in |
+| Lint, build, published site | pass; the site has this build |
+| `s558.test.mts` with the clips | 3,054 of 3,054 |
+| 23 clips: sound file check | 21 clean, 2 touch full volume (problem 4); none cut off, 9.8 to 19.3 seconds |
+| 23 clips through the game's own speech checker | every word of every line heard, in order |
+| Pictures | ten, 1280 x 714, 70 to 132 KB; no words, no extra people, the Runner always from behind with the hood up |
+| `cutscenes_world.py`, W=6, PICS=1: every scene and the boss video | 85 of 85 at 1366 x 768, 1093 x 614 and 1093 x 500 |
+| S-568 on a scratch copy: lint, build, `cutscene_crop.py` | 6 of 6 at 1366 x 768, 1366 x 650, 1093 x 614 and 1093 x 500 |
+| S-568 on a scratch copy: every World 6 scene, 1366 x 650 | 85 of 85 |
+| S-568: all 65 pictures cut the old and the new way, side by side | looked at on one sheet; the people and creatures show better, and some lose a campfire or a lamp at the bottom on the shortest screens |
+
+**Not tested:** the voice by ear, a Chromebook. The Spanish teacher has not read the new Spanish lines.
+
+---
+
 ## Test 264: the World 6, 7 and 8 cutscene words, on a scratch copy (S-558; Studio 6325804, December 29)
 
 Mr. Scott asked for the missing cutscenes. 69 scenes are written: an opening, a victory and a defeat for each level, and no victory scene on the three boss levels, because their videos play.

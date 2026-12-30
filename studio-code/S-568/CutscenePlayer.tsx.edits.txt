@@ -1,0 +1,12 @@
+EDITS FOR src/components/CutscenePlayer.tsx  (1 edit)
+Written and tested by Claude on Studio commit ae48b69. Each edit says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory.
+If the FIND text is not in the file, stop and tell Mr. Scott. Applying the edit to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 313; the cutscene picture) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                  className={`h-full w-full object-cover ${motionClass}`}
+----- REPLACE it with this exact text -----
+                  className={`h-full w-full object-cover object-[50%_15%] origin-[50%_25%] ${motionClass}`}
+----- END EDIT -----
