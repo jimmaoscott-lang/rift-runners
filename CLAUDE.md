@@ -125,6 +125,7 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | `docs/MIC-PARKED-FIXES.md` | Mic fixes judged worth doing and parked (Dec 25). Bring them up if Mr. Scott reports student voice trouble |
 | `docs/LEVEL-WORKFLOW.md` | The stages every new level goes through (map first from W5-L1) |
 | `docs/CUTSCENE-SCRIPTS.md` | Every cutscene's words (voice, captions, Spanish) and the check of each against the game. Built by `tools/cutscenes/build.py`; edit `tools/cutscenes/scripts_source.py`, never the generated files |
+| `docs/CUTSCENE-LOOK.md` | The look of every World 4 to 8 cutscene picture (Mr. Scott, Dec 30): seven rules, the bright color of each world, the reference pictures. Every cutscene picture prompt sends AI Studio here first |
 | `test-links.html` | Mr. Scott's bookmark page: every listening, speaking and project page. Add any new test page here, and also to the copy list in `.github/workflows/deploy.yml` ("Put the website together"), or the page is not published |
 | `word-sound-check.html` | The listening page (rebuild with `tools/word-sound-check/build.py` after a sync that adds a level) |
 | `sound-alike-check.html` | The sound-alike page: every made-up word of Worlds 5 to 8 with its two wrong tap choices, to mark choices that cannot be told apart by ear (rebuild with `python3 -I tools/sound-alike-check/build.py <Studio folder>` after a sync that changes those words or choices) |
