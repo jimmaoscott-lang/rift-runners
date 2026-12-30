@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 30, 2026: the World 4 pictures in the new look pass (Opus)
+
+Studio adfdf61, read only. [Test 271](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [the ten pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W4-cutscenes-looks.jpg). S-575 and S-576 are in the archive. All seven rules hold in all ten pictures, so the eight prompts for Worlds 5 to 8 stay as written.
+
+- AI Studio read the look page and followed it on the first try. No paint-again prompt was needed.
+- `cutscenes_world.py` and `cutscene_crop.py` run with W=4 (the clips list has every world).
+- Big close people crop well: at most 6.3% is cut at the top on short screens. Things low in the picture (the smashed lamp, the Net Boat) are half cut at 1093 x 500.
+
+**Start here next (Sonnet):** after each synced world, the same check: the ten pictures against the seven rules and their scene words, `cutscenes_world.py` with PICS=1 at 1366 x 768 and 1093 x 500, `cutscene_crop.py` at 1093 x 500 and 1366 x 650. World 6 is the one to look at hardest (a dark evening sky was Claude's call).
+
+---
+
 ## Dec 30, 2026: trials C-1 and C-2 recorded; ten prompts paint Worlds 4 to 8 again (Opus)
 
 Studio 68c9eb9, read only. [Test 270](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). The two trial prompts were written in another chat and were never in this repo; they are recorded on the prompts page and in Test 270 from the Studio's commits.

@@ -4,9 +4,9 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** S-574, then S-575 to S-584 in order (World 4 first). S-93, S-118, S-132, S-133, S-185, S-535 to S-537 and S-570 are cancelled; never run them.
+**Ready:** S-577 to S-584 in order (Worlds 5 to 8), and S-574 any time. S-93, S-118, S-132, S-133, S-185, S-535 to S-537 and S-570 are cancelled; never run them.
 
-S-478 to S-508, S-510, S-511, S-515 to S-529, S-531 to S-534, S-538 to S-541, S-550 to S-569 and S-571 to S-573 are built and tested (S-487, S-509, S-512 to S-514, S-530 and S-535 to S-537 are cancelled). Do not run them again.
+S-478 to S-508, S-510, S-511, S-515 to S-529, S-531 to S-534, S-538 to S-541, S-550 to S-569, S-571 to S-573, S-575 and S-576 are built and tested (S-487, S-509, S-512 to S-514, S-530 and S-535 to S-537 are cancelled). Do not run them again.
 
 S-447 to S-477 are built and tested. Do not run them again. Finished prompts are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
 
@@ -28,112 +28,15 @@ CLAUDE TESTS AFTER:
 
 ---
 
-# Ready: ten prompts that paint the World 4 to 8 cutscene pictures again
+# Ready: eight prompts that paint the World 5 to 8 cutscene pictures again
 
 Mr. Scott decided this on December 30, after trials C-1 and C-2 ([Test 270](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [the trial sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/cutscene-trials-C1-C2-looks.jpg)): all 50 pictures of Worlds 4 to 8 get the look of Worlds 1 to 3. The rules are on one page, [the cutscene look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md), and every prompt sends AI Studio there first.
 
-**Order:** S-575 and S-576 (World 4), each with its own sync. Look at the ten pictures. When they are right, go on: S-577 and S-578 (World 5), S-579 and S-580 (World 6), S-581 and S-582 (World 7), S-583 and S-584 (World 8). Sync after every prompt. Only pictures and picture lines change, so S-574 can run before, between or after them.
+**World 4 is done and passes** ([Test 271](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [the ten pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W4-cutscenes-looks.jpg)); S-575 and S-576 are in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-PROMPTS-ARCHIVE.md).
+
+**Order:** S-577 and S-578 (World 5), S-579 and S-580 (World 6), S-581 and S-582 (World 7), S-583 and S-584 (World 8). Sync after every prompt. Only pictures and picture lines change, so S-574 can run before, between or after them.
 
 **The trials (recorded here because they were written in another chat):** C-1 painted the Rift Edge opening and the World 8 defeat again (Studio 2d0b420). C-2 painted the Saltglass Shore opening as a bright beach (Studio 68c9eb9). Status of both: tested, Test 270. Do not run them again. S-575 replaces the C-2 picture, and S-583 and S-584 replace the two C-1 pictures.
-
-## S-575: World 4 cutscene pictures in the World 1 to 3 look, part 1 (5 pictures). Sync now
-
-Status: ready
-Prewritten code: no (art and five picture lines)
-Goes with: Mr. Scott's decision, December 30 ([the look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md))
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-575: paint five World 4 cutscene pictures again in the World 1 to 3 look and put them in their scenes. Do only this task. Files: five new pictures in src/assets/images/, the five "image" lines named below in src/data/level1.ts, one line in BUILD.md, docs/SESSION-LOG.md.
-
-FIRST read docs/CUTSCENE-LOOK.md in the director's repo (jimmaoscott-lang/rift-runners, main) and follow every line of it for every picture: the three reference pictures to pass every time, the seven rules of the look, and the rules that stay.
-
-THE SEVEN RULES IN SHORT (the page has the full text): 1. The Runner is as tall as the Warden, all black with long sleeves, seen only from behind. 2. The camera is at eye level just behind the two people, who are big and in front; never a view from above. 3. We see the Warden's face. 4. A defeat is an action picture. 5. The picture is dark with one bright color through it. 6. Every rift is a round purple swirl. 7. Threats are big and close.
-
-WORLD 4 is the Drowned Coast: black wet rock, old stone sea walls and steps, a rough dark sea, heavy storm clouds and rain, like Mr. Scott's December 15 pictures. The one bright color is cyan: in every picture the light of an old stone lighthouse sweeps across the storm clouds. The lighthouse itself may be near or small and far away. Mood picture, pass it as a fourth reference: src/assets/images/cutscene_w4_l1_open_v3_1797356894334.jpg (take only the storm sky, the sea and the lighthouse light; not the people, their sizes or the camera).
-
-THE FIVE PICTURES. Creature and tower game pictures are in src/assets/images/; pass each one named as a reference too. Picture 1 replaces the bright trial picture C-2.
-1. cutscene_w4_l1_opening_r1: Saltglass Shore. The two people stand in front at the left on a wet stone sea wall. The old stone lighthouse stands close behind them, and its cyan light sweeps across the clouds. One round rift swirls in the rocks at each side of the bay. Three Reef Crabs with shells like stone climb the wall right in front of them (sprite_reef_crab_1796921121809.jpg), a Gull Swarm dives low at them (sprite_gull_swarm_1796921123206.jpg), and a Harpoon Gun on a stone base beside the Runner fires a harpoon with a rope at the gulls (sprite_harpoon_gun_1796921119202.jpg).
-2. cutscene_w4_l1_victory_r1: the shore is calm, the rain is thin and both rifts are closed and gone. The Harpoon Gun rests with a thin line of smoke, and broken stone shells lie on the wall. The lighthouse shines. The Warden and the Runner look along the coast to where the tide has gone out and left still pools that shine like glass.
-3. cutscene_w4_l2_opening_r1: the Mirror Shoals. Flat wet rock around a wide, still tide pool that mirrors the storm sky. A short old stone tide tower with a cyan lamp stands by the two people. One round rift swirls at each side, across the pool. A Deep Lurker, a huge slow beast, rises out of the water close to them (sprite_deep_lurker_1796956922219.jpg), two Mirror Crabs with shells like mirrors walk beside it (sprite_mirror_crab_1796956833380.jpg), and a Laser Turret holds one steady red beam on the Lurker (sprite_laser_turret_1796956696480.jpg). Far off, the lighthouse light is on the clouds.
-4. cutscene_w4_l2_victory_r1: the pool is still and both rifts are closed and gone. Broken mirror shells lie on the rock. The Warden and the Runner look across the water to a coral reef with pale sand channels through it and, far out, an old bell buoy with a small cyan light.
-5. cutscene_w4_l3_opening_r1: Siren Reef. Low ridges of coral and pale sand channels at low tide. An old iron bell buoy on a wooden frame, with a cyan lamp, stands by the two people. One round rift swirls in the rocks at each side. Two Sirens stand in the surf and sing, with pale rings of sound around them (sprite_siren_1797046591219.jpg), three Tide Runners race up the sand right at the people (sprite_tide_runner_1797046663491.jpg), and a Tide Mortar beside the Warden fires a shell in a high arc with smoke (sprite_tide_mortar_1797046500113.jpg).
-
-PUT THEM IN. In src/data/level1.ts change only the "image" value of these beats to the new file's path. Change nothing else in the file:
-- w4-l01-open-v1-1 gets picture 1
-- w4-l01-vic-v1-1 gets picture 2
-- w4-l02-open-v1-1 gets picture 3
-- w4-l02-vic-v1-1 gets picture 4
-- w4-l03-open-v1-1 gets picture 5
-
-IN BUILD.md, under Mr. Scott's decisions, add: "Cutscene look (Mr. Scott, Dec 30, S-575 to S-584): every World 4 to 8 cutscene picture is painted again in the look of the World 1 to 3 pictures. The Runner is as tall as the Warden and all black, seen from behind. The camera is at eye level. The Warden's face is shown. A defeat is an action picture. The picture is dark with one bright color through it. Every rift is a round purple swirl. Threats are big and close. World 4 stays stormy, with the cyan lighthouse light on the clouds. The battle maps do not change. The full rules are in docs/CUTSCENE-LOOK.md in the director's repo, and they replace any older cutscene picture rule that says something else."
-
-Leave alone: every other picture, the battle maps, the videos, src/data/cutsceneScripts.ts, the voice clips, the battle and the numbers. Do not delete any old picture.
-
-Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-575: World 4 cutscene pictures part 1 (l1 opening, l1 victory, l2 opening, l2 victory, l3 opening) painted again in the World 1 to 3 look."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass. Sync now.
-2. In every picture the Runner is as tall as the Warden, all black, seen from behind, and you can see the Warden's face.
-3. The camera is at eye level, the creatures are big and close, and every rift is a round swirl.
-4. Every picture is stormy, with the cyan lighthouse light on the clouds.
-5. No letters and no extra people. If one picture is wrong, tell AI Studio which one to paint again and which rule it broke.
-
-CLAUDE TESTS AFTER:
-Only the five image lines changed in level1.ts; sizes; Claude looks at each picture against the seven rules and its scene words; `cutscenes_world.py` with W=4 at both sizes (the script covers Worlds 5 to 8; World 4 through its saved words in src/data/cutsceneScripts.ts or by hand); `cutscene_crop.py`.
-
----
-
-## S-576: World 4 cutscene pictures in the World 1 to 3 look, part 2 (5 pictures). Sync now
-
-Status: ready
-Prewritten code: no (art and nine picture lines)
-Goes with: Mr. Scott's decision, December 30 ([the look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md))
-
-PASTE INTO AI STUDIO:
-
-```
-Task S-576: paint five World 4 cutscene pictures again in the World 1 to 3 look and put them in their scenes. Do only this task. S-575 must already be built. Files: five new pictures in src/assets/images/, the nine "image" lines named below in src/data/level1.ts, docs/SESSION-LOG.md.
-
-FIRST read docs/CUTSCENE-LOOK.md in the director's repo (jimmaoscott-lang/rift-runners, main) and follow every line of it for every picture: the three reference pictures to pass every time, the seven rules of the look, and the rules that stay.
-
-THE SEVEN RULES IN SHORT (the page has the full text): 1. The Runner is as tall as the Warden, all black with long sleeves, seen only from behind. 2. The camera is at eye level just behind the two people, who are big and in front; never a view from above. 3. We see the Warden's face. 4. A defeat is an action picture. 5. The picture is dark with one bright color through it. 6. Every rift is a round purple swirl. 7. Threats are big and close.
-
-WORLD 4 is the Drowned Coast: black wet rock, old stone sea walls and steps, a rough dark sea, heavy storm clouds and rain, like Mr. Scott's December 15 pictures. The one bright color is cyan: in every picture the light of an old stone lighthouse sweeps across the storm clouds. The lighthouse itself may be near or small and far away. Mood picture, pass it as a fourth reference: src/assets/images/cutscene_w4_l1_open_v3_1797356894334.jpg (take only the storm sky, the sea and the lighthouse light; not the people, their sizes or the camera).
-
-THE FIVE PICTURES. Creature and tower game pictures are in src/assets/images/; pass each one named as a reference too.
-1. cutscene_w4_l3_victory_r1: the reef is quiet and both rifts are closed and gone. The Tide Mortar's barrel smokes. The Warden and the Runner stand by the bell buoy and look along the shore to a great old wooden ship, wrecked and leaning on the sand, with one small cyan light on its deck.
-2. cutscene_w4_l4_opening_r1: Barnacle Wreck. A dark cove with the broken hull of a great wooden ship high beside the two people, green weed hanging from it. The ship's old bronze bell hangs from a post next to them and glows cyan. One round rift swirls in the rocks. Two Barnacle Brutes with thick shells walk up the sand right at them (sprite_barnacle_brute_1797128299965.jpg), three Jelly Drifters float in the air above (sprite_jelly_drifter_1797128447318.jpg), and a low cloud of green Poison Fog lies across the road in front of the Brutes (sprite_poison_fog_1797128165989.jpg).
-3. cutscene_w4_l4_victory_r1: the cove is calm, the rift is closed and gone, and a last thin green mist fades over the sand. The bell glows cyan. The Warden and the Runner look out to sea at a drowned shrine: broken pale pillars in the waves, and beside it a slow whirlpool with a huge dark shadow under the water. Paint only the shadow, no creature.
-4. cutscene_w4_l5_opening_r1: the Leviathan Deep. The round stone floor of a drowned shrine with broken pillars, and waves that crash over its edge. A broken altar with a cyan crystal stands by the two people. One round rift swirls on a rocky shore at each side. The Leviathan, as big as a ship, with a thick dark shell and purple lines, rises out of the sea and towers over them with its mouth open (sprite_leviathan_boss_1797142791869.jpg). Two eels leap from the waves (sprite_eel_strike_1797142577956.jpg), one pale ghost, a Pirate Wraith, drifts in the rain (sprite_pirate_wraith_1797142666980.jpg), and a small Net Boat rides the water (sprite_net_boat_1797142475609.jpg). Serious and tense, with no gore.
-5. cutscene_w4_defeat_r1: an action picture (rule 4). The sea wall under the lighthouse. A Deep Lurker, huge and close, breaks over the wall and smashes a stone lamp post with a cyan lamp to pieces, with spray and stone flying (sprite_deep_lurker_1796956922219.jpg). Two Reef Crabs climb up behind it (sprite_reef_crab_1796921121809.jpg). The Warden stands with her feet apart and her staff raised, and a bright cyan arc of light shields her and the Runner. The lighthouse behind them still shines on the clouds.
-
-PUT THEM IN. In src/data/level1.ts change only the "image" value of these beats to the new file's path. Change nothing else in the file:
-- w4-l03-vic-v1-1 gets picture 1
-- w4-l04-open-v1-1 gets picture 2
-- w4-l04-vic-v1-1 gets picture 3
-- w4-l05-open-v1-1 gets picture 4
-- w4-l01-def-v1-1, w4-l02-def-v1-1, w4-l03-def-v1-1, w4-l04-def-v1-1, w4-l05-def-v1-1 get picture 5
-
-Leave alone: every other picture, the battle maps, the videos, src/data/cutsceneScripts.ts, the voice clips, the battle and the numbers. Do not touch w4-l05-vic-v1-1 or public/assets/video/w4-boss-victory.mp4. Do not delete any old picture.
-
-Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-576: World 4 cutscene pictures part 2 (l3 victory, l4 opening, l4 victory, l5 opening, defeat) painted again in the World 1 to 3 look."
-```
-
-Done when (Mr. Scott checks):
-1. Lint and build pass. Sync now.
-2. In every picture the Runner is as tall as the Warden, all black, seen from behind, and you can see the Warden's face.
-3. The camera is at eye level, the creatures are big and close, and every rift is a round swirl.
-4. Every picture is stormy, with the cyan lighthouse light on the clouds.
-5. A loss on any World 4 level shows the new action picture, and a win on the boss level still plays its video.
-6. No letters and no extra people. If one picture is wrong, tell AI Studio which one to paint again and which rule it broke.
-
-CLAUDE TESTS AFTER:
-Only the nine image lines changed in level1.ts; sizes; Claude looks at each picture against the seven rules and its scene words; `cutscenes_world.py` with W=4 and PICS=1 at both sizes (the script covers Worlds 5 to 8; World 4 through its saved words in src/data/cutsceneScripts.ts or by hand); `cutscene_crop.py`.
-
----
 
 ## S-577: World 5 cutscene pictures in the World 1 to 3 look, part 1 (5 pictures). Sync now
 

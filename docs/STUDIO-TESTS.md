@@ -4,6 +4,36 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 271: S-575 and S-576 pass, the ten World 4 pictures in the World 1 to 3 look (Studio adfdf61, December 30)
+
+All ten follow the seven rules of [the cutscene look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md) and match their scene words ([the ten pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W4-cutscenes-looks.jpg)). No problem ranked 1 to 4. No picture needs painting again. Worlds 5 to 8 are released.
+
+**Ranked**
+1. **(Rank 5, no change) Small art notes.** The Runner's backpack reads dark olive in the Barnacle Wreck opening and the defeat. The shadow in the whirlpool (Barnacle Wreck victory) is small. The Barnacle Wreck opening has one small lightning bolt. On the shortest screen the smashed lamp in the defeat and the Net Boat in the boss opening are half cut at the bottom; the people, creatures and rifts stay in.
+
+| Rule | Result in all ten |
+|---|---|
+| Runner as tall as the Warden, all black, from behind | yes; long sleeves, hood up, both wrist bands |
+| Eye level camera, people big in front | yes |
+| The Warden's face | yes, in every picture |
+| Action defeat | yes: a Deep Lurker smashes the lamp, the Warden holds a cyan shield |
+| One bright color through the dark | yes: storm, rain and the cyan lighthouse beam in every picture |
+| Round swirling rifts; none when closed | yes; the four victories have no rift |
+| Big close threats | yes; creatures match their game pictures (crabs, gulls, Lurker, Sirens, Tide Runners, Brutes, Drifters, Leviathan, eels, wraith) |
+
+| Check | Result |
+|---|---|
+| `level1.ts` | only the 14 picture lines changed; the boss win line and video untouched |
+| Pictures | ten, 1280 x 714, 77 to 142 KB; no words, no extra people |
+| BUILD.md | the cutscene look decision is in |
+| Lint, build | pass |
+| `cutscenes_world.py`, W=4, PICS=1, 1366 x 768 and 1093 x 500 | 85 of 85 each, the World 4 video too |
+| `cutscene_crop.py`, Levels 1, 4, 5, at 1093 x 500 and 1366 x 650 | 6 of 6 each; at most 6.3% cut at the top |
+
+**Not tested:** a Chromebook. Whether the look is right is Mr. Scott's call; this report checks his rules.
+
+---
+
 ## Test 270: trials C-1 and C-2, and the decision to paint Worlds 4 to 8 again (Studio 68c9eb9, December 30)
 
 Two trial prompts from another chat are synced. Both did only what they said. No problem ranked 1, 2 or 3. [The trial sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/cutscene-trials-C1-C2-looks.jpg): top row the three trial pictures, bottom row what they replaced.
