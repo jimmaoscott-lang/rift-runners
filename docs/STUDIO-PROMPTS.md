@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** Batch 3 (S-571, S-572, S-565, S-566, S-567). S-93, S-118, S-132, S-133, S-185, S-535 to S-537 and S-570 are cancelled; never run them.
+**Ready:** Batch 3 (S-571, S-572, S-573, S-565, S-566, S-567). S-93, S-118, S-132, S-133, S-185, S-535 to S-537 and S-570 are cancelled; never run them.
 
 S-478 to S-508, S-510, S-511, S-515 to S-529, S-531 to S-534, S-538 to S-541, S-550 to S-564, S-568 and S-569 are built and tested (S-487, S-509, S-512 to S-514, S-530 and S-535 to S-537 are cancelled). Do not run them again.
 
@@ -28,11 +28,11 @@ CLAUDE TESTS AFTER:
 
 ---
 
-# Ready: the last cutscenes (five prompts in one batch)
+# Ready: the last cutscenes (six prompts in one batch)
 
-Worlds 6 and 7 are in ([Test 265](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [Test 266](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Batch 3 is two small fixes (S-571, S-572) and then World 8 (S-565 to S-567). S-570 is cancelled (Mr. Scott, Dec 29: the two World 7 pictures stay). Run them in the order on this page. Each World 8 prompt says "Sync now".
+Worlds 6 and 7 are in ([Test 265](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [Test 266](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Batch 3 is three small fixes (S-571, S-572, S-573) and then World 8 (S-565 to S-567). S-570 is cancelled (Mr. Scott, Dec 29: the two World 7 pictures stay). Run them in the order on this page. Each World 8 prompt says "Sync now".
 
-## Batch 3: two small fixes, then World 8
+## Batch 3: three small fixes, then World 8
 
 ## S-571: Two tiny fixes
 
@@ -92,9 +92,37 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-573: The first word of a scan part gets one free redo
+
+Status: ready (after S-572)
+Prewritten code: yes ([studio-code/S-573](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-573); tested on Studio d1d4f74)
+Goes with: [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-573: in the Rift Scan, the first spoken word of a part gets one free redo when it does not match, because the mic is just opening. Do only this task. Files: src/components/RiftScanScreen.tsx, BUILD.md, docs/SESSION-LOG.md.
+
+This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-573/. Read its README.md first.
+1. Apply the two edits in studio-code/S-573/RiftScanScreen.tsx.edits.txt exactly.
+2. In BUILD.md, next to the Rift Scan rules, add: "The first spoken word of a scan part gets one free redo when it does not match, because the mic may cut its start off (Claude, Dec 29, S-573). Every later word counts on the first try."
+
+Leave alone: the scan words, their order, the stories, the questions, the cogs, src/lib/riftScan.ts, src/lib/speech.ts, the tap choices, the record, save data.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-573: the first spoken word of a scan part gets one free redo (studio-code/S-573)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+
+CLAUDE TESTS AFTER:
+`apply_edits_check.py`; `s573_first_word.py` 5 of 5 at both sizes.
+
+---
+
 ## S-565: Record the World 8 cutscene voice lines (23 clips). Sync now
 
-Status: ready to finish, after S-572 (Dec 29: AI Studio reached its limit partway; run it again and it records only the missing clips)
+Status: ready to finish, after S-573 (Dec 29: AI Studio reached its limit partway; run it again and it records only the missing clips)
 Prewritten code: no (audio only; the lines are in [clips.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-558/clips.json))
 
 PASTE INTO AI STUDIO:

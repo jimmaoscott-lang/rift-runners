@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: his full play is done; S-573 and a teacher page mockup (Opus)
+
+Studio d1d4f74, read only. [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). He sent the three tabs with Worlds 7 and 8 and the end scan.
+
+- **S-573** (prewritten): the first spoken word of a scan part gets one free redo.
+- **Teacher page mockup** ([private to him](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7)): one student with his own numbers, and a class of six made-up students. Claude's advice: build only the one-student page, inside the Sheet; a class board when five or more students play. He decides.
+- **Learned from the mockup:** percent by pattern misleads when one word is behind it (5 of 7 ai misses were praif). Any page must list the missed words.
+- New test script `s573_first_word.py`.
+
+**Start here next (Sonnet):** test Batch 3 (S-571 to S-573, then World 8 as in Test 266). If he says yes to the page, Opus builds it.
+
+---
+
 ## Dec 29, 2026: his play data through World 6 double checked; S-572 is ready (Opus)
 
 Studio d1d4f74, read only. [Test 267](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Every fix his data asked for is in the game but two tiny ones: S-571 (three words off the mic) and S-572 (minutes stop when the tab is hidden, prewritten).

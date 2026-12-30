@@ -4,6 +4,46 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 268: Mr. Scott's full play is done, Worlds 7 and 8 and the end scan (Studio d1d4f74, December 29)
+
+He sent the three Sheet tabs again. New since [Test 267](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): eight battles (records 58 to 65) and one end scan (record 66). No Sheet row is in this repo. All 41 levels now have a win under his code.
+
+**Ranked**
+1. **(Rank 3, fairly sure, fixed by S-573) The Rift Scan can mark a right first word wrong.** In his two scans on this computer the only misses were cab (first word of part 1) and notch (first word of part 2, both times): 3 of the 6 first words, and 0 of the other 90. He reads notch right 6 of 6 on the test page and is 11 of 11 on tch in the game. The mic is cold for the first word, or he began before it opened (his own guess). It matters because each pattern has only two real words, so one false miss reads as "half of tch". S-573 gives that word one free redo.
+2. **(Rank 5, no change) A passage read with a word or two missed does not say which.** His last battle shows 44 of 45 and an empty missed list. The game keeps the words only when a read has to be done again.
+3. **(No fault) End scan part 3 came after the final boss.** Parts 2 and 3 each wait for a new battle. He had won Levels 3 and 4 earlier and went from Level 2 to the boss, so the boss was that battle. A student who plays the levels in order gets part 3 after Level 3.
+
+**Closed:** the scan story "scan-mine", 44 of 52 before S-510, is 52 of 52.
+
+**His play**
+
+| Level (Hard) | Result | Anchor | First try |
+|---|---|---|---|
+| Vault Gate | Win | 20 | 53 of 55 |
+| Rune Hall | Win | 2 | 55 of 57 |
+| Gilded Crypt | Win | 11 | 51 of 51 |
+| Shifting Sands | Win | 14 | 54 of 55 |
+| Keeper Throne | Win | 19 | 54 of 54; Seal 93 of 93 |
+| Rift Edge | Win | 20 | 57 of 58 |
+| Null Field | Win | 16 | 51 of 53 |
+| Heart of the Rift | Win | 20 | 54 of 54 |
+
+- 429 of 437 right the first time (98%); 55 of 55 made-up words. Seven words were missed, once each: planned, getting, suddenly, agreement, predictable, import, photon. No pattern, no change. A phrase card counts as two words, so the counts differ by one on Null Field.
+- Rune Hall was the closest win. One player is no reason to change it.
+
+| Scan on this computer | First (Dec 26) | End (Dec 29) |
+|---|---|---|
+| Words right | 46 of 48 | 47 of 48 |
+| Story words right | 145 of 153 | 150 of 153 |
+| Words a minute, middle story | 209 | 235 |
+| Questions right | 6 of 6 | 6 of 6 |
+
+The new Sheet columns and wording from script version 2 work on real rows.
+
+**Not tested:** a student voice, a Chromebook.
+
+---
+
 ## Test 267: Mr. Scott's play data through World 6, every fix checked against the game (Studio d1d4f74, December 29)
 
 He asked for a double check. The data is his three Sheet files of December 28: 57 records on his main device, Worlds 1 to 6 and Blackout Hollow (records 1 to 38 are in Tests 218, 228 and 229; 39 to 57 are written up here). Claude read each problem those reports raised and looked for its fix in the game's code. No Sheet row is in this repo.

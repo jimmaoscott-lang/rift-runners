@@ -9,6 +9,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [ ] 1. Batch 3 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), in this order. Sync when a prompt says "Sync now". Then tell Claude.
   - [ ] "Run S-571" (two tiny fixes, one minute)
   - [ ] "Run S-572" (the minutes in your Sheet stop when the tab is hidden, one minute)
+  - [ ] "Run S-573" (the first word of a scan part gets a free redo, one minute)
   - [ ] "Run S-565" again (World 8 voice; it records only the missing clips), then sync
   - [ ] "Run S-566" (World 8 pictures, part 1), then sync
   - [ ] "Run S-567" (World 8 pictures, part 2), then sync
@@ -16,8 +17,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## Now, away from AI Studio
 
-- [ ] 3. Download the Levels, Missed words and Scans tabs of your Sheet and attach all three to a Claude session. Do it after Worlds 7 and 8, so all the data is there. Then you and Claude look at a mockup of a teacher page and decide if you need one.
-- [ ] 4. Finish your play as a student: Worlds 7 and 8, with the mic on. Read the scan stories aloud. Tell Claude only what goes wrong. This replaces every "read 10 words" and "listen to this" item on the old list.
+- [x] 3. (Done Dec 29, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The three Sheet tabs.
+  - [ ] 3a. Look at the [teacher page mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) and tell Claude: build the one-student page, build both, or skip it.
+- [x] 4. (Done Dec 29: all 41 levels won under your code, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Your full play as a student.
 - [ ] 5. Email IT: the blocked addresses, a student login, and a student Chromebook to test on ([IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md)).
 
 ## Before any student plays
