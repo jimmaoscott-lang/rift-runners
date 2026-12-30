@@ -43,7 +43,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
   - [ ] C6a. Listen when you play: the World 6 voice, above all "sunset", "robot", "cabin", "candle" and "fantastic".
 - [x] C7. (Done Dec 29, passes, [Test 266](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch 2: heads stay in the picture, the Hangar Nine picture, and World 7. [The World 7 pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-cutscenes-looks.jpg).
   - [x] (Decided Dec 29) All ten World 7 pictures stay. S-570 is cancelled; do not run it.
-  - [ ] C7a. One listen: play the opening of Shifting Sands (World 7 Level 4), scene 1. Does "Sand Wraiths" sound right, or like "rates"? Tell Claude. The rest of the World 7 voice you can hear when you play.
+  - [x] C7a. (Decided Dec 29) "Sand Wraiths" in the Shifting Sands opening stays as it is. No new recording.
 - [ ] C8. **Ready now.** Batch 3, in this order ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): "Run S-565" (World 8 voice), "Run S-566" and "Run S-567" (World 8 pictures). Sync after each one. Then tell Claude.
 
 ## World 8 Level 5, Heart of the Rift (closed Dec 29)

@@ -338,7 +338,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] (Done Dec 29) Mr. Scott: Batch 2: S-568 (heads stay in the picture), S-569 (Hangar Nine victory picture again), then World 7: S-562, S-563, S-564
     - [x] (Done Dec 29, passes, [Test 266](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: test Batch 2 and look at the World 7 pictures
     - [ ] Mr. Scott: Batch 3, World 8: S-565, S-566, S-567
-    - [ ] Mr. Scott: listen to "Sand Wraiths" in the Shifting Sands opening
+    - [x] (Done Dec 29) Mr. Scott listened to "Sand Wraiths" in the Shifting Sands opening: it stays as it is
     - [ ] Claude: test Batch 3
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
   - [ ] Boss victory videos: Mr. Scott is keeping the ones he has (Dec 29)
