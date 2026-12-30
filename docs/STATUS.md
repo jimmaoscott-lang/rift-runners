@@ -25,6 +25,7 @@ Updated December 29, 2026. Newest Studio commit: d1d4f74 (S-568, S-569, S-562 to
 - Older news: [December 27 to 29](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-news-2026-12-28.md), [before that](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STATUS-news-2026-12-27.md).
 
 ## Do next
+- **Azure spending (Dec 29): the bill is $18.47 and his budget alert has gone off.** The saved robot test answers since Dec 24 come to about 22,500 clips, about $14 by Claude's estimate. Robot voice tests are paused. Before any test that sends more than about 200 clips or 5 minutes of audio, tell Mr. Scott the price and the running total, and wait for his yes.
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
 - **Mr. Scott, next:** Batch 3 of the cutscenes: S-565 (AI Studio reached its limit partway on Dec 29; run it again to finish), S-566, S-567 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then tell Claude. His full play as a student with a code on a fresh device (three to four days) can run at the same time, then the three Sheet files to Claude.
 - **Mr. Scott, any day:** skins ([list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md)). His page: [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
