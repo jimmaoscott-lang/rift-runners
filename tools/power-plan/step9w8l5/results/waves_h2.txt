@@ -1,9 +1,0 @@
-total 108678 {'riftchampion': 0.16, 'gloommoth': 0.15, 'heartrift': 0.14, 'prismdrake': 0.14, 'rifthydra': 0.1, 'shadelord': 0.08, 'nullswarm': 0.06, 'mirrorknight': 0.06, 'jettrooper': 0.04, 'voidhulk': 0.03, 'gundrone': 0.02, 'tombswarm': 0.01} fliers 0.2
-kills a wave (Expert x1.1) [17, 12, 14, 14, 20, 31, 33]
-1 health 1680 [('W', 'tombswarm', 10, 0), ('W', 'nullswarm', 4, 2.2), ('W', 'jettrooper', 2, 4.4)]
-2 health 4130 [('E', 'gloommoth', 4, 0), ('E', 'jettrooper', 3, 2.2), ('E', 'nullswarm', 4, 4.4), ('E', 'riftchampion', 1, 12.6)]
-3 health 7644 [('W', 'prismdrake', 2, 0), ('W', 'rifthydra', 1, 2.2), ('W', 'riftchampion', 1, 4.4), ('W', 'gloommoth', 4, 6.6), ('W', 'gundrone', 3, 8.8)]
-4 health 9141 [('E', 'riftchampion', 2, 0), ('E', 'shadelord', 2, 2.2), ('E', 'prismdrake', 2, 4.4), ('E', 'mirrorknight', 1, 6.6), ('E', 'nullswarm', 6, 8.8)]
-5 health 15873 [('W', 'gloommoth', 5, 0), ('W', 'riftchampion', 2, 2.2), ('W', 'rifthydra', 1, 4.4), ('W', 'prismdrake', 3, 6.6), ('W', 'mirrorknight', 1, 8.8), ('W', 'jettrooper', 4, 11.0)]
-6 health 26010 [('W', 'riftchampion', 2, 0), ('E', 'voidhulk', 1, 2.2), ('W', 'gloommoth', 5, 4.4), ('E', 'shadelord', 3, 6.6), ('E', 'prismdrake', 3, 8.8), ('W', 'rifthydra', 1, 11.0), ('E', 'nullswarm', 8, 13.2), ('W', 'gundrone', 3, 15.4)]
-7 health 44200 [('W', 'gloommoth', 5, 0), ('E', 'mirrorknight', 2, 2.2), ('E', 'prismdrake', 3, 4.4), ('W', 'rifthydra', 1, 6.6), ('P', 'heartrift', 1, 8.8), ('W', 'riftchampion', 1, 11.0), ('E', 'riftchampion', 1, 13.2), ('W', 'shadelord', 2, 15.4), ('E', 'nullswarm', 8, 17.6), ('E', 'jettrooper', 4, 19.8)]

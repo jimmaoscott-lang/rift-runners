@@ -1,2 +1,0 @@
-gammaray     {'101': 19, '202': 1, '303': 18, '606': 27} avg 16.2  control on the same seeds 21.2  diff -5.0
-none         {'101': 15, '202': 30, '303': 16, '606': 24} avg 21.2  control on the same seeds 21.2  diff +0.0

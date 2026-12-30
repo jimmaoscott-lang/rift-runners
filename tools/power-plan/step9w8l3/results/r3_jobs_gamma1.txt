@@ -1,8 +1,0 @@
-none 202
-gammaray 202
-none 606
-gammaray 606
-none 101
-gammaray 101
-none 303
-gammaray 303

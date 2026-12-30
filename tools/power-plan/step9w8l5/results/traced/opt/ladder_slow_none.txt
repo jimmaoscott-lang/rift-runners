@@ -1,4 +1,0 @@
-s_none hard 0.26 best 820.0
-s_none hard 0.30 best 820.0
-s_none hard 0.33 best 819.3
-s_none hard 0.36 best 716.8

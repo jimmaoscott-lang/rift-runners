@@ -1,4 +1,0 @@
-68
-PASS plan A A_traced: wins 8/8, Anchor 19, top tower nova 39%  {"nova":39,"phasesniper":14,"starfall":12,"missile":12,"fortress":12,"orbital":5,"chrono":4,"fog":2,"gravity":1,"meteor":1}
-top trap fog 20%
-top trap fog 18%

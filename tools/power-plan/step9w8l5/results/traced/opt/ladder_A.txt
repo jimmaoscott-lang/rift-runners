@@ -1,3 +1,0 @@
-tA expert 0.40 best 820.0
-tA expert 0.42 best 820.0
-tA expert 0.44 best 716.6

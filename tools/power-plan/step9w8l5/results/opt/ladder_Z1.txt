@@ -1,3 +1,0 @@
-Z1 expert 0.34 best 810.4
-Z1 expert 0.38 best 606.4
-Z1 expert 0.42 best 0.0

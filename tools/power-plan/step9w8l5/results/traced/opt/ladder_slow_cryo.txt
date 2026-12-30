@@ -1,4 +1,0 @@
-s_cryo hard 0.26 best 820.0
-s_cryo hard 0.30 best 820.0
-s_cryo hard 0.33 best 717.5
-s_cryo hard 0.36 best 612.6

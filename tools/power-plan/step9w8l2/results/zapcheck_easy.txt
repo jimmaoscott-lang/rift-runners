@@ -1,8 +1,0 @@
-all plans                                    plans  400 win  83% Null Swarms through 0.00 Mirror Knights through 0.00
-beam towers 0                                plans  375 win  82% Null Swarms through 0.00 Mirror Knights through 0.00
-beam towers 1                                plans   25 win 100% Null Swarms through 0.00 Mirror Knights through 0.00
-zap and beam are none                        plans  144 win  84% Null Swarms through 0.00 Mirror Knights through 0.00
-zap and beam are under half                  plans  256 win  83% Null Swarms through 0.00 Mirror Knights through 0.00
-zap towers 0                                 plans  162 win  86% Null Swarms through 0.00 Mirror Knights through 0.00
-zap towers 1                                 plans  172 win  86% Null Swarms through 0.00 Mirror Knights through 0.00
-zap towers 2 or more                         plans   66 win  70% Null Swarms through 0.00 Mirror Knights through 0.00

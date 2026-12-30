@@ -1,8 +1,0 @@
-fortress:a       cost  1410 harm   9686 per crystal 6.87 kills 65 waves played 7.0 
-fortress:b       cost  1410 harm   4680 per crystal 3.32 kills 32 waves played 7.0 
-fortress         cost   960 harm   6873 per crystal 7.16 kills 49 waves played 7.0 
-nova:a           cost  1180 harm   4403 per crystal 3.73 kills 31 waves played 7.0 
-starfall:a       cost  1145 harm   5081 per crystal 4.44 kills 32 waves played 7.0 
-gammaray:a       cost   730 harm   5102 per crystal 6.99 kills 30 waves played 7.0 
-tesla:a          cost   540 harm   3050 per crystal 5.65 kills 14 waves played 7.0 
-arclance:b       cost   770 harm   5687 per crystal 7.39 kills 29 waves played 7.0 

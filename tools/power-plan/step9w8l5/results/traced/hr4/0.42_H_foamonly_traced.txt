@@ -1,1 +1,0 @@
-{"levelId":"w8-l5","diff":"hard","own":0.42,"acc":0.8,"n":120,"plan":"step9w8l5/smart/H_foamonly_traced.json","warn":0,"half":1.02,"row":[[1,70,8.4],[1.15,1,0.1],[1.3,0,0]]}

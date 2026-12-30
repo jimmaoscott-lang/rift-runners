@@ -1,9 +1,0 @@
-photon       {'101': 33, '303': 44} avg 38.5  control on the same seeds 40.5  diff -2.0
-radar        {'101': 38, '303': 39} avg 38.5  control on the same seeds 40.5  diff -2.0
-starfall     {'101': 35, '303': 43} avg 39.0  control on the same seeds 40.5  diff -1.5
-none         {'101': 38, '303': 43} avg 40.5  control on the same seeds 40.5  diff +0.0
-phasesniper  {'101': 48, '303': 39} avg 43.5  control on the same seeds 40.5  diff +3.0
-gammaray     {'101': 44, '303': 44} avg 44.0  control on the same seeds 40.5  diff +3.5
-missile      {'101': 39, '303': 50} avg 44.5  control on the same seeds 40.5  diff +4.0
-mortar       {'101': 44, '303': 46} avg 45.0  control on the same seeds 40.5  diff +4.5
-flame        {'101': 49, '303': 55} avg 52.0  control on the same seeds 40.5  diff +11.5

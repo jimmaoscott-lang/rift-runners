@@ -1,2 +1,0 @@
-P4 hard 0.38 best 715.8
-P4 hard 0.42 best 707.3

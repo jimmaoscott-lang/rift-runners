@@ -1,3 +1,0 @@
-tE expert 0.40 best 819.8
-tE expert 0.42 best 819.6
-tE expert 0.44 best 819.8

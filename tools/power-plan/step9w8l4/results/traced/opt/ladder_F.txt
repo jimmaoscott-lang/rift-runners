@@ -1,2 +1,0 @@
-F normal 0.52 best 820.0
-F normal 0.60 best 820.0

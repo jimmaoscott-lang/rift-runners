@@ -1,2 +1,0 @@
-R normal 0.52 best 819.1
-R normal 0.60 best 609.9

@@ -1,5 +1,0 @@
-smart/C_traced.json expert 0.52 wins of 40: 31 Anchor left 6.7 leaks {'riftwraith': 1.6, 'glyphwisp': 1.5, 'jettrooper': 0.9} dmg {'gammaray': 28, 'mortar': 23, 'flame': 16, 'tesla': 14, 'missile': 6}
-smart/C_traced.json expert 0.56 wins of 40: 18 Anchor left 2.4 leaks {'glyphwisp': 2.8, 'riftwraith': 1.9, 'jettrooper': 1.5} dmg {'gammaray': 29, 'mortar': 24, 'flame': 15, 'tesla': 14, 'missile': 5}
-smart/C_traced.json expert 0.6 wins of 40: 1 Anchor left 0.1 leaks {'glyphwisp': 4.1, 'jettrooper': 2.3, 'riftwraith': 1.6} dmg {'gammaray': 29, 'mortar': 23, 'flame': 15, 'tesla': 14, 'missile': 5}
-smart/C_traced.json expert 0.64 wins of 40: 0 Anchor left 0.0 leaks {'glyphwisp': 3.9, 'jettrooper': 3.2, 'tombswarm': 2.3} dmg {'gammaray': 29, 'mortar': 24, 'flame': 14, 'tesla': 14, 'missile': 5}
-smart/C_traced.json expert 0.68 wins of 40: 0 Anchor left 0.0 leaks {'glyphwisp': 4.4, 'jettrooper': 3.2, 'tombswarm': 1.9} dmg {'gammaray': 30, 'mortar': 24, 'flame': 14, 'tesla': 14, 'missile': 5}

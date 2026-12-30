@@ -1,6 +1,0 @@
-smart/tries/FA.json expert 0.38 wins of 40: 40 Anchor left 16.7 leaks {'jettrooper': 0.8, 'shadelord': 0.3, 'p
-smart/tries/FA.json expert 0.39 wins of 40: 38 Anchor left 15.9 leaks {'jettrooper': 0.9, 'shadelord': 0.4, 'n
-smart/tries/NF.json expert 0.39 wins of 40: 38 Anchor left 15.8 leaks {'nullswarm': 0.9, 'jettrooper': 0.4, 's
-smart/tries/NF2.json expert 0.38 wins of 40: 39 Anchor left 16.3 leaks {'nullswarm': 0.8, 'jettrooper': 0.5, '
-smart/tries/NF2.json expert 0.39 wins of 40: 37 Anchor left 14.9 leaks {'nullswarm': 1, 'jettrooper': 0.7, 'sh
-smart/tries/NN.json expert 0.39 wins of 40: 20 Anchor left 6.2 leaks {'shadelord': 1.6, 'prismdrake': 1.1, 'je

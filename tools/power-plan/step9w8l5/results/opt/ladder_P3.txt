@@ -1,2 +1,0 @@
-P3 hard 0.38 best 717.5
-P3 hard 0.42 best 717.5

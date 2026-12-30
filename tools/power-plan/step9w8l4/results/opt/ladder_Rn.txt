@@ -1,4 +1,0 @@
-Rn normal 0.30 best 820.0
-Rn normal 0.36 best 820.0
-Rn normal 0.42 best 819.9
-Rn normal 0.48 best 820.0

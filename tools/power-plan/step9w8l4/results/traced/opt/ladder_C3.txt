@@ -1,2 +1,0 @@
-C3 expert 0.44 best 812.6
-C3 expert 0.48 best 404.0

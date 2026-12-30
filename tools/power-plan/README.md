@@ -1,5 +1,7 @@
 # Power Plan tools (Dec 4-5, 2026, Opus)
 
+**Raw run output (`results/` folders) is packed in [packed/](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/power-plan/packed/README.md) since Dec 29.**
+
 Run from `/home/claude/tests` with a `scratch` copy of the Studio repo (node_modules installed) and `node_modules` linked there. Paths inside are hardcoded to that folder.
 
 - `power_dump.ts`: dumps every built level and difficulty (wave health by creature, income by replaying the golden best plans at 40/60/80/100%) to `power_dump.json`.

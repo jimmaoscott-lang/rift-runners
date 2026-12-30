@@ -1,7 +1,0 @@
-Ground-hold check, w8-l3, Expert health 0.54, trapPower {"chrono":0.4,"gammaray":1}
-PASS wall  gammaray: wins 0/10, Anchor 0
-PASS share gammaray: top trap fog 6%  {"gammaray":92,"fog":6,"shocktrap":1,"spike":1}
-PASS wall  gammaray_radar: wins 0/10, Anchor 0
-PASS share gammaray_radar: top trap fog 7%  {"gammaray":86,"fog":7,"radar":3,"shocktrap":2,"meteor":1,"spike":1}
-PASS plan A A_draft: wins 8/8, Anchor 14, top tower starfall 45%  {"starfall":45,"mortar":21,"gammaray":19,"photon":6,"missile":4,"golem":3,"frost":2,"meteor":1}
-GROUND-HOLD CHECK PASSES

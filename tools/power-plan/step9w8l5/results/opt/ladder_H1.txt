@@ -1,2 +1,0 @@
-H1 hard 0.46 best 715.0
-H1 hard 0.50 best 506.6

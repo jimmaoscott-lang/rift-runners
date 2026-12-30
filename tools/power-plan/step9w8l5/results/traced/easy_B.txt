@@ -1,5 +1,0 @@
-smart/B_traced.json easy 0.22 wins 114/120 Anchor left 18.4 leaks {'riftchampion': 0.3, 'jettrooper': 0.1, 'nullswarm': 0.1}
-smart/B_traced.json easy 0.23 wins 112/120 Anchor left 17.8 leaks {'riftchampion': 0.4, 'nullswarm': 0.1, 'jettrooper': 0.1}
-smart/B_traced.json easy 0.24 wins 110/120 Anchor left 16.7 leaks {'riftchampion': 0.5, 'nullswarm': 0.1, 'jettrooper': 0.1}
-smart/B_traced.json easy 0.25 wins 101/120 Anchor left 15.1 leaks {'riftchampion': 0.7, 'nullswarm': 0.2, 'heartrift': 0.1}
-smart/B_traced.json easy 0.26 wins 89/120 Anchor left 12.9 leaks {'riftchampion': 0.9, 'heartrift': 0.2, 'nullswarm': 0.2}

@@ -1,9 +1,0 @@
-Ground-hold check, w8-l2, Expert health 0.56, trapPower {"chrono":0.4,"gammaray":0.5}
-PASS wall  chrono2_spire2: wins 0/10, Anchor 0
-PASS share chrono2_spire2: top trap fog 15%  {"photonspire":55,"chrono":19,"fog":15,"shocktrap":5,"spike":5,"meteor":1}
-PASS wall  gammaray: wins 0/10, Anchor 0
-PASS share gammaray: top trap fog 14%  {"gammaray":76,"fog":14,"shocktrap":5,"spike":3,"meteor":2}
-PASS wall  spire2_arc2: wins 0/10, Anchor 0
-PASS share spire2_arc2: top trap fog 13%  {"photonspire":50,"arclance":28,"fog":13,"spike":4,"shocktrap":4,"meteor":1}
-PASS plan A A_traced: wins 8/8, Anchor 13.9, top tower gammaray 28%  {"gammaray":28,"mortar":18,"tesla":13,"photonspire":13,"plasma":11,"photon":7,"orbital":3,"gravity":2,"chrono":2,"foam":1,"golem":1,"radar":1,"meteor":1,"acid":0}
-GROUND-HOLD CHECK PASSES

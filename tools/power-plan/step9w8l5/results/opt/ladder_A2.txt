@@ -1,3 +1,0 @@
-A2 hard 0.32 best 819.8
-A2 hard 0.38 best 714.4
-A2 hard 0.44 best 0.0

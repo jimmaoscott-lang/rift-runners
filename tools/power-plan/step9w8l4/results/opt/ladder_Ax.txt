@@ -1,5 +1,0 @@
-Ax expert 0.42 best 820.0
-Ax expert 0.46 best 819.0
-Ax expert 0.50 best 819.1
-Ax expert 0.54 best 715.4
-Ax expert 0.58 best 0.0

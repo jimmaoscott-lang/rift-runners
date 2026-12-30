@@ -1,2 +1,0 @@
-E expert 0.60 best 811.6
-E expert 0.64 best 508.1

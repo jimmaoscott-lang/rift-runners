@@ -1,5 +1,0 @@
-smart/A_traced.json expert 0.52 wins of 40: 37 Anchor left 10.3 leaks {'glyphwisp': 2.6, 'shadowtwin': 1.8, 'riftwraith': 0.6} dmg {'gammaray': 29, 'mortar': 17, 'tesla': 14, 'plasma': 11, 'photonspire': 11}
-smart/A_traced.json expert 0.56 wins of 40: 25 Anchor left 5.0 leaks {'glyphwisp': 3.7, 'shadowtwin': 1.8, 'riftwraith': 1.0} dmg {'gammaray': 29, 'mortar': 17, 'tesla': 14, 'photonspire': 11, 'plasma': 11}
-smart/A_traced.json expert 0.6 wins of 40: 9 Anchor left 1.2 leaks {'glyphwisp': 5.1, 'shadowtwin': 2.1, 'tombswarm': 1.4} dmg {'gammaray': 29, 'mortar': 18, 'tesla': 13, 'photonspire': 11, 'plasma': 10}
-smart/A_traced.json expert 0.64 wins of 40: 0 Anchor left 0.0 leaks {'glyphwisp': 5.6, 'tombswarm': 3.2, 'shadowtwin': 2.3} dmg {'gammaray': 29, 'mortar': 18, 'tesla': 14, 'photonspire': 11, 'plasma': 10}
-smart/A_traced.json expert 0.68 wins of 40: 0 Anchor left 0.0 leaks {'glyphwisp': 5.2, 'shadowtwin': 2.5, 'tombswarm': 2.4} dmg {'gammaray': 28, 'mortar': 18, 'tesla': 14, 'plasma': 11, 'photonspire': 11}

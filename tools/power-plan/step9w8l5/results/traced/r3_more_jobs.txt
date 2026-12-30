@@ -1,8 +1,0 @@
-arclance 303
-radar 303
-mortar 303
-tesla 303
-arclance 404
-radar 404
-mortar 404
-tesla 404

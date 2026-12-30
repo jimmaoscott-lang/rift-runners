@@ -1,8 +1,0 @@
-chrono 808
-chrono 606
-chrono 101
-chrono 505
-sonic 808
-sonic 606
-sonic 101
-sonic 505

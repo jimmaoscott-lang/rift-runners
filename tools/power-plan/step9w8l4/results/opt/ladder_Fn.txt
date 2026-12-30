@@ -1,4 +1,0 @@
-Fn normal 0.30 best 820.0
-Fn normal 0.36 best 820.0
-Fn normal 0.42 best 819.9
-Fn normal 0.48 best 820.0

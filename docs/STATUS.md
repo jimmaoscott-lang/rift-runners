@@ -32,5 +32,4 @@ Updated December 29, 2026. Newest Studio commit: d1d4f74 (S-568, S-569, S-562 to
 - **Claude (Sonnet), when Batch 3 is synced:** test S-571 and World 8's voice and ten pictures (the steps are in the newest session log entry). Then rebuild the Spanish review page.
 - **Claude (Opus), when he attaches the three Sheet tabs:** write up the records and design the progress pages.
 - **Claude (Opus), last:** the [full audit](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RELEASE-AUDIT.md).
-- **Next cleanup, ask him first:** this repo has about 13,500 files, and about 8,000 are old balance runs in `tools/power-plan`.
 - Everything else open is on the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md), one page since Dec 29.

@@ -1,5 +1,0 @@
-smart/E_traced.json expert 0.52 wins of 40: 34 Anchor left 8.7 leaks {'jettrooper': 1.5, 'glyphwisp': 0.7, 'vaultguardian': 0.7} dmg {'mortar': 25, 'tesla': 16, 'prism': 15, 'photonspire': 13, 'plasma': 13}
-smart/E_traced.json expert 0.56 wins of 40: 10 Anchor left 1.2 leaks {'jettrooper': 2.8, 'vaultguardian': 1.5, 'glyphwisp': 1.5} dmg {'mortar': 25, 'tesla': 16, 'prism': 15, 'plasma': 13, 'photonspire': 13}
-smart/E_traced.json expert 0.6 wins of 40: 0 Anchor left 0.0 leaks {'jettrooper': 3.3, 'glyphwisp': 2.3, 'vaultguardian': 1.9} dmg {'mortar': 25, 'tesla': 17, 'prism': 16, 'plasma': 13, 'photonspire': 12}
-smart/E_traced.json expert 0.64 wins of 40: 0 Anchor left 0.0 leaks {'jettrooper': 3.1, 'glyphwisp': 2.7, 'vaultguardian': 2.0} dmg {'mortar': 25, 'tesla': 17, 'prism': 16, 'plasma': 13, 'photonspire': 11}
-smart/E_traced.json expert 0.68 wins of 40: 0 Anchor left 0.0 leaks {'jettrooper': 2.9, 'glyphwisp': 2.2, 'vaultguardian': 2.0} dmg {'mortar': 24, 'prism': 18, 'tesla': 18, 'plasma': 14, 'photonspire': 11}

@@ -1,3 +1,0 @@
-A hard 0.32 best 819.5
-A hard 0.38 best 613.0
-A hard 0.44 best 0.0

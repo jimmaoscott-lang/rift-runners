@@ -1,2 +1,0 @@
-X1 expert 0.34 best 818.1
-X1 expert 0.40 best 0.0

@@ -1,2 +1,0 @@
-champions a side 0: smart/A_draft.json expert 0.39 wins of 40: 39 Anchor left 16.7 leaks {'jettrooper': 0.8, 'shadelord': 0.3, 'prismdrake': 0.1, 'nullswarm': 0.1} dmg {'nova': 25, 'phasesniper': 20, 
-champions a side 2: smart/A_draft.json expert 0.39 wins of 40: 38 Anchor left 15.8 leaks {'jettrooper': 0.9, 'shadelord': 0.4, 'nullswarm': 0.1, 'prismdrake': 0.1} dmg {'nova': 25, 'phasesniper': 19, 

@@ -1,3 +1,0 @@
-tH hard 0.44 best 820.0
-tH hard 0.50 best 817.8
-tH hard 0.56 best 714.8

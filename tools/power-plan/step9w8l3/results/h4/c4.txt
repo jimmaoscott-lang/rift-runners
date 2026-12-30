@@ -1,2 +1,0 @@
-easy 0.4 win [93, 86] avg 89.5 random 92.5 best [100, 100]
-easy 0.5 win [82, 73] avg 77.5 random 79.0 best [100, 100]

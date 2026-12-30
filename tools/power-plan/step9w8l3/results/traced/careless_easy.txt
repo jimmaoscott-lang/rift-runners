@@ -1,9 +1,0 @@
-careless plan B, Easy 0.24 wins of 40: 38 leaks per battle {'voidhulk': 0.5, 'nullswarm': 0.1, 'jettrooper': 0.1}
-careless plan B, Easy 0.28 wins of 40: 36 leaks per battle {'voidhulk': 0.8, 'jettrooper': 0.1, 'nullswarm': 0.1, 'mirrorknight': 0.0}
-careless plan B, Easy 0.32 wins of 40: 31 leaks per battle {'voidhulk': 1.0, 'nullswarm': 0.3, 'jettrooper': 0.3, 'mirrorknight': 0.2}
-careless plan B, Easy 0.36 wins of 40: 29 leaks per battle {'voidhulk': 1.1, 'nullswarm': 1.0, 'riftwraith': 0.5, 'jettrooper': 0.3}
-careless plan B, Easy 0.4 wins of 40: 18 leaks per battle {'nullswarm': 1.8, 'riftwraith': 0.9, 'voidhulk': 0.9, 'jettrooper': 0.9}
-careless plan B, Easy 0.3 wins of 40: 35 leaks per battle {'voidhulk': 0.9, 'nullswarm': 0.3, 'jettrooper': 0.2, 'mirrorknight': 0.1}
-careless plan B, Easy, 40 other rolls (5000, 5011, ...) 0.28 wins of 40: 32
-careless plan B, Easy, 40 other rolls (5000, 5011, ...) 0.3 wins of 40: 30
-careless plan B, Easy, 40 other rolls (5000, 5011, ...) 0.32 wins of 40: 29
