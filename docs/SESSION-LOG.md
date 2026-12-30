@@ -12,6 +12,7 @@ Studio d1d4f74, read only. [Test 268](https://github.com/jimmaoscott-lang/rift-r
 - **Teacher page mockup** ([private to him](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7)): one student with his own numbers, and a class of six made-up students. Claude first advised only the one-student page.
 - **Later: he decided on both pages.** The class page comes first and opens each student's page. His first test will be five students with a wide range of reading levels. The mockup is changed to match, and the plan is in TEACHER-REPORT.md.
 - **He also wants tries per level, to balance the lower levels.** It is on the mockup (a grid for the class, a list for each student). Found: a battle quit before the end makes no record (`cancelBattleLog` aside, a new start just replaces it), so tries would be too low. Plan in TEACHER-REPORT.md.
+- **He said yes to eight more pieces of data.** Four are saved already and four need the game to add them. The list, the field names and what is left out on purpose are in TEACHER-REPORT.md. The mockup shows all eight.
 - His own tries: 36 of 40 Hard levels on the first try; W8-L4 took 6, W3-L5 and W5-L2 took 3, W2-L5 took 2; W8-L3 on Expert took 9.
 - **Learned from the mockup:** percent by pattern misleads when one word is behind it (5 of 7 ai misses were praif). Any page must list the missed words.
 - New test script `s573_first_word.py`.

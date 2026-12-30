@@ -19,7 +19,7 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [x] (Done Dec 29) Claude: a mockup with his own data ([mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7), private to him)
 - [x] (Decided Dec 29) Mr. Scott wants both: a class page first, and picking a student opens that student's page. His first test is five students with a wide range of reading levels. The [mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) works that way now
 - [ ] Mr. Scott: look at the mockup and say what to change
-- [ ] Claude (Opus), with the page: count battles that are quit or closed before the end, so tries per level are right (one Studio prompt, one Sheet column)
+- [ ] Claude (Opus), before the page: one Studio prompt for what the game does not save yet (unfinished battles, what got past and towers built, missed words now read right, Battle Orders right), prewritten and tested, with matching Sheet columns. All eight new pieces of data are approved (Dec 29)
 - [ ] Claude (Opus), after his changes: build it in the Sheet script ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md)). Minutes come from S-572
 - [ ] Later: an admin totals page, once the district approves
 
