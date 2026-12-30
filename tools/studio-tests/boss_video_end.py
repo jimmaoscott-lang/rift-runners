@@ -15,7 +15,7 @@ async def main():
       print(f"W{world} start", i)
       if i and i['rs']>0:
         gone=False
-        for _ in range(60):
+        for _ in range(130):  # 65 s: the World 8 video is 44 s
           await pg.wait_for_timeout(500)
           if not await pg.locator('video').count(): gone=True; break
         ck(f"W{world} video ends and leaves by itself", gone, await pg.evaluate("()=>window.__ended"))

@@ -4,6 +4,22 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 260: the World 8 boss video on a scratch copy (S-556; Studio 00ff49b, December 29)
+
+| Check | Result |
+|---|---|
+| Lint, build with the file and its one line | pass |
+| 1366 x 768 and 1093 x 614: the Heart of the Rift win plays the new video, Skip, results; Keeper Throne (W7-L5) unchanged | 14 of 14 at each size |
+| No Skip, 1366 x 768: the video plays to its end, then the results come up by themselves | 3 of 3 |
+| Flashes | biggest brightness jump 10.5 of 255 (limit 51); fast flashing on 12.7 percent of the screen at most (limit 25) |
+| Loudness | -15.5 LUFS, like the other boss videos |
+
+1. **(Rank 3, sure) The Rift Warden speaks and there are no captions.** The video player has no captions, and this is the first new boss video with a spoken message. A student with the sound off misses it. Needs her exact words from Mr. Scott, then a small prompt. It does not hold S-556.
+
+**Not tested:** the sound by ear, a Chromebook, how long 8.9 MB takes to load on school Wi-Fi.
+
+---
+
 ## Test 259: S-553 passes, the World 2 to 5 boss videos with new endings (Studio 00ff49b, December 29)
 
 No problems found. Nothing needs a new prompt.

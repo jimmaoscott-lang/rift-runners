@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** S-554, then S-555, then sync once (Dec 29). S-535 to S-537 are cancelled; never run them.
+**Ready:** S-554, then S-555, then sync once (Dec 29). Then S-556 by itself, with its own sync. S-535 to S-537 are cancelled; never run them.
 
 S-478 to S-508, S-510, S-511, S-515 to S-529, S-531 to S-534, S-538 to S-541 and S-550 to S-553 are built and tested (S-487, S-509, S-512 to S-514, S-530 and S-535 to S-537 are cancelled). Do not run them again.
 
@@ -105,6 +105,48 @@ Done when (Mr. Scott checks):
 2. **Sync now**, then tell Claude.
 
 Claude tests after: `clip_scan.py --hear` on the three clips, no older clip changed, `s554.py` with CLIPS.
+
+---
+
+# Ready: the World 8 boss victory video
+
+## S-556: The World 8 boss victory video
+
+Status: ready
+Prewritten code: yes, [studio-code/S-556](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-556) (the finished video and one line)
+Goes with: Mr. Scott's three clips (Dec 29), the last scene of the game. Run by itself in a NEW AI Studio chat. **Sync now**, in its own sync (the S-555 sound file is 14.3 MB by itself, so the two must not share a sync).
+
+Before you paste:
+1. Download the finished video: https://github.com/jimmaoscott-lang/rift-runners/raw/main/studio-code/S-556/w8-boss-victory.mp4 (it saves to your Downloads, 8.9 MB).
+2. In AI Studio, start a new chat with the + button.
+3. Attach the file to your message, then paste the prompt below with it.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-556: add the World 8 boss victory video. Do only this task.
+
+I attached w8-boss-victory.mp4. It is finished. Do not edit, trim, re-encode, compress or stitch it. Do not open it to work on it. Save it exactly as it is at public/assets/video/w8-boss-victory.mp4. It must be 8,873,119 bytes. If you cannot save it unchanged, stop and tell Mr. Scott.
+
+Add one line to src/App.tsx, in BOSS_VICTORY_VIDEOS, right after the 'w7-l5' line, copied exactly:
+    'w8-l5': '/assets/video/w8-boss-victory.mp4',
+Leave alone: every other file, every other video, every picture and sound. Change no number.
+
+Add this line to the "Mr. Scott's decisions" section of BUILD.md, copied exactly:
+- World 8 boss win video (Mr. Scott, Dec 29, S-556): Heart of the Rift now has its own video, 44 seconds, the last scene of the game. The Rift Warden is in it on purpose. Never edit or compress it.
+
+Must keep working: every level, the other seven boss videos and their Skip button, speech checking, voice fits, Spanish supports and save data.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-556: World 8 boss victory video added (studio-code/S-556)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Win Heart of the Rift (any difficulty): the video plays after the Level Report, with sound, and Skip works.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+The Studio file equals studio-code/S-556/w8-boss-victory.mp4 byte for byte; App.tsx has the one line; LEVELS=7-5,8-5 `tools/studio-tests/boss_video.py` 14 of 14 at both sizes; LEVELS=8-5 `boss_video_end.py` 3 of 3.
 
 ---
 

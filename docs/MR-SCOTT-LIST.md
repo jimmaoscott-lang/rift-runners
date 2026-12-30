@@ -27,7 +27,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 **Your call, not holding anything up**
 - [x] (Done Dec 29, all pass, [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Four boss win videos without the Rift Warden at the end (S-553). You watched them: good.
 - [x] (Done Dec 29, all pass, [Test 258](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The new World 1, World 6 and World 7 boss win videos (S-552, S-550, S-551).
-- Cutscenes for Worlds 6 to 8 (they have none of their own yet), and a World 8 boss win video if you ever want one (there is none yet; no rush).
+- [ ] **Ready now:** the World 8 boss win video from your three clips. Run S-556 in a new AI Studio chat with the video attached, then sync ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Give it its own sync, apart from S-555.
+- [ ] Send Claude the exact words the Rift Warden says in that video, so it can have captions.
+- Cutscenes for Worlds 6 to 8 (they have none of their own yet).
 - **Skin shop art, whenever you have spare AI Studio time** (ready now): 24 requests in three batches on the [skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md). Do Batch 1 first and sync after each batch. Show your son the list; he can cross out or add.
 - The Spanish teacher's review, and music.
 - [x] (Dec 29, all clear as far as you know) The batch check of the learning cards.

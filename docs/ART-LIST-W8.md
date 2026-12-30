@@ -450,6 +450,6 @@ Seen from the side, turned a little toward the viewer so the crack on its chest 
 - When the Heart calls, its crack brightens for one second and one thin pale line runs to each side rift.
 - Photon Fortress: its lamp grows brighter while it loads. Then one wide soft ring of pale gold opens on the road and fades over half a second. The old idea of a flash across the whole screen is dropped (no flashes).
 
-### Later: the boss win video
+### [x] The boss win video (clips made Dec 29; S-556)
 
 A short video plays after a boss win in place of a victory scene, as on the other boss levels. Mr. Scott makes the clips when convenient, and Claude makes the finished video. It is the last thing a student sees in the game, so it can show the rifts closing and the sun coming up on a quiet world, as the Rift Seal says.

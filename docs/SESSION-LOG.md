@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: the World 8 boss victory video, S-556 (Opus)
+
+Studio 00ff49b, read only. Mr. Scott's three clips (15 s each, 31.3 MB) joined into `studio-code/S-556/w8-boss-victory.mp4`: 43.8 s, 8,873,119 bytes, short dissolves at the two joins, the third clip 5 dB louder so the Warden's voice carries, no flashes. Details are in the [folder](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-556). [Test 260](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): 14 of 14 at both sizes on a scratch copy, 3 of 3 with no Skip. New tool `tools/boss-video/join.sh` (clips to one file); `boss_video_end.py` now waits up to 65 seconds.
+
+- **The Rift Warden stays in this one.** She was taken off Worlds 2 to 5 (S-553); Mr. Scott made this clip with her as the end of the game.
+- **She speaks, for about 10 seconds (about 31 to 41 s in), and the video player has no captions.** A small offline listener caught "you did it", "safe" and "became a stronger", not the full line. Mr. Scott is asked for her exact words; then Claude can make captions.
+- S-554 and S-555 are still not in the Studio.
+
+**Start here next (Sonnet):** when S-556 is synced, compare the file byte for byte, then run `boss_video.py` (LEVELS=7-5,8-5) at both sizes and `boss_video_end.py` (LEVELS=8-5). If he sent the Warden's words, write a small captions prompt.
+
+---
+
 ## Dec 29, 2026: the Rift Scan is decided; S-554 and S-555 are ready (Opus)
 
 Studio 00ff49b, read only. **Mr. Scott's decision:** keep the World 1 scan, repeat the same test at the end, between levels, finished before the final boss. He turned down new words in World 1 because students would stop trying. He will give a fluency test at school after the game and compare it with the start of the year.
