@@ -338,7 +338,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
     - [x] New ones in and passing: World 1 (S-552), World 6 (S-550), World 7 (S-551)
     - [x] (Done Dec 29, S-553 passes, [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Worlds 2 to 5 without the Rift Warden at the end
     - [x] (Done Dec 29, S-556 passes, [Test 261](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) World 8, from Mr. Scott's three clips
-    - [ ] Captions for the Rift Warden's words in the World 8 video (needs her exact words from Mr. Scott)
+    - [ ] Captions for the Rift Warden's words in the World 8 video: S-557 is ready (Dec 29, [Test 262](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
   - [ ] Later: the short animated scene after a boss win (all four boss levels; design not started)
   - [ ] Mr. Scott by hand: the S-221 Sheet steps (Scans row "Baseline", Levels row), the 12 scan words on the listening page, one mic scan on a Chromebook
   - [ ] Spanish teacher: the S-218 Spanish lines (code question)

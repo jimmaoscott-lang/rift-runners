@@ -1,0 +1,117 @@
+EDITS FOR src/components/IntroVideoPlayer.tsx  (4 edits)
+Written and tested by Claude on Studio commit c2a1040. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 2) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { FastForward, Play, ArrowRight } from 'lucide-react';
+import { assetUrl } from '../lib/assetUrl';
+import { sound } from '../lib/audio';
+
+interface IntroVideoPlayerProps {
+  src?: string;
+  errorText?: string;
+  onComplete: () => void;
+}
+
+----- REPLACE it with this exact text -----
+import { FastForward, Play, ArrowRight } from 'lucide-react';
+import { assetUrl } from '../lib/assetUrl';
+import { sound } from '../lib/audio';
+import { captionAt, VIDEO_CAPTION_SPEAKER, type VideoCaption } from '../data/videoCaptions';
+
+interface IntroVideoPlayerProps {
+  src?: string;
+  errorText?: string;
+  spanishCaptions?: boolean;
+  onComplete: () => void;
+}
+
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 14; inside: export const IntroVideoPlayer: React.FC<IntroVideoPlayerProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+export const IntroVideoPlayer: React.FC<IntroVideoPlayerProps> = ({
+  src = INTRO_VIDEO_PATH,
+  errorText = 'The intro video could not be loaded right now.',
+  onComplete,
+}) => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+----- REPLACE it with this exact text -----
+export const IntroVideoPlayer: React.FC<IntroVideoPlayerProps> = ({
+  src = INTRO_VIDEO_PATH,
+  errorText = 'The intro video could not be loaded right now.',
+  spanishCaptions = false,
+  onComplete,
+}) => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 23; inside: export const IntroVideoPlayer: React.FC<IntroVideoPlayerProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+  const [status, setStatus] = useState<'loading' | 'playing' | 'blocked' | 'error'>('loading');
+  const videoSrc = assetUrl(src);
+
+  const finishOnce = useCallback(() => {
+    if (completedRef.current) return;
+----- REPLACE it with this exact text -----
+
+  const [status, setStatus] = useState<'loading' | 'playing' | 'blocked' | 'error'>('loading');
+  const videoSrc = assetUrl(src);
+  // S-557: the spoken words of the video, shown at the time they are said.
+  const [caption, setCaption] = useState<VideoCaption | null>(null);
+
+  const finishOnce = useCallback(() => {
+    if (completedRef.current) return;
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 119; inside: export const IntroVideoPlayer: React.FC<IntroVideoPlayerProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        onPlaying={() => {
+          if (!completedRef.current) setStatus('playing');
+        }}
+        onEnded={finishOnce}
+        onError={() => {
+          if (!completedRef.current) setStatus('error');
+        }}
+        className="h-full w-full object-contain"
+      />
+
+      {/* Clear Skip Button */}
+      <button
+----- REPLACE it with this exact text -----
+        onPlaying={() => {
+          if (!completedRef.current) setStatus('playing');
+        }}
+        onTimeUpdate={(e) => setCaption(captionAt(src, e.currentTarget.currentTime))}
+        onEnded={finishOnce}
+        onError={() => {
+          if (!completedRef.current) setStatus('error');
+        }}
+        className="h-full w-full object-contain"
+      />
+
+      {/* S-557: captions for videos with spoken words */}
+      {caption && status === 'playing' && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center px-4 pb-4">
+          <div
+            data-testid="video-caption"
+            className="max-w-4xl rounded-xl bg-slate-950/85 px-6 py-3 text-center"
+          >
+            <p className="text-sm font-semibold text-cyan-300">{VIDEO_CAPTION_SPEAKER}</p>
+            <p className="font-reading text-xl font-semibold leading-snug text-white md:text-2xl">{caption.en}</p>
+            {spanishCaptions && (
+              <p lang="es" className="mt-1 font-reading text-base font-medium leading-snug text-cyan-200 md:text-lg">
+                {caption.es}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Clear Skip Button */}
+      <button
+----- END EDIT -----

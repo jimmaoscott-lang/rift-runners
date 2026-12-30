@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: captions for the World 8 boss video, S-557; the Sheet is on version 2 (Opus)
+
+Studio c2a1040, read only. [Test 262](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Mr. Scott sent the Rift Warden's words; S-557 is prewritten and tested.
+
+- **His answers:** the three scan lines are good and "cogs" is clear. The Sheet's web address shows version 2, and the Scans tab has its two new columns. "Passage 4 (longer)" stays empty: it was for the cancelled 64-word scan and does no harm.
+- **Decided:** "Runner" fades out with the picture at the end of the video. He can hear it and is fine with it. The video stays as it is.
+- **His full play as a student** (F5) will take three to four days. The mine story reading and the first real end scan come from it.
+- New tool `tools/studio-tests/video_captions.py`. The Spanish lines are Claude's; the Spanish teacher has not read them.
+
+**Start here next (Sonnet):** when S-557 is synced, run `apply_edits_check.py` and `video_captions.py` at both sizes. When he sends the three Sheet files, write up the records and look at the "scan-mine" score.
+
+---
+
 ## Dec 29, 2026: S-554, S-555 and S-556 pass (Opus)
 
 Studio c2a1040, read only. [Test 261](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). The end scan and the World 8 boss video are in and live; the three prompts are in the archive and no prompt is ready. Mr. Scott was sent the three part lines as one sound file; he listens for "cogs". Still waiting on him: the Rift Warden's exact words (for captions), and the Sheet script.

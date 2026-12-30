@@ -51,7 +51,7 @@ If the work account will not let you pick "Anyone" or the deploy fails, stop and
 - If a student used "Copy my report" (no internet or the Sheet was blocked): paste their text into the Paste tab, column A, starting at row 2, then **Rift Runners**, **Add pasted reports**.
 - To change the script later (Claude sends a new version), follow part F.
 
-## F. Paste a new version of the script (version 2 is ready, December 29, 2026)
+## F. Paste a new version of the script (version 2 is in, December 29, 2026)
 
 About 5 minutes, on your work account. The address stays the same, so nothing changes in the game. You can do this any day. It works with the game as it is now and with the new Rift Scan.
 

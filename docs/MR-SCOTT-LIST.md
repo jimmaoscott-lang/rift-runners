@@ -11,17 +11,17 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] F2. (Done Dec 29, all pass, [Test 261](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The Rift Scan. **You decided (Dec 29):** the World 1 scan stays, and the same test comes back in three parts after World 8 Levels 1, 2 and 3, before the final boss ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)).
   - [x] F2a. (Done Dec 29) S-554, S-555 and the sync.
   - [x] F2b. (Done Dec 29) Claude's test.
-  - [ ] F2c. Listen to the three part lines, above all the word "cogs". Claude sent them as one sound file; they also play at the start of each scan part.
+  - [x] F2c. (Done Dec 29, all good) The three part lines, "cogs" included.
   - After the sync, your own device may open an end scan part on the title screen, because you have already won World 8 levels. That is right. Read it, or press End scan (teacher) and use "Skip the scan that is due" in Teacher Tools.
   - After a student beats the game: your fluency test at school, compared with the start of the year. Keep those scores out of the game and out of GitHub.
-- [ ] F3. **Next, about 5 minutes:** paste the new Sheet script ([steps, part F](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)). Then tell Claude "the Sheet says version 2".
+- [x] F3. (Done Dec 29: the Sheet says version 2) Paste the new Sheet script ([steps, part F](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)). Then tell Claude "the Sheet says version 2".
 - [x] F4. (Done Dec 29) Your two held notes from Dec 27 (the crystal speedometer voice and the learning card lights), and gly and fradmulesh. Built and tested ([Test 255](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). You listened: all clear.
   - [x] F4a. (Done Dec 29) S-538 and its sync.
   - [x] F4b. (Done Dec 29, all pass) S-539, S-540, S-541 and the sync.
   - [x] F4c. (Done Dec 29, all clear) The gly and fradmulesh rows on the sound-alike page.
   - [x] F4d. (Done Dec 29, all clear) The three crystal gauge lines on the learning card page.
   - (The third is done: each scan part opens by saying what it earns, in S-554 and S-555.)
-- [ ] F5. Your full play as a student with a code on a fresh device. Then send Claude the three Sheet files.
+- [ ] F5. **Next, three to four days:** your full play as a student with a code on a fresh device. Read the scan stories aloud on the mic. Then send Claude the three Sheet files.
 - [ ] F6. IT: the blocked addresses, a student login, and a real student Chromebook to test on (6 and 9 below).
 - [ ] F7. Last prompt before release: take out Builder Mode and the difficulty dials.
 
@@ -29,7 +29,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] (Done Dec 29, all pass, [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Four boss win videos without the Rift Warden at the end (S-553). You watched them: good.
 - [x] (Done Dec 29, all pass, [Test 258](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The new World 1, World 6 and World 7 boss win videos (S-552, S-550, S-551).
 - [x] (Done Dec 29, passes, [Test 261](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The World 8 boss win video from your three clips (S-556).
-- [ ] Send Claude the exact words the Rift Warden says in that video, so it can have captions.
+- [ ] **Ready now:** say "Run S-557" in AI Studio (the Rift Warden's words as captions on the World 8 video; nothing to attach), then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
 - Cutscenes for Worlds 6 to 8 (they have none of their own yet).
 - **Skin shop art, whenever you have spare AI Studio time** (ready now): 24 requests in three batches on the [skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md). Do Batch 1 first and sync after each batch. Show your son the list; he can cross out or add.
 - The Spanish teacher's review, and music.
@@ -207,7 +207,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 ## Any time, not holding anything up
 
 - [ ] 4a. When you finish playtesting, download the Levels, Missed words and Scans tabs of your Sheet again and attach all three to a new Claude session.
-- [ ] 4b. **Wait for Claude first.** When Claude says the new Sheet script is ready, paste it into your Sheet and deploy it as a new version ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), last line of the page). It makes the Seal column show the score, such as "1 of 3".
+- [x] 4b. (Done Dec 29, version 2) When Claude says the new Sheet script is ready, paste it into your Sheet and deploy it as a new version ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), last line of the page). It makes the Seal column show the score, such as "1 of 3".
 - [ ] 5. On hold until all the worlds are finished (Mr. Scott, Dec 24): have Claude rebuild the [Spanish review page](https://jimmaoscott-lang.github.io/rift-runners/spanish-review.html) with every Spanish line, then send it to the Spanish teacher.
 - [ ] 6. Email IT about the blocked addresses, a student login and a test Chromebook, if you have not. Details: [IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md).
 - [ ] 7. Clips for the Overlord Spire victory video.

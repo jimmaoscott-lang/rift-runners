@@ -4,6 +4,21 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 262: captions on the World 8 boss video, on a scratch copy (S-557; Studio c2a1040, December 29)
+
+Fixes Test 260, problem 1.
+
+| Check | Result |
+|---|---|
+| Lint, build; the edit files give exactly the tested files | pass |
+| `video_captions.py`, Spanish on and off: each of the three lines at its time, nothing on the screen between them, inside the window, clear of Skip, gone at the end; no captions on the World 7 video | 20 of 20 at 1366 x 768 and at 1093 x 500 |
+
+**From Mr. Scott, the same day:** the three scan part lines (S-555) are good, "cogs" is clear in all three. The Sheet shows version 2. In the World 8 video, "Runner" fades out with the picture; he can hear it and is fine with it. Do not re-flag.
+
+**Not tested:** the line times by ear, a Chromebook.
+
+---
+
 ## Test 261: S-554, S-555 and S-556 pass: the end scan and the World 8 boss video (Studio c2a1040, December 29)
 
 No new problems. Nothing needs a fix prompt.

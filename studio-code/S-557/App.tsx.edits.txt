@@ -1,0 +1,23 @@
+EDITS FOR src/App.tsx  (1 edit)
+Written and tested by Claude on Studio commit c2a1040. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 1943; inside: const KILL_CAP_TIP_ES = 'Cuando el medidor de cristales está lleno, las bajas de) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        <IntroVideoPlayer
+          src={bossVictoryVideoPath}
+          errorText="The victory scene could not be loaded right now."
+          onComplete={() => {
+            setVictoryCutsceneFadeIn(false);
+            dispatch({ type: 'CUTSCENE_DONE' });
+----- REPLACE it with this exact text -----
+        <IntroVideoPlayer
+          src={bossVictoryVideoPath}
+          errorText="The victory scene could not be loaded right now."
+          spanishCaptions={settings.spanishCaptions}
+          onComplete={() => {
+            setVictoryCutsceneFadeIn(false);
+            dispatch({ type: 'CUTSCENE_DONE' });
+----- END EDIT -----
