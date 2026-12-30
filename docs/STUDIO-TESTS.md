@@ -4,6 +4,34 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 272: S-577 to S-583 pass (35 pictures); silent clips and caption timing found (Studio 34a8f9a, December 30)
+
+Worlds 5, 6 and 7 and the first five World 8 pictures follow the seven rules of [the cutscene look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md) and match their scene words. Pictures: [World 5](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W5-cutscenes-looks.jpg), [World 6](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-cutscenes-looks.jpg), [World 7](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-cutscenes-looks.jpg), [World 8](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg). S-584 did not run (picture quota), so **five** World 8 scenes still show older pictures. No problem ranked 1 or 2.
+
+**Ranked**
+1. **(Rank 3, fixed by S-586) Four World 7 victory clips have long silence.** Mr. Scott heard it. Three start with 2.8 to 3.9 seconds of faint hiss before the Rift Warden speaks (Rune Hall victory, both scenes; Gilded Crypt victory, scene 1), and three end with 2.2 to 2.8 seconds of it (Vault Gate victory scene 2 and both Rune Hall scenes). The other 186 clips start within 0.8 seconds. Sure. The earlier clip check looked for silence below a level this hiss sits above, so it missed them.
+2. **(Rank 3, fixed by S-587) The second caption comes up at the wrong time in most scenes.** The player changes captions at the halfway point of the clip. Measured against the pauses in her speech on all 179 scenes with two captions: more than 1 second off in 95, more than 2 seconds in 40, more than 3 seconds in 14 (up to 5.5 seconds early). A student who reads along sees words she is not saying. Sure of the cause; the new times are confirmed two ways for 141 scenes and placed at the nearest pause for the other 38.
+3. **(Rank 4, fixed by S-585) Rift Edge opening: red scratch marks on the Warden's cheek.** The rule is no mark on her cheek.
+4. **(Rank 4, S-584 still to run) Five World 8 scenes show older pictures:** Hydra Pools victory, Blackout Hollow opening and victory, and Heart of the Rift opening in the old look, and the defeat from trial C-1.
+5. **(Rank 5, no change) Small art notes.** The Runner's backpack reads dark olive in about half the pictures. The Vault Keeper and the Overlord are big and do not quite tower. The Hangar Nine victory shows one of its two doors.
+
+| Check | Result |
+|---|---|
+| `level1.ts` | only 59 picture lines changed since Test 271; boss win lines and videos untouched |
+| Pictures | 35 new, all 1280 x 714, 76 to 142 KB; no words, no extra people |
+| The seven rules | hold in all 35: Runner as tall and all black, eye level, the Warden's face, action defeats (Worlds 5, 6, 7), one bright color (orange, gold, orange gold, violet), round rifts and none when closed, big close creatures that match their game pictures |
+| Mr. Scott's kept choices | the gray statue (Vault Gate victory) and the door open a crack (Shifting Sands victory) are both there; nothing glows in the Hydra Pools water and the road runs around it |
+| Lint, build | pass |
+| `cutscenes_world.py`, PICS=1, Worlds 5, 6, 7, at 1366 x 768 and 1093 x 500 | 85 of 85, six times |
+| `cutscenes_world.py`, World 8, 1366 x 768 | 62 of 62 |
+| `cutscene_crop.py`, Worlds 5 to 8, Levels 1 and 3, 1093 x 500 and 1366 x 650 | 6 of 6, sixteen times |
+
+**S-586 and S-587 on a scratch copy:** unit check 9 of 9; `apply_edits_check.py`; lint and build; `s587_cues.py` with the real sound in the browser: Rune Hall opening and victory 10 of 10 at 1366 x 768, Vault Gate and Gilded Crypt 20 of 20 at 1093 x 500, Mirror Shoals 10 of 10. In every scene the second caption shows within a quarter second of its time.
+
+**Not tested:** the voice by ear (Claude cannot hear), a Chromebook. A speech reader that would confirm the 38 less sure caption times could not be installed here; Mr. Scott's eyes and ears on a few scenes are the check.
+
+---
+
 ## Test 271: S-575 and S-576 pass, the ten World 4 pictures in the World 1 to 3 look (Studio adfdf61, December 30)
 
 All ten follow the seven rules of [the cutscene look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md) and match their scene words ([the ten pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W4-cutscenes-looks.jpg)). No problem ranked 1 to 4. No picture needs painting again. Worlds 5 to 8 are released.

@@ -1,0 +1,35 @@
+EDITS FOR src/components/CutscenePlayer.tsx
+S-587: the second caption comes up when its own words begin
+2 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+import { getScriptSpanishCaption } from '../data/cutsceneScripts';
+----- REPLACE it with this exact text -----
+import { getScriptSpanishCaption } from '../data/cutsceneScripts';
+import { captionIndexAt } from '../data/cutsceneCues';
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+        onProgress: (pct) => {
+          if (!active) return;
+          setProgress(pct);
+          if (beat.captions.length > 1) {
+            const idx = Math.min(
+              beat.captions.length - 1,
+              Math.floor((pct / 100) * beat.captions.length)
+            );
+            setCaptionIndex(idx);
+          }
+        },
+----- REPLACE it with this exact text -----
+        onProgress: (pct, currentSec, durationSec) => {
+          if (!active) return;
+          setProgress(pct);
+          if (beat.captions.length > 1) {
+            // S-587: the second caption comes up when its own words begin (src/data/cutsceneCues.ts).
+            setCaptionIndex(captionIndexAt(beat.id, beat.captions.length, pct, currentSec, durationSec));
+          }
+        },
+----- END EDIT -----

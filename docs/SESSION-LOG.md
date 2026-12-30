@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 30, 2026: 35 more pictures pass; silent clips and caption timing fixed in S-586 and S-587 (Opus)
+
+Studio 34a8f9a, read only. [Test 272](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). S-577 to S-583 are in the archive. S-584 never ran (his picture quota), so five World 8 scenes wait; he thought it was two.
+
+- **His report was right, and it was the victory scenes:** Rune Hall's two victory clips and Gilded Crypt's first start with 2.8 to 3.9 s of faint hiss (about -45 dB). `silencedetect` at -38 dB missed it because each clip opens with a tiny click. Measure speech as "within 25 dB of the clip's loud level" instead.
+- **S-586** (prewritten files): four clips trimmed with whole-frame cuts, no re-encoding.
+- **S-587** (prewritten code): a table of 179 caption times and `captionIndexAt`. The player used to switch at 50% of the clip. The table is ignored when the playing clip's length does not match, so another voice or a new recording falls back to the old way.
+- **If a cutscene clip is ever recorded again:** rerun `tools/cutscenes/caption_cues.py` and send a new table.
+- **S-585:** one picture, the Rift Edge opening, for red marks on the Warden's cheek.
+- No speech reader could be installed here (its download host is blocked), so 38 caption times rest on pause position alone.
+- Tools: `s587_cues.py` reads the clip's own clock in the browser by wrapping `Audio`.
+
+**Start here next (Sonnet):** when S-586 and S-587 are synced: files byte for byte, `apply_edits_check.py`, `s587.test.mts`, `s587_cues.py` on Worlds 4, 7 and 8. When S-584 and S-585 are synced: the six pictures against the seven rules, `cutscenes_world.py` with W=8 PICS=1, `cutscene_crop.py`.
+
+---
+
 ## Dec 30, 2026: the World 4 pictures in the new look pass (Opus)
 
 Studio adfdf61, read only. [Test 271](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [the ten pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W4-cutscenes-looks.jpg). S-575 and S-576 are in the archive. All seven rules hold in all ten pictures, so the eight prompts for Worlds 5 to 8 stay as written.
