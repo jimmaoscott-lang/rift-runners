@@ -12,7 +12,7 @@ Studio d1d4f74, read only. Mr. Scott asked for a cleanup. Claude checked every o
 - **He was right about the music:** the hum was replaced by real calm and battle music on Dec 14. S-118 is cancelled.
 - **Still in the code:** whum, glooch and praif used the mic, and students could read "Azure sound scoring" under the Forge. **S-571** (prewritten, lint, build and edit check pass) fixes both.
 - **Assumed, he can correct it:** his six worlds are the student play of F5, so Worlds 7 and 8 are left.
-- **Files packed (he said yes):** 6,044 raw balance run files are now five zip files ([where they are](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/power-plan/packed/README.md)). The repo went from 13,551 files to about 7,500. Plans, maps, waves and scripts stayed in place, because the docs point to them.
+- **Files packed (he said yes):** 6,044 raw balance run files are now five zip files ([where they are](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/power-plan/packed/README.md)). The repo went from about 13,550 files to about 7,500. Plans, maps, waves and scripts stayed in place, because the docs point to them.
 
 **Start here next (Sonnet):** the World 8 test steps are in the entry below. For S-571 run `apply_edits_check.py`.
 
