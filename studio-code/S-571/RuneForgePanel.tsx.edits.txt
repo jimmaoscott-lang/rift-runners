@@ -1,0 +1,14 @@
+EDITS FOR src/components/RuneForgePanel.tsx
+S-571: plain words under the Forge in place of the speech company's name
+1 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+              ? 'Voice check: Azure sound scoring'
+              : liveEngine === 'chrome'
+              ? 'Voice check: Browser speech (Chrome)'
+----- REPLACE it with this exact text -----
+              ? 'Voice check: on'
+              : liveEngine === 'chrome'
+              ? 'Voice check: on (backup)'
+----- END EDIT -----

@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: the to-do lists are cut down, and S-571 is ready (Opus)
+
+Studio d1d4f74, read only. Mr. Scott asked for a cleanup. Claude checked every open item against the game code, and he decided keep or drop on fourteen. Both old lists are saved whole in the archive ([his](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/MR-SCOTT-LIST-2026-12-29.md), [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/CHECKLIST-2026-12-29.md)).
+
+- **His decisions:** keep the Spanish review, the skins (he starts tomorrow), a full audit at the very end, and the progress pages now, from his six worlds of play. Dropped: see the bottom of the [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/CHECKLIST.md).
+- **He was right about the music:** the hum was replaced by real calm and battle music on Dec 14. S-118 is cancelled.
+- **Still in the code:** whum, glooch and praif used the mic, and students could read "Azure sound scoring" under the Forge. **S-571** (prewritten, lint, build and edit check pass) fixes both.
+- **Assumed, he can correct it:** his six worlds are the student play of F5, so Worlds 7 and 8 are left.
+- Not done: the file cleanup (about 8,000 old balance run files in `tools/power-plan`). Ask him first, and pack them; do not delete them.
+
+**Start here next (Sonnet):** the World 8 test steps are in the entry below. For S-571 run `apply_edits_check.py`.
+
+---
+
 ## Dec 29, 2026: Batch 2 passes, the World 7 cutscenes; S-570 is cancelled (Opus)
 
 Studio d1d4f74, read only. [Test 266](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). All ten World 7 pictures looked at ([one sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-cutscenes-looks.jpg)): eight match their words and Claude flagged two. The five prompts are in the archive and Batch 3 is released.

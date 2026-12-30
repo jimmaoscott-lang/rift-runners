@@ -1,0 +1,24 @@
+EDITS FOR src/data/level1.ts
+S-571: whum, glooch and praif are tap only
+3 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+  { w: 'whum', kind: 'rune', pattern: 'wh', tiles: ['wh', 'u', 'm'], targetTileIdx: 0, options: ['hum', 'sum'], azureRef: 'whumm' },
+----- REPLACE it with this exact text -----
+  { w: 'whum', kind: 'rune', pattern: 'wh', tiles: ['wh', 'u', 'm'], targetTileIdx: 0, options: ['hum', 'sum'], azureRef: 'whumm', noSpeak: true },
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+  { w: 'glooch', kind: 'rune', pattern: 'oo', tiles: ['gl', 'oo', 'ch'], targetTileIdx: 1, options: ['gloach', 'glaich'], azureRef: 'glooch', vowelSound: 'u_e_oo' },
+----- REPLACE it with this exact text -----
+  { w: 'glooch', kind: 'rune', pattern: 'oo', tiles: ['gl', 'oo', 'ch'], targetTileIdx: 1, options: ['gloach', 'glaich'], azureRef: 'glooch', vowelSound: 'u_e_oo', noSpeak: true },
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+  { w: 'praif', kind: 'rune', pattern: 'ai', tiles: ['pr', 'ai', 'f'], targetTileIdx: 1, options: ['praf', 'pref'], azureRef: 'praif' },
+----- REPLACE it with this exact text -----
+  { w: 'praif', kind: 'rune', pattern: 'ai', tiles: ['pr', 'ai', 'f'], targetTileIdx: 1, options: ['praf', 'pref'], azureRef: 'praif', noSpeak: true },
+----- END EDIT -----
