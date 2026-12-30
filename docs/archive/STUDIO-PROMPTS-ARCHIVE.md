@@ -23418,3 +23418,56 @@ CLAUDE TESTS AFTER:
 Only the nine image lines changed in level1.ts; sizes; Claude looks at each picture; `cutscenes_world.py` with W=7 and PICS=1 at both sizes.
 
 ---
+
+<!-- Moved December 29, 2026: S-570, CANCELLED by Mr. Scott. Both pictures stay. Never run it. -->
+
+## S-570: Paint two World 7 victory pictures again. Sync now
+
+Status: CANCELLED (Mr. Scott, Dec 29: both pictures stay as they are)
+Prewritten code: no (two pictures and two picture lines)
+Goes with: [Test 266](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problems 1 and 2
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-570: paint two World 7 cutscene pictures again, because they do not match the words. Do only this task. Files: two new pictures in src/assets/images/, two "image" lines in src/data/level1.ts, docs/SESSION-LOG.md.
+
+STYLE, the same for both. Pass src/assets/images/cutscene_w7_l1_opening_1798599847679.jpg as a reference (the style, the two people, the camp).
+- Semi-realistic dark fantasy digital painting, smooth brushwork, cinematic light. No black ink outlines, no cartoon look.
+- The Rift Warden: a woman with red hair tied back, steel shoulder plates, a long dark teal coat with crossed brown leather straps, a twisted wooden staff with a glowing cyan crystal. Paint no mark on her cheek.
+- The Runner: a teenager seen only from behind, dark hood up, dark backpack, dark gloves, a glowing cyan rune band on each wrist. No face and no bare hands.
+- The camp: one stone lamp post with a warm lantern and two wooden crates.
+- 16:9, JPG, 1280 pixels wide, under 250 KB. No words, letters or numbers. No blood. Keep heads, doors' middle parts, statues and the lantern out of the top eighth and the bottom third.
+- Every door and gate in both pictures is fully shut: the two halves touch, with no gap, no light and no view inside. No purple light anywhere in either picture.
+
+PICTURE 1, cutscene_w7_l1_victory. Why: the Rift Warden says "The stone giants have stopped", but the picture shows a gray man with bare skin, who is not a creature in this game.
+- Pass two more references: src/assets/images/cutscene_w7_l1_victory_1798599849659.jpg (keep its hall, light and people) and src/assets/images/sprite_vault_guardian_1797956975732.jpg (the stone giant).
+- Take out the gray man. In his place stands one Vault Guardian, still as a statue: a huge giant built of pale stone blocks, with a square stone head, a bronze collar, big square shoulders with moss, and thick stone fists. Its eyes are dark and the cracks in its stone are dark. It is about twice as tall as the Runner.
+- The big gate at the left is the gate from the opening picture, stone with worn gold trim, shut and dark.
+- Through the arch at the right, a stone hall goes back, and carved blocks glow with simple cyan shapes.
+
+PICTURE 2, cutscene_w7_l4_victory. Why: the Rift Warden says "The door is shut", but the picture shows a huge door standing open.
+- Pass one more reference: src/assets/images/cutscene_w7_l4_opening_1798600346883.jpg (the same sand hall).
+- The sand hall is quiet. Smooth, still sand covers the floor. No creatures and no towers.
+- At the left, behind the lamp post, is the door from the opening picture, smaller and farther away. It is shut.
+- At the right stands the last door. It is much bigger, with heavy worn gold trim, and it is shut too. Carved in the stone in the middle of it are a tall helm and, under it, a ring of three keys.
+- The Warden and the Runner stand in front and look at the last door.
+
+PUT THEM IN. In src/data/level1.ts change only the "image" value of these two beats to the new file's path. Change nothing else in the file:
+- w7-l01-vic-v1-1 gets picture 1
+- w7-l04-vic-v1-1 gets picture 2
+
+Leave alone: every other picture, the battle maps, the videos, src/data/cutsceneScripts.ts, the voice clips, the battle and the numbers. Do not delete any old picture.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-570: World 7 victory pictures for Vault Gate and Shifting Sands painted again to match the words."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. Vault Gate victory: a giant made of stone blocks stands still, and the gate is shut.
+3. Shifting Sands victory: both doors are shut. If one is open, ask AI Studio to paint it again.
+
+CLAUDE TESTS AFTER:
+Only two image lines changed; Claude looks at both pictures in the game.
+
+---

@@ -4,13 +4,13 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
-## Test 266: Batch 2 passes, the World 7 cutscenes; two pictures are painted again (Studio d1d4f74, December 29)
+## Test 266: Batch 2 passes, the World 7 cutscenes (Studio d1d4f74, December 29)
 
-S-568, S-569, S-562, S-563 and S-564 are built as asked, and the published site has them. Eight of the ten World 7 pictures match their words ([all ten, and the new Hangar Nine picture last](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-cutscenes-looks.jpg)). Two do not, and S-570 paints them again. No rank 1 or 2 problem. Batch 3 may start.
+S-568, S-569, S-562, S-563 and S-564 are built as asked, and the published site has them. Eight of the ten World 7 pictures match their words ([all ten, and the new Hangar Nine picture last](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-cutscenes-looks.jpg)). Claude flagged the other two (problems 1 and 2). **Mr. Scott, Dec 29: both pictures stay and S-570 is cancelled.** The open door is the last door she names in scene 2 ("Only one door is left"), and the gray figure is a statue. Do not flag them again. No rank 1 or 2 problem. Batch 3 may start.
 
 **Ranked**
-1. **(Rank 3, sure, fixed by S-570) The Shifting Sands victory picture disagrees with the words.** The caption says "The door is shut" and the picture shows a huge door standing open with a throne inside. A student who checks the words against the picture gets the wrong answer. Claude's own prompt asked for the open door, so this is Claude's mistake.
-2. **(Rank 3, sure, fixed by S-570) The Vault Gate victory picture shows the wrong giant.** The caption says "The stone giants have stopped." The picture shows a gray man with bare skin and a torn skirt, who looks like a zombie. The game's Vault Guardian is built of stone blocks. Claude's prompt did not name the creature's picture there.
+1. **(Closed, Mr. Scott: fine as it is) The Shifting Sands victory picture disagrees with the words.** The caption says "The door is shut" and the picture shows a huge door standing open with a throne inside. A student who checks the words against the picture gets the wrong answer. Claude's own prompt asked for the open door, so this is Claude's mistake.
+2. **(Closed, Mr. Scott: fine as it is) The Vault Gate victory picture shows the wrong giant.** The caption says "The stone giants have stopped." The picture shows a gray man with bare skin and a torn skirt, who looks like a zombie. The game's Vault Guardian is built of stone blocks. Claude's prompt did not name the creature's picture there.
 3. **(Rank 4, fairly sure, Mr. Scott listens) "Sand Wraiths" in the Shifting Sands opening, scene 1, may sound like "rates".** The speech checker hears a t in place of th (16 out of 100). The same word is right in the other clips (97 to 100). S-565 now tells AI Studio how to say it for the Rift Wraiths of World 8.
 4. **(Rank 4, no change) On the smallest screen (1093 x 500) the Gilded Crypt picture loses the Crystal Spider's legs.** The spider stands low in the picture. The World 8 prompts now give a pixel band for creatures.
 5. **(Rank 5, no change) Small art notes.** In the defeat picture the Warden has red marks on her cheek again. The creatures keep their dark game outline. Four pictures share the Vault Gate room. In the Gilded Crypt victory the statues hold swords. The World 8 prompts now cover the first three.
