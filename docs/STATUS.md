@@ -26,7 +26,7 @@ Updated December 29, 2026. Newest Studio commit: d1d4f74 (S-568, S-569, S-562 to
 
 ## Do next
 - **If Mr. Scott says students are having voice or mic trouble:** remind him of the [parked mic fixes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MIC-PARKED-FIXES.md) before anything else.
-- **Mr. Scott, next:** Batch 3 of the cutscenes: S-565, S-566, S-567 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then tell Claude. His full play as a student with a code on a fresh device (three to four days) can run at the same time, then the three Sheet files to Claude.
+- **Mr. Scott, next:** Batch 3 of the cutscenes: S-565 (AI Studio reached its limit partway on Dec 29; run it again to finish), S-566, S-567 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then tell Claude. His full play as a student with a code on a fresh device (three to four days) can run at the same time, then the three Sheet files to Claude.
 - **Mr. Scott, any day:** skins ([list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md)). His page: [his list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/MR-SCOTT-LIST.md).
 - **Claude (Sonnet), next:** when a skins batch is synced, check the pictures and prewrite the shop prompt.
 - **Claude (Sonnet), when Batch 3 is synced:** test World 8's voice and ten pictures (the steps are in the newest session log entry).

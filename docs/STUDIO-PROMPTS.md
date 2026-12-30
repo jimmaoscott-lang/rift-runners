@@ -36,7 +36,7 @@ Worlds 6 and 7 are in ([Test 265](https://github.com/jimmaoscott-lang/rift-runne
 
 ## S-565: Record the World 8 cutscene voice lines (23 clips). Sync now
 
-Status: ready
+Status: ready to finish (Dec 29: AI Studio reached its limit partway; run it again and it records only the missing clips)
 Prewritten code: no (audio only; the lines are in [clips.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-558/clips.json))
 
 PASTE INTO AI STUDIO:
@@ -52,6 +52,8 @@ The lines are in the director's repo (jimmaoscott-lang/rift-runners, main): stud
 - w8-l05-open-v2-1, w8-l05-open-v2-2, w8-l05-def-v2-1
 
 The example words in the lines (such as submarine, telescope, centimeter) must be clear, because students read them next. "Wraiths" ends with a soft th and then s: "rayths". It must not sound like "rates".
+
+If some of these 23 files are already in the folder from an earlier sitting, keep them as they are and record only the missing ones.
 
 Checks before you finish:
 - Listen to every file to the end. A line of 40 words runs about 13 to 18 seconds. If a clip is cut off, silent, or the voice changes, record it again.

@@ -44,7 +44,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] C7. (Done Dec 29, passes, [Test 266](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch 2: heads stay in the picture, the Hangar Nine picture, and World 7. [The World 7 pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-cutscenes-looks.jpg).
   - [x] (Decided Dec 29) All ten World 7 pictures stay. S-570 is cancelled; do not run it.
   - [x] C7a. (Decided Dec 29) "Sand Wraiths" in the Shifting Sands opening stays as it is. No new recording.
-- [ ] C8. **Ready now.** Batch 3, in this order ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): "Run S-565" (World 8 voice), "Run S-566" and "Run S-567" (World 8 pictures). Sync after each one. Then tell Claude.
+- [ ] C8. **Ready now.** Batch 3, in this order ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): "Run S-565" again (World 8 voice; AI Studio reached its limit partway on Dec 29, and it now records only the missing clips), "Run S-566" and "Run S-567" (World 8 pictures). Sync after each one. Then tell Claude.
 
 ## World 8 Level 5, Heart of the Rift (closed Dec 29)
 
@@ -176,7 +176,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] K7. (Done Dec 25, synced, all pass, [Test 199](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Build C, S-441 to S-443.
 - [ ] K7a. Read "misunderstand" on the mic again. It should pass now, with no sync ([Test 194](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 - [x] K8. (Done Dec 25, no problems) Played Keeper Throne on Normal and Expert and read 10 words on the mic. Keeper Throne is closed ([Test 200](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
-- [ ] K9. When convenient: clips for the Keeper Throne victory video. No flashes.
+- [x] K9. (Done Dec 29, S-551) The Keeper Throne victory video.
 
 ## Done: World 7 Level 4, Shifting Sands
 
@@ -220,7 +220,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] 4b. (Done Dec 29, version 2) When Claude says the new Sheet script is ready, paste it into your Sheet and deploy it as a new version ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), last line of the page). It makes the Seal column show the score, such as "1 of 3".
 - [ ] 5. On hold until all the worlds are finished (Mr. Scott, Dec 24): have Claude rebuild the [Spanish review page](https://jimmaoscott-lang.github.io/rift-runners/spanish-review.html) with every Spanish line, then send it to the Spanish teacher.
 - [ ] 6. Email IT about the blocked addresses, a student login and a test Chromebook, if you have not. Details: [IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md).
-- [ ] 7. Clips for the Overlord Spire victory video.
+- [x] 7. (Done Dec 29, S-550) The Overlord Spire victory video.
 - [ ] 8. Read the [cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) and say what to change.
 - [ ] 8a. By hand, report only problems ([Test 139](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/STUDIO-TESTS-ARCHIVE.md)): read one Rift Seal aloud on the mic with a headset and tap Show my score; do the tap path once on Normal; miss a word three times in the Forge on the real mic and finish the voice check once with a saved fit and once closed with nothing saved.
 - [ ] 8b. On a part screen, listen to the five new Rift Scan clips; read one Rift Seal aloud twice on the mic.

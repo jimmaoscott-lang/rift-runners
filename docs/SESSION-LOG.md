@@ -11,6 +11,7 @@ Studio d1d4f74, read only. [Test 266](https://github.com/jimmaoscott-lang/rift-r
 - **Mr. Scott, Dec 29: both pictures stay and S-570 is cancelled.** The open door is the last door she names in scene 2 ("Only one door is left"), and the gray figure is a statue. Do not flag them again.
 - **World 8 prompts changed:** a closed rift is gone from the picture, no purple glow in the Hydra Pools water, no creatures in a victory picture, a pixel band for creatures, each picture its own place, no mark on the Warden's cheek, and how to say "wraiths".
 - **Tools:** new `cutscene_hear.py` (one world's voice clips through the speech checker, 20 seconds). Do not run more than about four browsers at once; six made a click time out.
+- AI Studio reached its limit partway through S-565. The prompt now says to keep finished clips and record only the missing ones. No World 8 clip is synced yet.
 - "Sand Wraiths" in the Shifting Sands opening (w7-l04-open-v2-1): Mr. Scott listened (Dec 29): he hears it only because it was pointed out, so the clip stays. Do not flag it again.
 - Not tested: the voice by ear, a Chromebook.
 
