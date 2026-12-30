@@ -4,6 +4,21 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 30, 2026: trials C-1 and C-2 recorded; ten prompts paint Worlds 4 to 8 again (Opus)
+
+Studio 68c9eb9, read only. [Test 270](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). The two trial prompts were written in another chat and were never in this repo; they are recorded on the prompts page and in Test 270 from the Studio's commits.
+
+- **Mr. Scott's decision:** every World 4 to 8 cutscene picture is painted again in the World 1 to 3 look: Runner as tall as the Warden and all black, eye level camera, the Warden's face shown, action defeats, one bright color through the dark, round swirling rifts, big close threats. World 4 stays stormy like his December 15 pictures (the `_v3` files) with the cyan lighthouse light on the clouds. Maps stay. The bright C-2 picture is replaced.
+- **New page:** [CUTSCENE-LOOK.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md) holds the rules once. S-575 to S-584 send AI Studio there first and repeat the seven rules in one line each.
+- **Claude's calls, his to change:** the bright color of Worlds 5 to 8 (orange, gold, orange gold, violet); World 6 is painted under a dark evening sky; each defeat shows one named creature smashing the camp's light; both C-1 pictures are painted again (flame rifts, no action).
+- **Dropped from the old picture rules:** "creatures inside the middle band" (it made them small). Heads, tower tops, rifts and lamps still stay out of the top eighth and bottom third.
+- The prompts were made by a script so the ten match; picture names and scene ids were checked against the Studio.
+- Not tested: a Chromebook; the new look on a short screen (check `cutscene_crop.py` on the first synced world, because big close people put more of the picture near the edges).
+
+**Start here next (Sonnet):** when World 4 is synced, look at all ten pictures against the seven rules and the scene words, run `cutscene_crop.py` at 1093 x 500 and 1366 x 650, and write a paint-again prompt for any picture that misses.
+
+---
+
 ## Dec 30, 2026: Batch 3 passes, the cutscenes are finished; S-574 is ready (Opus)
 
 Studio 1edd2d5, read only. [Test 269](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). World 8's voice and pictures and S-571 to S-573 are in. The prompts are in the archive.

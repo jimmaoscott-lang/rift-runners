@@ -4,6 +4,30 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 270: trials C-1 and C-2, and the decision to paint Worlds 4 to 8 again (Studio 68c9eb9, December 30)
+
+Two trial prompts from another chat are synced. Both did only what they said. No problem ranked 1, 2 or 3. [The trial sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/cutscene-trials-C1-C2-looks.jpg): top row the three trial pictures, bottom row what they replaced.
+
+**Mr. Scott's decision (Dec 30):** all World 4 to 8 cutscene pictures are painted again in the World 1 to 3 look. The rules are on [the cutscene look page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md). World 4 stays stormy like his December 15 pictures, the maps stay, and the bright C-2 picture is replaced. Prompts S-575 to S-584.
+
+**Ranked**
+1. **(Rank 4, fixed by S-583 and S-584) The two C-1 pictures miss two of his rules.** The rifts are purple flames, and the defeat shows the two people standing with no action. The people, their sizes and the camera are right.
+2. **(Rank 4, fixed by S-575) C-2 is a sunny beach.** It is the only bright picture in World 4. Mr. Scott: replace it.
+3. **(Rank 5, note for the new prompts) What the old Worlds 4 to 8 pictures do that the new look does not:** the Runner is shorter than the Warden with a brown backpack and blue trousers, the camera looks down from above, the Warden often shows her back, and creatures are small and far.
+
+| Check | Result |
+|---|---|
+| C-1 (2d0b420) | two new pictures, six picture lines in `level1.ts` (Rift Edge opening, five World 8 defeats), one log line. Nothing else |
+| C-2 (68c9eb9) | one new picture, one picture line (Saltglass Shore opening), one log line. Nothing else |
+| The three pictures | 1280 x 714, 85 to 117 KB; no words, no extra people |
+| Lint, build | pass |
+| `cutscenes_world.py`, W=8, PICS=1 | 1366 x 768 Level 1: 18 of 18. 1093 x 500 Levels 1 and 3: 36 of 36 |
+| The ten new prompts | every creature, tower and reference picture named in them is in the Studio; every scene id is in `level1.ts` |
+
+**Not tested:** the Saltglass Shore opening in the browser (its picture file is in the build), a Chromebook. S-574 is not in this build yet.
+
+---
+
 ## Test 269: Batch 3 passes, the World 8 cutscenes and three small fixes (Studio 1edd2d5, December 30)
 
 All 41 levels now have their cutscenes, voice and pictures ([the ten World 8 pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg)). No problem ranked 1, 2 or 3.

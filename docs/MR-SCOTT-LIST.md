@@ -7,6 +7,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 ## Now, in AI Studio
 
 - [x] (Done Dec 30, all pass, [Test 269](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch 3. The cutscenes are finished in all eight worlds. [World 8 pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg).
+- [x] (Done Dec 30, [Test 270](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Trials C-1 and C-2. Your decision is written down: [the cutscene look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md).
+- [ ] 1a. "Run S-575", sync. "Run S-576", sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). These are the ten World 4 pictures. Look at them in the game. If one is wrong, tell AI Studio which picture and which rule.
+- [ ] 1b. When World 4 looks right: S-577 to S-584 in order, two per world, sync after each. Tell Claude after any world, or after all four.
 - [ ] 1. "Run S-574" ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. The game saves the last four things your teacher page needs. Run it before any student plays.
 - [ ] 2. Skins, with what is left of your daily limit: Batch 1, SKIN-7 to SKIN-14 ([skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md)). Sync, then tell Claude "skin Batch 1 is synced". Batches 2 and 3 the same way.
 
