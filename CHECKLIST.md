@@ -6,17 +6,17 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 
 ## Finish the build
 
-- [ ] Mr. Scott: Batch 3: S-571, S-565, S-566, S-567
+- [ ] Mr. Scott: Batch 3: S-571, S-572, S-565, S-566, S-567
 - [ ] Claude (Sonnet): test Batch 3. The steps are in the newest [session log](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SESSION-LOG.md) entry
 - [ ] Mr. Scott: skins, three batches ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md))
 - [ ] Claude, after each skin batch: check the pictures, then one prewritten shop prompt with a white gap list ([shop design](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SHOP-DESIGN.md), section 10)
 - [ ] Mr. Scott: play Worlds 7 and 8 as a student, mic on. Claude writes one fix batch from what goes wrong
 
-## Teacher progress pages (approved Dec 29)
+## Teacher progress pages (mock up first, then Mr. Scott decides if they are needed)
 
 - [ ] Mr. Scott: attach the Levels, Missed words and Scans tabs
 - [ ] Claude: write up the new records, and look at the "scan-mine" score and any refused words
-- [ ] Claude (Opus): design the report tabs in the Sheet from his six worlds of play: a progress graph for one student, a class board, and a note to copy for IEPs ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md)). Battle minutes must stop while the tab is hidden
+- [ ] Claude (Opus): design the report tabs in the Sheet from his six worlds of play: a progress graph for one student, a class board, and a note to copy for IEPs ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md)). Battle minutes stop while the tab is hidden (S-572)
 - [ ] Later: an admin totals page, once the district approves
 
 ## Spanish

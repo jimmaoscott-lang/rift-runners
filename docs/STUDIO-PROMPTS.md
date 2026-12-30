@@ -4,7 +4,7 @@ Claude writes each prompt. Mr. Scott copies everything inside the prompt box int
 
 Newest at the top.
 
-**Ready:** Batch 3 (S-571, S-565, S-566, S-567). S-93, S-118, S-132, S-133, S-185, S-535 to S-537 and S-570 are cancelled; never run them.
+**Ready:** Batch 3 (S-571, S-572, S-565, S-566, S-567). S-93, S-118, S-132, S-133, S-185, S-535 to S-537 and S-570 are cancelled; never run them.
 
 S-478 to S-508, S-510, S-511, S-515 to S-529, S-531 to S-534, S-538 to S-541, S-550 to S-564, S-568 and S-569 are built and tested (S-487, S-509, S-512 to S-514, S-530 and S-535 to S-537 are cancelled). Do not run them again.
 
@@ -28,11 +28,11 @@ CLAUDE TESTS AFTER:
 
 ---
 
-# Ready: the last cutscenes (four prompts in one batch)
+# Ready: the last cutscenes (five prompts in one batch)
 
-Worlds 6 and 7 are in ([Test 265](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [Test 266](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Batch 3 is one small fix (S-571) and then World 8 (S-565 to S-567). S-570 is cancelled (Mr. Scott, Dec 29: the two World 7 pictures stay). Run them in the order on this page. Each World 8 prompt says "Sync now".
+Worlds 6 and 7 are in ([Test 265](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [Test 266](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Batch 3 is two small fixes (S-571, S-572) and then World 8 (S-565 to S-567). S-570 is cancelled (Mr. Scott, Dec 29: the two World 7 pictures stay). Run them in the order on this page. Each World 8 prompt says "Sync now".
 
-## Batch 3: one small fix, then World 8
+## Batch 3: two small fixes, then World 8
 
 ## S-571: Two tiny fixes
 
@@ -64,9 +64,37 @@ CLAUDE TESTS AFTER:
 
 ---
 
+## S-572: Battle minutes stop when the tab is hidden
+
+Status: ready (after S-571)
+Prewritten code: yes ([studio-code/S-572](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-572); tested on Studio d1d4f74)
+Goes with: [Test 267](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), problem 1
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-572: the minutes in a teacher record leave out time when the tab was hidden. Do only this task. Files: src/lib/teacherReport.ts, BUILD.md, docs/SESSION-LOG.md.
+
+This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-572/. Read its README.md first.
+1. Apply the five edits in studio-code/S-572/teacherReport.ts.edits.txt exactly, in order.
+2. In BUILD.md, next to the teacher record rules, add: "Battle minutes in a teacher record leave out time when the tab is hidden or the computer sleeps (Claude, Dec 29, S-572). No clock is shown to students."
+
+Leave alone: every other part of the record, the Sheet address, the battle, speech checking, voice fits, Spanish supports, save data.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-572: battle minutes stop while the tab is hidden (studio-code/S-572)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Nothing looks different in the game.
+
+CLAUDE TESTS AFTER:
+`apply_edits_check.py`; `s572.test.mts` 8 of 8.
+
+---
+
 ## S-565: Record the World 8 cutscene voice lines (23 clips). Sync now
 
-Status: ready to finish (Dec 29: AI Studio reached its limit partway; run it again and it records only the missing clips)
+Status: ready to finish, after S-572 (Dec 29: AI Studio reached its limit partway; run it again and it records only the missing clips)
 Prewritten code: no (audio only; the lines are in [clips.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/studio-code/S-558/clips.json))
 
 PASTE INTO AI STUDIO:

@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: his play data through World 6 double checked; S-572 is ready (Opus)
+
+Studio d1d4f74, read only. [Test 267](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Every fix his data asked for is in the game but two tiny ones: S-571 (three words off the mic) and S-572 (minutes stop when the tab is hidden, prewritten).
+
+- The data sits in the session "Recent playtesting data" (Dec 29, 04:12 UTC), not in the repo.
+- **He is playing Worlds 7 and 8 now** and sends the rest after. Then mock up a teacher page; he is not sure he needs one, so show it before building anything.
+- Look at the "scan-mine" score in his next scan read aloud.
+- S-511's edit file has a blank line after each block, so a strict text search says it is missing. It is in.
+
+**Start here next (Opus):** when he attaches the three tabs, write up the new records only (58 and later), check them against Test 267, then the mockup.
+
+---
+
 ## Dec 29, 2026: the to-do lists are cut down, and S-571 is ready (Opus)
 
 Studio d1d4f74, read only. Mr. Scott asked for a cleanup. Claude checked every open item against the game code, and he decided keep or drop on fourteen. Both old lists are saved whole in the archive ([his](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/MR-SCOTT-LIST-2026-12-29.md), [checklist](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/CHECKLIST-2026-12-29.md)).

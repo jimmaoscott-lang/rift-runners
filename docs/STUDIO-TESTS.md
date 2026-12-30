@@ -4,6 +4,46 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 267: Mr. Scott's play data through World 6, every fix checked against the game (Studio d1d4f74, December 29)
+
+He asked for a double check. The data is his three Sheet files of December 28: 57 records on his main device, Worlds 1 to 6 and Blackout Hollow (records 1 to 38 are in Tests 218, 228 and 229; 39 to 57 are written up here). Claude read each problem those reports raised and looked for its fix in the game's code. No Sheet row is in this repo.
+
+**Ranked, still open**
+1. **(Rank 4, sure, fixed by S-572) Minutes count while the tab is hidden.** One record says 180, the cap. A teacher page would show wrong minutes.
+2. **(Rank 3, sure, fixed by S-571) whum, praif and glooch still use the mic,** and the mic refused right readings of them.
+3. **(Rank 4, waits for his play) The scan story "scan-mine" scored 44 of 52 twice.** The likely cause was fixed (S-510), and no scan has been read aloud since. The scan parts after World 8 Levels 1, 2 and 3 will show it.
+4. **(Watch) The mic took mumbles on some World 5 words.** The made-up ones are tap only now. No real word was named.
+
+**Fixes that are in**
+
+| What the data showed | Fix | In the game |
+|---|---|---|
+| Right readings of bl words refused (blast, blend) | S-488 | yes, 4 of 4 blocks |
+| Seal and scan lost first and last words (36 of 40) | S-510 | yes, 12 of 12 blocks; later Seals 61 of 61 and 77 of 78 |
+| grob, plaip, houn, thoab, doip heard the wrong way | S-511 | yes, all five |
+| World 5 made-up words too hard to say (15 of his 17 misses) | S-515 | yes; 0 of the 262 made-up words in Worlds 5 to 8 use the mic |
+| Choices that sound alike (fitsheg, leddond and others) | S-517 | yes, 14 of 14 blocks |
+| gly with gry, fradmulesh with fradnulesh | S-541 | yes; now sly and gradmulesh |
+| Weak Seal tap score shown as "right" | Sheet script version 2 | yes, and his Sheet runs it. Old rows keep the old words |
+| "true" shown as TRUE | Sheet script version 2 | yes |
+
+**His play, records 39 to 57**
+
+| Play | Wins | Right the first time |
+|---|---|---|
+| World 5, Hard | 5 of 7 (Lava Steps took three tries, 6 left on the Anchor) | 320 of 337 (95%) |
+| World 6, Hard | 5 of 5 (Skyport Docks ended with 2 on the Anchor) | 266 of 279 (95%) |
+| Blackout Hollow | 1 of 6 on Hard, 0 of 1 on Expert | 323 of 324 |
+
+- World 6: eight real words missed once each (fly, comet, fifty, partner, entry, cruel, protect, altitude). He says it was his reading and the TV. No change.
+- No balance change from one player.
+
+**S-572 on a scratch copy:** 8 of 8 (today's build 3 of 8); five older record tests the same before and after; lint and build pass.
+
+**Not tested:** a real mic, a real Sheet row with the new minutes, a Chromebook.
+
+---
+
 ## Test 266: Batch 2 passes, the World 7 cutscenes (Studio d1d4f74, December 29)
 
 S-568, S-569, S-562, S-563 and S-564 are built as asked, and the published site has them. Eight of the ten World 7 pictures match their words ([all ten, and the new Hangar Nine picture last](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-cutscenes-looks.jpg)). Claude flagged the other two (problems 1 and 2). **Mr. Scott, Dec 29: both pictures stay and S-570 is cancelled.** The open door is the last door she names in scene 2 ("Only one door is left"), and the gray figure is a statue. Do not flag them again. No rank 1 or 2 problem. Batch 3 may start.
