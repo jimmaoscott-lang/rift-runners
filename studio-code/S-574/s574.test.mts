@@ -1,0 +1,32 @@
+// S-574 unit check: unfinished battles, what got past, towers, fixed words, Battle Orders. Run from a Studio copy with the edits in:
+//   NEW=$PWD node_modules/.bin/tsx s574.test.mts
+const mem: Record<string, string> = {}; const g: any = globalThis; let T = 1_800_000_000_000; const real = Date.now; Date.now = () => T;
+g.localStorage = { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => { mem[k] = String(v); }, removeItem: (k: string) => { delete mem[k]; } };
+const load = async () => await import(`${process.env.NEW}/src/lib/teacherReport.ts?x=${Math.random()}`); let M = await load();
+let ok = 0, bad = 0; const ck = (m: string, c: boolean, x?: unknown) => { c ? ok++ : (bad++, console.log('FAIL', m, JSON.stringify(x))); };
+const code = (seed: number) => M.makeStudentCode('RR', () => (seed = (seed * 9301 + 49297) % 233280) / 233280);
+const A = code(1), B = code(77); ck('two real codes', Boolean(M.normalizeStudentCode(A)) && A !== B, [A, B]);
+const end = (o: any = {}) => ({ win: true, stars: 3, waves: 5, anchor: 20, words: 2, firstTry: 2, runes: 0, runeFirst: 0, supports: { ellSupports: [], readingSupports: [], voiceAdaptations: [] }, use: {}, ...o });
+const word = (w: string, firstTry = true) => M.logForgedWord({ w, pattern: 'a', kind: 'real', firstTry, checker: 'tap' });
+const start = (l: string, d = 'easy') => { T += 60_000; M.startBattleLog(l, d); }; const fin = (o?: any) => { T += 60_000; return M.finishBattleLog(end(o), new Date(T)); };
+const st = () => JSON.parse(mem['rift_runners_report_v1']);
+start('w1-l1'); word('map'); ck('no student code: no record and nothing noted', fin() === null && !st().open && Object.keys(st().stillMissed).length === 0);
+M.setStudentCode(A);
+start('w1-l1'); word('map'); let r = fin(); ck('plain battle: none of the new fields', r && !('left' in r) && !('past' in r) && !('towers' in r) && !('fixed' in r) && !('orders' in r), r);
+start('w1-l2'); word('cob'); start('w1-l2'); word('cob'); start('w1-l2'); word('cob'); r = fin({ win: false }); ck('two quits, then a loss: left 2 on that level', JSON.stringify(r.left) === '[{"level":"w1-l2","diff":"easy","n":2}]', r.left);
+start('w1-l2'); word('cob'); r = fin(); ck('they are sent once', !r.left, r.left);
+start('w1-l3'); start('w1-l3'); word('jet'); r = fin(); ck('opened and left with no word read: not counted', !r.left, r.left);
+start('w1-l3'); word('jet'); M = await load(); start('w1-l1'); word('map'); r = fin(); ck('tab closed in the middle: counted, sent with another level', r.left?.[0]?.level === 'w1-l3' && r.left[0].n === 1, r.left);
+start('w1-l4'); word('dug'); M.cancelBattleLog(); start('w1-l4', 'normal'); word('dug'); r = fin(); ck('left for Basic Training: counted with its own difficulty', r.left?.[0]?.diff === 'easy', r.left);
+start('w1-l1'); word('pin', false); word('pin', true); r = fin(); ck('missed and right in the same battle: not fixed yet', !r.fixed, r.fixed);
+start('w1-l1'); word('pin', false); fin(); start('w1-l1'); word('pin', true); word('pin', true); r = fin(); ck('right in a later battle: fixed, once', JSON.stringify(r.fixed) === '["pin"]', r.fixed);
+start('w1-l1'); word('pin', true); r = fin(); ck('a fixed word is not counted again', !r.fixed, r.fixed);
+start('w1-l1'); word('constructor', true); r = fin(); ck('odd words are safe', !r.fixed, r.fixed);
+start('w1-l1'); word('map'); r = fin({ leaked: { wisp: 2, thornback: 5, bat: 0 }, towers: { archer: 4, frost: 1 } }); ck('what got past and towers, most first', JSON.stringify([r.past, r.towers]) === '[[["thornback",5],["wisp",2]],[["archer",4],["frost",1]]]', [r.past, r.towers]);
+start('w3-l5'); word('gate'); M.logBattleOrder('first'); M.logBattleOrder('second'); M.logBattleOrder('miss'); r = fin(); ck('Battle Orders: 1 of 3 on the first pick', JSON.stringify(r.orders) === '{"n":3,"first":1}', r.orders);
+start('w1-l1'); word('jab', false); fin(); start('w1-l2'); word('fog'); M.setStudentCode(B); start('w1-l1'); word('jab', true); r = fin(); ck("a new code never gets the last student's quits or words", r.code === B && !r.left && !r.fixed, r);
+M.setStudentCode(B); start('w1-l1'); word('jab', false); fin(); M.setStudentCode(B); start('w1-l1'); word('jab', true); r = fin(); ck('the same code typed again keeps the notes', r.fixed?.[0] === 'jab', r.fixed);
+const old = st(); delete old.open; delete old.left; delete old.stillMissed; mem['rift_runners_report_v1'] = JSON.stringify(old); ck("today's saved data still loads", M.loadReportStore().code === B && M.loadReportStore().queue.length === old.queue.length);
+mem['rift_runners_report_v1'] = JSON.stringify({ ...old, open: 5, left: 'x', stillMissed: [1] }); const s = M.loadReportStore(); ck('damaged notes load as empty', s.open === null && s.left.length === 0 && Object.keys(s.stillMissed).length === 0, s);
+start('w1-l1'); for (let i = 0; i < 450; i++) word('w' + i, false); fin(); ck('the missed list stops at 400', Object.keys(st().stillMissed).length === 400, Object.keys(st().stillMissed).length);
+Date.now = real; console.log(`${ok} of ${ok + bad}`); process.exit(bad ? 1 : 0);

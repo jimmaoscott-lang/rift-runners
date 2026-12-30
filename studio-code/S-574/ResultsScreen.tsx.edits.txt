@@ -1,0 +1,11 @@
+EDITS FOR src/components/ResultsScreen.tsx
+S-574: four more things in the teacher record
+1 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+  placedDefenders?: DefenderType[];
+----- REPLACE it with this exact text -----
+  placedDefenders?: DefenderType[];
+  towerCounts?: Partial<Record<DefenderType, number>>; // S-574
+----- END EDIT -----

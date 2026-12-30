@@ -1,0 +1,14 @@
+EDITS FOR src/App.tsx
+S-574: four more things in the teacher record
+1 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+            },
+          });
+----- REPLACE it with this exact text -----
+            },
+            leaked: levelCombatStats.leakedByCreature, // S-574
+            towers: res.towerCounts,
+          });
+----- END EDIT -----

@@ -1,18 +1,13 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026.
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 30, 2026.
 
-**Where the game is:** all 41 levels are built and closed. Worlds 1 to 7 have their cutscenes. The long version of this list is saved in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/MR-SCOTT-LIST-2026-12-29.md).
+**Where the game is:** all 41 levels are built and closed. All eight worlds have their cutscenes. The long version of this list is saved in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/MR-SCOTT-LIST-2026-12-29.md).
 
 ## Now, in AI Studio
 
-- [ ] 1. Batch 3 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), in this order. Sync when a prompt says "Sync now". Then tell Claude.
-  - [ ] "Run S-571" (two tiny fixes, one minute)
-  - [ ] "Run S-572" (the minutes in your Sheet stop when the tab is hidden, one minute)
-  - [ ] "Run S-573" (the first word of a scan part gets a free redo, one minute)
-  - [ ] "Run S-565" again (World 8 voice; it records only the missing clips), then sync
-  - [ ] "Run S-566" (World 8 pictures, part 1), then sync
-  - [ ] "Run S-567" (World 8 pictures, part 2), then sync
+- [x] (Done Dec 30, all pass, [Test 269](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch 3. The cutscenes are finished in all eight worlds. [World 8 pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg).
+- [ ] 1. "Run S-574" ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. The game saves the last four things your teacher page needs. Run it before any student plays.
 - [ ] 2. Skins, with what is left of your daily limit: Batch 1, SKIN-7 to SKIN-14 ([skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md)). Sync, then tell Claude "skin Batch 1 is synced". Batches 2 and 3 the same way.
 
 ## Now, away from AI Studio

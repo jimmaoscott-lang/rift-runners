@@ -41,7 +41,7 @@ Settled. Do not change them unless Mr. Scott says so.
 
 - Worlds 7 and 8 word plan (Claude, Dec 22; Mr. Scott approved): World 7 pools carry more middle school words; W7-L4 teaches Latin roots without graph and ph; W8-L1 teaches Latin prefixes and W8-L2 Greek parts. Each world keeps 4 levels and a boss. Word lists come only from the director's prompts.
 - Learning card (Mr. Scott and Claude, Dec 29, S-539): a light is on only while its own sound is heard, in the automatic reading and on a tap. After the last word no tile stays lit.
-- S-538 to S-541, S-550 to S-564, S-568 and S-569 are built and tested (Dec 29): do not run them again.
+- S-538 to S-541, S-550 to S-569 and S-571 to S-573 are built and tested (Dec 30): do not run them again.
 - World 6, 7 and 8 cutscenes (Mr. Scott, Dec 29): made like Worlds 1 to 5, in prompts S-558 to S-569. S-93, S-118, S-132, S-133, S-185 and S-570 are CANCELLED; never run them. This is an approved exception to the cutscene pause. The three boss levels (W6-L5, W7-L5, W8-L5) have no victory scene: they keep their boss win videos.
 - Dropped (Mr. Scott, Dec 29): code cleanup, hero power on Expert, a weaker Golem, harder Worlds 6 and 7, painted world maps, a creature album, an aimed weapon, pictures for concrete words. Do not build or suggest them.
 - World 7 cutscene pictures (Mr. Scott, Dec 29): the open door in the Shifting Sands victory and the gray statue in the Vault Gate victory are right. Do not paint them again.

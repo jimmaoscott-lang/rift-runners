@@ -1,0 +1,29 @@
+EDITS FOR src/components/BattleOrderCard.tsx
+S-574: four more things in the teacher record
+3 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+import { GameSettings } from '../lib/metrics';
+----- REPLACE it with this exact text -----
+import { GameSettings } from '../lib/metrics';
+import { logBattleOrder } from '../lib/teacherReport'; // S-574
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+          paidRef.current = true;
+----- REPLACE it with this exact text -----
+          paidRef.current = true;
+          logBattleOrder(kind);
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+        paidRef.current = true;
+        onPay(amount);
+----- REPLACE it with this exact text -----
+        paidRef.current = true;
+        logBattleOrder('miss');
+        onPay(amount);
+----- END EDIT -----

@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 269: Batch 3 passes, the World 8 cutscenes and three small fixes (Studio 1edd2d5, December 30)
+
+All 41 levels now have their cutscenes, voice and pictures ([the ten World 8 pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg)). No problem ranked 1, 2 or 3.
+
+**Ranked**
+1. **(Rank 5, no change) Small art notes.** In seven of the ten pictures the Runner wears short sleeves. In the Hydra Pools opening the road goes through the pool, and the words say it runs around it. Null Field's crossing, the wraith, the hydra, the moths and the Heart all match their words.
+
+| Check | Result |
+|---|---|
+| S-571, S-572, S-573 | equal Claude's tested files; `s572.test.mts` 8 of 8; `s573_first_word.py` 5 of 5 |
+| `level1.ts` | only the three word lines and the 14 picture lines changed |
+| Lint, build, published site | pass; the site has this build |
+| `s558.test.mts` with the clips | 3,054 of 3,054; all 190 cutscene clips are recorded |
+| 23 clips, sound file check | 23 clean; -18.4 to -19.4 LUFS, peaks under -2 dB, 8.3 to 21.5 seconds |
+| Pictures | ten, 1280 x 714, 85 to 122 KB; no words, no extra people |
+| `cutscenes_world.py`, W=8, PICS=1, 1366 x 768 and 1093 x 500 | 85 of 85 each, the World 8 video too |
+| `cutscene_crop.py`, 1093 x 500 and 1366 x 650 | 6 of 6 each |
+| Battle Orders, `s234_orders.py` | 9 of 9. The script now waits longer for the card |
+
+**S-574 on a scratch copy** (four more things in the teacher record): unit check 19 of 19; a real battle in the browser 9 of 9 at both sizes; five older record tests the same; the Sheet script takes the new record whole, so the Sheet needs no change.
+
+**Not tested:** the World 8 voice through the speech checker (about 10 cents; Mr. Scott asked to be asked first), the voice by ear, a Chromebook. The Spanish teacher has not read the new lines.
+
+---
+
 ## Test 268: Mr. Scott's full play is done, Worlds 7 and 8 and the end scan (Studio d1d4f74, December 29)
 
 He sent the three Sheet tabs again. New since [Test 267](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): eight battles (records 58 to 65) and one end scan (record 66). No Sheet row is in this repo. All 41 levels now have a win under his code.

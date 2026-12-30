@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 30, 2026: Batch 3 passes, the cutscenes are finished; S-574 is ready (Opus)
+
+Studio 1edd2d5, read only. [Test 269](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). World 8's voice and pictures and S-571 to S-573 are in. The prompts are in the archive.
+
+- **S-574** (prewritten): unfinished battles, what got past and towers, missed words now read right, Battle Orders. The Sheet needs no change: the Data column already keeps the whole record, so **the teacher page should read the Data column**, not the other columns.
+- **Tools:** new `s574_record.py`. A Battle Order card can take 7 seconds to show on this machine; `s234_orders.py` waits for it now.
+
+**Start here next (Opus):** build the teacher page in the Sheet script from the [mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) and the plan in [TEACHER-REPORT.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md). Then rebuild the Spanish review page (Sonnet). When S-574 is synced, run its tests.
+
+---
+
 ## Dec 29, 2026: his full play is done; S-573 and a teacher page mockup (Opus)
 
 Studio d1d4f74, read only. [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). He sent the three tabs with Worlds 7 and 8 and the end scan.

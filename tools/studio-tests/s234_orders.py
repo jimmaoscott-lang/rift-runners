@@ -19,8 +19,11 @@ async def main():
       pg = await W.open_level(b, Wd, Ht, world=5, level=1, diff='Normal', extra_settings={"seenKillCapTip": True})
       await pg.wait_for_timeout(600)
       await pg.evaluate("() => { const e = window.__eng; e.creatures.length = 0; e.wave = 2; e.phase = 'between'; e.wordsUntilWave = 0; e.autoWaveTimer = 0; e.setPaused(false); e.emitSnapshot(); }")
-      await pg.wait_for_timeout(1500)
       card = pg.locator('[data-testid="battle-order-card"]')
+      for _ in range(40):  # Dec 30: the card can take 7 seconds on a slow machine
+        if await card.count(): break
+        await pg.wait_for_timeout(300)
+      await pg.wait_for_timeout(400)
       seen = await card.count() > 0 and await card.first.is_visible()
       txt = (await card.first.inner_text()).replace('\n', ' ') if seen else ''
       hit = [o for o in ORDERS if flat(o) in flat(txt)]

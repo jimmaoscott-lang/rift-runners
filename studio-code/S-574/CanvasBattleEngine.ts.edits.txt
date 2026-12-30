@@ -1,0 +1,30 @@
+EDITS FOR src/game/CanvasBattleEngine.ts
+S-574: four more things in the teacher record
+3 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+    placedDefenders?: DefenderType[];
+----- REPLACE it with this exact text -----
+    placedDefenders?: DefenderType[];
+    towerCounts?: Partial<Record<DefenderType, number>>; // S-574: towers standing at the end, for the teacher record
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+    const placedDefenders = Array.from(new Set(this.defenders.map((d) => d.type)));
+----- REPLACE it with this exact text -----
+    const placedDefenders = Array.from(new Set(this.defenders.map((d) => d.type)));
+    const towerCounts: Partial<Record<DefenderType, number>> = {}; // S-574
+    for (const d of this.defenders) towerCounts[d.type] = (towerCounts[d.type] ?? 0) + 1;
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+      placedDefenders,
+      frozenBattlefieldUrl,
+----- REPLACE it with this exact text -----
+      placedDefenders,
+      towerCounts,
+      frozenBattlefieldUrl,
+----- END EDIT -----

@@ -6,8 +6,9 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 
 ## Finish the build
 
-- [ ] Mr. Scott: Batch 3: S-571, S-572, S-573, S-565, S-566, S-567
-- [ ] Claude (Sonnet): test Batch 3. The steps are in the newest [session log](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SESSION-LOG.md) entry
+- [x] (Done Dec 30, all pass, [Test 269](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch 3: S-571 to S-573 and World 8's cutscenes
+- [ ] Mr. Scott: S-574, then sync
+- [ ] Claude (Sonnet): test S-574 when it is synced
 - [ ] Mr. Scott: skins, three batches ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md))
 - [ ] Claude, after each skin batch: check the pictures, then one prewritten shop prompt with a white gap list ([shop design](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SHOP-DESIGN.md), section 10)
 - [x] (Done Dec 29, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: play Worlds 7 and 8 as a student, mic on. One fix came from it, S-573
@@ -19,7 +20,7 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [x] (Done Dec 29) Claude: a mockup with his own data ([mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7), private to him)
 - [x] (Decided Dec 29) Mr. Scott wants both: a class page first, and picking a student opens that student's page. His first test is five students with a wide range of reading levels. The [mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) works that way now
 - [ ] Mr. Scott: look at the mockup and say what to change
-- [ ] Claude (Opus), before the page: one Studio prompt for what the game does not save yet (unfinished battles, what got past and towers built, missed words now read right, Battle Orders right), prewritten and tested, with matching Sheet columns. All eight new pieces of data are approved (Dec 29)
+- [x] (Written and tested Dec 30, S-574) Claude: the Studio prompt for what the game does not save yet. The Sheet needs no new columns
 - [ ] Claude (Opus), after his changes: build it in the Sheet script ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md)). Minutes come from S-572
 - [ ] Later: an admin totals page, once the district approves
 
