@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: Batch 2 passes, the World 7 cutscenes; S-570 paints two pictures again (Opus)
+
+Studio d1d4f74, read only. [Test 266](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). All ten World 7 pictures looked at ([one sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-cutscenes-looks.jpg)): eight are right, two disagree with the words. The five prompts are in the archive and Batch 3 is released.
+
+- **S-570** (first in Batch 3): Vault Gate victory (the real Vault Guardian, stopped) and Shifting Sands victory (both doors shut). Both mistakes began in Claude's prompts.
+- **World 8 prompts changed:** a closed rift is gone from the picture, no purple glow in the Hydra Pools water, no creatures in a victory picture, a pixel band for creatures, each picture its own place, no mark on the Warden's cheek, and how to say "wraiths".
+- **Tools:** new `cutscene_hear.py` (one world's voice clips through the speech checker, 20 seconds). Do not run more than about four browsers at once; six made a click time out.
+- Mr. Scott is asked to listen to "Sand Wraiths" in the Shifting Sands opening.
+- Not tested: the voice by ear, a Chromebook.
+
+**Start here next (Sonnet):** when Batch 3 is synced: look at the two S-570 pictures, then World 8 the same way as Test 266 (`cutscene_clip_check.py` and `cutscene_hear.py` with w8, `s558.test.mts` with CLIPS and WORLDS=w8, `W=8 PICS=1 cutscenes_world.py`, `cutscene_crop.py`, each picture against its words). If he says "Sand Wraiths" sounds like "rates", add one clip to record again (w7-l04-open-v2-1).
+
+---
+
 ## Dec 29, 2026: S-558 to S-561 pass, the World 6 cutscenes; S-568 and S-569 are ready (Opus)
 
 Studio ae48b69, read only. [Test 265](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). All ten pictures looked at ([one sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-cutscenes-looks.jpg)): the look is right, so Batch 2 is released. The four prompts are in the archive.

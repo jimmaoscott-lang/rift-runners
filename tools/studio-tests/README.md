@@ -168,3 +168,4 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `mkedits.py BASE TESTED REL OUT TITLE` (Dec 29): writes the FIND and REPLACE blocks of a studio-code folder from a tested file. Check them with `apply_edits_check.py`.
 - `cutscene_crop.py WIDTH HEIGHT PORT [level]` (Dec 29, S-568; env `W`, `STUDIO`, `SHOTS`, `MAXTOP`): how much of a cutscene picture is cut at the top and the bottom while it moves, and that no gap shows. Sizes can run side by side.
 - `cutscenes_world.py` (S-558): run it as two at once, levels `1,2,3` and `4,5`, to finish in under a minute.
+- `cutscene_hear.py STUDIO w7 WORK_FOLDER` (Dec 29, Test 266): one world's cutscene voice clips through the game's speech checker, in 20 seconds. Prints wrong, missing or low words. Keep to about four browsers at once for the other cutscene tests.

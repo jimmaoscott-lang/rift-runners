@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio ae48b69).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio d1d4f74).
 
 **Where the game is:** all 41 levels are built and closed. The last one, Heart of the Rift, closed December 29 ([Test 253](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 
@@ -38,11 +38,12 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 ## World 6, 7 and 8 cutscenes (new, Dec 29)
 
-- [ ] C5. If you want to, read the World 7 and 8 words first ([cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md), from W7-L1 down). Tell Claude what to change before you run S-562 (World 7) or S-565 (World 8), because after that the voice is recorded.
+- [ ] C5. If you want to, read the World 8 words first ([cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md), from W8-L1 down). Tell Claude what to change before you run S-565, because after that the voice is recorded.
 - [x] C6. (Done Dec 29, all pass, [Test 265](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch 1, World 6. [The ten pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-cutscenes-looks.jpg).
   - [ ] C6a. Listen when you play: the World 6 voice, above all "sunset", "robot", "cabin", "candle" and "fantastic".
-- [ ] C7. **Ready now.** Batch 2, in this order ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): "Run S-568" (heads stay in the picture on short screens), "Run S-569" (one picture again), "Run S-562" (World 7 voice), "Run S-563" and "Run S-564" (World 7 pictures). Sync when a prompt says "Sync now". Then tell Claude.
-- [ ] C8. Batch 3, World 8: S-565, S-566, S-567. Then tell Claude.
+- [x] C7. (Done Dec 29, passes, [Test 266](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Batch 2: heads stay in the picture, the Hangar Nine picture, and World 7. [The World 7 pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-cutscenes-looks.jpg).
+  - [ ] C7a. One listen: play the opening of Shifting Sands (World 7 Level 4), scene 1. Does "Sand Wraiths" sound right, or like "rates"? Tell Claude. The rest of the World 7 voice you can hear when you play.
+- [ ] C8. **Ready now.** Batch 3, in this order ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): "Run S-570" (two World 7 pictures again, to match the words), "Run S-565" (World 8 voice), "Run S-566" and "Run S-567" (World 8 pictures). Sync after each one. Then tell Claude.
 
 ## World 8 Level 5, Heart of the Rift (closed Dec 29)
 

@@ -4,6 +4,35 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 266: Batch 2 passes, the World 7 cutscenes; two pictures are painted again (Studio d1d4f74, December 29)
+
+S-568, S-569, S-562, S-563 and S-564 are built as asked, and the published site has them. Eight of the ten World 7 pictures match their words ([all ten, and the new Hangar Nine picture last](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-cutscenes-looks.jpg)). Two do not, and S-570 paints them again. No rank 1 or 2 problem. Batch 3 may start.
+
+**Ranked**
+1. **(Rank 3, sure, fixed by S-570) The Shifting Sands victory picture disagrees with the words.** The caption says "The door is shut" and the picture shows a huge door standing open with a throne inside. A student who checks the words against the picture gets the wrong answer. Claude's own prompt asked for the open door, so this is Claude's mistake.
+2. **(Rank 3, sure, fixed by S-570) The Vault Gate victory picture shows the wrong giant.** The caption says "The stone giants have stopped." The picture shows a gray man with bare skin and a torn skirt, who looks like a zombie. The game's Vault Guardian is built of stone blocks. Claude's prompt did not name the creature's picture there.
+3. **(Rank 4, fairly sure, Mr. Scott listens) "Sand Wraiths" in the Shifting Sands opening, scene 1, may sound like "rates".** The speech checker hears a t in place of th (16 out of 100). The same word is right in the other clips (97 to 100). S-565 now tells AI Studio how to say it for the Rift Wraiths of World 8.
+4. **(Rank 4, no change) On the smallest screen (1093 x 500) the Gilded Crypt picture loses the Crystal Spider's legs.** The spider stands low in the picture. The World 8 prompts now give a pixel band for creatures.
+5. **(Rank 5, no change) Small art notes.** In the defeat picture the Warden has red marks on her cheek again. The creatures keep their dark game outline. Four pictures share the Vault Gate room. In the Gilded Crypt victory the statues hold swords. The World 8 prompts now cover the first three.
+
+| Check | Result |
+|---|---|
+| S-568, the code | equals Claude's tested line; the BUILD.md rule is in |
+| `level1.ts` | only the 15 picture lines changed, each to the right picture |
+| Lint, build, published site | pass; the site has this build |
+| `s558.test.mts` with the clips | 3,054 of 3,054 |
+| 23 clips: sound file check | 23 clean; -18.4 to -19.4 LUFS, highest peak -1.6 dB, 10.3 to 20.7 seconds |
+| 23 clips through the game's own speech checker (`cutscene_hear.py`, new) | every word of every line is there, in order; problem 3 is the one word to hear. One "and" was heard as "an" |
+| Pictures | eleven, 1280 x 714, 79 to 134 KB; no words, no extra people, the Runner always from behind with the hood up |
+| S-569 | both side doors are shut, and the sky shows through a broken wall |
+| `cutscene_crop.py`, Worlds 6 and 7, at 1366 x 768, 1366 x 650, 1093 x 614 and 1093 x 500 | 6 of 6 each; the top loses 9 percent at most |
+| `cutscenes_world.py`, W=7, PICS=1: every scene and the boss video, at 1366 x 768, 1093 x 614 and 1093 x 500 | 85 of 85 each. At 1366 x 768 a button click timed out once with six browsers open; run again with two, it passed |
+| World 6 Level 2, all its scenes, 1366 x 768 | 18 of 18 |
+
+**Not tested:** the voice by ear, a Chromebook. The Spanish teacher has not read the new Spanish lines.
+
+---
+
 ## Test 265: S-558 to S-561 pass, the World 6 cutscenes (Studio ae48b69, December 29)
 
 The words, the 23 voice clips and the ten pictures are in, and the published site has them. The look matches World 5 ([all ten pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-cutscenes-looks.jpg)). No rank 1 or 2 problem. Batch 2 may start.
