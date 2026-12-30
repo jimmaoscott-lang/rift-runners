@@ -4,6 +4,37 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 273: S-586 and S-587 pass; three more World 8 pictures came in (Studio 64e6f7c, December 30)
+
+Both prompts did what they said. The same sync also brought three of the five S-584 pictures (painted before the picture quota ran out), and all three follow the seven rules of [the cutscene look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md). No problem ranked 1, 2 or 3.
+
+**Ranked**
+1. **(Rank 4, S-584 written again) Two World 8 pictures are still the old ones:** the Blackout Hollow victory (old look) and the defeat on all five levels (trial C-1). S-584 now paints only these two.
+2. **(Rank 4, added to S-585) Blackout Hollow opening: two dark scratch lines on the Warden's cheek.** The rule is no mark on her cheek. Clear in a close look, small at game size. Sure. The Hydra Pools victory has a fainter line that does not show at game size; no change.
+3. **(Rank 5, no change) Small art notes.** The Runner's backpack reads dark olive in the Hydra Pools victory and the boss opening. The Heart has no pit rim around its whole body; it stands in a glowing crack.
+
+| Check | Result |
+|---|---|
+| S-586: the four clips | equal to Claude's files byte for byte (99,885, 79,725, 112,557 and 75,693 bytes) |
+| S-587: `cutsceneCues.ts` | equal byte for byte |
+| S-587: `apply_edits_check.py` on `CutscenePlayer.tsx` | OK, 2 edits, nothing else changed in the file |
+| S-587: `s587.test.mts` | 9 of 9 |
+| BUILD.md, Studio log | the caption decision and both log lines are in |
+| Lint, build | pass |
+| `s587_cues.py`, real sound in the browser: World 7 Levels 1 to 3 at 1366 x 768 | 30 of 30 |
+| World 7 Levels 4 and 5, World 4 Levels 1 and 3, at 1093 x 614 | 15 of 15, 20 of 20 |
+| World 8 Levels 3 to 5 at 1366 x 768 | 25 of 25 |
+| `level1.ts` | three picture lines changed (Hydra Pools victory, Blackout Hollow opening, Heart of the Rift opening); nothing else |
+| The three pictures | 1280 x 714, 75 to 123 KB; no words, no extra people; Runner as tall and all black, eye level, the Warden's face, dark with violet, round rifts (none where the rift is closed), big close creatures that match their game pictures |
+| `cutscenes_world.py`, W=8, PICS=1, 1366 x 768 and 1093 x 500 | 85 of 85 and 62 of 62 (one earlier run at 1366 stopped while six browsers ran at once; alone it passes) |
+| `cutscene_crop.py`, World 8 Levels 3, 4, 5, at 1093 x 500 and 1366 x 650 | 6 of 6 each; at most 7.3% cut at the top |
+
+In every scene played, the second caption came up within 0.6 seconds after its time in the table, and the trimmed clips have the table's length.
+
+**Not tested:** the voice by ear (Claude cannot hear), a Chromebook. **Mr. Scott checks by hand:** win Rune Hall (World 7, Level 2) and hear that the Rift Warden speaks right away in both victory scenes; watch three or four scenes anywhere and see that the caption changes as she starts its sentence.
+
+---
+
 ## Test 272: S-577 to S-583 pass (35 pictures); silent clips and caption timing found (Studio 34a8f9a, December 30)
 
 Worlds 5, 6 and 7 and the first five World 8 pictures follow the seven rules of [the cutscene look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md) and match their scene words. Pictures: [World 5](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W5-cutscenes-looks.jpg), [World 6](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W6-cutscenes-looks.jpg), [World 7](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W7-cutscenes-looks.jpg), [World 8](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg). S-584 did not run (picture quota), so **five** World 8 scenes still show older pictures. No problem ranked 1 or 2.

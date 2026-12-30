@@ -24328,3 +24328,71 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 Only the five image lines changed in level1.ts; sizes; Claude looks at each picture against the seven rules and its scene words; `cutscenes_world.py` with W=8 at both sizes; `cutscene_crop.py`.
+
+
+<!-- Moved December 30, 2026 (Test 273): S-586 and S-587, both tested. -->
+
+## S-586: Four World 7 voice clips with the silence cut off. Sync now
+
+Status: tested (Test 273, December 30)
+Prewritten: yes, four finished clips ([studio-code/S-586](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-586); made from Studio 34a8f9a)
+Goes with: Mr. Scott, December 30 (a long silence before the words in World 7); Test 272, problem 1
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-586: replace four World 7 cutscene voice clips with the same clips, silence cut off. Do only this task. Files: four files in public/assets/audio/tts-cache/, docs/SESSION-LOG.md.
+
+The four finished clips are in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-586/. Read its README.md first. Copy each one over the file of the same name in public/assets/audio/tts-cache/, byte for byte:
+- Leda_w7-l01-vic-v2-2.mp3 (99,885 bytes)
+- Leda_w7-l02-vic-v2-1.mp3 (79,725 bytes)
+- Leda_w7-l02-vic-v2-2.mp3 (112,557 bytes)
+- Leda_w7-l03-vic-v2-1.mp3 (75,693 bytes)
+
+Do not record, edit, convert or compress them. Do not record any voice line. If you cannot copy a file byte for byte, stop and tell Mr. Scott.
+
+Leave alone: every other clip, every picture, all code, the words and the numbers.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-586: four World 7 cutscene clips with the silence cut off (studio-code/S-586)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. Win Rune Hall (World 7, Level 2): the Rift Warden starts speaking right away in both victory scenes.
+
+CLAUDE TESTS AFTER:
+The four files equal Claude's byte for byte; `s587_cues.py` with W=7, levels 1 to 3.
+
+---
+
+## S-587: The second caption comes up when its own words begin
+
+Status: tested (Test 273, December 30)
+Prewritten code: yes ([studio-code/S-587](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-587); tested on Studio 34a8f9a with S-586 in)
+Goes with: Mr. Scott, December 30 (captions out of step with the voice); Test 272, problem 2
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-587: in a cutscene, the second caption comes up when its own words begin. Do only this task. S-586 must already be built. Files: one new file src/data/cutsceneCues.ts, src/components/CutscenePlayer.tsx, BUILD.md, docs/SESSION-LOG.md.
+
+This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-587/. Read its README.md first.
+1. Copy cutsceneCues.ts to src/data/cutsceneCues.ts exactly. Do not retype, reorder or change a number.
+2. Apply the two edits in CutscenePlayer.tsx.edits.txt to src/components/CutscenePlayer.tsx, in order. Each FIND appears once. If a FIND is not in the file, stop and tell Mr. Scott.
+3. In BUILD.md, under Mr. Scott's decisions, add: "Cutscene captions (Mr. Scott and Claude, Dec 30, S-587): the second caption of a scene comes up at the time in src/data/cutsceneCues.ts, measured from the recorded clip. Never edit that table by hand. When a cutscene clip is recorded again, the director makes a new table."
+
+Do not copy s587.test.mts.
+
+Leave alone: the words, the Spanish captions, the voice clips, the pictures, the videos and their captions, the Next and Skip buttons, the wait after the voice ends, and everything outside the cutscene player.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-587: the second caption comes up when its own words begin (studio-code/S-587)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync (after this one, with S-586 if you have not synced yet).
+2. Watch three or four scenes with the sound on: the caption changes as the Rift Warden starts the sentence it shows. If one scene is clearly off, tell Claude its level and whether it is the opening, the victory or the defeat.
+
+CLAUDE TESTS AFTER:
+`apply_edits_check.py`; `s587.test.mts` 9 of 9; `s587_cues.py` on Worlds 4, 7 and 8 at both sizes.
+
+---

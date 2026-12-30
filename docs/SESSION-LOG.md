@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 30, 2026: S-586 and S-587 pass; S-584 cut to the two pictures still missing
+
+Studio 64e6f7c, read only. [Test 273](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). S-586 and S-587 are in the archive.
+
+- Clips and the cue table are byte for byte; captions land on their times in Worlds 4, 7 and 8 with the real sound.
+- **The sync carried three S-584 pictures** made before his quota ran out (Hydra Pools victory, Blackout Hollow opening, Heart of the Rift opening). All three pass. S-584 never finished, so its Studio log line is missing.
+- **S-584 is written again** for the two left (Blackout Hollow victory, the defeat). Its mood reference is now the new boss opening, which has round rifts.
+- **S-585 has a second picture:** the Blackout Hollow opening has scratch lines on the Warden's cheek. Both new prompts state the clean cheek rule in their own words.
+- Running six browsers at once made one `cutscenes_world.py` run stop on a slow button; run it alone.
+
+**Start here next (Sonnet):** when S-584 and S-585 are synced: the four pictures against the seven rules, her cheek up close, `cutscenes_world.py` with W=8 PICS=1, `cutscene_crop.py`, then rebuild the [World 8 picture sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg).
+
+---
+
 ## Dec 30, 2026: 35 more pictures pass; silent clips and caption timing fixed in S-586 and S-587 (Opus)
 
 Studio 34a8f9a, read only. [Test 272](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). S-577 to S-583 are in the archive. S-584 never ran (his picture quota), so five World 8 scenes wait; he thought it was two.

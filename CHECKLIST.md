@@ -10,9 +10,9 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [x] (Done Dec 30, [Test 270](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Trials C-1 and C-2; Mr. Scott decided to paint all World 4 to 8 cutscene pictures again ([the look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md))
 - [x] (Done Dec 30, pass, [Test 271](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-575 and S-576: the ten World 4 pictures
 - [x] (Done Dec 30, pass, [Test 272](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-577 to S-583: Worlds 5, 6, 7 and half of World 8
-- [ ] Mr. Scott: S-586 (four trimmed clips), sync; S-587 (caption timing), sync
-- [ ] Mr. Scott, when the picture quota is back: S-584 (five World 8 pictures), sync; S-585 (one picture), sync
-- [ ] Claude (Sonnet): test S-584 to S-587 when synced
+- [x] (Done Dec 30, pass, Test 273) Mr. Scott: S-586 (four trimmed clips), sync; S-587 (caption timing), sync
+- [ ] Mr. Scott, when the picture quota is back: S-584 (the two World 8 pictures still missing), sync; S-585 (two pictures, clean cheek), sync
+- [ ] Claude (Sonnet): test S-584 and S-585 when synced
 - [ ] Claude (Sonnet), after each synced world: check the ten pictures against the seven rules and the scene words
 - [ ] Mr. Scott: S-574, then sync
 - [ ] Claude (Sonnet): test S-574 when it is synced
