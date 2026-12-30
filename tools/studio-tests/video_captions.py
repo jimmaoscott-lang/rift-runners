@@ -26,7 +26,7 @@ async def one(b,world,es):
       o=await pg.evaluate("""(c)=>{const r=document.querySelector(c).getBoundingClientRect(),k=[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Skip').getBoundingClientRect(),f=getComputedStyle(document.querySelectorAll(c+' p')[1]);return [r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,r.top>k.bottom,f.fontSize,f.fontFamily.slice(0,30),Math.round(r.height)]}""",CAP)
       ck(f"{T}: {t} s inside the window, clear of Skip", o[0] and o[1], o)
       if os.environ.get('SHOTS'): await pg.screenshot(path=f"{os.environ['SHOTS']}/cap{Wd}x{Ht}_{'es' if es else 'en'}_{int(t)}.png")
-    await at(pg,43.2)
+    # no jump here: the video has under a second left and may already be over
     for _ in range(20):
       await pg.wait_for_timeout(300)
       if not await pg.locator('video').count(): break

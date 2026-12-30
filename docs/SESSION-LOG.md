@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: S-557 passes; the World 6 to 8 cutscenes are written, S-558 to S-567 (Opus)
+
+Studio 6325804, read only. [Test 263](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): the captions are in and live, and Mr. Scott says they match her voice. **Mr. Scott's request:** complete the missing cutscenes of Worlds 6 to 8. [Test 264](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): the words are written and tested on a scratch copy.
+
+- **69 scenes** in the same shape as World 5 ([cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md), from W6-L1 down), 23 a world. The three boss levels keep their videos and have no victory scene.
+- **Ten prompts in three batches** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): S-558 all the words; World 6 S-559 (voice), S-560 and S-561 (ten pictures); World 7 S-562 to S-564; World 8 S-565 to S-567.
+- **Claude's calls:** word parts are taught with whole words (jumped, unlock, telescope), because a voice reads -ed, re- and pre- badly alone. Scenes stay near 50 words or fewer. A victory line never says which tower the student used.
+- **Tools:** `cutscenes_world.py` (W=5 to 8) replaces `s496_w5_cutscenes.py`; the build tool now writes `studio-code/S-558/`.
+
+**Start here next (Sonnet):** when Batch 1 is synced, check that the file equals studio-code/S-558, run `s558.test.mts` with CLIPS and WORLDS=w6, `cutscene_clip_check.py <studio> w6`, `W=6 PICS=1 cutscenes_world.py` at both sizes, and look at each of the ten pictures. If the look is right, tell him to run Batch 2.
+
+---
+
 ## Dec 29, 2026: captions for the World 8 boss video, S-557; the Sheet is on version 2 (Opus)
 
 Studio c2a1040, read only. [Test 262](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Mr. Scott sent the Rift Warden's words; S-557 is prewritten and tested.

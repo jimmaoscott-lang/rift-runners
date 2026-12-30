@@ -23000,3 +23000,43 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 The Studio file equals studio-code/S-556/w8-boss-victory.mp4 byte for byte; App.tsx has the one line; LEVELS=7-5,8-5 `tools/studio-tests/boss_video.py` 14 of 14 at both sizes; LEVELS=8-5 `boss_video_end.py` 3 of 3.
+
+---
+
+<!-- Moved December 29, 2026 (Test 263): S-557, tested. -->
+
+## S-557: The Rift Warden's words on the screen
+
+Status: tested (Dec 29, Studio 6325804, Test 263)
+Prewritten code: yes, [studio-code/S-557](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-557)
+Goes with: Test 260, problem 1. Run by itself, then sync. Nothing to attach.
+
+Why: She speaks at the end of the World 8 video. A student with the sound off, or one who misses a word, sees nothing. The other cutscenes already show their words.
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-557: captions on the World 8 boss victory video. Do only this task.
+
+This is prewritten code: copy studio-code/S-557 from the jimmaoscott-lang/rift-runners repo exactly. Read its README.md first. Do not retype, reorder or change anything.
+- src/data/videoCaptions.ts: a new file. Copy studio-code/S-557/videoCaptions.ts whole.
+- src/components/IntroVideoPlayer.tsx: use IntroVideoPlayer.tsx.edits.txt. It has four FIND and REPLACE blocks.
+- src/App.tsx: use App.tsx.edits.txt. It has one FIND and REPLACE block.
+If a FIND is not in the file, stop and tell Mr. Scott.
+Leave alone: every other file, every video, picture and sound. Do not open or change w8-boss-victory.mp4.
+
+Add this line to "Mr. Scott's decisions" in BUILD.md, copied exactly:
+- Boss video captions (Mr. Scott, Dec 29, S-557): the Rift Warden's words show on the World 8 boss video while she says them, with Spanish under them when Spanish captions are on. The words and times live in src/data/videoCaptions.ts; change them only through Claude.
+
+Then run npm run lint and npm run build. Add a docs/SESSION-LOG.md entry: "S-557: captions on the World 8 boss victory video (studio-code/S-557)."
+
+Must keep working: the intro video, all eight boss videos and their Skip button, speech checking, voice fits, Spanish supports and save data.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Win Heart of the Rift (any difficulty): her words show at the bottom while she speaks, and each line fits what you hear.
+3. Sync now.
+
+CLAUDE TESTS AFTER:
+`apply_edits_check.py`; videoCaptions.ts byte for byte; `tools/studio-tests/video_captions.py` 20 of 20 at 1366 x 768 and 1093 x 500.

@@ -4,6 +4,44 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 264: the World 6, 7 and 8 cutscene words, on a scratch copy (S-558; Studio 6325804, December 29)
+
+Mr. Scott asked for the missing cutscenes. 69 scenes are written: an opening, a victory and a defeat for each level, and no victory scene on the three boss levels, because their videos play.
+
+| Check | Result |
+|---|---|
+| Worlds 1 to 5 | the same words; one comment line changed |
+| Lint, build | pass |
+| `s558.test.mts`: shapes, lengths, Spanish for every caption, and every tower and creature a script names is really in that level | 3,053 of 3,053; two wrong names planted on purpose were both caught |
+| `cutscenes_world.py`, Worlds 6, 7 and 8, every scene of all 15 levels, and the three boss videos | 62 of 62 for each world at 1366 x 768, 1093 x 614 and 1093 x 500 |
+| Spanish on, five of the longest scenes, 1093 x 500 | 5 of 5 fit |
+| Example words in the lines (sunset, robot, jumped, telescope and the rest) | every one is a word of its level |
+| Length | 41 words a scene on average, 53 at most (World 5 averaged 37) |
+
+**Not tested:** the voice and the pictures, which are not made yet. The Spanish teacher has not read the new Spanish lines.
+
+---
+
+## Test 263: S-557 passes, captions on the World 8 boss video (Studio 6325804, December 29)
+
+No problems found. Nothing needs a fix prompt.
+
+| Check | Result |
+|---|---|
+| The code | equals Claude's tested files, every line; the BUILD.md decision line is in; no video, picture or sound changed |
+| Lint, build | pass; the published site has this build |
+| `video_captions.py`, Spanish on and off | 20 of 20 at 1366 x 768 and at 1093 x 500 |
+| The video played at normal speed with no jumps | each line comes up within 0.2 seconds of its time and goes away by itself |
+| All eight boss videos: win, video, Skip, results | 28 of 28 (Worlds 1 to 4, 1366 x 768) and 28 of 28 (Worlds 5 to 8, 1093 x 614) |
+
+The first run at 1366 x 768 showed one failed check. It was the test's fault: it tried to jump in the video in the last second, after the video had ended. The test is fixed, and two more runs passed.
+
+**From Mr. Scott:** the captions match her voice. Do not ask again.
+
+**Not tested:** a Chromebook.
+
+---
+
 ## Test 262: captions on the World 8 boss video, on a scratch copy (S-557; Studio c2a1040, December 29)
 
 Fixes Test 260, problem 1.

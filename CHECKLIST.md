@@ -332,13 +332,18 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [x] (Done Dec 27, S-496) World 5 cutscene scripts, all five levels ([scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md))
   - [x] (Done Dec 27, both pass, [Test 227](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-496 and S-497
   - [x] (Done Dec 27, both pass, [Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-498 and S-499, the World 5 cutscene pictures
-  - [ ] Worlds 6 to 8 still have caption-only stand-in scenes. Ask Mr. Scott when he wants them
+  - [ ] Worlds 6 to 8 cutscenes (Mr. Scott asked, Dec 29). The words are written ([Test 264](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Prompts S-558 to S-567 are ready ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+    - [ ] Mr. Scott: Batch 1, World 6: S-558, S-559, S-560, S-561
+    - [ ] Claude: test Batch 1 and look at the ten pictures
+    - [ ] Mr. Scott: Batch 2, World 7: S-562, S-563, S-564
+    - [ ] Mr. Scott: Batch 3, World 8: S-565, S-566, S-567
+    - [ ] Claude: test Batches 2 and 3
   - [ ] Mr. Scott reads docs/CUTSCENE-SCRIPTS.md and says what to change (Claude edits tools/cutscenes/scripts_source.py and rebuilds; anything changed after S-228 needs its clip re-recorded)
   - [ ] Boss victory videos: Mr. Scott is keeping the ones he has (Dec 29)
     - [x] New ones in and passing: World 1 (S-552), World 6 (S-550), World 7 (S-551)
     - [x] (Done Dec 29, S-553 passes, [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Worlds 2 to 5 without the Rift Warden at the end
     - [x] (Done Dec 29, S-556 passes, [Test 261](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) World 8, from Mr. Scott's three clips
-    - [ ] Captions for the Rift Warden's words in the World 8 video: S-557 is ready (Dec 29, [Test 262](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
+    - [x] (Done Dec 29, S-557 passes, [Test 263](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Captions for the Rift Warden's words in the World 8 video
   - [ ] Later: the short animated scene after a boss win (all four boss levels; design not started)
   - [ ] Mr. Scott by hand: the S-221 Sheet steps (Scans row "Baseline", Levels row), the 12 scan words on the listening page, one mic scan on a Chromebook
   - [ ] Spanish teacher: the S-218 Spanish lines (code question)

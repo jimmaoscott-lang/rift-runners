@@ -1,4 +1,4 @@
-"""S-496 (and the W5 picture and voice prompts): every World 5 cutscene in the browser. For each level: the opening's two scenes, the
+"""(Newer: cutscenes_world.py does any world.) S-496 (and the W5 picture and voice prompts): every World 5 cutscene in the browser. For each level: the opening's two scenes, the
 victory's two (Levels 1 to 4), the defeat's one; the W5-L5 win plays the video. Checks the words, both captions, that the caption bar
 fits the window, Next steps through the scenes, no console errors. PICS=1 also asks for World 5's own pictures; SHOTS=dir saves pictures.
 Helpers come from s283_w5_video.py. Usage: STUDIO=<studio copy> python3 s496_w5_cutscenes.py WIDTH HEIGHT PORT [levels]. Serve dist under

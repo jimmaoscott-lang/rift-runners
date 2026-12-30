@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio c2a1040).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio 6325804).
 
 **Where the game is:** all 41 levels are built and closed. The last one, Heart of the Rift, closed December 29 ([Test 253](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 
@@ -21,7 +21,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
   - [x] F4c. (Done Dec 29, all clear) The gly and fradmulesh rows on the sound-alike page.
   - [x] F4d. (Done Dec 29, all clear) The three crystal gauge lines on the learning card page.
   - (The third is done: each scan part opens by saying what it earns, in S-554 and S-555.)
-- [ ] F5. **Next, three to four days:** your full play as a student with a code on a fresh device. Read the scan stories aloud on the mic. Then send Claude the three Sheet files.
+- [ ] F5. **Any time now, three to four days** (it can run while you do the cutscenes): your full play as a student with a code on a fresh device. Read the scan stories aloud on the mic. Then send Claude the three Sheet files.
 - [ ] F6. IT: the blocked addresses, a student login, and a real student Chromebook to test on (6 and 9 below).
 - [ ] F7. Last prompt before release: take out Builder Mode and the difficulty dials.
 
@@ -29,12 +29,19 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] (Done Dec 29, all pass, [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Four boss win videos without the Rift Warden at the end (S-553). You watched them: good.
 - [x] (Done Dec 29, all pass, [Test 258](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The new World 1, World 6 and World 7 boss win videos (S-552, S-550, S-551).
 - [x] (Done Dec 29, passes, [Test 261](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The World 8 boss win video from your three clips (S-556).
-- [ ] **Ready now:** say "Run S-557" in AI Studio (the Rift Warden's words as captions on the World 8 video; nothing to attach), then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
-- Cutscenes for Worlds 6 to 8 (they have none of their own yet).
+- [x] (Done Dec 29, passes, [Test 263](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-557, the captions on the World 8 video. You checked them: they match her voice.
+- Cutscenes for Worlds 6 to 8: see the next section.
 - **Skin shop art, whenever you have spare AI Studio time** (ready now): 24 requests in three batches on the [skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md). Do Batch 1 first and sync after each batch. Show your son the list; he can cross out or add.
 - The Spanish teacher's review, and music.
 - [x] (Dec 29, all clear as far as you know) The batch check of the learning cards.
 - **You asked to be reminded once the levels were built:** the robot voice mic test. Claude runs it; say "run the robot voice mic test".
+
+## World 6, 7 and 8 cutscenes (new, Dec 29)
+
+- [ ] C5. If you want to, read the words first ([cutscene scripts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md), from W6-L1 down). Tell Claude what to change before you run S-559, because after that the voice is recorded.
+- [ ] C6. **Ready now.** Batch 1, World 6 ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)): "Run S-558" (words), "Run S-559" (voice), "Run S-560" and "Run S-561" (pictures). Sync when a prompt says "Sync now". Then tell Claude.
+- [ ] C7. After Claude has checked Batch 1: Batch 2, World 7: S-562, S-563, S-564.
+- [ ] C8. Batch 3, World 8: S-565, S-566, S-567. Then tell Claude.
 
 ## World 8 Level 5, Heart of the Rift (closed Dec 29)
 

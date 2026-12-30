@@ -1,0 +1,1348 @@
+{
+ "w1": [
+  {
+   "id": "l01-open-v2-1",
+   "level": "w1-l1",
+   "text": "Runner, we have a breach at Thornwood Edge. Rift Wisps and Thornbacks are pouring down the trail toward our Anchor. Read words in the Rune Forge to power our crystals.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "l01-open-v2-2",
+   "level": "w1-l1",
+   "text": "You have four defenses ready to deploy. Place Archer Towers and Frost Totems on any open ground beside the trail. Drop Spike Pits and Stone Golems anywhere along the dirt path to hold the line.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "l01-open-v2-3",
+   "level": "w1-l1",
+   "text": "Fill both Rift Locks on the left with clean short a and short i reads to unlock the final wave. When your top bar powers charge, fire Rally, Meteor, or Freeze. Ready, Runner? Let us hold the edge.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "l01-vic-v2-1",
+   "level": "w1-l1",
+   "text": "First rift sealed. Solid work, Runner. Holding this border unlocked heavy firepower for your armory: the Ember Cannon is now yours, and the road to Bramble Crossing is open.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "l01-vic-v2-2",
+   "level": "w1-l1",
+   "text": "Those were only scouts at the treeline. Something much larger is waking up deeper in the woods. Catch your breath. We push into Bramble Crossing next.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "l01-def-v3-1",
+   "level": "w1-l1",
+   "text": "The Anchor took too many hits, and the rift pushed through. Shake it off, Runner. Each word you read made you stronger. Let us reset the line and try again.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "l02-open-v1-1",
+   "level": "w1-l2",
+   "text": "Welcome to Bramble Crossing, Runner. A fresh rift tore open above the ravine, and tough Bramble Stalkers are charging straight for our timber bridge.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "l02-open-v1-2",
+   "level": "w1-l2",
+   "text": "Your new Ember Cannon is live on the build bar. Place it near the bridge choke to blast packed waves with splash fire. Fill the short o and short u Rift Locks to unlock the final push.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "l02-vic-v1-1",
+   "level": "w1-l2",
+   "text": "Bramble Crossing is secure! Your Ember Cannons and clean short o and short u reads shattered the breach before the Stalkers could take the bridge.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "l02-vic-v1-2",
+   "level": "w1-l2",
+   "text": "Look past the treeline. Ancient stone ruins are glowing through the mist, and the Thornking knows we are coming. Rest up, Runner. Hollow Bridge is next.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "l02-def-v3-1",
+   "level": "w1-l2",
+   "text": "The Stalkers broke across the bridge and cracked our Anchor. Keep your head up, Runner. Frost barely slows them. Build Ember Cannons and Archer Towers near a bend, and try again.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "l03-open-v1-1",
+   "level": "w1-l3",
+   "text": "We reached Hollow Bridge, Runner. Fast Rift Bats are pouring straight out of the gorge, and they fly clean over floor spikes and Stone Golems.",
+   "style": "Steady, focused veteran guardian warning a teen recruit.",
+   "recorded": true
+  },
+  {
+   "id": "l03-open-v2-2",
+   "level": "w1-l3",
+   "text": "Archer Towers shoot the bats down, so line the bridge with them. Frost Totems cannot hit fliers, so keep them for the ground. Watch short e and short i closely in the Forge to seal this crossing.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "l03-vic-v1-1",
+   "level": "w1-l3",
+   "text": "Hollow Bridge is clear! Your sharp short e and short i reads kept the skies locked down across the whole gorge.",
+   "style": "Warm, proud veteran guardian celebrating a clean win.",
+   "recorded": true
+  },
+  {
+   "id": "l03-vic-v1-2",
+   "level": "w1-l3",
+   "text": "Just past the stone arch lie the Sunless Ruins. Every short vowel lock is firing at once down there, and strange crystal creatures are splitting apart in the courtyard.",
+   "style": "Low, steady, adventurous mentor setting up the next mission.",
+   "recorded": true
+  },
+  {
+   "id": "l03-def-v2-1",
+   "level": "w1-l3",
+   "text": "The Rift Bats slipped past our line and hit the Anchor. Shake it off, Runner. Frost Totems cannot hit fliers. Build two or three Archer Towers near the bridge, and try again.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "l04-open-v1-1",
+   "level": "w1-l4",
+   "text": "We are deep inside the Sunless Ruins now. Heavy Rift Splitters are marching out of the temple gate, and each one bursts into two fast Rift Wisps when it shatters.",
+   "style": "Calm, focused veteran guardian briefing a teen recruit.",
+   "recorded": true
+  },
+  {
+   "id": "l04-open-v1-2",
+   "level": "w1-l4",
+   "text": "Keep Ember Cannons and Spike Pits behind your front line to wipe out the split wisps fast. All five short vowels are live in the Forge now. Fill every lock to break through to the Thornking.",
+   "style": "Encouraging, steady, plain-spoken guardian.",
+   "recorded": true
+  },
+  {
+   "id": "l04-vic-v1-1",
+   "level": "w1-l4",
+   "text": "All five short vowels locked down, and the Sunless Ruins are ours! Every single Splitter wave shattered before reaching the Anchor.",
+   "style": "Warm, proud veteran guardian.",
+   "recorded": true
+  },
+  {
+   "id": "l04-vic-v2-2",
+   "level": "w1-l4",
+   "text": "Beyond the ruins lies the Thornking's Heart. Ironbark Brutes guard the root causeway, and the Thornking himself is waking. You earned the Tesla Spire for this fight. Ready your best towers, Runner. This is the last stand of World One.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "l04-def-v2-1",
+   "level": "w1-l4",
+   "text": "Those split wisps slipped past the courtyard and hit the Anchor. Keep your chin up, Runner. Put Ember Cannons where the road bends and back them with Spike Pits. Try again.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "l05-open-v1-1",
+   "level": "w1-l5",
+   "text": "This is the heart of the Thornwood, Runner. Massive Ironbark Brutes are marching down the root bridge, and the Thornking himself is stepping through the crown portal.",
+   "style": "Resolute, epic, grounded veteran guardian before a final boss fight.",
+   "recorded": true
+  },
+  {
+   "id": "l05-open-v1-2",
+   "level": "w1-l5",
+   "text": "We built our first arc-tech weapon for this fight: the Tesla Spire. Chain lightning across the swarms or push it to Overcharge Beam to melt the Thornking. Lock all five short vowels and seal World One for good.",
+   "style": "Steadfast, inspiring guardian rallying a teen hero.",
+   "recorded": true
+  },
+  {
+   "id": "l05-def-v1-1",
+   "level": "w1-l5",
+   "text": "The Thornking pushed through the citadel gate. Do not back down, Runner. Slow the Brutes on the root causeway with Frost Totems and hammer them with Sharpshooter and Inferno upgrades.",
+   "style": "Steady, encouraging guardian after a tough boss attempt.",
+   "recorded": true
+  }
+ ],
+ "w2": [
+  {
+   "id": "w2-l01-open-v1-1",
+   "level": "w2-l1",
+   "text": "Welcome to the Sunken Foundry, Runner. A new breach just split the obsidian cliffs above Ashgate Outpost, and fast Cinder Imps are sprinting down the stone road in tight packs.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l01-open-v1-2",
+   "level": "w2-l1",
+   "text": "Cinder Imps shrug off half of frost slows, so bring your full World One roster: chain lightning with Tesla Spires and blast clusters with Ember Cannons. Lock sh and ch digraphs in the Forge to seal the gate.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l01-vic-v1-1",
+   "level": "w2-l1",
+   "text": "Ashgate Outpost is ours, Runner! Your clean sh and ch reads locked the fissure down before the Cinder Imps could torch the Anchor.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l01-vic-v1-2",
+   "level": "w2-l1",
+   "text": "Look past the iron arch. The smelters deeper in the gorge are roaring, and armored Shieldbearers are marching across Smelter Causeway. Our engineers are finishing the Rail Turret for what comes next.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l01-def-v2-1",
+   "level": "w2-l1",
+   "text": "The Cinder Imps rushed past our line and cracked the Anchor. Shake it off, Runner. Frost only slows them a little. Use Archer Towers and Tesla Spires, and add Spike Pits along the bends.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w2-l02-open-v1-1",
+   "level": "w2-l2",
+   "text": "Welcome to Smelter Causeway, Runner. Heavily armored Shieldbearers are marching across the iron viaduct, and their forged shields block almost half of normal damage.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l02-open-v1-2",
+   "level": "w2-l2",
+   "text": "Our foundry engineers finished the Rail Turret just in time. Its electromagnetic rounds punch straight through heavy armor. Use the Loadout button below to pick your six active defenders, and lock t h, w h, and c k in the Forge.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l02-vic-v1-1",
+   "level": "w2-l2",
+   "text": "Smelter Causeway is clear! Your Rail Turrets punched straight through the Shieldbearer column, and your clean t h, w h, and c k reads locked the viaduct breach down tight.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l02-vic-v1-2",
+   "level": "w2-l2",
+   "text": "Look past the smokestacks ahead. The high iron bridges of Ironrift Crossing are swarming with armored flying Shriekers. Keep those Rail Turrets and Tesla Spires tuned up for the skies.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l02-def-v2-1",
+   "level": "w2-l2",
+   "text": "The Shieldbearers shrugged off our light fire and pushed through to the Anchor. Shake it off, Runner. Place a Rail Turret by a bend to punch through their shields, then upgrade it to Piercing Rail or Shatter Coil.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w2-l03-open-v1-1",
+   "level": "w2-l3",
+   "text": "Eyes up, Runner! Armored Rift Shriekers are diving straight across Ironrift Crossing. They fly right over Spike Pits and Stone Golems, and their steel plates shrug off light arrows.",
+   "style": "Focused, urgent, grounded veteran guardian warning a teenage recruit about armored airborne enemies.",
+   "recorded": true
+  },
+  {
+   "id": "w2-l03-open-v2-2",
+   "level": "w2-l3",
+   "text": "Rail Turrets and Tesla Spires can hit fliers, so build them close to the road. Archer Towers help too. Read clean b l, c l, f r, and g r blends in the Rune Forge to unlock the Final Wave.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w2-l03-vic-v1-1",
+   "level": "w2-l3",
+   "text": "Ironrift Crossing is clear! The armored Shrieker flock broke apart over the gorge, and your steady blend reads kept our air grid locked tight.",
+   "style": "Warm, proud, grounded mentor celebrating a clean anti-air victory.",
+   "recorded": true
+  },
+  {
+   "id": "w2-l03-vic-v1-2",
+   "level": "w2-l3",
+   "text": "Ahead stands Crucible Bastion, the last fortified gate before the Furnace Core. Catch your breath, Runner. The foundry is throwing everything it has left at us.",
+   "style": "Calm, resolute veteran looking across the bridge toward the fortress ahead.",
+   "recorded": true
+  },
+  {
+   "id": "w2-l03-def-v2-1",
+   "level": "w2-l3",
+   "text": "The armored Shriekers slipped past the skybridge and struck the Anchor. Shake it off, Runner. Frost Totems cannot hit fliers. Put Rail Turrets and Tesla Spires near the road, and add an Archer Tower or two.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w2-l04-open-v2-1",
+   "level": "w2-l4",
+   "text": "Crucible Bastion guards the gate to the Furnace Core. Forge Weavers heal the iron column and wrap their allies in shields. Take the Weavers out first. Rail Turrets are the best tool for the job.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w2-l04-open-v1-2",
+   "level": "w2-l4",
+   "text": "Our engineers unlocked the Gravity Snare. Drop it on the trail to drag both flyers and armored foes into range, and read every sp, st, nd, and mp blend cleanly to crack their line.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l04-vic-v1-1",
+   "level": "w2-l4",
+   "text": "Every Forge Weaver fell, and the Gravity Snares pinned the bastion garrison in its tracks. Your starting and ending blends stayed crisp under pressure.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l04-vic-v1-2",
+   "level": "w2-l4",
+   "text": "The heavy gates stand open to the Furnace Core. Deep inside waits the Iron Warden. Bring your strongest loadout and get ready to seal the Sunken Foundry for good.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l04-def-v2-1",
+   "level": "w2-l4",
+   "text": "The Forge Weavers kept the armored column standing too long. Shake it off, Runner. Take out the Weavers first with Rail Turrets, and place a Gravity Snare at a bend to hold the column in range.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w2-l05-open-v1-1",
+   "level": "w2-l5",
+   "text": "We have reached the heart of the Sunken Foundry. Out of the magma rift rises the Iron Warden, armored in furnace steel and backed by Forge Weavers.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l05-open-v1-2",
+   "level": "w2-l5",
+   "text": "Combine Gravity Snares, Rail Turrets, and Tesla Spires around the furnace ring. Seal all five digraph and blend locks, shatter the Iron Warden, and close this foundry rift forever.",
+   "style": null,
+   "recorded": true
+  },
+  {
+   "id": "w2-l05-def-v2-1",
+   "level": "w2-l5",
+   "text": "The Iron Warden takes serious firepower to bring down. Shake it off, Runner. Rail Turrets pierce his armor, and fire and frost barely hurt him. Keep fast towers ready for the Cinder Imps he calls.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  }
+ ],
+ "w3": [
+  {
+   "id": "w3-l01-open-v1-1",
+   "level": "w3-l1",
+   "text": "Welcome to the Silver Spires, Runner. High above the clouds, Dawnbreak Terrace is under attack by Gale Wraiths that ride bursts of wind straight down the mountain road.",
+   "style": "Calm, inspiring veteran guardian surveying high mountain spires at sunrise.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l01-open-v1-2",
+   "level": "w3-l1",
+   "text": "Watch for silent e in the Rune Forge. It makes the vowel say its long name. Lock in long a and long i to seal Dawnbreak Terrace.",
+   "style": "Encouraging, energetic mentor.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l01-vic-v2-1",
+   "level": "w3-l1",
+   "text": "Dawnbreak Terrace is clear! A cold Gale Wraith cannot dash, and your towers broke every wind burst. Your silent e reads locked in long a and long i. Well done, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l01-vic-v2-2",
+   "level": "w3-l1",
+   "text": "The mountain road climbs on to Stonewatch Pass. Rest your voice, Runner. Even higher peaks are waiting.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l01-def-v2-1",
+   "level": "w3-l1",
+   "text": "Those Gale Wraiths dashed right past our outer bend. Shake it off, Runner. Cold stops their dash. Put a Frost Totem and a Gravity Snare on a bend to shut down their wind bursts.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l02-open-v2-1",
+   "level": "w3-l2",
+   "text": "Stonewatch Pass, Runner. The road climbs the mountain in tight switchbacks, and Crag Trolls are marching down it. Trolls heal themselves in seconds. Fire and acid stop the healing.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l02-open-v2-2",
+   "level": "w3-l2",
+   "text": "Your new Acid Sprayer melts armor, so every tower hits the Granite Shellbacks at full power. Build inside the hairpin turns to reach the road twice. Read silent e with long o, and keep long a and long i sharp.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l02-vic-v2-1",
+   "level": "w3-l2",
+   "text": "Stonewatch Pass is clear! The trolls could not out-heal your fire and acid. Your long o reads with silent e locked the pass down.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l02-vic-v2-2",
+   "level": "w3-l2",
+   "text": "Skyreach Bridge is next. Three stone spires are joined by rope bridges high above the clouds. Spire Wyverns fly those bridges, and Rime Hounds race across them in packs. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l02-def-v2-1",
+   "level": "w3-l2",
+   "text": "The trolls healed through our fire and reached the Anchor. Shake it off, Runner. Fire and acid stop their healing. Build an Acid Sprayer and an Ember Cannon where the road bends, and try again.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l03-open-v2-1",
+   "level": "w3-l3",
+   "text": "Skyreach Bridge, Runner. Rope bridges swing between three stone spires above the clouds. Rime Hounds race across in fast packs, and ice cannot slow them. Spire Wyverns fly right over the top.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l03-open-v2-2",
+   "level": "w3-l3",
+   "text": "Your new Rift Crystal Launcher grows crystals on the hounds and weighs them down. Use Tesla Spires on the packs and Archers on the Wyverns. Read silent e with long u and long e, and keep your other long vowels sharp.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l03-vic-v2-1",
+   "level": "w3-l3",
+   "text": "Skyreach Bridge is clear! The hounds could not outrun your crystals, and the Wyverns fell from the sky. Long u and long e are yours, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l03-vic-v2-2",
+   "level": "w3-l3",
+   "text": "Fog is rolling in below us. Mistveil Gorge is next, a narrow road beside a roaring waterfall. Mist Stalkers hide in that fog, and no tower can aim at them without a Lens. Rest up.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l03-def-v2-1",
+   "level": "w3-l3",
+   "text": "The hounds raced across the bridge and hit the Anchor. Shake it off, Runner. Ice cannot slow them. Use Rift Crystal Launchers and Tesla Spires on the ground, and Archers for the Wyverns.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l04-open-v2-1",
+   "level": "w3-l4",
+   "text": "Mistveil Gorge, Runner. The road winds along the bottom of the gorge, past a roaring waterfall. Mist Stalkers hide in the fog, and Avalanche Rams charge down with thick stone hides.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l04-open-v2-2",
+   "level": "w3-l4",
+   "text": "Your new Sentinel Lens shows hidden creatures inside its ring, so every tower can shoot them there. Acid melts a Ram's hide. Read the endings n g, n k, t c h, and the double letters, to seal the gorge.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l04-vic-v2-1",
+   "level": "w3-l4",
+   "text": "Mistveil Gorge is clear! You found the hidden Stalkers, and the Rams ran out of road. Every ending is sealed. Nice work, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l04-vic-v2-2",
+   "level": "w3-l4",
+   "text": "The Silver Crown is next, a fortress of silver towers at the top of the world. Storm Hawks fly in big flocks up there, so bring something that can shoot them out of the sky. Rest up.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l04-def-v2-1",
+   "level": "w3-l4",
+   "text": "Something slipped through the mist and hit the Anchor. Shake it off, Runner. Put a Sentinel Lens beside the road so every tower can hit the Stalkers, and melt the Rams' hides with an Acid Sprayer.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l05-open-v2-1",
+   "level": "w3-l5",
+   "text": "The Silver Crown, Runner. A road climbs a fortress of silver towers at the top of the world. Storm Hawks come in big flocks, and Ice Gargoyles are slow stone fliers with thick armor.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l05-open-v2-2",
+   "level": "w3-l5",
+   "text": "Your new Flak Cannon blasts fliers out of the sky and hits a whole flock at once. It cannot hit the ground, so keep your other towers close. Read soft c and soft g, three-letter blends, and long vowels with no silent e.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l05-vic-v2-1",
+   "level": "w3-l5",
+   "text": "The Silver Crown is clear! Burst after burst of flak brought the Hawks down, and the Gargoyles crumbled. Soft c, soft g, and the long vowels are yours.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l05-vic-v2-2",
+   "level": "w3-l5",
+   "text": "Storm clouds are gathering over Stormspire Keep, the last fortress of the Silver Spires. Something big is waiting in that storm. Rest up, Runner. We climb at first light.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l05-def-v2-1",
+   "level": "w3-l5",
+   "text": "The flocks got past our line and hit the Anchor. Shake it off, Runner. Flak Cannons hit fliers only, so build one or two, and keep Archers and Rail Turrets near the road.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l06-open-v2-1",
+   "level": "w3-l6",
+   "text": "Stormspire Keep, Runner. A storm tore a breach in the wall, and the Frostfang Wyrm is coming through. It is a frost serpent the size of a bridge. Its breath freezes one tower for a moment, and it calls Frost Witches to shield its allies with ice.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l06-open-v2-2",
+   "level": "w3-l6",
+   "text": "Your new Flamethrower melts a Witch's ice shield at once. Put one near the road and stop the Witches first. Fill every silent e lock, then read the Rift Seal to bring the Final Wave. Hurt the Wyrm enough, and it falls to the ground, where every tower can hit it.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w3-l06-def-v2-1",
+   "level": "w3-l6",
+   "text": "The Wyrm broke through the gate and the Anchor fell. Shake it off, Runner. Fire melts the Witches' ice shields, so build a Flamethrower near the road and stop the Witches first.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  }
+ ],
+ "w4": [
+  {
+   "id": "w4-l01-open-v2-1",
+   "level": "w4-l1",
+   "text": "Welcome to the Drowned Coast, Runner. Two rifts tore open over the salt flats at Saltglass Shore, and creatures are coming from both sides. Reef Crabs wear shells like stone, and Gull Swarms fly in fast flocks. We must hold the old lighthouse.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l01-open-v2-2",
+   "level": "w4-l1",
+   "text": "Your new Harpoon Gun has long range and spears fliers first. Use Flak on the flocks and acid on the crabs. Read the vowel teams E-E, E-A, A-I, and A-Y to seal the shore.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l01-vic-v2-1",
+   "level": "w4-l1",
+   "text": "Saltglass Shore is clear! The crabs could not take the lighthouse, and the gulls fell to your Harpoons. Your long e and long a vowel teams are sealed.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l01-vic-v2-2",
+   "level": "w4-l1",
+   "text": "The tide is going out toward the Mirror Shoals, where still tide pools shine like glass. Mirror Crabs and Deep Lurkers wait there. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l01-def-v2-1",
+   "level": "w4-l1",
+   "text": "The creatures came from both sides and hit the lighthouse. Shake it off, Runner. Build near where the two roads meet, use acid on the crabs, and keep Flak or a Harpoon Gun ready for the gulls.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l02-open-v2-1",
+   "level": "w4-l2",
+   "text": "The Mirror Shoals, Runner. Still tide pools shine like glass, and both rifts are open again. Mirror Crabs have shells like mirrors, and Deep Lurkers are huge, slow beasts from the deep.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l02-open-v2-2",
+   "level": "w4-l2",
+   "text": "Your new Laser Turret burns harder the longer it holds a creature. It will not aim at a Mirror Crab, so use flame or acid on the crabs. Read the vowel teams i g h, o a, o w, and o u to seal the shoals.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l02-vic-v2-1",
+   "level": "w4-l2",
+   "text": "The Mirror Shoals are clear! Your lasers held on the Lurkers until they went down. Your vowel teams i g h, o a, o w, and o u are sealed.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l02-vic-v2-2",
+   "level": "w4-l2",
+   "text": "A bell is ringing across the water. Siren Reef is next, a coral reef where sand channels braid through the coral. Sirens sing there, and their song heals the creatures around them. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l02-def-v2-1",
+   "level": "w4-l2",
+   "text": "The Lurkers and crabs got through to the tide tower. Shake it off, Runner. Lock a Laser on each Lurker, and use flame or acid on the Mirror Crabs, because lasers bounce off them.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l03-open-v2-1",
+   "level": "w4-l3",
+   "text": "Siren Reef, Runner. Two sand channels braid through the coral, and we must hold the old bell buoy. Sirens heal and shield the creatures near them, and Tide Runners are very fast.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l03-open-v2-2",
+   "level": "w4-l3",
+   "text": "Your new Tide Mortar lobs a heavy shell a long way and blasts a whole group. Tesla and flame catch the Runners. Read o i, o y, a w, and a u, and watch for the silent letters k n and w r.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l03-vic-v2-1",
+   "level": "w4-l3",
+   "text": "Siren Reef is clear! The songs went quiet, and the Runners ran straight into your blasts. Your vowel teams and silent letters are sealed.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l03-vic-v2-2",
+   "level": "w4-l3",
+   "text": "Barnacle Wreck is next. A great ship lies wrecked on the sand, and its bell still rings. Barnacle Brutes heal fast behind thick shells, and Jelly Drifters float over the road. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l03-def-v2-1",
+   "level": "w4-l3",
+   "text": "The Sirens kept the pack healing, and the Runners raced to the buoy. Shake it off, Runner. Hit the Sirens first or blast the whole group with a Tide Mortar, and catch the Runners with Tesla or flame.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l04-open-v2-1",
+   "level": "w4-l4",
+   "text": "Barnacle Wreck, Runner. A great ship lies wrecked in this cove, and we hold its old bell. Barnacle Brutes heal fast behind thick shells, and Jelly Drifters float over the road.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l04-open-v2-2",
+   "level": "w4-l4",
+   "text": "Your new Poison Fog sits on the road. It hurts creatures, strips their armor, and stops their healing. Zap does nothing to a Drifter, so use Flak or a Harpoon. Read the vowel teams o o with both sounds, e w, and u e, and e a as in head.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l04-vic-v2-1",
+   "level": "w4-l4",
+   "text": "Barnacle Wreck is clear! The fog stopped the Brutes from healing, and the Drifters fell from the sky. Your o o, e w, and u e teams are sealed.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l04-vic-v2-2",
+   "level": "w4-l4",
+   "text": "The Leviathan Deep is next, a drowned shrine where the rift opens on two shores. Something huge is stirring under the water. Rest up, Runner, and bring everything you have.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l04-def-v2-1",
+   "level": "w4-l4",
+   "text": "The Brutes healed through our fire and reached the ship's bell. Shake it off, Runner. Poison Fog stops their healing and strips their shells. Use Flak or a Harpoon on the Drifters.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l05-open-v2-1",
+   "level": "w4-l5",
+   "text": "The Leviathan Deep, Runner. A drowned shrine sits where two roads end, and the rift opens on both shores. We must hold the broken altar. The Leviathan is as big as a ship, and when it is hurt it calls eels.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l05-open-v2-2",
+   "level": "w4-l5",
+   "text": "Eels leap over Golems and Spike Pits, so use beams and shells. Pirate Wraiths are ghosts you cannot see without a Sentinel Lens. Your new Net Boat floats on deep water and slows what passes. Fill every lock, read the Rift Seal, and bring the Final Wave. Fire and Poison Fog hurt the Leviathan most.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w4-l05-def-v2-1",
+   "level": "w4-l5",
+   "text": "The Leviathan rose up the east road, and the altar fell. Shake it off, Runner. A Golem cannot hold it. Hit it with fire and Poison Fog, and put a Sentinel Lens by the east road for the wraiths.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  }
+ ],
+ "w5": [
+  {
+   "id": "w5-l01-open-v2-1",
+   "level": "w5-l1",
+   "text": "Welcome to the Ashfall Caldera, Runner. This is Cinder Gate, on the side of a volcano. Two rifts are open, and their roads cross over the lava. Magma Slugs are hot rock that heals, and Ash Imps fly in quick flocks. We must hold the dark arch.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l01-open-v2-2",
+   "level": "w5-l1",
+   "text": "Flame cannot harm a slug or an imp. Your new Cryo Cannon shoots frost that slows a slug and stops it from healing. Use Flak or a Harpoon on the imps. Read a r and o r to seal the gate.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l01-vic-v2-1",
+   "level": "w5-l1",
+   "text": "Cinder Gate is sealed! Your frost stopped the slugs cold, and the arch still stands. Your a r and o r words are locked in.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l01-vic-v2-2",
+   "level": "w5-l1",
+   "text": "The road climbs now. The Lava Steps are next, stone stairs beside a fall of lava. Lava Drakes fly there in thick plates, and Spark Mites rush in by the dozen. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l01-def-v2-1",
+   "level": "w5-l1",
+   "text": "The slugs healed faster than we could hurt them, and the arch fell. Shake it off, Runner. Put a Cryo Cannon or Poison Fog on their road to stop the healing, and keep Flak ready for the imps.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l02-open-v2-1",
+   "level": "w5-l2",
+   "text": "The Lava Steps, Runner. One long road comes down these stairs and over the lava, and we hold the arch at the bottom. Lava Drakes fly in plates of cooled lava, and Spark Mites rush in by the dozen.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l02-open-v2-2",
+   "level": "w5-l2",
+   "text": "Your new Rocket Launcher fires a rocket that chases its target, on the ground or in the air. Send rockets at the drakes, and hit the whole pack of mites at once. E r, i r, and u r all make one sound. Read them to seal the steps.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l02-vic-v2-1",
+   "level": "w5-l2",
+   "text": "The Lava Steps are held! Your rockets chased the drakes right out of the sky. Three spellings, one sound, and you read them all.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l02-vic-v2-2",
+   "level": "w5-l2",
+   "text": "Obsidian Hall is next, an old throne room of black glass inside the volcano. Its knights carry shields, and shades of smoke hide in the dark. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l02-def-v2-1",
+   "level": "w5-l2",
+   "text": "The drakes flew over our line, and the mites swarmed the arch. Shake it off, Runner. Use Rockets or a Harpoon on the drakes. Flame cannot harm the mites, so use blasts that hit the whole pack.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l03-open-v2-1",
+   "level": "w5-l3",
+   "text": "Obsidian Hall, Runner. Two roads meet between these black pillars, and they lead straight to the throne we must hold. Obsidian Knights carry shields, and arrows do nothing to them. Smoke Shades slip by like living smoke.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l03-open-v2-2",
+   "level": "w5-l3",
+   "text": "Your new Prism Tower splits its light to hit three creatures, and light goes through a knight's shield. A Sentinel Lens shows the shades. Read o r e and o a r, and watch the w. It can change the vowel after it, as in want, war, and word.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l03-vic-v2-1",
+   "level": "w5-l3",
+   "text": "Obsidian Hall is ours! Your light broke past the shields, and the throne still stands. You read the tricky w words too. That is sharp work.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l03-vic-v2-2",
+   "level": "w5-l3",
+   "text": "Charger Ridge is next. Two roads run down two ridges, with a deep gorge between them. Rock Chargers run there, and each hit can set them off. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l03-def-v2-1",
+   "level": "w5-l3",
+   "text": "The knights marched through our arrows and took the throne. Shake it off, Runner. Arrows do nothing to them. Use a Prism Tower, a Tesla, or a blast, and add a Sentinel Lens to show the shades.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l04-open-v2-1",
+   "level": "w5-l4",
+   "text": "Charger Ridge, Runner. Two roads run down two ridges with a gorge between them, and both end at our signal fire, the flare. When you hit a Rock Charger, it charges. Ember Hounds run in packs and leap over traps.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l04-open-v2-2",
+   "level": "w5-l4",
+   "text": "Your new Shock Trap goes on the road. It zaps a Charger and stops it cold for a bit. You can set two at most, so pick each spot with care. Read a i r and a r e, then e a r and e e r, to seal the ridge.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l04-vic-v2-1",
+   "level": "w5-l4",
+   "text": "Charger Ridge is held! You stopped the Chargers in their tracks, and the flare still burns. You held two roads and read four spellings. I am proud of you.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l04-vic-v2-2",
+   "level": "w5-l4",
+   "text": "Do you feel the ground shake? That is the Titan Forge, on the floor of the caldera. A lord of stone and ash is waking up there. Rest up, Runner, and bring everything you have.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l04-def-v2-1",
+   "level": "w5-l4",
+   "text": "The Chargers ran down the ridge, and the flare went out. Shake it off, Runner. Set a Shock Trap on each road to stop a charge. The hounds leap over traps, so let your towers handle the pack.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l05-open-v2-1",
+   "level": "w5-l5",
+   "text": "The Titan Forge, Runner. This time the rift is open in the middle, and the road coils out from the forge to our flare. Fire Elementals burn there. The Ashfall Titan comes last, a huge lord of stone and ash.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l05-open-v2-2",
+   "level": "w5-l5",
+   "text": "Your new Plasma Cannon scorches a big part of the road. Frost hurts the Elementals most. When the Titan is hurt, it slams the ground and freezes the towers near it, so spread them out. Read every r sound, fill the locks, read the Rift Seal, and bring the Final Wave.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": true
+  },
+  {
+   "id": "w5-l05-def-v2-1",
+   "level": "w5-l5",
+   "text": "The Titan walked out of the forge, and the flare went dark. Shake it off, Runner. No Golem can hold it, and fire will not hurt it much. Spread your towers along the road, and keep frost ready for the Elementals it calls.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": true
+  }
+ ],
+ "w6": [
+  {
+   "id": "w6-l01-open-v2-1",
+   "level": "w6-l1",
+   "text": "Welcome to Skyport Zero, Runner. These docks float in the open sky, tied together with rope bridges. Two rifts are open, and both roads lead to our lighthouse. Sky Gliders dive in on thin wings, and Hover Bots come in behind a hard shell.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l01-open-v2-2",
+   "level": "w6-l1",
+   "text": "Your new Drone Bay sends two drones to zap targets on the dock or in the air. A zap goes right through a Hover Bot's shell. Split each long word into parts, as in sunset and basket, then read the whole word to seal the docks.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l01-vic-v2-1",
+   "level": "w6-l1",
+   "text": "The docks are held! Both bridges are quiet, and the lighthouse still shines. You split long words and then read them whole. That skill opens a lot of doors.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l01-vic-v2-2",
+   "level": "w6-l1",
+   "text": "Hangar Nine is next, a huge hangar with holes in its floor and open sky below. Jet Troopers fly there, and Riot Mechs walk behind heavy shields. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l01-def-v2-1",
+   "level": "w6-l1",
+   "text": "The gliders and the bots got through, and the lighthouse went dark. Shake it off, Runner. A trap cannot stop a glider. Build towers that can hit the air, and use a zap or a big blast on each Hover Bot.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l02-open-v2-1",
+   "level": "w6-l2",
+   "text": "Hangar Nine, Runner. A rift is open at each hangar door, and the two roads join on one long runway. We hold the radar post at the end. Jet Troopers fly fast in metal coats. Riot Mechs are slow, but a shell helps them take a lot of hits.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l02-open-v2-2",
+   "level": "w6-l2",
+   "text": "Your new Sonic Cannon goes on the road. Its blast slows robots on the ground and in the air, and pushes them back. If one consonant sits in the middle, try the long sound first, as in robot. Not a word? Flex to the short sound, as in cabin.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l02-vic-v2-1",
+   "level": "w6-l2",
+   "text": "Hangar Nine is ours! Both doors are sealed, and the radar post still turns. Long sound, short sound, you tried them both. Good readers check if a word makes sense.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l02-vic-v2-2",
+   "level": "w6-l2",
+   "text": "Next we climb to the Cloud Deck, a ring of planks high in the clouds. Cloud Rays hide in the mist up there, so we will need sharp eyes. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l02-def-v2-1",
+   "level": "w6-l2",
+   "text": "The mechs pushed down the runway and took the radar post. Shake it off, Runner. Zaps and big blasts go through a mech's shell. Set a Sonic Cannon on the road where your towers can reach, so they get more time to hit.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l03-open-v2-1",
+   "level": "w6-l3",
+   "text": "The Cloud Deck, Runner, high above the docks. Two roads run around one big hole in the planks, and we hold the beacon where they end. Cloud Rays fly hidden in the mist. Storm Mechs soak up every zap, so a zap will not harm them.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l03-open-v2-2",
+   "level": "w6-l3",
+   "text": "Your new Radar Tower finds hidden rays, and then every tower can aim at them. Use frost, flame, or a blast on the mechs. If a word ends in a consonant and l e, count back three letters and split there, as in candle. Keep a blend in one part, as in hundred.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l03-vic-v2-1",
+   "level": "w6-l3",
+   "text": "The Cloud Deck is held! You fought in the mist, and the beacon still shines. Count back, split, and read. You made long words look easy.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l03-vic-v2-2",
+   "level": "w6-l3",
+   "text": "Do you hear the thunder? The Storm Gantry is next, a steel frame in the middle of a storm. Giant Airships drift in there, and each one carries Jet Troopers. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l03-def-v2-1",
+   "level": "w6-l3",
+   "text": "The rays slipped by in the mist, and the beacon went dark. Shake it off, Runner. Put a Radar Tower or a Sentinel Lens by the road to show the rays. A zap does nothing to a Storm Mech, so hit it with frost, flame, or a blast.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l04-open-v2-1",
+   "level": "w6-l4",
+   "text": "The Storm Gantry, Runner. Two roads meet on one cross beam, and we hold the storm rod below it. Airships are slow giants. Shoot one down, and three Jet Troopers fly out. Hornet Drones sting a tower near the road and jam it for a moment.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l04-open-v2-2",
+   "level": "w6-l4",
+   "text": "Your new Missile Silo can reach the far end of the map. It is slow, but the blast is big, so hit the airships early. A long word is just more parts. Split it and read each part, as in fantastic. Two vowels can split, too, as in lion.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l04-vic-v2-1",
+   "level": "w6-l4",
+   "text": "The Storm Gantry is held! The storm rod still stands, and the thunder is moving off. You read words with three and four parts, one part at a time. I am proud of you.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l04-vic-v2-2",
+   "level": "w6-l4",
+   "text": "Look up, Runner. That is Overlord Spire, the fortress that sends out all these machines. The robot in charge waits behind its gate. Rest up, and bring everything you have.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l04-def-v2-1",
+   "level": "w6-l4",
+   "text": "The airships came too close, and the storm rod fell. Shake it off, Runner. Shoot an airship down far from the rod, so you have time to stop the troopers that fly out. Build some towers back from the road, where a Hornet Drone cannot jam them.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l05-open-v2-1",
+   "level": "w6-l5",
+   "text": "Overlord Spire, Runner. One road winds down from the fortress gate, and we hold the beacon at the bottom. The machines of the skyport are all here, and Escort Gunships fly with them. The Skyport Overlord comes last, huge and slow, in a metal coat and a shell.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l05-open-v2-2",
+   "level": "w6-l5",
+   "text": "Your new Orbital Laser fires a beam from the sky that goes right past a shell. When you hurt the Overlord, it calls gunships, so guard the sky. Split words every way you know, fill the locks, read the Rift Seal, and bring the Final Wave.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w6-l05-def-v2-1",
+   "level": "w6-l5",
+   "text": "The Overlord walked down from its gate, and the beacon went dark. Shake it off, Runner. Nothing can hold it in place. Use a beam to get past the shell, and keep towers that can hit the air ready for the gunships it calls.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  }
+ ],
+ "w7": [
+  {
+   "id": "w7-l01-open-v2-1",
+   "level": "w7-l1",
+   "text": "Welcome to the Sunken Vault, Runner. A rift glows in the old gate. The road splits around a flooded floor, and both sides lead to our camp. Vault Guardians are stone giants, and arrows bounce off them. Tomb Swarms are little bugs that rush in by the crowd.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l01-open-v2-2",
+   "level": "w7-l1",
+   "text": "Your new Chrono Tower slows time inside its ring, on the road and in the air. It does little harm, so set strong towers next to it. Words have endings now, as in plans, jumped, and hoping. Read the base word, then its ending, to seal the gate.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l01-vic-v2-1",
+   "level": "w7-l1",
+   "text": "Vault Gate is sealed! The stone giants have stopped, and our camp is safe. You found the base word under every ending. That is how a big word gets small.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l01-vic-v2-2",
+   "level": "w7-l1",
+   "text": "We go deeper now, to the Rune Hall, a room of carved stones that glow. Rune Golems march there, and a shell of runes guards each one. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l01-def-v2-1",
+   "level": "w7-l1",
+   "text": "The stone giants walked through our shots and took the camp. Shake it off, Runner. Arrows and rail shots bounce off a Guardian. Use light, flame, or a zap. Slow the bugs down first, then hit the whole swarm with a blast.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l02-open-v2-1",
+   "level": "w7-l2",
+   "text": "The Rune Hall, Runner. Two old doors stand open, and their roads cross on the way to our camp. A Rune Golem wears a glowing shell, and most hits do little while the shell is up. Glyph Wisps are the fastest beasts in the vault, and they hide in the dark.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l02-open-v2-2",
+   "level": "w7-l2",
+   "text": "Your new Arc Lance shoots a zap far down the road, and a zap cracks a rune shell. The shell grows back, so keep the zaps coming. Endings build longer words here, as in faster, quickly, careless, and darkness. Read the base word, then its ending.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l02-vic-v2-1",
+   "level": "w7-l2",
+   "text": "The Rune Hall is quiet! Both doors are shut, and our camp is safe. You took long words apart and put them back together. That is strong reading.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l02-vic-v2-2",
+   "level": "w7-l2",
+   "text": "I see gold light up ahead. The Gilded Crypt is next, a hall of gold statues with three open doors. Its beetles wear thick coats of gold, and its spiders are made of crystal. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l02-def-v2-1",
+   "level": "w7-l2",
+   "text": "The golems kept their shells up and marched into camp. Shake it off, Runner. Only a zap cracks a rune shell, and the shell grows back. Set two or three zap towers close together. Add a Radar Tower or a Sentinel Lens to show the wisps.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l03-open-v2-1",
+   "level": "w7-l3",
+   "text": "The Gilded Crypt, Runner. Three doors stand open in this hall of gold statues, and three roads run to our camp. Gilded Beetles are slow, and a thick gold coat stops most of each hit. Crystal Spiders are fast, and a beam of light bounces right off them.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l03-open-v2-2",
+   "level": "w7-l3",
+   "text": "Your new Gamma Ray goes right past a gold coat. A beast it hits keeps glowing, and the glow keeps hurting it. When a spider breaks, three small bugs run out. A word part goes first here, as in unlock, restart, prepaid, and disagree. Read the prefix, then the base.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l03-vic-v2-1",
+   "level": "w7-l3",
+   "text": "The Gilded Crypt is sealed! You watched three doors at once, and our camp still stands. You read the prefix, then the base, and the word opened right up.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l03-vic-v2-2",
+   "level": "w7-l3",
+   "text": "Do you hear that hiss? Sand is pouring into the next room. We go to the Shifting Sands. Sand Wraiths run there, and shots go right past them. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l03-def-v2-1",
+   "level": "w7-l3",
+   "text": "The beetles soaked up our shots and reached the camp. Shake it off, Runner. A Gamma Ray goes past the gold coat, so build one near the camp, where the roads meet. Beams do nothing to a spider, so use a zap or a blast on it.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l04-open-v2-1",
+   "level": "w7-l4",
+   "text": "The Shifting Sands, Runner. One door is open, and the road splits around a pit of sand. Both sides lead to our camp. Sand Wraiths are fast, and shots and blasts go right past them. Shadow Twins hide in the dark, and when one breaks, it splits into two wisps.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l04-open-v2-2",
+   "level": "w7-l4",
+   "text": "When your new Ion Beam hits a wraith, the sand turns solid for a moment, and then every cannon can hit it. Endings get longer here, as in action, picture, and readable. Some words have a root inside, as in report. Find the parts, and read them in order.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l04-vic-v2-1",
+   "level": "w7-l4",
+   "text": "The Shifting Sands are still! The door is shut, and our camp is safe. You found the root, added the ending, and read the word. I am proud of you.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l04-vic-v2-2",
+   "level": "w7-l4",
+   "text": "Only one door is left, and the Vault Keeper sits behind it. It is the oldest and strongest beast in the vault. Rest up, Runner, and bring everything you have.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l04-def-v2-1",
+   "level": "w7-l4",
+   "text": "The wraiths ran right through our shots and took the camp. Shake it off, Runner. Light can hurt sand. Build an Ion Beam or a Laser Turret, and let the Ion Beam turn a wraith solid for your cannons. A Radar Tower or a Sentinel Lens shows the twins.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l05-open-v2-1",
+   "level": "w7-l5",
+   "text": "Keeper Throne, Runner, the last room of the vault. One road comes down from the throne and runs across the whole room to our camp. Vault Drakes are made of sand, and they fly. The Vault Keeper comes last, huge and slow, in a thick coat of gold.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l05-open-v2-2",
+   "level": "w7-l5",
+   "text": "Your new Phase Sniper shoots from very far away. No coat can stop its shot, and it can hit sand. When you hurt the Keeper, it turns to sand for a moment. Read every word part you know, fill the locks, read the Rift Seal, and bring the Final Wave.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w7-l05-def-v2-1",
+   "level": "w7-l5",
+   "text": "The Keeper walked across the room, and our camp fell. Shake it off, Runner. Nothing can hold it in place. Light, a zap, or the sniper goes past its shell. When it turns to sand, hit it with an Ion Beam to make it solid.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  }
+ ],
+ "w8": [
+  {
+   "id": "w8-l01-open-v2-1",
+   "level": "w8-l1",
+   "text": "Welcome to the Rift Core, Runner. This is where the rifts begin. Two roads run side by side along a glowing crack in the ground, and both end at our camp. Rift Wraiths are fast, and most shots go right past them. Void Hulks are slow giants in thick plates.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l01-open-v2-2",
+   "level": "w8-l1",
+   "text": "Your new Photon Cannon sends out a slow, wide blast of light. Plates do not stop it, and it can hurt a wraith. Words here start with old Latin parts, as in connect, import, submarine, and transport. Learn the part, and you can read many more words.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l01-vic-v2-1",
+   "level": "w8-l1",
+   "text": "Rift Edge is sealed! Both rifts are shut, and our camp is safe. One small word part helped you read word after word. That is real power.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l01-vic-v2-2",
+   "level": "w8-l1",
+   "text": "The road goes deeper now. The Null Field is next, where one road crosses over itself. No tower can stand on its black glass, and beams bounce off its Mirror Knights. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l01-def-v2-1",
+   "level": "w8-l1",
+   "text": "The hulks walked through everything we had and took the camp. Shake it off, Runner. Start to hit a hulk early, and do not stop. A Photon Cannon or a Gamma Ray goes right through its plates. Light can hurt the wraiths, too.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l02-open-v2-1",
+   "level": "w8-l2",
+   "text": "The Null Field, Runner. One road crosses over itself on the way to our camp. No tower can stand on the black null glass, so pick your spots. Null Swarms are fast, and a zap cannot hurt them. Mirror Knights are slow, and beams of light bounce off their plates.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l02-open-v2-2",
+   "level": "w8-l2",
+   "text": "Your new Photon Spire sends a photon that jumps from beast to beast. Glass plates do not stop it. Build near the crossing, so each beast walks past twice. Words here are built from Greek parts, as in telescope, photograph, biology, and centimeter. Find the parts, then read the word.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l02-vic-v2-1",
+   "level": "w8-l2",
+   "text": "The Null Field is quiet! The rift is shut, and our camp is safe. Those are words that scientists use, and you read them. I am proud of you.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l02-vic-v2-2",
+   "level": "w8-l2",
+   "text": "The Hydra Pools are next, where one road runs around a long, dark pool. When a Rift Hydra falls, it splits into three. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l02-def-v2-1",
+   "level": "w8-l2",
+   "text": "The swarm ran past our towers and took the camp. Shake it off, Runner. A zap cannot hurt a Null Swarm, so slow it down and use a blast or a Photon Spire. Beams bounce off a Mirror Knight, so hit it with photons.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l03-open-v2-1",
+   "level": "w8-l3",
+   "text": "The Hydra Pools, Runner. One road runs around a long pool to our camp, and only a Net Boat can float on the water. A Rift Hydra is big and slow, and it splits into three Null Swarms when it falls. Shade Lords come hidden in the dark.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l03-open-v2-2",
+   "level": "w8-l3",
+   "text": "Your new Starfall Array rains bolts on a wide patch of road, but it cannot aim at a hidden beast. A Radar Tower shows the Shade Lords. You know the word parts here, so you can read brand new words. Read whole sentences, too, and let the marks guide your voice.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l03-vic-v2-1",
+   "level": "w8-l3",
+   "text": "The Hydra Pools are still! The rift is shut, and our camp is safe. You read whole sentences, and brand new words did not stop you.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l03-vic-v2-2",
+   "level": "w8-l3",
+   "text": "Blackout Hollow is next, where the road winds across the floor of a deep hollow. Gloom Moths crawl there in swarms, and they jam the towers close to the road. Rest up, Runner.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l03-def-v2-1",
+   "level": "w8-l3",
+   "text": "The hydras split, and the swarms ran into our camp. Shake it off, Runner. A hydra is two jobs. Drop the big one, then slow the three swarms and hit them with a blast. A zap will not hurt them. A Radar Tower shows the Shade Lords.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l04-open-v2-1",
+   "level": "w8-l4",
+   "text": "Blackout Hollow, Runner. One road winds across the floor to our camp. Build on the floor or up on the rim, because the slope will not hold a tower. Gloom Moths crawl in and jam towers close to the road. Prism Drakes fly, and no beam can hurt them.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l04-open-v2-2",
+   "level": "w8-l4",
+   "text": "Your new Nova Bomb loads slowly, and then one blast hits a very wide patch of road. Slow the swarm down first, so the blast has time to load. You will read short passages here, three times each. Take your time, and make each read a little smoother.",
+   "style": "Calm, steady, plain-spoken veteran guardian briefing a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l04-vic-v2-1",
+   "level": "w8-l4",
+   "text": "Blackout Hollow is held! The moths are gone, and every light is on again. You kept on reading in the dark. I am proud of you.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l04-vic-v2-2",
+   "level": "w8-l4",
+   "text": "This is it, Runner. The Heart of the Rift is next, the place where it all began. Something huge is waiting at the bottom of the pit. Rest up, and bring everything you have.",
+   "style": "Warm, proud, plain-spoken veteran guardian congratulating a teenage recruit. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l04-def-v2-1",
+   "level": "w8-l4",
+   "text": "The moths jammed our towers, and the camp went dark. Shake it off, Runner. Build up on the rim or well back from the road, where a moth cannot reach. No beam can hurt a drake, so use other towers that can hit the air.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l05-open-v2-1",
+   "level": "w8-l5",
+   "text": "This is the Heart of the Rift, Runner. Two rifts feed one last road, and it winds around a deep pit. Read each scout report. It tells you which rift is next. Rift Champions wear a thick coat and a shell. The Heart itself comes last, up out of the pit.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l05-open-v2-2",
+   "level": "w8-l5",
+   "text": "Your new Photon Fortress can reach the whole road from one spot. It loads slowly, but no coat or shell can stop its blast. When you hurt the Heart, it calls champions from both rifts. You are ready. Fill the locks, read the last Rift Seal, and bring the Final Wave.",
+   "style": "Serious, steady veteran guardian facing a huge threat, calm under pressure. Clear natural pacing.",
+   "recorded": false
+  },
+  {
+   "id": "w8-l05-def-v2-1",
+   "level": "w8-l5",
+   "text": "The Heart climbed out of the pit, and our camp fell. Shake it off, Runner. You have come too far to stop now. Nothing can hold it in place, but a photon blast goes past its shell. Use a Chrono Tower to slow the champions.",
+   "style": "Calm, supportive, steady mentor giving clear advice after a tough run. Never harsh.",
+   "recorded": false
+  }
+ ]
+}

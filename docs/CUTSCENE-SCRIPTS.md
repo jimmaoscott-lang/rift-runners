@@ -1,12 +1,12 @@
 # Cutscene scripts
 
-Written December 13, 2026 (Claude, Sonnet). Source: `tools/cutscenes/scripts_source.py`; run `tools/cutscenes/build.py` to rebuild this page and `studio-code/S-496/cutsceneScripts.ts` (World 5 added Dec 27). Mr. Scott reads and approves the words here; the Studio keeps the pictures.
+Written December 13, 2026 (Claude, Sonnet). Source: `tools/cutscenes/scripts_source.py`; run `tools/cutscenes/build.py` to rebuild this page and `studio-code/S-558/cutsceneScripts.ts` (World 5 added Dec 27, Worlds 6 to 8 added Dec 29). Mr. Scott reads and approves the words here; the Studio keeps the pictures.
 
 ## How these scenes work
 
 - The Rift Warden speaks every line (the Leda recording). Each beat has one voice line and two captions that follow the voice. The Spanish line under a caption comes from the same beat.
-- Every level has an opening (two beats), a victory (two beats) and a defeat (one beat). **The five boss levels (W1-L5, W2-L5, W3-L6, W4-L5, W5-L5) have no victory scene.** A short video plays after a boss win.
-- Each victory points to the next level's place and the one creature or tower to watch for. The opening of the next level opens with its own new tower and creatures. World openings (W2-L1, W3-L1, W4-L1, W5-L1) welcome the student to the world, because the boss victory before them is now the animated scene.
+- Every level has an opening (two beats), a victory (two beats) and a defeat (one beat). **The eight boss levels (the last level of each world) have no victory scene.** A short video plays after a boss win.
+- Each victory points to the next level's place and the one creature or tower to watch for. The opening of the next level opens with its own new tower and creatures. World openings (the first level of Worlds 2 to 8) welcome the student to the world, because the boss victory before them is now the animated scene.
 - Defeat lines give one real fix for what likely beat the student. **A defeat never says the locks are saved:** the game clears a level's locks at the start of every attempt.
 - Letters a voice reads badly are spelled with spaces in the voice line (s h, c k, w r). The captions use plain letters.
 - Level 1's spotlight tutorial has its own voice. Its opening here plays before it.
@@ -186,7 +186,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
   - Captions: (the voice line is shown in full)
   - Spanish: Nueva arma desbloqueada: la Aguja Tesla lanza rayos en cadena por tierra y aire. | Sella las cinco vocales cortas y derrota al Rey Espina para cerrar el Mundo 1.
 
-**Victory.** None. The boss win triggers the animated scene.
+**Victory.** None. A boss win plays its video.
 
 **Defeat**
 
@@ -352,7 +352,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
   - Captions: Combine Gravity Snares, Rail Turrets, and Tesla Spires around the molten ring. | Seal all five World 2 locks and defeat the Iron Warden.
   - Spanish: Combina Trampas de Gravedad, Torretas Riel y Agujas Tesla alrededor del anillo de lava. | Sella los cinco Sellos del Mundo 2 y derrota al Guardián de Hierro.
 
-**Victory.** None. The boss win triggers the animated scene.
+**Victory.** None. A boss win plays its video.
 
 **Defeat**
 
@@ -553,7 +553,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
   - Captions: Your new Flamethrower melts a Witch's ice shield at once. Put one near the road and stop the Witches first. | Fill every silent e lock, then read the Rift Seal to bring the Final Wave. Hurt the Wyrm enough, and it falls to the ground, where every tower can hit it.
   - Spanish: Tu nuevo Lanzallamas derrite al instante el escudo de hielo de una Witch. Pon uno cerca del camino y detén primero a las Witches. | Llena todos los Sellos de e muda y lee el Sello de la Grieta para traer la Oleada Final. Hiere al Wyrm lo suficiente y caerá al suelo, donde todas las torres pueden golpearlo.
 
-**Victory.** None. The boss win triggers the animated scene.
+**Victory.** None. A boss win plays its video.
 
 **Defeat**
 
@@ -719,7 +719,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
   - Captions: Eels leap over Golems and Spike Pits, so use beams and shells. Pirate Wraiths are ghosts you cannot see without a Sentinel Lens. Your new Net Boat floats on deep water and slows what passes. | Fill every lock, read the Rift Seal, and bring the Final Wave. Fire and Poison Fog hurt the Leviathan most.
   - Spanish: Las anguilas saltan sobre los Gólems y los Fosos de Púas, así que usa rayos y proyectiles. Los Pirate Wraiths son fantasmas que no ves sin una Lente Centinela. Tu nuevo Bote de Redes flota en aguas profundas y frena lo que pasa. | Llena todos los Sellos, lee el Sello de la Grieta y trae la Oleada Final. El fuego y la Niebla Venenosa son lo que más daña al Leviathan.
 
-**Victory.** None. The boss win triggers the animated scene.
+**Victory.** None. A boss win plays its video.
 
 **Defeat**
 
@@ -736,29 +736,29 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 
 **Opening**
 
-- `w5-l01-open-v2-1` (new)
+- `w5-l01-open-v2-1` (new, recorded)
   - Voice: Welcome to the Ashfall Caldera, Runner. This is Cinder Gate, on the side of a volcano. Two rifts are open, and their roads cross over the lava. Magma Slugs are hot rock that heals, and Ash Imps fly in quick flocks. We must hold the dark arch.
   - Captions: Welcome to the Ashfall Caldera, Runner. This is Cinder Gate, on the side of a volcano. Two rifts are open, and their roads cross over the lava. | Magma Slugs are hot rock that heals, and Ash Imps fly in quick flocks. We must hold the dark arch.
   - Spanish: Bienvenido a la Caldera de Ceniza, Corredor. Esta es la Puerta de Brasas, en la ladera de un volcán. Hay dos grietas abiertas y sus caminos se cruzan sobre la lava. | Los Magma Slugs son roca caliente que se cura y los Ash Imps vuelan en bandadas veloces. Debemos defender el arco oscuro.
-- `w5-l01-open-v2-2` (new)
+- `w5-l01-open-v2-2` (new, recorded)
   - Voice: Flame cannot harm a slug or an imp. Your new Cryo Cannon shoots frost that slows a slug and stops it from healing. Use Flak or a Harpoon on the imps. Read a r and o r to seal the gate.
   - Captions: Flame cannot harm a slug or an imp. Your new Cryo Cannon shoots frost that slows a slug and stops it from healing. Use Flak or a Harpoon on the imps. | Read ar and or to seal the gate.
   - Spanish: El fuego no daña a los Slugs ni a los Imps. Tu nuevo Cañón Criogénico lanza escarcha que frena a un Slug y no lo deja curarse. Usa el Cañón Antiaéreo o un Arpón contra los Imps. | Lee "ar" y "or" para sellar la puerta.
 
 **Victory**
 
-- `w5-l01-vic-v2-1` (new)
+- `w5-l01-vic-v2-1` (new, recorded)
   - Voice: Cinder Gate is sealed! Your frost stopped the slugs cold, and the arch still stands. Your a r and o r words are locked in.
   - Captions: Cinder Gate is sealed! Your frost stopped the slugs cold, and the arch still stands. | Your ar and or words are locked in.
   - Spanish: ¡Puerta de Brasas sellada! Tu escarcha detuvo a los Slugs y el arco sigue en pie. | Tus palabras con "ar" y "or" están aseguradas.
-- `w5-l01-vic-v2-2` (new)
+- `w5-l01-vic-v2-2` (new, recorded)
   - Voice: The road climbs now. The Lava Steps are next, stone stairs beside a fall of lava. Lava Drakes fly there in thick plates, and Spark Mites rush in by the dozen. Rest up, Runner.
   - Captions: The road climbs now. The Lava Steps are next, stone stairs beside a fall of lava. | Lava Drakes fly there in thick plates, and Spark Mites rush in by the dozen. Rest up, Runner.
   - Spanish: Ahora el camino sube. Siguen los Escalones de Lava, escaleras de piedra junto a una cascada de lava. | Allí vuelan los Lava Drakes con placas gruesas y los Spark Mites llegan por docenas. Descansa, Corredor.
 
 **Defeat**
 
-- `w5-l01-def-v2-1` (new)
+- `w5-l01-def-v2-1` (new, recorded)
   - Voice: The slugs healed faster than we could hurt them, and the arch fell. Shake it off, Runner. Put a Cryo Cannon or Poison Fog on their road to stop the healing, and keep Flak ready for the imps.
   - Captions: The slugs healed faster than we could hurt them, and the arch fell. Shake it off, Runner. | Put a Cryo Cannon or Poison Fog on their road to stop the healing, and keep Flak ready for the imps.
   - Spanish: Los Slugs se curaron más rápido de lo que podíamos dañarlos y el arco cayó. Ánimo, Corredor. | Pon un Cañón Criogénico o Niebla Venenosa en su camino para detener la curación, y ten listo un Cañón Antiaéreo para los Imps.
@@ -771,29 +771,29 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 
 **Opening**
 
-- `w5-l02-open-v2-1` (new)
+- `w5-l02-open-v2-1` (new, recorded)
   - Voice: The Lava Steps, Runner. One long road comes down these stairs and over the lava, and we hold the arch at the bottom. Lava Drakes fly in plates of cooled lava, and Spark Mites rush in by the dozen.
   - Captions: The Lava Steps, Runner. One long road comes down these stairs and over the lava, and we hold the arch at the bottom. | Lava Drakes fly in plates of cooled lava, and Spark Mites rush in by the dozen.
   - Spanish: Los Escalones de Lava, Corredor. Un camino largo baja por estas escaleras y pasa sobre la lava, y defendemos el arco de abajo. | Los Lava Drakes vuelan con placas de lava fría y los Spark Mites llegan por docenas.
-- `w5-l02-open-v2-2` (new)
+- `w5-l02-open-v2-2` (new, recorded)
   - Voice: Your new Rocket Launcher fires a rocket that chases its target, on the ground or in the air. Send rockets at the drakes, and hit the whole pack of mites at once. E r, i r, and u r all make one sound. Read them to seal the steps.
   - Captions: Your new Rocket Launcher fires a rocket that chases its target, on the ground or in the air. Send rockets at the drakes, and hit the whole pack of mites at once. | The teams er, ir, and ur all make one sound. Read them to seal the steps.
   - Spanish: Tu nuevo Lanzacohetes dispara un cohete que persigue a su objetivo, en la tierra o en el aire. Lanza cohetes a los Drakes y golpea a todo el grupo de Mites a la vez. | "er", "ir" y "ur" tienen el mismo sonido. Léelos para sellar los escalones.
 
 **Victory**
 
-- `w5-l02-vic-v2-1` (new)
+- `w5-l02-vic-v2-1` (new, recorded)
   - Voice: The Lava Steps are held! Your rockets chased the drakes right out of the sky. Three spellings, one sound, and you read them all.
   - Captions: The Lava Steps are held! Your rockets chased the drakes right out of the sky. | Three spellings, one sound, and you read them all.
   - Spanish: ¡Escalones de Lava asegurados! Tus cohetes persiguieron a los Drakes hasta derribarlos. | Tres formas de escribirlo, un solo sonido, y las leíste todas.
-- `w5-l02-vic-v2-2` (new)
+- `w5-l02-vic-v2-2` (new, recorded)
   - Voice: Obsidian Hall is next, an old throne room of black glass inside the volcano. Its knights carry shields, and shades of smoke hide in the dark. Rest up, Runner.
   - Captions: Obsidian Hall is next, an old throne room of black glass inside the volcano. | Its knights carry shields, and shades of smoke hide in the dark. Rest up, Runner.
   - Spanish: Sigue el Salón de Obsidiana, una vieja sala del trono de vidrio negro dentro del volcán. | Sus caballeros llevan escudos y unas sombras de humo se esconden en la oscuridad. Descansa, Corredor.
 
 **Defeat**
 
-- `w5-l02-def-v2-1` (new)
+- `w5-l02-def-v2-1` (new, recorded)
   - Voice: The drakes flew over our line, and the mites swarmed the arch. Shake it off, Runner. Use Rockets or a Harpoon on the drakes. Flame cannot harm the mites, so use blasts that hit the whole pack.
   - Captions: The drakes flew over our line, and the mites swarmed the arch. Shake it off, Runner. | Use Rockets or a Harpoon on the drakes. Flame cannot harm the mites, so use blasts that hit the whole pack.
   - Spanish: Los Drakes volaron sobre nuestra defensa y los Mites invadieron el arco. Ánimo, Corredor. | Usa Cohetes o un Arpón contra los Drakes. El fuego no daña a los Mites, así que usa explosiones que golpeen a todo el grupo.
@@ -806,29 +806,29 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 
 **Opening**
 
-- `w5-l03-open-v2-1` (new)
+- `w5-l03-open-v2-1` (new, recorded)
   - Voice: Obsidian Hall, Runner. Two roads meet between these black pillars, and they lead straight to the throne we must hold. Obsidian Knights carry shields, and arrows do nothing to them. Smoke Shades slip by like living smoke.
   - Captions: Obsidian Hall, Runner. Two roads meet between these black pillars, and they lead straight to the throne we must hold. | Obsidian Knights carry shields, and arrows do nothing to them. Smoke Shades slip by like living smoke.
   - Spanish: El Salón de Obsidiana, Corredor. Dos caminos se unen entre estos pilares negros y llevan directo al trono que debemos defender. | Los Obsidian Knights llevan escudos y las flechas no les hacen nada. Los Smoke Shades pasan como humo vivo.
-- `w5-l03-open-v2-2` (new)
+- `w5-l03-open-v2-2` (new, recorded)
   - Voice: Your new Prism Tower splits its light to hit three creatures, and light goes through a knight's shield. A Sentinel Lens shows the shades. Read o r e and o a r, and watch the w. It can change the vowel after it, as in want, war, and word.
   - Captions: Your new Prism Tower splits its light to hit three creatures, and light goes through a knight's shield. A Sentinel Lens shows the shades. | Read ore and oar, and watch the w. It can change the vowel after it, as in want, war, and word.
   - Spanish: Tu nueva Torre de Prisma divide su luz para golpear a tres criaturas, y la luz atraviesa el escudo de un caballero. Una Lente Centinela muestra a los Shades. | Lee "ore" y "oar", y fíjate en la "w". Puede cambiar la vocal que sigue, como en want, war y word.
 
 **Victory**
 
-- `w5-l03-vic-v2-1` (new)
+- `w5-l03-vic-v2-1` (new, recorded)
   - Voice: Obsidian Hall is ours! Your light broke past the shields, and the throne still stands. You read the tricky w words too. That is sharp work.
   - Captions: Obsidian Hall is ours! Your light broke past the shields, and the throne still stands. | You read the tricky w words too. That is sharp work.
   - Spanish: ¡El Salón de Obsidiana es nuestro! Tu luz atravesó los escudos y el trono sigue en pie. | También leíste las palabras difíciles con "w". Muy buen trabajo.
-- `w5-l03-vic-v2-2` (new)
+- `w5-l03-vic-v2-2` (new, recorded)
   - Voice: Charger Ridge is next. Two roads run down two ridges, with a deep gorge between them. Rock Chargers run there, and each hit can set them off. Rest up, Runner.
   - Captions: Charger Ridge is next. Two roads run down two ridges, with a deep gorge between them. | Rock Chargers run there, and each hit can set them off. Rest up, Runner.
   - Spanish: Sigue la Cresta de los Embestidores. Dos caminos bajan por dos crestas con un barranco profundo en medio. | Allí corren los Rock Chargers y cada golpe puede hacerlos embestir. Descansa, Corredor.
 
 **Defeat**
 
-- `w5-l03-def-v2-1` (new)
+- `w5-l03-def-v2-1` (new, recorded)
   - Voice: The knights marched through our arrows and took the throne. Shake it off, Runner. Arrows do nothing to them. Use a Prism Tower, a Tesla, or a blast, and add a Sentinel Lens to show the shades.
   - Captions: The knights marched through our arrows and took the throne. Shake it off, Runner. | Arrows do nothing to them. Use a Prism Tower, a Tesla, or a blast, and add a Sentinel Lens to show the shades.
   - Spanish: Los caballeros marcharon entre nuestras flechas y tomaron el trono. Ánimo, Corredor. | Las flechas no les hacen nada. Usa una Torre de Prisma, una Tesla o una explosión, y agrega una Lente Centinela para mostrar a los Shades.
@@ -841,29 +841,29 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 
 **Opening**
 
-- `w5-l04-open-v2-1` (new)
+- `w5-l04-open-v2-1` (new, recorded)
   - Voice: Charger Ridge, Runner. Two roads run down two ridges with a gorge between them, and both end at our signal fire, the flare. When you hit a Rock Charger, it charges. Ember Hounds run in packs and leap over traps.
   - Captions: Charger Ridge, Runner. Two roads run down two ridges with a gorge between them, and both end at our signal fire, the flare. | When you hit a Rock Charger, it charges. Ember Hounds run in packs and leap over traps.
   - Spanish: La Cresta de los Embestidores, Corredor. Dos caminos bajan por dos crestas con un barranco en medio, y los dos terminan en nuestra fogata de señal. | Cuando golpeas a un Rock Charger, embiste. Los Ember Hounds corren en jauría y saltan sobre las trampas.
-- `w5-l04-open-v2-2` (new)
+- `w5-l04-open-v2-2` (new, recorded)
   - Voice: Your new Shock Trap goes on the road. It zaps a Charger and stops it cold for a bit. You can set two at most, so pick each spot with care. Read a i r and a r e, then e a r and e e r, to seal the ridge.
   - Captions: Your new Shock Trap goes on the road. It zaps a Charger and stops it cold for a bit. You can set two at most, so pick each spot with care. | Read air and are, then ear and eer, to seal the ridge.
   - Spanish: Tu nueva Trampa de Descarga va en el camino. Le da una descarga a un Charger y lo detiene un rato. Solo puedes poner dos, así que elige bien cada lugar. | Lee "air" y "are", y luego "ear" y "eer", para sellar la cresta.
 
 **Victory**
 
-- `w5-l04-vic-v2-1` (new)
+- `w5-l04-vic-v2-1` (new, recorded)
   - Voice: Charger Ridge is held! You stopped the Chargers in their tracks, and the flare still burns. You held two roads and read four spellings. I am proud of you.
   - Captions: Charger Ridge is held! You stopped the Chargers in their tracks, and the flare still burns. | You held two roads and read four spellings. I am proud of you.
   - Spanish: ¡Cresta de los Embestidores asegurada! Detuviste a los Chargers en seco y la fogata sigue encendida. | Defendiste dos caminos y leíste cuatro formas de escribir. Estoy orgullosa de ti.
-- `w5-l04-vic-v2-2` (new)
+- `w5-l04-vic-v2-2` (new, recorded)
   - Voice: Do you feel the ground shake? That is the Titan Forge, on the floor of the caldera. A lord of stone and ash is waking up there. Rest up, Runner, and bring everything you have.
   - Captions: Do you feel the ground shake? That is the Titan Forge, on the floor of the caldera. | A lord of stone and ash is waking up there. Rest up, Runner, and bring everything you have.
   - Spanish: ¿Sientes temblar el suelo? Es la Forja del Titán, en el fondo de la caldera. | Allí despierta un señor de piedra y ceniza. Descansa, Corredor, y trae todo lo que tienes.
 
 **Defeat**
 
-- `w5-l04-def-v2-1` (new)
+- `w5-l04-def-v2-1` (new, recorded)
   - Voice: The Chargers ran down the ridge, and the flare went out. Shake it off, Runner. Set a Shock Trap on each road to stop a charge. The hounds leap over traps, so let your towers handle the pack.
   - Captions: The Chargers ran down the ridge, and the flare went out. Shake it off, Runner. | Set a Shock Trap on each road to stop a charge. The hounds leap over traps, so let your towers handle the pack.
   - Spanish: Los Chargers bajaron corriendo por la cresta y la fogata se apagó. Ánimo, Corredor. | Pon una Trampa de Descarga en cada camino para detener la embestida. Los Hounds saltan las trampas, así que deja la jauría a tus torres.
@@ -876,23 +876,521 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 
 **Opening**
 
-- `w5-l05-open-v2-1` (new)
+- `w5-l05-open-v2-1` (new, recorded)
   - Voice: The Titan Forge, Runner. This time the rift is open in the middle, and the road coils out from the forge to our flare. Fire Elementals burn there. The Ashfall Titan comes last, a huge lord of stone and ash.
   - Captions: The Titan Forge, Runner. This time the rift is open in the middle, and the road coils out from the forge to our flare. | Fire Elementals burn there. The Ashfall Titan comes last, a huge lord of stone and ash.
   - Spanish: La Forja del Titán, Corredor. Esta vez la grieta está abierta en el centro y el camino sale en espiral desde la forja hasta nuestra fogata. | Allí arden los Fire Elementals. El Ashfall Titan llega al final, un señor enorme de piedra y ceniza.
-- `w5-l05-open-v2-2` (new)
+- `w5-l05-open-v2-2` (new, recorded)
   - Voice: Your new Plasma Cannon scorches a big part of the road. Frost hurts the Elementals most. When the Titan is hurt, it slams the ground and freezes the towers near it, so spread them out. Read every r sound, fill the locks, read the Rift Seal, and bring the Final Wave.
   - Captions: Your new Plasma Cannon scorches a big part of the road. Frost hurts the Elementals most. When the Titan is hurt, it slams the ground and freezes the towers near it, so spread them out. | Read every r sound, fill the locks, read the Rift Seal, and bring the Final Wave.
   - Spanish: Tu nuevo Cañón de Plasma quema una gran parte del camino. La escarcha es lo que más daña a los Elementals. Cuando hieres al Titan, golpea el suelo y congela las torres cercanas, así que sepáralas. | Lee todos los sonidos con "r", llena los Sellos, lee el Sello de la Grieta y trae la Oleada Final.
 
-**Victory.** None. The boss win triggers the animated scene.
+**Victory.** None. A boss win plays its video.
 
 **Defeat**
 
-- `w5-l05-def-v2-1` (new)
+- `w5-l05-def-v2-1` (new, recorded)
   - Voice: The Titan walked out of the forge, and the flare went dark. Shake it off, Runner. No Golem can hold it, and fire will not hurt it much. Spread your towers along the road, and keep frost ready for the Elementals it calls.
   - Captions: The Titan walked out of the forge, and the flare went dark. Shake it off, Runner. | No Golem can hold it, and fire will not hurt it much. Spread your towers along the road, and keep frost ready for the Elementals it calls.
   - Spanish: El Titan salió de la forja y la fogata se apagó. Ánimo, Corredor. | Ningún Gólem puede detenerlo y el fuego no le hace mucho daño. Reparte tus torres a lo largo del camino y ten lista la escarcha para los Elementals que llama.
+
+## W6-L1 Skyport Docks
+
+**Level facts.** World 6, Skyport Zero. Two rifts on two docks in open sky, rope bridges to a middle dock, then the lighthouse. Sky Gliders (fast fliers; a trap cannot stop them). Hover Bots (a shell; a zap or a blast passes it). New: Drone Bay (two drones, zap, ground and air). Locks: two small words in one (sunset), two consonants in the middle (basket).
+
+**Check.** Only a caption-only stand-in before. All new. The opening also introduces World 6, because the boss victory before it is the video.
+
+**Opening**
+
+- `w6-l01-open-v2-1` (new)
+  - Voice: Welcome to Skyport Zero, Runner. These docks float in the open sky, tied together with rope bridges. Two rifts are open, and both roads lead to our lighthouse. Sky Gliders dive in on thin wings, and Hover Bots come in behind a hard shell.
+  - Captions: Welcome to Skyport Zero, Runner. These docks float in the open sky, tied together with rope bridges. Two rifts are open, and both roads lead to our lighthouse. | Sky Gliders dive in on thin wings, and Hover Bots come in behind a hard shell.
+  - Spanish: Bienvenido a Skyport Zero, Corredor. Estos muelles flotan en el cielo abierto, unidos por puentes de cuerda. Hay dos grietas abiertas y los dos caminos llevan a nuestro faro. | Los Sky Gliders bajan en picada con alas delgadas y los Hover Bots llegan detrás de un caparazón duro.
+- `w6-l01-open-v2-2` (new)
+  - Voice: Your new Drone Bay sends two drones to zap targets on the dock or in the air. A zap goes right through a Hover Bot's shell. Split each long word into parts, as in sunset and basket, then read the whole word to seal the docks.
+  - Captions: Your new Drone Bay sends two drones to zap targets on the dock or in the air. A zap goes right through a Hover Bot's shell. | Split each long word into parts, as in sunset and basket, then read the whole word to seal the docks.
+  - Spanish: Tu nueva Bahía de Drones envía dos drones que dan descargas en el muelle o en el aire. Una descarga atraviesa el caparazón de un Hover Bot. | Separa cada palabra larga en partes, como en sunset y basket, y luego lee la palabra entera para sellar los muelles.
+
+**Victory**
+
+- `w6-l01-vic-v2-1` (new)
+  - Voice: The docks are held! Both bridges are quiet, and the lighthouse still shines. You split long words and then read them whole. That skill opens a lot of doors.
+  - Captions: The docks are held! Both bridges are quiet, and the lighthouse still shines. | You split long words and then read them whole. That skill opens a lot of doors.
+  - Spanish: ¡Los muelles resisten! Los dos puentes están en calma y el faro sigue brillando. | Separaste palabras largas y luego las leíste enteras. Esa habilidad abre muchas puertas.
+- `w6-l01-vic-v2-2` (new)
+  - Voice: Hangar Nine is next, a huge hangar with holes in its floor and open sky below. Jet Troopers fly there, and Riot Mechs walk behind heavy shields. Rest up, Runner.
+  - Captions: Hangar Nine is next, a huge hangar with holes in its floor and open sky below. | Jet Troopers fly there, and Riot Mechs walk behind heavy shields. Rest up, Runner.
+  - Spanish: Sigue el Hangar Nueve, un hangar enorme con hoyos en el piso y el cielo abierto debajo. | Allí vuelan los Jet Troopers y los Riot Mechs caminan detrás de escudos pesados. Descansa, Corredor.
+
+**Defeat**
+
+- `w6-l01-def-v2-1` (new)
+  - Voice: The gliders and the bots got through, and the lighthouse went dark. Shake it off, Runner. A trap cannot stop a glider. Build towers that can hit the air, and use a zap or a big blast on each Hover Bot.
+  - Captions: The gliders and the bots got through, and the lighthouse went dark. Shake it off, Runner. | A trap cannot stop a glider. Build towers that can hit the air, and use a zap or a big blast on each Hover Bot.
+  - Spanish: Los Gliders y los Bots lograron pasar y el faro se apagó. Ánimo, Corredor. | Una trampa no detiene a un Glider. Construye torres que alcancen el aire y usa una descarga o una gran explosión contra cada Hover Bot.
+
+## W6-L2 Hangar Nine
+
+**Level facts.** Two rifts at the hangar doors, two roads that join on one long runway to the radar post. Jet Troopers (fast fliers, metal coat). Riot Mechs (slow, metal coat and shell). New: Sonic Cannon (on the road; slows and pushes back, ground and air; at most 2). Locks: open first parts (robot), the flex (cabin), y as a vowel.
+
+**Check.** Only a caption-only stand-in before. All new.
+
+**Opening**
+
+- `w6-l02-open-v2-1` (new)
+  - Voice: Hangar Nine, Runner. A rift is open at each hangar door, and the two roads join on one long runway. We hold the radar post at the end. Jet Troopers fly fast in metal coats. Riot Mechs are slow, but a shell helps them take a lot of hits.
+  - Captions: Hangar Nine, Runner. A rift is open at each hangar door, and the two roads join on one long runway. We hold the radar post at the end. | Jet Troopers fly fast in metal coats. Riot Mechs are slow, but a shell helps them take a lot of hits.
+  - Spanish: El Hangar Nueve, Corredor. Hay una grieta abierta en cada puerta y los dos caminos se unen en una pista larga. Defendemos el puesto de radar al final. | Los Jet Troopers vuelan rápido con capas de metal. Los Riot Mechs son lentos, pero llevan un caparazón y aguantan muchos golpes.
+- `w6-l02-open-v2-2` (new)
+  - Voice: Your new Sonic Cannon goes on the road. Its blast slows robots on the ground and in the air, and pushes them back. If one consonant sits in the middle, try the long sound first, as in robot. Not a word? Flex to the short sound, as in cabin.
+  - Captions: Your new Sonic Cannon goes on the road. Its blast slows robots on the ground and in the air, and pushes them back. | If one consonant sits in the middle, try the long sound first, as in robot. Not a word? Flex to the short sound, as in cabin.
+  - Spanish: Tu nuevo Cañón Sónico va en el camino. Su onda frena a los robots en la tierra y en el aire, y los empuja hacia atrás. | Si hay una sola consonante en el medio, prueba primero el sonido largo, como en robot. ¿No es una palabra? Cambia al sonido corto, como en cabin.
+
+**Victory**
+
+- `w6-l02-vic-v2-1` (new)
+  - Voice: Hangar Nine is ours! Both doors are sealed, and the radar post still turns. Long sound, short sound, you tried them both. Good readers check if a word makes sense.
+  - Captions: Hangar Nine is ours! Both doors are sealed, and the radar post still turns. | Long sound, short sound, you tried them both. Good readers check if a word makes sense.
+  - Spanish: ¡El Hangar Nueve es nuestro! Las dos puertas están selladas y el puesto de radar sigue girando. | Sonido largo, sonido corto, probaste los dos. Los buenos lectores revisan si una palabra tiene sentido.
+- `w6-l02-vic-v2-2` (new)
+  - Voice: Next we climb to the Cloud Deck, a ring of planks high in the clouds. Cloud Rays hide in the mist up there, so we will need sharp eyes. Rest up, Runner.
+  - Captions: Next we climb to the Cloud Deck, a ring of planks high in the clouds. | Cloud Rays hide in the mist up there, so we will need sharp eyes. Rest up, Runner.
+  - Spanish: Ahora subimos a la Cubierta de Nubes, un anillo de tablas en lo alto, entre las nubes. | Allí los Cloud Rays se esconden en la niebla, así que vamos a necesitar buena vista. Descansa, Corredor.
+
+**Defeat**
+
+- `w6-l02-def-v2-1` (new)
+  - Voice: The mechs pushed down the runway and took the radar post. Shake it off, Runner. Zaps and big blasts go through a mech's shell. Set a Sonic Cannon on the road where your towers can reach, so they get more time to hit.
+  - Captions: The mechs pushed down the runway and took the radar post. Shake it off, Runner. | Zaps and big blasts go through a mech's shell. Set a Sonic Cannon on the road where your towers can reach, so they get more time to hit.
+  - Spanish: Los Mechs avanzaron por la pista y tomaron el puesto de radar. Ánimo, Corredor. | Las descargas y las grandes explosiones atraviesan el caparazón de un Mech. Pon un Cañón Sónico en el camino donde alcancen tus torres, para que tengan más tiempo de golpear.
+
+## W6-L3 Cloud Deck
+
+**Level facts.** Two rifts on the west side, two roads around one big open well, then the beacon. Cloud Rays (fly, hidden until a Radar Tower or Sentinel Lens sees them; visible on Easy). Storm Mechs (a zap does nothing). New: Radar Tower (shows hidden creatures in its ring). Locks: a consonant and le at the end (candle, table), three consonants in the middle (hundred).
+
+**Check.** Only a caption-only stand-in before. All new. The ray lines do not say the rays are always hidden from the student, because Easy shows them.
+
+**Opening**
+
+- `w6-l03-open-v2-1` (new)
+  - Voice: The Cloud Deck, Runner, high above the docks. Two roads run around one big hole in the planks, and we hold the beacon where they end. Cloud Rays fly hidden in the mist. Storm Mechs soak up every zap, so a zap will not harm them.
+  - Captions: The Cloud Deck, Runner, high above the docks. Two roads run around one big hole in the planks, and we hold the beacon where they end. | Cloud Rays fly hidden in the mist. Storm Mechs soak up every zap, so a zap will not harm them.
+  - Spanish: La Cubierta de Nubes, Corredor, muy por encima de los muelles. Dos caminos rodean un gran hoyo en las tablas y defendemos la baliza donde terminan. | Los Cloud Rays vuelan escondidos en la niebla. Los Storm Mechs absorben cada descarga, así que una descarga no les hace daño.
+- `w6-l03-open-v2-2` (new)
+  - Voice: Your new Radar Tower finds hidden rays, and then every tower can aim at them. Use frost, flame, or a blast on the mechs. If a word ends in a consonant and l e, count back three letters and split there, as in candle. Keep a blend in one part, as in hundred.
+  - Captions: Your new Radar Tower finds hidden rays, and then every tower can aim at them. Use frost, flame, or a blast on the mechs. | If a word ends in a consonant and le, count back three letters and split there, as in candle. Keep a blend in one part, as in hundred.
+  - Spanish: Tu nueva Torre de Radar encuentra a los Rays escondidos, y entonces todas las torres pueden apuntarles. Usa escarcha, fuego o una explosión contra los Mechs. | Si una palabra termina en consonante más "le", cuenta tres letras desde el final y separa ahí, como en candle. Deja juntas las consonantes que van juntas, como en hundred.
+
+**Victory**
+
+- `w6-l03-vic-v2-1` (new)
+  - Voice: The Cloud Deck is held! You fought in the mist, and the beacon still shines. Count back, split, and read. You made long words look easy.
+  - Captions: The Cloud Deck is held! You fought in the mist, and the beacon still shines. | Count back, split, and read. You made long words look easy.
+  - Spanish: ¡La Cubierta de Nubes resiste! Peleaste en la niebla y la baliza sigue brillando. | Cuenta, separa y lee. Hiciste que las palabras largas parecieran fáciles.
+- `w6-l03-vic-v2-2` (new)
+  - Voice: Do you hear the thunder? The Storm Gantry is next, a steel frame in the middle of a storm. Giant Airships drift in there, and each one carries Jet Troopers. Rest up, Runner.
+  - Captions: Do you hear the thunder? The Storm Gantry is next, a steel frame in the middle of a storm. | Giant Airships drift in there, and each one carries Jet Troopers. Rest up, Runner.
+  - Spanish: ¿Oyes los truenos? Sigue la Grúa de la Tormenta, una torre de acero en medio de una tormenta. | Allí llegan Airships gigantes y cada uno lleva Jet Troopers. Descansa, Corredor.
+
+**Defeat**
+
+- `w6-l03-def-v2-1` (new)
+  - Voice: The rays slipped by in the mist, and the beacon went dark. Shake it off, Runner. Put a Radar Tower or a Sentinel Lens by the road to show the rays. A zap does nothing to a Storm Mech, so hit it with frost, flame, or a blast.
+  - Captions: The rays slipped by in the mist, and the beacon went dark. Shake it off, Runner. | Put a Radar Tower or a Sentinel Lens by the road to show the rays. A zap does nothing to a Storm Mech, so hit it with frost, flame, or a blast.
+  - Spanish: Los Rays pasaron en la niebla y la baliza se apagó. Ánimo, Corredor. | Pon una Torre de Radar o una Lente Centinela junto al camino para mostrar a los Rays. Una descarga no le hace nada a un Storm Mech, así que golpéalo con escarcha, fuego o una explosión.
+
+## W6-L4 Storm Gantry
+
+**Level facts.** Two rifts at the top, two roads that meet on one cross beam, then the storm rod. Airships (slow, metal coat; three Jet Troopers come out when one is shot down). Hornet Drones (fly; jam a tower near the road for 2 seconds; cannot jam a road trap). New: Missile Silo (whole-map reach, slow, big blast). Locks: three or four parts (fantastic), two vowels that split (lion).
+
+**Check.** Only a caption-only stand-in before. All new.
+
+**Opening**
+
+- `w6-l04-open-v2-1` (new)
+  - Voice: The Storm Gantry, Runner. Two roads meet on one cross beam, and we hold the storm rod below it. Airships are slow giants. Shoot one down, and three Jet Troopers fly out. Hornet Drones sting a tower near the road and jam it for a moment.
+  - Captions: The Storm Gantry, Runner. Two roads meet on one cross beam, and we hold the storm rod below it. | Airships are slow giants. Shoot one down, and three Jet Troopers fly out. Hornet Drones sting a tower near the road and jam it for a moment.
+  - Spanish: La Grúa de la Tormenta, Corredor. Dos caminos se unen en una viga y defendemos el pararrayos que está abajo. | Los Airships son gigantes lentos. Si derribas uno, salen volando tres Jet Troopers. Los Hornet Drones pican una torre cerca del camino y la bloquean un momento.
+- `w6-l04-open-v2-2` (new)
+  - Voice: Your new Missile Silo can reach the far end of the map. It is slow, but the blast is big, so hit the airships early. A long word is just more parts. Split it and read each part, as in fantastic. Two vowels can split, too, as in lion.
+  - Captions: Your new Missile Silo can reach the far end of the map. It is slow, but the blast is big, so hit the airships early. | A long word is just more parts. Split it and read each part, as in fantastic. Two vowels can split, too, as in lion.
+  - Spanish: Tu nuevo Silo de Misiles alcanza el otro extremo del mapa. Es lento, pero la explosión es grande, así que golpea pronto a los Airships. | Una palabra larga solo tiene más partes. Sepárala y lee cada parte, como en fantastic. Dos vocales también se pueden separar, como en lion.
+
+**Victory**
+
+- `w6-l04-vic-v2-1` (new)
+  - Voice: The Storm Gantry is held! The storm rod still stands, and the thunder is moving off. You read words with three and four parts, one part at a time. I am proud of you.
+  - Captions: The Storm Gantry is held! The storm rod still stands, and the thunder is moving off. | You read words with three and four parts, one part at a time. I am proud of you.
+  - Spanish: ¡La Grúa de la Tormenta resiste! El pararrayos sigue en pie y los truenos se alejan. | Leíste palabras de tres y cuatro partes, una parte a la vez. Estoy orgullosa de ti.
+- `w6-l04-vic-v2-2` (new)
+  - Voice: Look up, Runner. That is Overlord Spire, the fortress that sends out all these machines. The robot in charge waits behind its gate. Rest up, and bring everything you have.
+  - Captions: Look up, Runner. That is Overlord Spire, the fortress that sends out all these machines. | The robot in charge waits behind its gate. Rest up, and bring everything you have.
+  - Spanish: Mira hacia arriba, Corredor. Esa es la Torre del Supremo, la fortaleza que envía todas estas máquinas. | El robot que manda espera detrás de la puerta. Descansa y trae todo lo que tienes.
+
+**Defeat**
+
+- `w6-l04-def-v2-1` (new)
+  - Voice: The airships came too close, and the storm rod fell. Shake it off, Runner. Shoot an airship down far from the rod, so you have time to stop the troopers that fly out. Build some towers back from the road, where a Hornet Drone cannot jam them.
+  - Captions: The airships came too close, and the storm rod fell. Shake it off, Runner. | Shoot an airship down far from the rod, so you have time to stop the troopers that fly out. Build some towers back from the road, where a Hornet Drone cannot jam them.
+  - Spanish: Los Airships se acercaron demasiado y el pararrayos cayó. Ánimo, Corredor. | Derriba cada Airship lejos del pararrayos, para tener tiempo de detener a los Troopers que salen. Construye algunas torres lejos del camino, donde un Hornet Drone no pueda bloquearlas.
+
+## W6-L5 Overlord Spire (boss)
+
+**Level facts.** One rift in the fortress gate, one road that winds down the terraces to the beacon. Escort Gunships (big fliers, metal coat) with every World 6 machine. The Skyport Overlord (Final Wave only; metal coat and shell; cannot be held; at two points it calls two Escort Gunships). New: Orbital Laser (whole map, passes a shell, burns harder on one target). Locks: every way to split a word. Rift Seal.
+
+**Check.** Only a caption-only stand-in before. Opening and defeat new. No victory scene: a boss win plays the World 6 video (S-550).
+
+**Opening**
+
+- `w6-l05-open-v2-1` (new)
+  - Voice: Overlord Spire, Runner. One road winds down from the fortress gate, and we hold the beacon at the bottom. The machines of the skyport are all here, and Escort Gunships fly with them. The Skyport Overlord comes last, huge and slow, in a metal coat and a shell.
+  - Captions: Overlord Spire, Runner. One road winds down from the fortress gate, and we hold the beacon at the bottom. The machines of the skyport are all here, and Escort Gunships fly with them. | The Skyport Overlord comes last, huge and slow, in a metal coat and a shell.
+  - Spanish: La Torre del Supremo, Corredor. Un camino baja dando vueltas desde la puerta de la fortaleza y defendemos la baliza de abajo. Aquí están todas las máquinas del puerto y los Escort Gunships vuelan con ellas. | El Skyport Overlord llega al final, enorme y lento, con una capa de metal y un caparazón.
+- `w6-l05-open-v2-2` (new)
+  - Voice: Your new Orbital Laser fires a beam from the sky that goes right past a shell. When you hurt the Overlord, it calls gunships, so guard the sky. Split words every way you know, fill the locks, read the Rift Seal, and bring the Final Wave.
+  - Captions: Your new Orbital Laser fires a beam from the sky that goes right past a shell. When you hurt the Overlord, it calls gunships, so guard the sky. | Split words every way you know, fill the locks, read the Rift Seal, and bring the Final Wave.
+  - Spanish: Tu nuevo Láser Orbital dispara desde el cielo un rayo que atraviesa un caparazón. Cuando hieres al Overlord, llama Gunships, así que vigila el cielo. | Separa las palabras de todas las formas que conoces, llena los Sellos, lee el Sello de la Grieta y trae la Oleada Final.
+
+**Victory.** None. A boss win plays its video.
+
+**Defeat**
+
+- `w6-l05-def-v2-1` (new)
+  - Voice: The Overlord walked down from its gate, and the beacon went dark. Shake it off, Runner. Nothing can hold it in place. Use a beam to get past the shell, and keep towers that can hit the air ready for the gunships it calls.
+  - Captions: The Overlord walked down from its gate, and the beacon went dark. Shake it off, Runner. | Nothing can hold it in place. Use a beam to get past the shell, and keep towers that can hit the air ready for the gunships it calls.
+  - Spanish: El Overlord bajó desde su puerta y la baliza se apagó. Ánimo, Corredor. | Nada puede sujetarlo. Usa un rayo para atravesar el caparazón y ten listas torres que alcancen el aire para los Gunships que llama.
+
+## W7-L1 Vault Gate
+
+**Level facts.** World 7, The Sunken Vault. One rift in an old gate; the road splits around a flooded floor and joins again before the camp. Vault Guardians (stone; arrows and rail shots do nothing; light, flame or a zap). Tomb Swarm (little, fast, many). New: Chrono Tower (slows ground and air, little harm, at most 2). Locks: -s and -es, -ed, -ing.
+
+**Check.** Only a caption-only stand-in before. All new. The opening also introduces World 7, because the boss victory before it is the video. The endings are taught with whole words (plans, jumped, hoping), because a voice reads -ed and -es badly alone.
+
+**Opening**
+
+- `w7-l01-open-v2-1` (new)
+  - Voice: Welcome to the Sunken Vault, Runner. A rift glows in the old gate. The road splits around a flooded floor, and both sides lead to our camp. Vault Guardians are stone giants, and arrows bounce off them. Tomb Swarms are little bugs that rush in by the crowd.
+  - Captions: Welcome to the Sunken Vault, Runner. A rift glows in the old gate. The road splits around a flooded floor, and both sides lead to our camp. | Vault Guardians are stone giants, and arrows bounce off them. Tomb Swarms are little bugs that rush in by the crowd.
+  - Spanish: Bienvenido a la Bóveda Hundida, Corredor. Una grieta brilla en la vieja puerta. El camino se divide alrededor de un piso inundado y los dos lados llevan a nuestro campamento. | Los Vault Guardians son gigantes de piedra y las flechas rebotan en ellos. Los Tomb Swarms son bichos pequeños que llegan en multitud.
+- `w7-l01-open-v2-2` (new)
+  - Voice: Your new Chrono Tower slows time inside its ring, on the road and in the air. It does little harm, so set strong towers next to it. Words have endings now, as in plans, jumped, and hoping. Read the base word, then its ending, to seal the gate.
+  - Captions: Your new Chrono Tower slows time inside its ring, on the road and in the air. It does little harm, so set strong towers next to it. | Words have endings now, as in plans, jumped, and hoping. Read the base word, then its ending, to seal the gate.
+  - Spanish: Tu nueva Torre del Tiempo hace que todo vaya más lento dentro de su anillo, en el camino y en el aire. Hace poco daño, así que pon torres fuertes a su lado. | Ahora las palabras tienen terminaciones, como en plans, jumped y hoping. Lee la palabra base y luego su terminación para sellar la puerta.
+
+**Victory**
+
+- `w7-l01-vic-v2-1` (new)
+  - Voice: Vault Gate is sealed! The stone giants have stopped, and our camp is safe. You found the base word under every ending. That is how a big word gets small.
+  - Captions: Vault Gate is sealed! The stone giants have stopped, and our camp is safe. | You found the base word under every ending. That is how a big word gets small.
+  - Spanish: ¡Puerta de la Bóveda sellada! Los gigantes de piedra se detuvieron y nuestro campamento está a salvo. | Encontraste la palabra base debajo de cada terminación. Así una palabra grande se hace pequeña.
+- `w7-l01-vic-v2-2` (new)
+  - Voice: We go deeper now, to the Rune Hall, a room of carved stones that glow. Rune Golems march there, and a shell of runes guards each one. Rest up, Runner.
+  - Captions: We go deeper now, to the Rune Hall, a room of carved stones that glow. | Rune Golems march there, and a shell of runes guards each one. Rest up, Runner.
+  - Spanish: Ahora vamos más adentro, al Salón de las Runas, una sala de piedras talladas que brillan. | Allí marchan los Rune Golems y un caparazón de runas protege a cada uno. Descansa, Corredor.
+
+**Defeat**
+
+- `w7-l01-def-v2-1` (new)
+  - Voice: The stone giants walked through our shots and took the camp. Shake it off, Runner. Arrows and rail shots bounce off a Guardian. Use light, flame, or a zap. Slow the bugs down first, then hit the whole swarm with a blast.
+  - Captions: The stone giants walked through our shots and took the camp. Shake it off, Runner. | Arrows and rail shots bounce off a Guardian. Use light, flame, or a zap. Slow the bugs down first, then hit the whole swarm with a blast.
+  - Spanish: Los gigantes de piedra caminaron entre nuestros disparos y tomaron el campamento. Ánimo, Corredor. | Las flechas y los disparos de riel rebotan en un Guardian. Usa luz, fuego o una descarga. Primero frena a los bichos y luego golpea a todo el enjambre con una explosión.
+
+## W7-L2 Rune Hall
+
+**Level facts.** Two rifts in two old doors; the roads cross between carved rune stones, then run to the camp. Rune Golems (while the rune shell is up most hits do a third of their harm; only a zap cracks it, for 4 seconds, then it grows back). Glyph Wisps (fastest in the vault, hidden; visible on Easy). New: Arc Lance (one long zap bolt). Locks: -er and -est, -ly, -ful and -less, -ness and -ment.
+
+**Check.** Only a caption-only stand-in before. All new.
+
+**Opening**
+
+- `w7-l02-open-v2-1` (new)
+  - Voice: The Rune Hall, Runner. Two old doors stand open, and their roads cross on the way to our camp. A Rune Golem wears a glowing shell, and most hits do little while the shell is up. Glyph Wisps are the fastest beasts in the vault, and they hide in the dark.
+  - Captions: The Rune Hall, Runner. Two old doors stand open, and their roads cross on the way to our camp. | A Rune Golem wears a glowing shell, and most hits do little while the shell is up. Glyph Wisps are the fastest beasts in the vault, and they hide in the dark.
+  - Spanish: El Salón de las Runas, Corredor. Hay dos puertas viejas abiertas y sus caminos se cruzan antes de llegar a nuestro campamento. | Un Rune Golem lleva un caparazón que brilla, y casi todos los golpes hacen poco mientras está activo. Los Glyph Wisps son las bestias más rápidas de la bóveda y se esconden en la oscuridad.
+- `w7-l02-open-v2-2` (new)
+  - Voice: Your new Arc Lance shoots a zap far down the road, and a zap cracks a rune shell. The shell grows back, so keep the zaps coming. Endings build longer words here, as in faster, quickly, careless, and darkness. Read the base word, then its ending.
+  - Captions: Your new Arc Lance shoots a zap far down the road, and a zap cracks a rune shell. The shell grows back, so keep the zaps coming. | Endings build longer words here, as in faster, quickly, careless, and darkness. Read the base word, then its ending.
+  - Spanish: Tu nueva Lanza Eléctrica dispara una descarga muy lejos por el camino, y una descarga rompe un caparazón de runas. El caparazón vuelve a crecer, así que sigue con las descargas. | Aquí las terminaciones forman palabras más largas, como en faster, quickly, careless y darkness. Lee la palabra base y luego su terminación.
+
+**Victory**
+
+- `w7-l02-vic-v2-1` (new)
+  - Voice: The Rune Hall is quiet! Both doors are shut, and our camp is safe. You took long words apart and put them back together. That is strong reading.
+  - Captions: The Rune Hall is quiet! Both doors are shut, and our camp is safe. | You took long words apart and put them back together. That is strong reading.
+  - Spanish: ¡El Salón de las Runas está en calma! Las dos puertas están cerradas y nuestro campamento está a salvo. | Separaste palabras largas y las volviste a juntar. Eso es leer con fuerza.
+- `w7-l02-vic-v2-2` (new)
+  - Voice: I see gold light up ahead. The Gilded Crypt is next, a hall of gold statues with three open doors. Its beetles wear thick coats of gold, and its spiders are made of crystal. Rest up, Runner.
+  - Captions: I see gold light up ahead. The Gilded Crypt is next, a hall of gold statues with three open doors. | Its beetles wear thick coats of gold, and its spiders are made of crystal. Rest up, Runner.
+  - Spanish: Veo una luz dorada más adelante. Sigue la Cripta Dorada, una sala de estatuas de oro con tres puertas abiertas. | Sus escarabajos llevan capas gruesas de oro y sus arañas son de cristal. Descansa, Corredor.
+
+**Defeat**
+
+- `w7-l02-def-v2-1` (new)
+  - Voice: The golems kept their shells up and marched into camp. Shake it off, Runner. Only a zap cracks a rune shell, and the shell grows back. Set two or three zap towers close together. Add a Radar Tower or a Sentinel Lens to show the wisps.
+  - Captions: The golems kept their shells up and marched into camp. Shake it off, Runner. | Only a zap cracks a rune shell, and the shell grows back. Set two or three zap towers close together. Add a Radar Tower or a Sentinel Lens to show the wisps.
+  - Spanish: Los Golems mantuvieron sus caparazones y entraron al campamento. Ánimo, Corredor. | Solo una descarga rompe un caparazón de runas, y el caparazón vuelve a crecer. Pon dos o tres torres de descarga juntas. Agrega una Torre de Radar o una Lente Centinela para mostrar a los Wisps.
+
+## W7-L3 Gilded Crypt
+
+**Level facts.** Three rifts in three doors, three roads between gold statues; two join first, and the third joins near the camp. Gilded Beetles (slow, a gold coat stops most of each hit; the Gamma Ray passes it). Crystal Spiders (fast; beams of light do nothing; one splits into three Tomb Swarm bugs). New: Gamma Ray (passes a coat; the beast glows and keeps losing health). Locks: un-, re-, pre-, dis- and mis-.
+
+**Check.** Only a caption-only stand-in before. All new. The prefixes are taught with whole words, because a voice reads re- and pre- badly alone.
+
+**Opening**
+
+- `w7-l03-open-v2-1` (new)
+  - Voice: The Gilded Crypt, Runner. Three doors stand open in this hall of gold statues, and three roads run to our camp. Gilded Beetles are slow, and a thick gold coat stops most of each hit. Crystal Spiders are fast, and a beam of light bounces right off them.
+  - Captions: The Gilded Crypt, Runner. Three doors stand open in this hall of gold statues, and three roads run to our camp. | Gilded Beetles are slow, and a thick gold coat stops most of each hit. Crystal Spiders are fast, and a beam of light bounces right off them.
+  - Spanish: La Cripta Dorada, Corredor. Hay tres puertas abiertas en esta sala de estatuas de oro y tres caminos llevan a nuestro campamento. | Los Gilded Beetles son lentos y una capa gruesa de oro detiene casi todo cada golpe. Los Crystal Spiders son rápidos y los rayos de luz rebotan en ellos.
+- `w7-l03-open-v2-2` (new)
+  - Voice: Your new Gamma Ray goes right past a gold coat. A beast it hits keeps glowing, and the glow keeps hurting it. When a spider breaks, three small bugs run out. A word part goes first here, as in unlock, restart, prepaid, and disagree. Read the prefix, then the base.
+  - Captions: Your new Gamma Ray goes right past a gold coat. A beast it hits keeps glowing, and the glow keeps hurting it. When a spider breaks, three small bugs run out. | A word part goes first here, as in unlock, restart, prepaid, and disagree. Read the prefix, then the base.
+  - Spanish: Tu nuevo Rayo Gamma atraviesa una capa de oro. La bestia que golpea se queda brillando, y ese brillo le sigue haciendo daño. Cuando una araña se rompe, salen tres bichos pequeños. | Aquí una parte de la palabra va primero, como en unlock, restart, prepaid y disagree. Lee el prefijo y luego la palabra base.
+
+**Victory**
+
+- `w7-l03-vic-v2-1` (new)
+  - Voice: The Gilded Crypt is sealed! You watched three doors at once, and our camp still stands. You read the prefix, then the base, and the word opened right up.
+  - Captions: The Gilded Crypt is sealed! You watched three doors at once, and our camp still stands. | You read the prefix, then the base, and the word opened right up.
+  - Spanish: ¡Cripta Dorada sellada! Vigilaste tres puertas a la vez y nuestro campamento sigue en pie. | Leíste el prefijo, luego la palabra base, y la palabra se abrió.
+- `w7-l03-vic-v2-2` (new)
+  - Voice: Do you hear that hiss? Sand is pouring into the next room. We go to the Shifting Sands. Sand Wraiths run there, and shots go right past them. Rest up, Runner.
+  - Captions: Do you hear that hiss? Sand is pouring into the next room. We go to the Shifting Sands. | Sand Wraiths run there, and shots go right past them. Rest up, Runner.
+  - Spanish: ¿Oyes ese sonido? Está entrando arena en la próxima sala. Vamos a las Arenas Movedizas. | Allí corren los Sand Wraiths y los disparos los atraviesan. Descansa, Corredor.
+
+**Defeat**
+
+- `w7-l03-def-v2-1` (new)
+  - Voice: The beetles soaked up our shots and reached the camp. Shake it off, Runner. A Gamma Ray goes past the gold coat, so build one near the camp, where the roads meet. Beams do nothing to a spider, so use a zap or a blast on it.
+  - Captions: The beetles soaked up our shots and reached the camp. Shake it off, Runner. | A Gamma Ray goes past the gold coat, so build one near the camp, where the roads meet. Beams do nothing to a spider, so use a zap or a blast on it.
+  - Spanish: Los escarabajos aguantaron nuestros disparos y llegaron al campamento. Ánimo, Corredor. | Un Rayo Gamma atraviesa la capa de oro, así que construye uno cerca del campamento, donde se unen los caminos. Los rayos de luz no le hacen nada a una araña, así que usa una descarga o una explosión.
+
+## W7-L4 Shifting Sands
+
+**Level facts.** One rift in one door; the road splits around a pit of sand, and both sides run to the camp. Sand Wraiths (fast; shots and blasts go past; light hurts them; an Ion Beam hit makes them solid for 3 seconds). Shadow Twins (hidden, visible on Easy; one splits into two Glyph Wisps). New: Ion Beam (light, stronger the longer it stays). Locks: -tion and -sion, -ture, -able, roots.
+
+**Check.** Only a caption-only stand-in before. All new. The Laser Turret named in the defeat does light damage and is on the level's build bar.
+
+**Opening**
+
+- `w7-l04-open-v2-1` (new)
+  - Voice: The Shifting Sands, Runner. One door is open, and the road splits around a pit of sand. Both sides lead to our camp. Sand Wraiths are fast, and shots and blasts go right past them. Shadow Twins hide in the dark, and when one breaks, it splits into two wisps.
+  - Captions: The Shifting Sands, Runner. One door is open, and the road splits around a pit of sand. Both sides lead to our camp. | Sand Wraiths are fast, and shots and blasts go right past them. Shadow Twins hide in the dark, and when one breaks, it splits into two wisps.
+  - Spanish: Las Arenas Movedizas, Corredor. Hay una puerta abierta y el camino se divide alrededor de un pozo de arena. Los dos lados llevan a nuestro campamento. | Los Sand Wraiths son rápidos y los disparos y las explosiones los atraviesan. Los Shadow Twins se esconden en la oscuridad y, cuando uno se rompe, se divide en dos Wisps.
+- `w7-l04-open-v2-2` (new)
+  - Voice: When your new Ion Beam hits a wraith, the sand turns solid for a moment, and then every cannon can hit it. Endings get longer here, as in action, picture, and readable. Some words have a root inside, as in report. Find the parts, and read them in order.
+  - Captions: When your new Ion Beam hits a wraith, the sand turns solid for a moment, and then every cannon can hit it. | Endings get longer here, as in action, picture, and readable. Some words have a root inside, as in report. Find the parts, and read them in order.
+  - Spanish: Cuando tu nuevo Rayo de Iones le da a un Wraith, la arena se vuelve sólida por un momento, y entonces todos los cañones le dan. | Aquí las terminaciones son más largas, como en action, picture y readable. Algunas palabras tienen una raíz adentro, como en report. Busca las partes y léelas en orden.
+
+**Victory**
+
+- `w7-l04-vic-v2-1` (new)
+  - Voice: The Shifting Sands are still! The door is shut, and our camp is safe. You found the root, added the ending, and read the word. I am proud of you.
+  - Captions: The Shifting Sands are still! The door is shut, and our camp is safe. | You found the root, added the ending, and read the word. I am proud of you.
+  - Spanish: ¡Las Arenas Movedizas están quietas! La puerta está cerrada y nuestro campamento está a salvo. | Encontraste la raíz, agregaste la terminación y leíste la palabra. Estoy orgullosa de ti.
+- `w7-l04-vic-v2-2` (new)
+  - Voice: Only one door is left, and the Vault Keeper sits behind it. It is the oldest and strongest beast in the vault. Rest up, Runner, and bring everything you have.
+  - Captions: Only one door is left, and the Vault Keeper sits behind it. | It is the oldest and strongest beast in the vault. Rest up, Runner, and bring everything you have.
+  - Spanish: Solo queda una puerta y el Vault Keeper está sentado detrás de ella. | Es la bestia más antigua y más fuerte de la bóveda. Descansa, Corredor, y trae todo lo que tienes.
+
+**Defeat**
+
+- `w7-l04-def-v2-1` (new)
+  - Voice: The wraiths ran right through our shots and took the camp. Shake it off, Runner. Light can hurt sand. Build an Ion Beam or a Laser Turret, and let the Ion Beam turn a wraith solid for your cannons. A Radar Tower or a Sentinel Lens shows the twins.
+  - Captions: The wraiths ran right through our shots and took the camp. Shake it off, Runner. | Light can hurt sand. Build an Ion Beam or a Laser Turret, and let the Ion Beam turn a wraith solid for your cannons. A Radar Tower or a Sentinel Lens shows the twins.
+  - Spanish: Los Wraiths corrieron entre nuestros disparos y tomaron el campamento. Ánimo, Corredor. | La luz sí le hace daño a la arena. Construye un Rayo de Iones o una Torreta Láser, y deja que el Rayo de Iones vuelva sólido a un Wraith para tus cañones. Una Torre de Radar o una Lente Centinela muestra a los Twins.
+
+## W7-L5 Keeper Throne (boss)
+
+**Level facts.** One rift behind the throne, one road with a long stretch across the room to the camp. Vault Drakes (fly, made of sand). The Vault Keeper (Final Wave only; gold coat and shell; cannot be held; at two points it turns to sand for 3 seconds, and then only light or the sniper hurts it until an Ion Beam makes it solid). New: Phase Sniper (very long reach, no coat stops it, hits sand, sees hidden beasts, at most 3). Locks: every word part of the vault. Rift Seal.
+
+**Check.** Only a caption-only stand-in before. Opening and defeat new. No victory scene: a boss win plays the World 7 video (S-551).
+
+**Opening**
+
+- `w7-l05-open-v2-1` (new)
+  - Voice: Keeper Throne, Runner, the last room of the vault. One road comes down from the throne and runs across the whole room to our camp. Vault Drakes are made of sand, and they fly. The Vault Keeper comes last, huge and slow, in a thick coat of gold.
+  - Captions: Keeper Throne, Runner, the last room of the vault. One road comes down from the throne and runs across the whole room to our camp. | Vault Drakes are made of sand, and they fly. The Vault Keeper comes last, huge and slow, in a thick coat of gold.
+  - Spanish: El Trono del Guardián, Corredor, la última sala de la bóveda. Un camino baja desde el trono y cruza toda la sala hasta nuestro campamento. | Los Vault Drakes son de arena y vuelan. El Vault Keeper llega al final, enorme y lento, con una capa gruesa de oro.
+- `w7-l05-open-v2-2` (new)
+  - Voice: Your new Phase Sniper shoots from very far away. No coat can stop its shot, and it can hit sand. When you hurt the Keeper, it turns to sand for a moment. Read every word part you know, fill the locks, read the Rift Seal, and bring the Final Wave.
+  - Captions: Your new Phase Sniper shoots from very far away. No coat can stop its shot, and it can hit sand. When you hurt the Keeper, it turns to sand for a moment. | Read every word part you know, fill the locks, read the Rift Seal, and bring the Final Wave.
+  - Spanish: Tu nuevo Francotirador de Fase dispara desde muy lejos. Ninguna capa detiene su disparo y le da a la arena. Cuando hieres al Keeper, se vuelve arena por un momento. | Lee todas las partes de palabras que conoces, llena los Sellos, lee el Sello de la Grieta y trae la Oleada Final.
+
+**Victory.** None. A boss win plays its video.
+
+**Defeat**
+
+- `w7-l05-def-v2-1` (new)
+  - Voice: The Keeper walked across the room, and our camp fell. Shake it off, Runner. Nothing can hold it in place. Light, a zap, or the sniper goes past its shell. When it turns to sand, hit it with an Ion Beam to make it solid.
+  - Captions: The Keeper walked across the room, and our camp fell. Shake it off, Runner. | Nothing can hold it in place. Light, a zap, or the sniper goes past its shell. When it turns to sand, hit it with an Ion Beam to make it solid.
+  - Spanish: El Keeper cruzó la sala y nuestro campamento cayó. Ánimo, Corredor. | Nada puede sujetarlo. La luz, una descarga o el francotirador atraviesan su caparazón. Cuando se vuelve arena, dale con un Rayo de Iones para volverlo sólido.
+
+## W8-L1 Rift Edge
+
+**Level facts.** World 8, The Rift Core. Two rifts, two roads side by side with a glowing crack between them, then the camp. Rift Wraiths (fast; shots and blasts go past; light hurts them; the Ion Beam makes them solid). Void Hulks (slow giants, thick plates; frost barely slows them more). New: Photon Cannon (wide, slow blast; plates do not stop it; hurts a wraith). Locks: Latin prefixes (connect, import, submarine, transport).
+
+**Check.** Only a caption-only stand-in before. All new. The opening also introduces World 8, because the boss victory before it is the video. The opening says most shots go past a wraith, because the new Photon Cannon's blast does not.
+
+**Opening**
+
+- `w8-l01-open-v2-1` (new)
+  - Voice: Welcome to the Rift Core, Runner. This is where the rifts begin. Two roads run side by side along a glowing crack in the ground, and both end at our camp. Rift Wraiths are fast, and most shots go right past them. Void Hulks are slow giants in thick plates.
+  - Captions: Welcome to the Rift Core, Runner. This is where the rifts begin. Two roads run side by side along a glowing crack in the ground, and both end at our camp. | Rift Wraiths are fast, and most shots go right past them. Void Hulks are slow giants in thick plates.
+  - Spanish: Bienvenido al Núcleo de la Grieta, Corredor. Aquí es donde empiezan las grietas. Dos caminos van lado a lado junto a una grieta que brilla en el suelo y los dos terminan en nuestro campamento. | Los Rift Wraiths son rápidos y casi todos los disparos los atraviesan. Los Void Hulks son gigantes lentos con placas gruesas.
+- `w8-l01-open-v2-2` (new)
+  - Voice: Your new Photon Cannon sends out a slow, wide blast of light. Plates do not stop it, and it can hurt a wraith. Words here start with old Latin parts, as in connect, import, submarine, and transport. Learn the part, and you can read many more words.
+  - Captions: Your new Photon Cannon sends out a slow, wide blast of light. Plates do not stop it, and it can hurt a wraith. | Words here start with old Latin parts, as in connect, import, submarine, and transport. Learn the part, and you can read many more words.
+  - Spanish: Tu nuevo Cañón de Fotones lanza una explosión de luz lenta y ancha. Las placas no la detienen y le hace daño a un Wraith. | Aquí las palabras empiezan con partes antiguas del latín, como en connect, import, submarine y transport. Aprende la parte y podrás leer muchas palabras más.
+
+**Victory**
+
+- `w8-l01-vic-v2-1` (new)
+  - Voice: Rift Edge is sealed! Both rifts are shut, and our camp is safe. One small word part helped you read word after word. That is real power.
+  - Captions: Rift Edge is sealed! Both rifts are shut, and our camp is safe. | One small word part helped you read word after word. That is real power.
+  - Spanish: ¡Borde de la Grieta sellado! Las dos grietas están cerradas y nuestro campamento está a salvo. | Una pequeña parte te ayudó a leer palabra tras palabra. Eso es poder de verdad.
+- `w8-l01-vic-v2-2` (new)
+  - Voice: The road goes deeper now. The Null Field is next, where one road crosses over itself. No tower can stand on its black glass, and beams bounce off its Mirror Knights. Rest up, Runner.
+  - Captions: The road goes deeper now. The Null Field is next, where one road crosses over itself. | No tower can stand on its black glass, and beams bounce off its Mirror Knights. Rest up, Runner.
+  - Spanish: Ahora el camino va más adentro. Sigue el Campo Nulo, donde un camino se cruza consigo mismo. | Ninguna torre puede pararse en su vidrio negro y los rayos de luz rebotan en sus Mirror Knights. Descansa, Corredor.
+
+**Defeat**
+
+- `w8-l01-def-v2-1` (new)
+  - Voice: The hulks walked through everything we had and took the camp. Shake it off, Runner. Start to hit a hulk early, and do not stop. A Photon Cannon or a Gamma Ray goes right through its plates. Light can hurt the wraiths, too.
+  - Captions: The hulks walked through everything we had and took the camp. Shake it off, Runner. | Start to hit a hulk early, and do not stop. A Photon Cannon or a Gamma Ray goes right through its plates. Light can hurt the wraiths, too.
+  - Spanish: Los Hulks caminaron entre todo lo que teníamos y tomaron el campamento. Ánimo, Corredor. | Empieza a golpear pronto a un Hulk y no pares. Un Cañón de Fotones o un Rayo Gamma atraviesa sus placas. La luz también les hace daño a los Wraiths.
+
+## W8-L2 Null Field
+
+**Level facts.** One rift, one road that crosses over itself on the way to the camp; no tower can stand on the black null glass. Null Swarms (fast; a zap does nothing). Mirror Knights (slow; beams of light do nothing; plates and a shell). New: Photon Spire (a chain that jumps from beast to beast; plates and glass do not stop it). Locks: Greek parts (telescope, photograph, biology, centimeter).
+
+**Check.** Only a caption-only stand-in before. All new.
+
+**Opening**
+
+- `w8-l02-open-v2-1` (new)
+  - Voice: The Null Field, Runner. One road crosses over itself on the way to our camp. No tower can stand on the black null glass, so pick your spots. Null Swarms are fast, and a zap cannot hurt them. Mirror Knights are slow, and beams of light bounce off their plates.
+  - Captions: The Null Field, Runner. One road crosses over itself on the way to our camp. No tower can stand on the black null glass, so pick your spots. | Null Swarms are fast, and a zap cannot hurt them. Mirror Knights are slow, and beams of light bounce off their plates.
+  - Spanish: El Campo Nulo, Corredor. Un camino se cruza consigo mismo antes de llegar a nuestro campamento. Ninguna torre puede pararse en el vidrio negro, así que elige bien tus lugares. | Los Null Swarms son rápidos y una descarga no les hace daño. Los Mirror Knights son lentos y los rayos de luz rebotan en sus placas.
+- `w8-l02-open-v2-2` (new)
+  - Voice: Your new Photon Spire sends a photon that jumps from beast to beast. Glass plates do not stop it. Build near the crossing, so each beast walks past twice. Words here are built from Greek parts, as in telescope, photograph, biology, and centimeter. Find the parts, then read the word.
+  - Captions: Your new Photon Spire sends a photon that jumps from beast to beast. Glass plates do not stop it. Build near the crossing, so each beast walks past twice. | Words here are built from Greek parts, as in telescope, photograph, biology, and centimeter. Find the parts, then read the word.
+  - Spanish: Tu nueva Torre de Fotones lanza un fotón que salta de bestia en bestia. Las placas de vidrio no lo detienen. Construye cerca del cruce, para que cada bestia pase dos veces. | Aquí las palabras se forman con partes griegas, como en telescope, photograph, biology y centimeter. Busca las partes y luego lee la palabra.
+
+**Victory**
+
+- `w8-l02-vic-v2-1` (new)
+  - Voice: The Null Field is quiet! The rift is shut, and our camp is safe. Those are words that scientists use, and you read them. I am proud of you.
+  - Captions: The Null Field is quiet! The rift is shut, and our camp is safe. | Those are words that scientists use, and you read them. I am proud of you.
+  - Spanish: ¡El Campo Nulo está en calma! La grieta está cerrada y nuestro campamento está a salvo. | Esas son palabras que usan los científicos, y tú las leíste. Estoy orgullosa de ti.
+- `w8-l02-vic-v2-2` (new)
+  - Voice: The Hydra Pools are next, where one road runs around a long, dark pool. When a Rift Hydra falls, it splits into three. Rest up, Runner.
+  - Captions: The Hydra Pools are next, where one road runs around a long, dark pool. | When a Rift Hydra falls, it splits into three. Rest up, Runner.
+  - Spanish: Siguen los Estanques de la Hidra, donde un camino rodea un estanque largo y oscuro. | Cuando un Rift Hydra cae, se divide en tres. Descansa, Corredor.
+
+**Defeat**
+
+- `w8-l02-def-v2-1` (new)
+  - Voice: The swarm ran past our towers and took the camp. Shake it off, Runner. A zap cannot hurt a Null Swarm, so slow it down and use a blast or a Photon Spire. Beams bounce off a Mirror Knight, so hit it with photons.
+  - Captions: The swarm ran past our towers and took the camp. Shake it off, Runner. | A zap cannot hurt a Null Swarm, so slow it down and use a blast or a Photon Spire. Beams bounce off a Mirror Knight, so hit it with photons.
+  - Spanish: El enjambre pasó corriendo junto a nuestras torres y tomó el campamento. Ánimo, Corredor. | Una descarga no le hace daño a un Null Swarm, así que frénalo y usa una explosión o una Torre de Fotones. Los rayos de luz rebotan en un Mirror Knight, así que golpéalo con fotones.
+
+## W8-L3 Hydra Pools
+
+**Level facts.** One rift, one road around a long pool to the camp; only a Net Boat can float on the water. Rift Hydras (big, slow; one splits into three Null Swarms). Shade Lords (hidden, visible on Easy; a shell). New: Starfall Array (very long reach, a wide patch, cannot aim at a hidden beast). Locks: Latin and Greek parts together. Whole sentences to read.
+
+**Check.** Only a caption-only stand-in before. All new.
+
+**Opening**
+
+- `w8-l03-open-v2-1` (new)
+  - Voice: The Hydra Pools, Runner. One road runs around a long pool to our camp, and only a Net Boat can float on the water. A Rift Hydra is big and slow, and it splits into three Null Swarms when it falls. Shade Lords come hidden in the dark.
+  - Captions: The Hydra Pools, Runner. One road runs around a long pool to our camp, and only a Net Boat can float on the water. | A Rift Hydra is big and slow, and it splits into three Null Swarms when it falls. Shade Lords come hidden in the dark.
+  - Spanish: Los Estanques de la Hidra, Corredor. Un camino rodea un estanque largo hasta nuestro campamento y solo un Bote de Redes puede flotar en el agua. | Un Rift Hydra es grande y lento, y cuando cae se divide en tres Null Swarms. Los Shade Lords llegan escondidos en la oscuridad.
+- `w8-l03-open-v2-2` (new)
+  - Voice: Your new Starfall Array rains bolts on a wide patch of road, but it cannot aim at a hidden beast. A Radar Tower shows the Shade Lords. You know the word parts here, so you can read brand new words. Read whole sentences, too, and let the marks guide your voice.
+  - Captions: Your new Starfall Array rains bolts on a wide patch of road, but it cannot aim at a hidden beast. A Radar Tower shows the Shade Lords. | You know the word parts here, so you can read brand new words. Read whole sentences, too, and let the marks guide your voice.
+  - Spanish: Tu nueva Lluvia de Estrellas hace caer rayos sobre un tramo ancho del camino, pero no puede apuntarle a una bestia escondida. Una Torre de Radar muestra a los Shade Lords. | Conoces las partes de las palabras de aquí, así que puedes leer palabras nuevas. Lee también oraciones enteras y deja que los signos guíen tu voz.
+
+**Victory**
+
+- `w8-l03-vic-v2-1` (new)
+  - Voice: The Hydra Pools are still! The rift is shut, and our camp is safe. You read whole sentences, and brand new words did not stop you.
+  - Captions: The Hydra Pools are still! The rift is shut, and our camp is safe. | You read whole sentences, and brand new words did not stop you.
+  - Spanish: ¡Los Estanques de la Hidra están quietos! La grieta está cerrada y nuestro campamento está a salvo. | Leíste oraciones enteras y las palabras nuevas no te detuvieron.
+- `w8-l03-vic-v2-2` (new)
+  - Voice: Blackout Hollow is next, where the road winds across the floor of a deep hollow. Gloom Moths crawl there in swarms, and they jam the towers close to the road. Rest up, Runner.
+  - Captions: Blackout Hollow is next, where the road winds across the floor of a deep hollow. | Gloom Moths crawl there in swarms, and they jam the towers close to the road. Rest up, Runner.
+  - Spanish: Sigue la Hondonada del Apagón, donde el camino da vueltas por el fondo de una hondonada profunda. | Allí los Gloom Moths se arrastran en enjambres y bloquean las torres que están cerca del camino. Descansa, Corredor.
+
+**Defeat**
+
+- `w8-l03-def-v2-1` (new)
+  - Voice: The hydras split, and the swarms ran into our camp. Shake it off, Runner. A hydra is two jobs. Drop the big one, then slow the three swarms and hit them with a blast. A zap will not hurt them. A Radar Tower shows the Shade Lords.
+  - Captions: The hydras split, and the swarms ran into our camp. Shake it off, Runner. | A hydra is two jobs. Drop the big one, then slow the three swarms and hit them with a blast. A zap will not hurt them. A Radar Tower shows the Shade Lords.
+  - Spanish: Las hidras se dividieron y los enjambres entraron a nuestro campamento. Ánimo, Corredor. | Una hidra son dos trabajos. Tumba a la grande, luego frena a los tres enjambres y dales con una explosión. Una descarga no les hace daño. Una Torre de Radar muestra a los Shade Lords.
+
+## W8-L4 Blackout Hollow
+
+**Level facts.** One rift, one road across the floor of a sunken hollow to the camp; build on the floor or the rim, never on the slope. Gloom Moths (crawl; jam a tower close to the road; cannot jam a road trap or a Golem). Prism Drakes (fly, plates; beams do nothing). New: Nova Bomb (slow to load, a very wide blast). Locks: Latin and Greek parts together. Short passages, three reads each.
+
+**Check.** Only a caption-only stand-in before. All new.
+
+**Opening**
+
+- `w8-l04-open-v2-1` (new)
+  - Voice: Blackout Hollow, Runner. One road winds across the floor to our camp. Build on the floor or up on the rim, because the slope will not hold a tower. Gloom Moths crawl in and jam towers close to the road. Prism Drakes fly, and no beam can hurt them.
+  - Captions: Blackout Hollow, Runner. One road winds across the floor to our camp. Build on the floor or up on the rim, because the slope will not hold a tower. | Gloom Moths crawl in and jam towers close to the road. Prism Drakes fly, and no beam can hurt them.
+  - Spanish: La Hondonada del Apagón, Corredor. Un camino da vueltas por el fondo hasta nuestro campamento. Construye en el fondo o arriba en el borde, porque la ladera no sostiene una torre. | Los Gloom Moths se arrastran y bloquean las torres que están cerca del camino. Los Prism Drakes vuelan y ningún rayo láser les hace daño.
+- `w8-l04-open-v2-2` (new)
+  - Voice: Your new Nova Bomb loads slowly, and then one blast hits a very wide patch of road. Slow the swarm down first, so the blast has time to load. You will read short passages here, three times each. Take your time, and make each read a little smoother.
+  - Captions: Your new Nova Bomb loads slowly, and then one blast hits a very wide patch of road. Slow the swarm down first, so the blast has time to load. | You will read short passages here, three times each. Take your time, and make each read a little smoother.
+  - Spanish: Tu nueva Bomba Nova carga despacio, y luego una sola explosión golpea un tramo muy ancho del camino. Primero frena al enjambre, para que la explosión tenga tiempo de cargar. | Aquí leerás textos cortos, tres veces cada uno. Tómate tu tiempo y haz que cada lectura salga un poco más fluida.
+
+**Victory**
+
+- `w8-l04-vic-v2-1` (new)
+  - Voice: Blackout Hollow is held! The moths are gone, and every light is on again. You kept on reading in the dark. I am proud of you.
+  - Captions: Blackout Hollow is held! The moths are gone, and every light is on again. | You kept on reading in the dark. I am proud of you.
+  - Spanish: ¡La Hondonada del Apagón resiste! Los Moths se fueron y todas las luces están encendidas otra vez. | Seguiste leyendo en la oscuridad. Estoy orgullosa de ti.
+- `w8-l04-vic-v2-2` (new)
+  - Voice: This is it, Runner. The Heart of the Rift is next, the place where it all began. Something huge is waiting at the bottom of the pit. Rest up, and bring everything you have.
+  - Captions: This is it, Runner. The Heart of the Rift is next, the place where it all began. | Something huge is waiting at the bottom of the pit. Rest up, and bring everything you have.
+  - Spanish: Llegó la hora, Corredor. Sigue el Corazón de la Grieta, el lugar donde todo empezó. | Algo enorme espera en el fondo del pozo. Descansa y trae todo lo que tienes.
+
+**Defeat**
+
+- `w8-l04-def-v2-1` (new)
+  - Voice: The moths jammed our towers, and the camp went dark. Shake it off, Runner. Build up on the rim or well back from the road, where a moth cannot reach. No beam can hurt a drake, so use other towers that can hit the air.
+  - Captions: The moths jammed our towers, and the camp went dark. Shake it off, Runner. | Build up on the rim or well back from the road, where a moth cannot reach. No beam can hurt a drake, so use other towers that can hit the air.
+  - Spanish: Los Moths bloquearon nuestras torres y el campamento se quedó a oscuras. Ánimo, Corredor. | Construye arriba en el borde o bien lejos del camino, donde un Moth no alcance. Ningún rayo láser le hace daño a un Drake, así que usa otras torres que alcancen el aire.
+
+## W8-L5 Heart of the Rift (boss)
+
+**Level facts.** Two rifts, west and east, that take turns in Waves 1 to 5; the scout report says which is next. One last road winds around a deep pit to the camp. Rift Champions (thick coat and a shell; a zap, a beam or a photon blast passes the shell). The Heart of the Rift (Final Wave only; comes up out of the pit; coat and shell; cannot be held; at two points it calls a champion from each rift). New: Photon Fortress (reaches the whole road, loads slowly, no coat or shell stops it). Locks: long words from three worlds. Rift Seal. A story in eight parts.
+
+**Check.** Only a caption-only stand-in before. Opening and defeat new. No victory scene: a boss win plays the World 8 video with captions (S-556, S-557).
+
+**Opening**
+
+- `w8-l05-open-v2-1` (new)
+  - Voice: This is the Heart of the Rift, Runner. Two rifts feed one last road, and it winds around a deep pit. Read each scout report. It tells you which rift is next. Rift Champions wear a thick coat and a shell. The Heart itself comes last, up out of the pit.
+  - Captions: This is the Heart of the Rift, Runner. Two rifts feed one last road, and it winds around a deep pit. Read each scout report. It tells you which rift is next. | Rift Champions wear a thick coat and a shell. The Heart itself comes last, up out of the pit.
+  - Spanish: Este es el Corazón de la Grieta, Corredor. Dos grietas llevan a un último camino que rodea un pozo profundo. Lee cada informe del explorador. Te dice qué grieta sigue. | Los Rift Champions llevan una capa gruesa y un escudo. El Corazón llega al final y sale del pozo.
+- `w8-l05-open-v2-2` (new)
+  - Voice: Your new Photon Fortress can reach the whole road from one spot. It loads slowly, but no coat or shell can stop its blast. When you hurt the Heart, it calls champions from both rifts. You are ready. Fill the locks, read the last Rift Seal, and bring the Final Wave.
+  - Captions: Your new Photon Fortress can reach the whole road from one spot. It loads slowly, but no coat or shell can stop its blast. When you hurt the Heart, it calls champions from both rifts. | You are ready. Fill the locks, read the last Rift Seal, and bring the Final Wave.
+  - Spanish: Tu nueva Fortaleza de Fotones alcanza todo el camino desde un solo lugar. Carga despacio, pero ninguna capa ni escudo detiene su explosión. Cuando hieres al Corazón, llama campeones de las dos grietas. | Estás listo. Llena los Sellos, lee el último Sello de la Grieta y trae la Oleada Final.
+
+**Victory.** None. A boss win plays its video.
+
+**Defeat**
+
+- `w8-l05-def-v2-1` (new)
+  - Voice: The Heart climbed out of the pit, and our camp fell. Shake it off, Runner. You have come too far to stop now. Nothing can hold it in place, but a photon blast goes past its shell. Use a Chrono Tower to slow the champions.
+  - Captions: The Heart climbed out of the pit, and our camp fell. Shake it off, Runner. You have come too far to stop now. | Nothing can hold it in place, but a photon blast goes past its shell. Use a Chrono Tower to slow the champions.
+  - Spanish: El Corazón salió del pozo y nuestro campamento cayó. Ánimo, Corredor. Has llegado demasiado lejos para rendirte ahora. | Nada puede sujetarlo, pero una explosión de fotones atraviesa su escudo. Usa una Torre del Tiempo para frenar a los campeones.
 
 ## Old boss victory text (for the animated scenes later)
 
