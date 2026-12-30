@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio 00ff49b).
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 29, 2026 (Studio c2a1040).
 
 **Where the game is:** all 41 levels are built and closed. The last one, Heart of the Rift, closed December 29 ([Test 253](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 
@@ -8,9 +8,10 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 **Must be done first**
 - [x] F1. (Done Dec 29, [Test 253](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Heart of the Rift: S-533, S-534, your play, Claude's test.
-- [ ] F2. The Rift Scan. **You decided (Dec 29):** the World 1 scan stays, and the same test comes back in three parts after World 8 Levels 1, 2 and 3, before the final boss ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)).
-  - [ ] F2a. **Ready now.** In AI Studio say "Run S-554". When it is done, say "Run S-555" (3 recordings). Then sync and tell Claude ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
-  - [ ] F2b. Claude tests it.
+- [x] F2. (Done Dec 29, all pass, [Test 261](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The Rift Scan. **You decided (Dec 29):** the World 1 scan stays, and the same test comes back in three parts after World 8 Levels 1, 2 and 3, before the final boss ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)).
+  - [x] F2a. (Done Dec 29) S-554, S-555 and the sync.
+  - [x] F2b. (Done Dec 29) Claude's test.
+  - [ ] F2c. Listen to the three part lines, above all the word "cogs". Claude sent them as one sound file; they also play at the start of each scan part.
   - After the sync, your own device may open an end scan part on the title screen, because you have already won World 8 levels. That is right. Read it, or press End scan (teacher) and use "Skip the scan that is due" in Teacher Tools.
   - After a student beats the game: your fluency test at school, compared with the start of the year. Keep those scores out of the game and out of GitHub.
 - [ ] F3. **Next, about 5 minutes:** paste the new Sheet script ([steps, part F](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)). Then tell Claude "the Sheet says version 2".
@@ -27,7 +28,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 **Your call, not holding anything up**
 - [x] (Done Dec 29, all pass, [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Four boss win videos without the Rift Warden at the end (S-553). You watched them: good.
 - [x] (Done Dec 29, all pass, [Test 258](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The new World 1, World 6 and World 7 boss win videos (S-552, S-550, S-551).
-- [ ] **Ready now:** the World 8 boss win video from your three clips. Run S-556 in a new AI Studio chat with the video attached, then sync ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Give it its own sync, apart from S-555.
+- [x] (Done Dec 29, passes, [Test 261](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The World 8 boss win video from your three clips (S-556).
 - [ ] Send Claude the exact words the Rift Warden says in that video, so it can have captions.
 - Cutscenes for Worlds 6 to 8 (they have none of their own yet).
 - **Skin shop art, whenever you have spare AI Studio time** (ready now): 24 requests in three batches on the [skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md). Do Batch 1 first and sync after each batch. Show your son the list; he can cross out or add.

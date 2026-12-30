@@ -4,6 +4,30 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 261: S-554, S-555 and S-556 pass: the end scan and the World 8 boss video (Studio c2a1040, December 29)
+
+No new problems. Nothing needs a fix prompt.
+
+| Check | Result |
+|---|---|
+| The World 8 video and `riftScan.ts` in the Studio | the same as Claude's files, byte for byte |
+| Other code | only the two lines the prompts asked for (`App.tsx`, `RiftScanScreen.tsx`); both BUILD.md decision lines are in |
+| Published site | the new video and the new sound file are live, right sizes |
+| Lint, build | pass |
+| `s554.test.mts` | 40 of 40 |
+| `s554.py` with CLIPS: all six scan parts read through on the tap path, 10 cogs a part, one record a scan | 79 of 79 at 1366 x 768 and at 1093 x 614 |
+| Sound files | ui has 218 clips; the three part lines are new; no older clip changed; the `check:audio` problem list is the same as before |
+| Heart of the Rift win plays its video, Skip, results; Keeper Throne unchanged | 14 of 14 at each size |
+| No Skip: the World 8 video plays to its end, then the results | 3 of 3 |
+
+**By ear, for Mr. Scott:** the three part lines, above all the word "cogs". The offline listener heard the rest of each line about right and missed "cogs" all three times. It is poor on single words, so this may mean nothing.
+
+**Still open:** captions for the Rift Warden's words in the World 8 video (rank 3, Test 260); the "scan-mine" story, 44 of 52 (rank 4, Test 218), which needs a real scan read aloud.
+
+**Not tested:** sound by ear, a real mic, a real Google Sheet, a Chromebook.
+
+---
+
 ## Test 260: the World 8 boss video on a scratch copy (S-556; Studio 00ff49b, December 29)
 
 | Check | Result |

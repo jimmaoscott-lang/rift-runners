@@ -137,8 +137,8 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Dashboards (plan in docs/IT-PROPOSAL.md, Dec 6): on-device teacher report first, then Google Sheet reports and an admin totals sheet once the district approves
   - [ ] Gate before the first tracked student (changed Dec 29): the end scan is in. Same test as World 1, three parts after W8-L1, L2 and L3, done before the final boss ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RIFT-SCAN.md)). The 64-word plan is cancelled
     - [x] (Done Dec 29) Claude: prewrite and test S-554, write S-555
-    - [ ] Mr. Scott: run S-554 and S-555, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
-    - [ ] Claude (Sonnet): test them (`s554.test.mts`, `s554.py` with CLIPS, `clip_scan.py --hear`)
+    - [x] (Done Dec 29) Mr. Scott: run S-554 and S-555, then sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+    - [x] (Done Dec 29, all pass, Test 261) Claude: test them (`s554.test.mts`, `s554.py` with CLIPS, `clip_scan.py --hear`)
     - [ ] Mr. Scott, after a student beats the game: a fluency test at school, compared with the start of the year. Those scores stay out of both repos
   - [ ] The first tracked students start only when the game is complete (Mr. Scott, Dec 22). A student may try a level with no student code: no scan, no records
 - [x] W5-L3 brief (stage 1, Opus, Dec 16): docs/BRIEF-W5-L3.md, orders and scout reports (docs/W5-L3-ORDERS.md), art list Level 3, DESIGN.md 24
@@ -337,7 +337,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
   - [ ] Boss victory videos: Mr. Scott is keeping the ones he has (Dec 29)
     - [x] New ones in and passing: World 1 (S-552), World 6 (S-550), World 7 (S-551)
     - [x] (Done Dec 29, S-553 passes, [Test 259](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Worlds 2 to 5 without the Rift Warden at the end
-    - [ ] World 8: made from Mr. Scott's three clips, S-556 is ready (Dec 29, [Test 260](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md))
+    - [x] (Done Dec 29, S-556 passes, [Test 261](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) World 8, from Mr. Scott's three clips
     - [ ] Captions for the Rift Warden's words in the World 8 video (needs her exact words from Mr. Scott)
   - [ ] Later: the short animated scene after a boss win (all four boss levels; design not started)
   - [ ] Mr. Scott by hand: the S-221 Sheet steps (Scans row "Baseline", Levels row), the 12 scan words on the listening page, one mic scan on a Chromebook
@@ -384,7 +384,7 @@ Plan: `docs/WORLD3-PLAN.md` (Dec 2). Every level gets its own map (Mr. Scott, De
 - [ ] Mr. Scott: (S-488 is in and passes, [Test 219](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) read blast and blend in W2-L5 in a normal voice ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
 - [ ] Claude (S-488 is tested and the mic test page rebuilt, Dec 27): ask Mr. Scott for a fresh Sheet download after a few levels and compare with 39 refused in 826
 - [ ] Claude: "whum" is refused 4 times in 5 for a right reading (w scores 39 to 45, limit 50; Test 218 problem 3). Take it out of W2-L2 or give it its own limit, after a word count check
-- [ ] (Look at this in the test of S-554) Claude: the Rift Scan passage "scan-mine" got 44 of 52 from a perfect reader twice (Test 218 problem 6). Likely cause: the first and last words were cut off, which S-510 fixes ([Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Check the next Scan after S-510; if it is still low, read it to the checker word by word
+- [ ] (Look at this in Mr. Scott's next scan read aloud; the test of S-554 used tap mode) Claude: the Rift Scan passage "scan-mine" got 44 of 52 from a perfect reader twice (Test 218 problem 6). Likely cause: the first and last words were cut off, which S-510 fixes ([Test 228](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Check the next Scan after S-510; if it is still low, read it to the checker word by word
 - [ ] Claude, with the hub design: battle minutes stop while the tab is hidden (a Dec 25 record shows the 180 minute cap; Test 218 problem 5)
 - [ ] Ask Mr. Scott when he next reports mic trouble in a battle: parked mic fix 4, the teacher-only list of the last 20 mic results, would show whether room sound is the cause (Test 218 problem 4)
 - [ ] Watch: grace mode passes a swapped first letter (plack, vrog) at 84 or more; check real mic tries before changing (Test 52 problem 3)

@@ -17,7 +17,7 @@ The current plan, decided December 29, 2026. It replaces the 64-word plan ([canc
 | 2 | World 1 Level 2 | World 8 Level 2 | word groups 5 to 8, the mine story |
 | 3 | World 1 Level 3 | World 8 Level 3 | word groups 9 to 12, the ledge story |
 
-World 8 Level 4 and the final boss come after the last part. There is always at least one battle between two parts. The first scan is in the game. **The end scan is in S-554 and S-555** ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)); until they are run, only a teacher can start a second scan.
+World 8 Level 4 and the final boss come after the last part. There is always at least one battle between two parts. Both scans are in the game (S-554 and S-555, Dec 29, [Test 261](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 
 - **Reward:** 10 cogs for each finished part, 30 a scan, the same for any answers. S-554 makes each part say so before it starts (Mr. Scott's note of Dec 27).
 - **Teacher:** Teacher settings can start the whole test in one sitting at any time. Use this for a student who will not reach World 8 before the year ends. A whole scan taken after a win on World 8 Level 1 counts as the end scan, so its parts do not come as well.

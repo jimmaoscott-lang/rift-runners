@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 29, 2026: S-554, S-555 and S-556 pass (Opus)
+
+Studio c2a1040, read only. [Test 261](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). The end scan and the World 8 boss video are in and live; the three prompts are in the archive and no prompt is ready. Mr. Scott was sent the three part lines as one sound file; he listens for "cogs". Still waiting on him: the Rift Warden's exact words (for captions), and the Sheet script.
+
+- **Tool note:** `range_server.py` takes FOLDER then PORT.
+- "scan-mine" was not settled here: it needs a scan read aloud after S-510.
+
+**Start here next (Sonnet):** if he sent the Warden's words, write the captions prompt. If skins are synced, check the pictures and prewrite the shop prompt.
+
+---
+
 ## Dec 29, 2026: the World 8 boss victory video, S-556 (Opus)
 
 Studio 00ff49b, read only. Mr. Scott's three clips (15 s each, 31.3 MB) joined into `studio-code/S-556/w8-boss-victory.mp4`: 43.8 s, 8,873,119 bytes, short dissolves at the two joins, the third clip 5 dB louder so the Warden's voice carries, no flashes. Details are in the [folder](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-556). [Test 260](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md): 14 of 14 at both sizes on a scratch copy, 3 of 3 with no Skip. New tool `tools/boss-video/join.sh` (clips to one file); `boss_video_end.py` now waits up to 65 seconds.
