@@ -17,8 +17,9 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [x] (Done Dec 29) Mr. Scott: attach the Levels, Missed words and Scans tabs
 - [x] (Done Dec 29, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: write up the new records. "scan-mine" is 52 of 52 now
 - [x] (Done Dec 29) Claude: a mockup with his own data ([mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7), private to him)
-- [ ] Mr. Scott decides: the one-student page, both pages, or none. Claude's advice: the one-student page only, inside the Sheet, and a class board once five or more students play
-- [ ] Claude, if yes: build it in the Sheet script ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md)). Minutes come from S-572. Show the missed words under each pattern, so one bad mic word does not look like a weak pattern
+- [x] (Decided Dec 29) Mr. Scott wants both: a class page first, and picking a student opens that student's page. His first test is five students with a wide range of reading levels. The [mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) works that way now
+- [ ] Mr. Scott: look at the mockup and say what to change
+- [ ] Claude (Opus), after his changes: build it in the Sheet script ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md)). Minutes come from S-572
 - [ ] Later: an admin totals page, once the district approves
 
 ## Spanish

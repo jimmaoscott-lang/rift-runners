@@ -9,11 +9,12 @@ Newest entry at the top. Each session adds one entry.
 Studio d1d4f74, read only. [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). He sent the three tabs with Worlds 7 and 8 and the end scan.
 
 - **S-573** (prewritten): the first spoken word of a scan part gets one free redo.
-- **Teacher page mockup** ([private to him](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7)): one student with his own numbers, and a class of six made-up students. Claude's advice: build only the one-student page, inside the Sheet; a class board when five or more students play. He decides.
+- **Teacher page mockup** ([private to him](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7)): one student with his own numbers, and a class of six made-up students. Claude first advised only the one-student page.
+- **Later: he decided on both pages.** The class page comes first and opens each student's page. His first test will be five students with a wide range of reading levels. The mockup is changed to match, and the plan is in TEACHER-REPORT.md.
 - **Learned from the mockup:** percent by pattern misleads when one word is behind it (5 of 7 ai misses were praif). Any page must list the missed words.
 - New test script `s573_first_word.py`.
 
-**Start here next (Sonnet):** test Batch 3 (S-571 to S-573, then World 8 as in Test 266). If he says yes to the page, Opus builds it.
+**Start here next (Sonnet):** test Batch 3 (S-571 to S-573, then World 8 as in Test 266). When he has said what to change on the mockup, Opus builds the page.
 
 ---
 

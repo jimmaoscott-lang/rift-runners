@@ -102,6 +102,17 @@ The first batch therefore saves the missing items on the device, then sends them
 - The monthly limit is the bigger risk. Claude recalls about 5 hours of audio a month on the free Azure plan; Mr. Scott should confirm on his Azure page. That is roughly 6,000 to 9,000 word reads, or 15 to 25 levels each for five students.
 - When Azure runs out, reads fall to Chrome, which scores more loosely. Every record carries the checker, and the hub never mixes the two silently.
 
+## The teacher page (Mr. Scott, December 29, 2026; replaces the hub list below where they differ)
+
+Class page first; picking a student opens that student's page. [Mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) (private to him; five made-up students and his own playtest).
+
+- **Class page:** code, a flag, the level now, words this week, first-try percent, what to teach next, and one line each for planning. Flags: the same level lost four times or more, made-up words far below real words, no play for 7 days. Flagged students come first.
+- **Student page:** four totals; the lowest patterns with at least 10 words, each with its missed words; real and made-up words week by week; first scan and end scan; passages read aloud; report questions; a note to copy.
+- **Never on the page:** a name, a reading level, a grade level, or a ranking of students against each other. Each student is measured against their own first scan.
+- **Always list the missed words under a pattern.** In his data five of seven ai misses were one made-up word the mic refused.
+- **Where:** inside his district Sheet. If it is a web page from the Sheet's script, only his own sign-in may open it.
+- **Before the first five students:** the audit and the district's yes. Check that the weakest reader knows letter sounds, because World 1 starts at short vowel words.
+
 ## Hub contents (to design with Mr. Scott once real rows arrive)
 
 Class board (last played, minutes this week, level, flags for 7 days idle or stuck on one pattern); baseline against now; pattern map with real and made-up words apart; trouble words and mix-ups; comprehension by question type; fluency with the scoring note; supports used; small groups by shared need; an IEP-style progress note to copy.
