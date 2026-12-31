@@ -12,6 +12,8 @@ Studio 70e13b2, read only. [Test 281](https://github.com/jimmaoscott-lang/rift-r
 - **Mr. Scott's phone check:** about a third of the words, "very good". Google writes "and" for the pause between two meanings, and heard "lock" as "luck"; both are fine. Do not ask him to finish it.
 - **Why 40 of 52 recorded clips never play** (he asked): 36 are lines of the old game that the Studio says in English only, and 4 are meanings reworded later (fan, gas, zip, fit). Nothing to fix now. If a student Chromebook has no good Spanish voice, record the meanings and tips after the teacher's answers, price first.
 
+- **For his technology meeting:** [one page of notes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TECH-MEETING.md), checked against the code. The [privacy page](https://jimmaoscott-lang.github.io/rift-runners/privacy.html) is corrected: the game has no nickname, and the page now lists everything a record holds.
+
 **Start here next (Sonnet):** the Spanish teacher's answers, in one corrections prompt. If they are not back: the release prompt, which waits for the student Chromebook test.
 
 ---

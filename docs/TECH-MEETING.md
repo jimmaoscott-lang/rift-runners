@@ -36,7 +36,7 @@ Reading aloud also needs microphone permission in Chrome for `jimmaoscott-lang.g
 ## What it saves
 
 - **On the Chromebook:** levels finished, settings, supports used, practice history, and speech settings.
-- **In the teacher's Sheet:** a random student code (such as RR-7K4M), a random device tag, date, level, win or loss, minutes, words right and missed, supports used, reading check scores and words a minute.
+- **In the teacher's Sheet:** a random student code (such as RR-7K4M), a random device tag, date, level, win or loss, minutes, words right and missed, answers on short questions, supports used, reading check scores and words a minute.
 - **Never collected:** names, student IDs, emails, birthdays, locations. No tracking or analytics tools.
 - The list that matches codes to students stays with Mr. Scott, outside the game and the Sheet.
 

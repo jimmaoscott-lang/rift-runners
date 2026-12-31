@@ -11,7 +11,7 @@ p,li{margin:6px 0}ul{padding-left:22px}.small{color:#aab3e8;font-size:14px}
 table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3a4590;padding:8px 10px;text-align:left;vertical-align:top}th{background:#141a33}
 </style></head><body><main>
 <h1>Rift Runners privacy page</h1>
-<p class="small">Updated December 20, 2026. Rift Runners is a reading game made by Mr. Scott, a special education co-teacher. It is designed to supplement reading instruction.</p>
+<p class="small">Updated December 31, 2026. Rift Runners is a reading game made by Mr. Scott, a special education co-teacher. It is designed to supplement reading instruction.</p>
 
 <h2>The short version</h2>
 <ul>
@@ -23,13 +23,21 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3
 </ul>
 
 <h2>What stays on the student's device</h2>
-<p>Progress, settings, the nickname a student picks, and the student's practice history are saved in the browser on that device. The nickname never leaves the device. Clearing the browser data erases them.</p>
+<p>Game progress, settings, speech settings and the student's practice history are saved in the browser on that device. No recordings are saved. Clearing the browser data erases all of it.</p>
 
 <h2>The student code</h2>
 <p>The teacher gives each student a short random code, such as RR-7K4M. The code holds no initials, ID numbers or class period. The list that matches codes to names stays with the teacher, outside the game and outside the game's public code.</p>
 
 <h2>What goes to the teacher</h2>
-<p>At the end of a level, the game sends one small record to the teacher's own Google Sheet in the teacher's school Google account. The record holds the student code, the date, the level, counts of words read right and wrong, the missed words from the game's own word lists, which supports were on, and how each word was checked. It holds no names, no audio and no typed text. Only the teacher can open the Sheet.</p>
+<p>At the end of a level, the game sends one small record to the teacher's own Google Sheet in the teacher's school Google account. The record holds:</p>
+<ul>
+<li>the student code, a random tag for the device, and the date and time</li>
+<li>the level, the difficulty, the result, the minutes played, and how the battle went</li>
+<li>counts of words read right and wrong, and the missed words from the game's own word lists, with any wrong choices the student tapped</li>
+<li>scores on short passages and questions, and words read per minute when the student reads a passage aloud</li>
+<li>which supports were on and used, and how each word was checked</li>
+</ul>
+<p>The game also has a short reading check near the start and again near the end. Its scores go to the same Sheet. No record holds a name, audio or typed text. Only the teacher can open the Sheet.</p>
 
 <h2>What happens when a student speaks</h2>
 <ol>
@@ -41,12 +49,12 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3
 <p>The browser's own built-in speech recognizer sends audio to Google. It is off in the game. Only a teacher can turn it on, in a locked setting, and it is meant for a class that needs a backup when the scoring program is busy.</p>
 
 <h2>Where the game loads from</h2>
-<p>The game and its fonts, pictures and sounds load from <b>jimmaoscott-lang.github.io</b>, a GitHub Pages site. The speech scorer is at <b>rift-runners-speech.jimmaoscott.workers.dev</b>. Level records go to the teacher's Google Sheet at <b>script.google.com</b>. The game contacts no other address.</p>
+<p>The game and its fonts, pictures and sounds load from <b>jimmaoscott-lang.github.io</b>, a GitHub Pages site. The speech scorer is at <b>rift-runners-speech.jimmaoscott.workers.dev</b>. Level records go to the teacher's Google Sheet at <b>script.google.com</b>, and Google answers from <b>script.googleusercontent.com</b>. The game contacts no other address.</p>
 
 <table>
 <tr><th>Information</th><th>Where it goes</th></tr>
-<tr><td>Progress, settings, nickname</td><td>Stays on the device</td></tr>
-<tr><td>Student code and level records</td><td>The teacher's Google Sheet</td></tr>
+<tr><td>Game progress, settings, practice history</td><td>Stays on the device</td></tr>
+<tr><td>Student code, level records, reading check scores</td><td>The teacher's Google Sheet</td></tr>
 <tr><td>A few seconds of voice, only after a speak tap</td><td>The scoring program, then Microsoft Azure Speech for scoring. Not saved by the game.</td></tr>
 <tr><td>Names, IDs, emails, locations</td><td>Never collected</td></tr>
 </table>
