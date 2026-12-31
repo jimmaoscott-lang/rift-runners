@@ -11,7 +11,8 @@ Studio a97bf68, read only, no change since Test 279. No prompt is waiting.
 - **Built to the approved mockup** (version 1798741536-f196): class page, five flags, levels grid, student page, note to copy, all from the Data column. [How it works and what differs from the mockup](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md), "Built". [Picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-PAGE-looks.jpg) with made-up students.
 - **It opens in a window inside the Sheet**, because the script's web address is open to anyone. Mr. Scott pastes and saves; no new deployment, so the game's sending is not touched.
 - **Tested:** 59 of 59 on made-up students played through the game's own record code, plus small cases with known answers and damaged rows; 25 of 25 on the receiving part, same as before; in Chrome at 1180, 1000 and 560 wide, light and dark, no errors.
-- **Not tested:** a real Google Sheet (the window size, the permission step, the copy button there), and his real rows.
+- **In his real Sheet (Dec 31):** it opens and shows his playtest rows. His notes "testing code" already count as playtest codes. He looked for the difficulty buttons on the student page; they are on the class page grid, which stays empty until a student plays.
+- **Not checked yet:** the copy button in the real Sheet, and his numbers against the mockup.
 
 **Start here next (Opus):** after Mr. Scott pastes the script (part G of the [setup steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)), fix what he reports. Any time (Sonnet): the Spanish review page.
 

@@ -31,7 +31,7 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [x] (Done Dec 31) Mr. Scott: the mockup is good. Added first: a student who played straight through in one week, and two more flags
 - [x] (Written and tested Dec 30, S-574) Claude: the Studio prompt for what the game does not save yet. The Sheet needs no new columns
 - [x] (Done Dec 31, tested with made-up students) Claude: build it in the Sheet script ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md)). Minutes come from S-572
-- [ ] **Next.** Mr. Scott: put it in the Sheet ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part G) and look at his own playtest page
+- [x] (Done Dec 31, it opens with his real rows) Mr. Scott: put it in the Sheet ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part G) and look at his own playtest page
 - [ ] Claude: fix anything his real rows show
 - [ ] Later: an admin totals page, once the district approves
 
