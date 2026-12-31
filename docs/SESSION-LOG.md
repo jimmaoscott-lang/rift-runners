@@ -4,6 +4,17 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 31, 2026: first pass of the full audit (Opus)
+
+Studio 70e13b2, read only. Mr. Scott asked for the [audit](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RELEASE-AUDIT.md) early, before his technology meeting. All 8 parts had a first pass. **The report is with Mr. Scott in chat and stays out of this repo;** ask him for it. The full audit still runs last, after the release prompt.
+
+- Lint and build pass. No game code changed and no prompt was written.
+- The session environment can now open the official law and vendor sites (Texas statutes, TEA, eCFR, Cornell, FTC, Federal Register, Education Department privacy, ADA, Google AI, Microsoft Learn, Cloudflare docs). Mr. Scott allowed them. Look the rules up again on the day of the final audit.
+
+**Start here next (Opus):** the fixes Mr. Scott picks from the report.
+
+---
+
 ## Dec 31, 2026: S-597 and S-598 pass (Opus)
 
 Studio 70e13b2, read only. [Test 281](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). No prompt is waiting; both are in the archive.

@@ -50,6 +50,7 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [ ] Mr. Scott: IT email, then the student Chromebook test
 - [ ] Claude: if play is choppy on the Chromebook, a Low graphics setting for teachers. If progress is lost at sign-out, plan a cloud save with Mr. Scott
 - [ ] Claude: the release prompt that takes out Builder Mode, the dials, playtest tools and the Load MP4 button
+- [x] (Done Dec 31) Claude (Opus): a first pass of the audit, before the technology meeting. Report in chat only
 - [ ] Claude (Opus): the full audit ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RELEASE-AUDIT.md)), after the release prompt is in
 - [ ] Mr. Scott: written approval from the district
 
