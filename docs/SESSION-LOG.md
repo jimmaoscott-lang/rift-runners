@@ -14,7 +14,9 @@ Studio a97bf68, read only, no change since Test 279. No prompt is waiting.
 - **In his real Sheet (Dec 31):** it opens and shows his playtest rows. His notes "testing code" already count as playtest codes. He looked for the difficulty buttons on the student page; they are on the class page grid, which stays empty until a student plays.
 - **Not checked yet:** the copy button in the real Sheet, and his numbers against the mockup.
 
-**Start here next (Opus):** after Mr. Scott pastes the script (part G of the [setup steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)), fix what he reports. Any time (Sonnet): the Spanish review page.
+**Mr. Scott: the teacher page looks good.**
+
+**Start here next (Sonnet):** rebuild the Spanish review page with every Spanish line in the game. Its tool (`tools/spanish-review/`) reads words, tips and captions only; cutscenes, the scan and the video captions must be added.
 
 ---
 
