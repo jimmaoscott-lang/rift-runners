@@ -4,6 +4,28 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 275: S-588 passes, the first four skins of Batch 1 (Studio d05a867, December 31)
+
+S-588 is synced and its four skin pictures are good. **S-589 has not come in yet**, so Batch 1 is half done (SKIN-11 to SKIN-14 are still to make). No problem ranked 1, 2 or 3. The [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg) now shows each tower beside its new skin, at full size and at battle size.
+
+**Ranked**
+1. **(Rank 5, Mr. Scott's eye) Black Ice is very dark at battle size.** It still reads as ice (blue light inside, blue veins), and its outline is the Frost Totem's. His call whether he likes it.
+
+| Check | Result |
+|---|---|
+| What changed | four new pictures and one Studio log line; no code file |
+| Sizes | all 512 x 512, 26 to 42 KB (limit 80 KB) |
+| Outline against the tower (`tools/skins-sheet/build.py`; 1.00 is the same shape) | Night Watch 0.99, Black Ice 0.99, Dragon Teeth 1.00, Dragon Scale 1.00. The six older skins score 0.92 to 1.00 |
+| Background | plain white to the border in all four |
+| Night Watch | navy wood, silver roof, lamplight in the windows that shows at battle size, dark flag, the archer in a cloak |
+| Dragon Teeth | ivory fangs stand out from the dark pit; a red glow of embers, no blood, no skulls, no gums |
+| Dragon Scale | red scales on the barrel, gold bands, clearly redder than the standard Ember Cannon |
+| Letters, symbols | none |
+
+**Not done yet:** the white gap list for the shop prompt (measured when all eight are in). **Mr. Scott checks by hand:** look at the sheet and say if any skin should be painted again.
+
+---
+
 ## Test 274: S-584, S-585 and S-574 pass; the cutscene pictures are finished (Studio 2f897c5, December 31)
 
 All three prompts did what they said. All 50 World 4 to 8 cutscene pictures are now in the new look ([the cutscene look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md), [World 8 pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg)), and the game saves everything the teacher page needs. No problem ranked 1, 2 or 3. No new prompt is needed.

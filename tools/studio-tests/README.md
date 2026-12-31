@@ -172,3 +172,4 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - Test builds: use `npm run build` and serve `dist`. A build with another `--outDir` has no pictures, because the picture copy step always writes to `dist` (Dec 29).
 - `s573_first_word.py W H PORT` (Dec 29, Test 268; needs `PYTHONPATH=pyshim`): the first spoken word of a scan part gets one free redo, later words do not. About 25 seconds.
 - `s574_record.py W H PORT` (Dec 30, Test 269; env `STUDIO`): quits a battle, plays it again with a fixed word, a Battle Order and two towers, and reads the record sent to the faked Sheet. About 45 seconds.
+- `../skins-sheet/build.py <Studio folder>` (Dec 31, Test 275): rebuilds `docs/SKINS-towers.jpg` (each tower beside its skin, full size and 64 pixels) and prints size, outline overlap, white border and pale edge share for every skin that exists.

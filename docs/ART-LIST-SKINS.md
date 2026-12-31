@@ -68,7 +68,7 @@ Add one line to docs/SESSION-LOG.md: "Art bank: added <file names> (not wired in
 
 Six shop skins and the two rare skins that students can already earn but cannot see.
 
-### [ ] SKIN-7. Archer Tower: Night Watch
+### [x] SKIN-7. Archer Tower: Night Watch
 
 Price: 40 cogs
 
@@ -78,7 +78,7 @@ Make a skin for the Archer Tower. Open src/assets/images/sprite_archer_tower_179
 ```
 Check it: the outline matches the old Archer Tower; it looks like a tower at night with its lamps lit, and the lamplight shows at small size.
 
-### [ ] SKIN-8. Frost Totem: Black Ice
+### [x] SKIN-8. Frost Totem: Black Ice
 
 Price: 40 cogs
 
@@ -88,7 +88,7 @@ Make a skin for the Frost Totem. Open src/assets/images/sprite_frost_totem_17954
 ```
 Check it: the outline matches the old Frost Totem; it still reads as ice (dark, shiny, blue light inside) and does not look like rock or coal.
 
-### [ ] SKIN-9. Spike Pit: Dragon Teeth
+### [x] SKIN-9. Spike Pit: Dragon Teeth
 
 Price: 40 cogs
 
@@ -98,7 +98,7 @@ Make a skin for the Spike Pit. Open src/assets/images/sprite_spike_pit_179545997
 ```
 Check it: the outline matches the old Spike Pit; the fangs stand out from the dark pit at small size, and there is no blood.
 
-### [ ] SKIN-10. Ember Cannon: Dragon Scale
+### [x] SKIN-10. Ember Cannon: Dragon Scale
 
 Price: 60 cogs
 

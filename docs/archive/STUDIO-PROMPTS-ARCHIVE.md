@@ -24525,3 +24525,40 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 `apply_edits_check.py`; `s574.test.mts` 19 of 19; `s574_record.py` 9 of 9 at both sizes.
+
+<!-- Moved December 31, 2026 (Test 275): S-588, tested. -->
+
+## S-588: Skin Batch 1, part 1: four skin pictures for the art bank. Sync now
+
+Status: tested (December 31, Test 275)
+Prewritten code: no (art only)
+Goes with: [skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md), SKIN-7 to SKIN-10; Mr. Scott asked for skins in batches, December 31
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-588: make four skin pictures for the art bank. Do only this task. Files: four new pictures in src/assets/images/, docs/SESSION-LOG.md.
+
+This is an art bank task. Do NOT change any code. Do not touch any .ts or .tsx file, sprites.ts, level1.ts, App.tsx, BattleHUD.tsx, intel.ts, the shop or the Balance Lab. Do not add a picture to any level, defender list, shop list or loadout. Do not replace, rename or delete any existing picture. Do not make cutscene pictures.
+
+THE RULE BEHIND EVERY SKIN: same tower, new materials. Students pick towers by shape, so the outline never changes. For each picture, pass the tower's own game picture (named in its request) as the reference and copy its shape exactly. Make the four pictures one at a time. After each one, compare it with its reference: if the outline, size or camera angle changed, or the background is not plain white, make it again before going on.
+
+PICTURE 1 (SKIN-7, Archer Tower: Night Watch). Make a skin for the Archer Tower. Open src/assets/images/sprite_archer_tower_1795459978495.jpg and copy it exactly: same shape, outline, size, camera angle, framing and plain white background. Change only the materials and colors: dark navy blue painted wood instead of the orange-brown wood, dull silver roof tiles instead of the blue ones, dark slate stone at the bottom, warm yellow lamplight glowing inside the windows and under the roof, and a plain dark blue flag with a silver edge instead of the red flag. The archer inside stays, in a dark hooded cloak. No words, letters, numbers, logos or real-world symbols. Keep the dark ink outline unbroken all the way around, and keep white and very pale colors away from the outer edge. Match the hand-inked style of the original. Any gap you can see through stays plain white. 512 x 512 JPG, under 80 KB. Save as src/assets/images/skin_archer_tower_nightwatch.jpg
+
+PICTURE 2 (SKIN-8, Frost Totem: Black Ice). Make a skin for the Frost Totem. Open src/assets/images/sprite_frost_totem_1795459978997.jpg and copy it exactly: same shape, outline, size, camera angle, framing and plain white background. Change only the materials and colors: smoky black and deep blue ice instead of the bright cyan ice, with thin bright blue veins of light running through the crystals, a cold blue glow at the heart of the ice, and near-black stone steps with a dusting of blue-gray frost. No words, letters, numbers, logos or real-world symbols. Where the tower has small carved marks, use plain diamonds and short straight lines instead. Keep the dark ink outline unbroken all the way around, and keep white and very pale colors away from the outer edge. Match the hand-inked style of the original. Any gap you can see through stays plain white. 512 x 512 JPG, under 80 KB. Save as src/assets/images/skin_frost_totem_blackice.jpg
+
+PICTURE 3 (SKIN-9, Spike Pit: Dragon Teeth). Make a skin for the Spike Pit. Open src/assets/images/sprite_spike_pit_1795459979609.jpg and copy it exactly: same shape, outline, size, camera angle, framing and plain white background. Change only the materials and colors: curved ivory dragon fangs with dark tips instead of the cyan crystal spikes, standing in the same places in the same pit, a dark red stone border instead of the gray one, a blackened iron ring, and a faint red glow deep in the pit. No blood, no skulls, no gums. No words, letters, numbers, logos or real-world symbols. Where the tower has small carved marks, use plain diamonds and short straight lines instead. Keep the dark ink outline unbroken all the way around, and keep white and very pale colors away from the outer edge. Match the hand-inked style of the original. Any gap you can see through stays plain white. 512 x 512 JPG, under 80 KB. Save as src/assets/images/skin_spike_pit_dragonteeth.jpg
+
+PICTURE 4 (SKIN-10, Ember Cannon: Dragon Scale). Make a skin for the Ember Cannon. Open src/assets/images/sprite_ember_cannon_1795467448994.jpg and copy it exactly: same shape, outline, size, camera angle, framing and plain white background. Change only the materials and colors: overlapping deep red dragon scales covering the barrel, polished gold bands and rivets, dark red stone with gold trim for the tower base, and bright yellow-orange fire in the mouth of the barrel. No words, letters, numbers, logos or real-world symbols. Where the tower has small carved marks, use plain diamonds and short straight lines instead. Keep the dark ink outline unbroken all the way around, and keep white and very pale colors away from the outer edge. Match the hand-inked style of the original. Any gap you can see through stays plain white. 512 x 512 JPG, under 80 KB. Save as src/assets/images/skin_ember_cannon_dragonscale.jpg
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-588: art bank, added skin_archer_tower_nightwatch.jpg, skin_frost_totem_blackice.jpg, skin_spike_pit_dragonteeth.jpg, skin_ember_cannon_dragonscale.jpg (not wired in)." Tell Mr. Scott each file name, its pixel size and its size in KB.
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync now.
+2. AI Studio lists four files, each 512 x 512 and under 80 KB.
+3. Look at the four pictures next to the old towers on the [picture sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg). Each has the old tower's outline and a plain white background, and no letters. If one is off, tell AI Studio which one and what to fix, for example: "Paint SKIN-7 again. Same tower shape as the original. You changed the outline."
+4. Nothing looks different in the game or the shop.
+
+CLAUDE TESTS AFTER:
+No code file changed; four files, 512 x 512, under 80 KB; each outline against its tower picture; white background and pale edges (the white gap list for the shop prompt); no letters.
