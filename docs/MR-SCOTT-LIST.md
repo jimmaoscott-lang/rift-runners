@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 30, 2026.
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 31, 2026.
 
 **Where the game is:** all 41 levels are built and closed. All eight worlds have their cutscenes. The long version of this list is saved in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/MR-SCOTT-LIST-2026-12-29.md).
 
@@ -12,9 +12,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] (Done Dec 30, pass, [Test 272](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 1b. S-577 to S-583: Worlds 5, 6, 7 and half of World 8.
 - [x] (Done Dec 30, pass, [Test 273](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 1c. S-586 and S-587: the silent World 7 clips are trimmed, and captions change with the voice.
   - [ ] By ear, when you have a minute: win Rune Hall (World 7, Level 2) and hear that she speaks right away; watch a few scenes and see the caption change with her sentence. Tell Claude only if one is off.
-- [ ] 1d. When your picture quota is back: "Run S-584", sync (the two World 8 pictures still missing). "Run S-585", sync (two pictures with a clean cheek). Four pictures in all ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
-- [ ] 1. "Run S-574" ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. The game saves the last four things your teacher page needs. Run it before any student plays.
-- [ ] 2. Skins, with what is left of your daily limit: Batch 1, SKIN-7 to SKIN-14 ([skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md)). Sync, then tell Claude "skin Batch 1 is synced". Batches 2 and 3 the same way.
+- [x] (Done Dec 31, pass, [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [World 8 pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg)) 1d. When your picture quota is back: "Run S-584", sync (the two World 8 pictures still missing). "Run S-585", sync (two pictures with a clean cheek). Four pictures in all ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
+- [x] (Done Dec 31, pass, [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 1. "Run S-574" ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. The game saves the last four things your teacher page needs. Run it before any student plays.
+- [ ] 2. **Next.** Skins, with your daily picture limit: Batch 1, SKIN-7 to SKIN-14 ([skins art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md)). Sync, then tell Claude "skin Batch 1 is synced". Batches 2 and 3 the same way.
 
 ## Now, away from AI Studio
 

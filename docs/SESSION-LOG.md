@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 31, 2026: S-584, S-585 and S-574 pass; the cutscene pictures are finished
+
+Studio 2f897c5, read only. [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). The three prompts are in the archive; no prompt is waiting.
+
+- The four pictures follow the seven rules and the Warden's cheek is clean in all four. The [World 8 picture sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg) now shows all ten.
+- S-574 is byte for byte the prewritten code; 19 of 19 and 9 of 9 at both sizes.
+- CLAUDE.md, Dec 31 (Mr. Scott): the next-session block is given only at a session switch or when he asks.
+- The Spanish review page is not rebuilt yet. Its tool (`tools/spanish-review/`) reads words, tips and captions only; cutscenes, the scan and the video captions must be added.
+
+**Start here next:** when he says "skin Batch 1 is synced" (Sonnet): check the eight pictures and write the shop prompt ([shop design](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SHOP-DESIGN.md), section 10). When he has looked at the [mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) (Opus): build the teacher page in the Sheet script. Any time (Sonnet): the Spanish review page.
+
+---
+
 ## Dec 30, 2026: S-586 and S-587 pass; S-584 cut to the two pictures still missing
 
 Studio 64e6f7c, read only. [Test 273](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). S-586 and S-587 are in the archive.

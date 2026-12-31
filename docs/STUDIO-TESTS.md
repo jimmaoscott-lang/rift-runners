@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 274: S-584, S-585 and S-574 pass; the cutscene pictures are finished (Studio 2f897c5, December 31)
+
+All three prompts did what they said. All 50 World 4 to 8 cutscene pictures are now in the new look ([the cutscene look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md), [World 8 pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg)), and the game saves everything the teacher page needs. No problem ranked 1, 2 or 3. No new prompt is needed.
+
+**Ranked**
+1. **(Rank 5, no change) The Studio log line for S-584 names five pictures.** The prompt painted two; the other three came in a day earlier. The game is right.
+2. **(Rank 5, no change) Small art notes.** The defeat picture has the Runner's hand raised beside the Warden's shield, and the wristband glows with rune marks as in every other picture. No letters.
+
+| Check | Result |
+|---|---|
+| Lint, build | pass |
+| `level1.ts` | eight picture lines changed (Rift Edge opening, Blackout Hollow opening and victory, the defeat on all five levels); nothing else. No old picture deleted |
+| The four pictures | 1280 x 714, 93 to 113 KB; no words, no extra people |
+| Blackout Hollow victory | bright hollow with many small lanterns; both on the rim, Runner as tall and all black from behind, the Warden's face; two small round rifts and the pit with violet light far away |
+| The defeat | an action picture: a huge, close Void Hulk smashes the lamp post, a Rift Wraith behind, one round rift, the Warden's staff raised and a cyan shield over both |
+| The Warden's cheek, enlarged four times, all four pictures | clean. The pale brow scar only |
+| `cutscenes_world.py`, W=8, PICS=1, 1366 x 768 and 1093 x 614 | 85 of 85 at each size |
+| `cutscene_crop.py`, World 8 Levels 1 and 4, at 1366 x 768, 1093 x 614, 1366 x 650 and 1093 x 500 | 6 of 6 each |
+| S-574: `apply_edits_check.py` against Studio 64e6f7c | OK in all five files (23 edits), nothing else changed |
+| S-574: `s574.test.mts` | 19 of 19 |
+| S-574: `s574_record.py`, a real battle, 1366 x 768 and 1093 x 614 | 9 of 9 each: the unfinished battle, the fixed word, what got past, the towers and the Battle Order all reach the record; no console errors |
+| BUILD.md, Studio log | the S-574 decision and three log lines are in |
+
+**Not tested:** the record reaching the real Sheet (the test uses a stand-in Sheet), a Chromebook. **Mr. Scott checks by hand:** nothing new. Still open from Test 273: win Rune Hall and hear that she speaks right away.
+
+---
+
 ## Test 273: S-586 and S-587 pass; three more World 8 pictures came in (Studio 64e6f7c, December 30)
 
 Both prompts did what they said. The same sync also brought three of the five S-584 pictures (painted before the picture quota ran out), and all three follow the seven rules of [the cutscene look](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-LOOK.md). No problem ranked 1, 2 or 3.

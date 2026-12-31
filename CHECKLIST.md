@@ -11,11 +11,11 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [x] (Done Dec 30, pass, [Test 271](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-575 and S-576: the ten World 4 pictures
 - [x] (Done Dec 30, pass, [Test 272](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-577 to S-583: Worlds 5, 6, 7 and half of World 8
 - [x] (Done Dec 30, pass, Test 273) Mr. Scott: S-586 (four trimmed clips), sync; S-587 (caption timing), sync
-- [ ] Mr. Scott, when the picture quota is back: S-584 (the two World 8 pictures still missing), sync; S-585 (two pictures, clean cheek), sync
-- [ ] Claude (Sonnet): test S-584 and S-585 when synced
-- [ ] Claude (Sonnet), after each synced world: check the ten pictures against the seven rules and the scene words
-- [ ] Mr. Scott: S-574, then sync
-- [ ] Claude (Sonnet): test S-574 when it is synced
+- [x] (Done Dec 31, pass, [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: S-584 (the two World 8 pictures still missing), sync; S-585 (two pictures, clean cheek), sync
+- [x] (Done Dec 31, [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: test S-584 and S-585
+- [x] (Done Dec 31, all 50 pictures) Claude, after each synced world: check the ten pictures against the seven rules and the scene words
+- [x] (Done Dec 31) Mr. Scott: S-574, then sync
+- [x] (Done Dec 31, pass, [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: test S-574
 - [ ] Mr. Scott: skins, three batches ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md))
 - [ ] Claude, after each skin batch: check the pictures, then one prewritten shop prompt with a white gap list ([shop design](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SHOP-DESIGN.md), section 10)
 - [x] (Done Dec 29, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: play Worlds 7 and 8 as a student, mic on. One fix came from it, S-573
