@@ -12,8 +12,9 @@ Studio 70e13b2, read only. Mr. Scott asked for the [audit](https://github.com/ji
 - The session environment can now open the official law and vendor sites (Texas statutes, TEA, eCFR, Cornell, FTC, Federal Register, Education Department privacy, ADA, Google AI, Microsoft Learn, Cloudflare docs). Mr. Scott allowed them. Look the rules up again on the day of the final audit.
 
 - **Showcase page taken down (Mr. Scott, Dec 31).** It described an early build. The files stay in `showcase/` as an archive; nothing links to them and `deploy.yml` no longer publishes them.
+- **Mic and Cloudflare wording corrected (Mr. Scott, Dec 31)** on the [privacy page](https://jimmaoscott-lang.github.io/rift-runners/privacy.html), the [parent letter](https://jimmaoscott-lang.github.io/rift-runners/parent-letter.html) (English and Spanish) and the [meeting notes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TECH-MEETING.md). The letter's new Spanish lines are Claude's and are on the [short list](https://jimmaoscott-lang.github.io/rift-runners/spanish-short-list.html) for the Spanish teacher. The "Get ready" change is on the checklist.
 
-**Start here next (Opus):** the fixes Mr. Scott picks from the report.
+**Start here next (Opus):** the "Get ready" change, with the other fixes Mr. Scott picks from the report.
 
 ---
 

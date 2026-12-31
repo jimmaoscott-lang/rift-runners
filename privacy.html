@@ -17,8 +17,8 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3
 <ul>
 <li>The game has no accounts, no sign-in and no ads.</li>
 <li>It never asks for a student's name, school ID, email or birthday.</li>
-<li>It uses the microphone only when a student taps a speak button. Tapping to answer always works in place of speaking.</li>
-<li>The game does not save recordings. The program that scores a reading keeps nothing.</li>
+<li>The microphone may open when a reading card appears. Nothing is sent or saved until the student taps a speak button. Tapping to answer always works in place of speaking.</li>
+<li>The game does not save recordings. The program that scores a reading keeps no recordings either.</li>
 <li>No analytics or tracking tools are in the game.</li>
 </ul>
 
@@ -41,10 +41,12 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3
 
 <h2>What happens when a student speaks</h2>
 <ol>
-<li>The student taps a speak button. The browser asks for permission to use the microphone.</li>
-<li>The game records only while the student is reading the word, and the recording stops a moment after the voice stops. The microphone light may stay on for up to a minute afterward, so the start of the next word is not cut off. Nothing heard in that time is recorded or sent. One recording lasts a few seconds. Longer passages, such as a Rift Seal, are a bit longer.</li>
+<li>The browser asks for permission before the game can use the microphone.</li>
+<li>For a single word, the microphone opens when the student taps a speak button. For a phrase, sentence, story or passage, it may open when the card appears, so the microphone light may come on before the student taps. Until the tap, the game only checks how loud the room is. Nothing is sent or saved.</li>
+<li>The student taps a speak button. The game records only while the student is reading, and the recording stops a moment after the voice stops. The microphone light may stay on for up to a minute afterward, so the start of the next word is not cut off. Nothing heard in that time is sent or saved, except that a recording can begin about a tenth of a second before the tap. One recording lasts a few seconds. Longer passages, such as a Rift Seal, are a bit longer.</li>
 <li>The short recording goes over a secure connection to a small scoring program run by Mr. Scott on Cloudflare. That program passes it to Microsoft Azure Speech, which scores how the word was said, and sends the score back.</li>
-<li>The scoring program stores no audio, no words and no logs of who spoke. The game stores no audio. Microsoft's own terms for Azure Speech cover what Microsoft does with audio it receives.</li>
+<li>The scoring program stores no audio and no words, and it never receives the student code. The game stores no audio. Microsoft's own terms for Azure Speech cover what Microsoft does with audio it receives.</li>
+<li>Cloudflare, the company that runs the scoring program, keeps routine records of each request for a month or more. A record can include the time, the device's internet address, and the word or sentence being read. It holds no recording, name or student code. The game also contacts the scoring program once when it loads, to check that it is working.</li>
 </ol>
 <p>The browser's own built-in speech recognizer sends audio to Google. It is off in the game. Only a teacher can turn it on, in a locked setting, and it is meant for a class that needs a backup when the scoring program is busy.</p>
 
@@ -55,8 +57,9 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3
 <tr><th>Information</th><th>Where it goes</th></tr>
 <tr><td>Game progress, settings, practice history</td><td>Stays on the device</td></tr>
 <tr><td>Student code, level records, reading check scores</td><td>The teacher's Google Sheet</td></tr>
+<tr><td>Routine request records: the time, the device's internet address, the word or sentence being read</td><td>Cloudflare, for a month or more</td></tr>
 <tr><td>A few seconds of voice, only after a speak tap</td><td>The scoring program, then Microsoft Azure Speech for scoring. Not saved by the game.</td></tr>
-<tr><td>Names, IDs, emails, locations</td><td>Never collected</td></tr>
+<tr><td>Names, IDs, emails, locations</td><td>Never collected by the game</td></tr>
 </table>
 
 <h2>Choices families have</h2>
@@ -66,7 +69,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3
 <li>A family can ask any question about the game through the child's teacher.</li>
 </ul>
 
-<h2>Open source</h2>
+<h2>The game's code</h2>
 <p>The game's code is public. It holds no student information. The code and this page are at <a style="color:#7dd3ff" href="https://github.com/jimmaoscott-lang/rift-runners">github.com/jimmaoscott-lang/rift-runners</a>.</p>
 
 <p class="small">This page describes how the game is designed to work. It is not legal advice.</p>

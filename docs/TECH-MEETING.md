@@ -42,9 +42,10 @@ Reading aloud also needs microphone permission in Chrome for `jimmaoscott-lang.g
 
 ## What happens to a student's voice
 
-- The microphone opens only after the student taps a speak button and Chrome asks permission. The light can stay on up to a minute afterward.
+- Chrome asks permission first. For a single word, the microphone opens when the student taps a speak button. For a phrase, story or passage, it may open when the card appears. Nothing is sent or saved until the tap. The light can stay on up to a minute afterward. A change so it opens only on a tap is planned before students play.
 - A clip of a few seconds (longer for a passage) goes over a secure connection to a scoring program on Cloudflare, then to Microsoft Azure Speech, which sends back a score.
-- The game and the scoring program do not keep the audio. Microsoft's own terms cover what Microsoft does with it.
+- The game and the scoring program do not keep the audio. Microsoft says it [does not retain or store](https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security) audio from this kind of scoring.
+- Cloudflare keeps routine records of each request for [at least 31 days](https://developers.cloudflare.com/observability/logs/datasets/), as web hosts do. A record can include the time, the device's internet address, and the word or sentence being read. It holds no recording, name or student code.
 - A teacher setting turns the microphone off on a device.
 
 ## What it teaches
