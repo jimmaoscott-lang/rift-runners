@@ -1,0 +1,131 @@
+EDITS FOR src/components/StoryCard.tsx  (6 edits)
+Written and tested by Claude on Studio commit S-599. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 6 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 6 (near line 6) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { checkPassage, PASSAGE_QUIET_MS, passageTokens, type PassageScore } from '../lib/passageCard';
+import { PhraseQuiet } from '../lib/phraseCard';
+import { canReadSealAloud, sealWcpm, startSealRead, type SealReader } from '../lib/sealReading';
+import { speech } from '../lib/speech';
+import { STORY_FREE_WORDS, STORY_HOLD_MS, storyClip, type StoryResult, type StoryTurn } from '../lib/storyCard';
+
+// S-522 (Claude, Dec 29): the story card in the Rune Forge. One part of a story, read once, then one question about what it means.
+----- REPLACE it with this exact text -----
+import { checkPassage, PASSAGE_QUIET_MS, passageTokens, type PassageScore } from '../lib/passageCard';
+import { PhraseQuiet } from '../lib/phraseCard';
+import { canReadSealAloud, sealWcpm, startSealRead, type SealReader } from '../lib/sealReading';
+import { STORY_FREE_WORDS, STORY_HOLD_MS, storyClip, type StoryResult, type StoryTurn } from '../lib/storyCard';
+
+// S-522 (Claude, Dec 29): the story card in the Rune Forge. One part of a story, read once, then one question about what it means.
+----- END EDIT -----
+
+===== EDIT 2 of 6 (near line 135; inside: export const StoryCard: React.FC<StoryCardProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    onBusy(busy);
+  }, [busy, onBusy]);
+
+  useEffect(() => {
+    if (canMic) speech.prepareMic();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canMic]);
+
+  const quietNow = () => {
+    askSeqRef.current += 1;
+    setAsking(-1);
+----- REPLACE it with this exact text -----
+    onBusy(busy);
+  }, [busy, onBusy]);
+
+  const quietNow = () => {
+    askSeqRef.current += 1;
+    setAsking(-1);
+----- END EDIT -----
+
+===== EDIT 3 of 6 (near line 245; inside: export const StoryCard: React.FC<StoryCardProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    setPhase('opening');
+    setAt(0);
+    setLevel(0);
+    onFeedback('Wait. The mic is opening.');
+    const quiet = new PhraseQuiet(PASSAGE_QUIET_MS);
+    readerRef.current = startSealRead(
+      [...part.sentences],
+----- REPLACE it with this exact text -----
+    setPhase('opening');
+    setAt(0);
+    setLevel(0);
+    onFeedback('Get ready. The mic is opening.'); // S-599: the tap opens the mic; the card never does
+    const quiet = new PhraseQuiet(PASSAGE_QUIET_MS);
+    readerRef.current = startSealRead(
+      [...part.sentences],
+----- END EDIT -----
+
+===== EDIT 4 of 6 (near line 254; inside: export const StoryCard: React.FC<StoryCardProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          quiet.nextSentence();
+          setAt(i);
+          setPhase('reading');
+          onFeedback('Read the lit sentence. Then tap the button.');
+        },
+        onLevel: (rms) => {
+          setLevel(Math.min(1, rms * 9));
+----- REPLACE it with this exact text -----
+          quiet.nextSentence();
+          setAt(i);
+          setPhase('reading');
+          onFeedback(i === 0 ? 'Read the lit sentence now. Then tap the button.' : 'Read the lit sentence. Then tap the button.');
+        },
+        onLevel: (rms) => {
+          setLevel(Math.min(1, rms * 9));
+----- END EDIT -----
+
+===== EDIT 5 of 6 (near line 562; inside: export const StoryCard: React.FC<StoryCardProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          onClick={readAloud}
+          data-story-mic={phase}
+          className={`mt-2 flex w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 px-3 py-2.5 text-sm font-extrabold tracking-wide shadow-lg transition-colors ${
+            listening ? 'border-rose-300 bg-rose-600 text-white' : 'border-emerald-300/80 bg-emerald-600 text-white hover:bg-emerald-500'
+          } ${off || !ready ? 'cursor-not-allowed opacity-50' : ''}`}
+        >
+          <span className="flex items-center gap-2">
+----- REPLACE it with this exact text -----
+          onClick={readAloud}
+          data-story-mic={phase}
+          className={`mt-2 flex w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 px-3 py-2.5 text-sm font-extrabold tracking-wide shadow-lg transition-colors ${
+            phase === 'opening' ? 'border-amber-300 bg-slate-700 text-amber-100' : listening ? 'border-rose-300 bg-rose-600 text-white' : 'border-emerald-300/80 bg-emerald-600 text-white hover:bg-emerald-500'
+          } ${off || !ready ? 'cursor-not-allowed opacity-50' : ''}`}
+        >
+          <span className="flex items-center gap-2">
+----- END EDIT -----
+
+===== EDIT 6 of 6 (near line 575; inside: export const StoryCard: React.FC<StoryCardProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                : phase === 'checking'
+                ? 'CHECKING...'
+                : phase === 'opening'
+                ? 'WAIT...'
+                : 'READ IT ALOUD'}
+            </span>
+            {!listening && <span className="font-tabular text-xs text-cyan-200">+{payFor({ mode: 'speak', tries, usedHelp, revealed })}</span>}
+          </span>
+          {listening && (
+            <span className="mt-1.5 block h-1.5 w-full overflow-hidden rounded-full bg-rose-950/70">
+              <span className="block h-full bg-amber-300" style={{ width: `${Math.max(6, Math.round(level * 100))}%` }} />
+            </span>
+----- REPLACE it with this exact text -----
+                : phase === 'checking'
+                ? 'CHECKING...'
+                : phase === 'opening'
+                ? 'GET READY...'
+                : 'READ IT ALOUD'}
+            </span>
+            {!listening && <span className="font-tabular text-xs text-cyan-200">+{payFor({ mode: 'speak', tries, usedHelp, revealed })}</span>}
+          </span>
+          {listening && phase !== 'opening' && (
+            <span className="mt-1.5 block h-1.5 w-full overflow-hidden rounded-full bg-rose-950/70">
+              <span className="block h-full bg-amber-300" style={{ width: `${Math.max(6, Math.round(level * 100))}%` }} />
+            </span>
+----- END EDIT -----

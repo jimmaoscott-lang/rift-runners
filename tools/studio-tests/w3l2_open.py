@@ -25,7 +25,7 @@ async def btns(p): return await p.eval_on_selector_all("button","els=>els.filter
 async def open_level(b, W, H, world=3, level=2, diff='Normal', reduced=False, extra_settings=None, init_script=None, before_goto=None):
   ctx=await b.new_context(viewport={"width":W,"height":H}, reduced_motion="reduce" if reduced else "no-preference")
   s={"unlockAllLevels":True,"languageAsked":True}; s.update(extra_settings or {})
-  await ctx.add_init_script(f"localStorage.setItem('{KEY}', JSON.stringify({{settings:{json.dumps(s)}}})); localStorage.setItem('{KEY}_runes_speak_v2','1');")
+  await ctx.add_init_script(f"localStorage.setItem('{KEY}', JSON.stringify({{settings:{json.dumps(s)}}})); localStorage.setItem('{KEY}_runes_speak_v2','1'); if (!localStorage.getItem('rift_runners_mic_v1')) localStorage.setItem('rift_runners_mic_v1', JSON.stringify({{none:{{on:true,by:'teacher',at:1}}}}));")  # S-600: the mic is off without a yes
   if init_script: await ctx.add_init_script(init_script)
   if before_goto: await before_goto(ctx)  # Dec 21 (S-337): e.g. route a file to a 404 before the page loads
   pg=await ctx.new_page(); pg._errs=[]

@@ -15,8 +15,11 @@ Studio 70e13b2, read only. Mr. Scott asked for the [audit](https://github.com/ji
 - **Mic and Cloudflare wording corrected (Mr. Scott, Dec 31)** on the [privacy page](https://jimmaoscott-lang.github.io/rift-runners/privacy.html), the [parent letter](https://jimmaoscott-lang.github.io/rift-runners/parent-letter.html) (English and Spanish) and the [meeting notes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TECH-MEETING.md). The letter's new Spanish lines are Claude's and are on the [short list](https://jimmaoscott-lang.github.io/rift-runners/spanish-short-list.html) for the Spanish teacher. The "Get ready" change is on the checklist.
 - **[Parent letter](https://jimmaoscott-lang.github.io/rift-runners/parent-letter.html) covers the whole game (Dec 31):** three boxes (game and mic, tapping only, no game), a signed slip before any play, and a line for the date records are deleted. The Spanish short list is rebuilt with it, still 231 lines.
 - **Request for approval drafted** as a [private document](https://claude.ai/artifact/1JfiUxU2h7Jeoqef5bTLx3) with a form for the district to sign. Mr. Scott fills in the brackets.
+- **S-599 and S-600 are written and tested (Mr. Scott: "Write both now").** S-599: no card opens the mic; the tap does, with Get ready until it is on (`s599_ready.py` 7 of 7 on five screens; the build before fails). S-600: the mic is off until the Mic on box beside the code is ticked in the Sheet (`s600.test.mts` 29 of 29, `s600_play.py` 19 of 19 at three sizes). Sheet script version 3: 41 of 47; the same 6 checks fail with the script and test from before, because the test's sample scan now comes from the newer 48-word scan. `page_test.cjs` 59 of 59.
+- **Test tools:** after S-600 a level opened with no code has no mic. `w3l2_open.py` now allows it for tests. `s510_scan_play.py` and two checks of `s463_mic.test.mts` test the old early opening.
+- **Not tested:** the real Sheet, a real mic, how long a Chromebook takes to open the mic.
 
-**Start here next (Opus):** the "Get ready" change, with the other fixes Mr. Scott picks from the report.
+**Start here next (Opus):** when the mic batch is synced: the tests named under S-599 and S-600, then the final mic wording (checklist). Then the other fixes Mr. Scott picks from the audit report.
 
 ---
 

@@ -2,6 +2,7 @@
  * Rift Runners teacher report: the Sheet script (Claude, Dec 13, 2026). Record format 1.
  * Version 2 (Dec 29, 2026): the Rift Scan as right of 4 with a fourth story, the real Rift Seal tap score, and every
  * text cell kept as text (the word true stays true, and a score never turns into a date).
+ * Version 3 (Dec 31, 2026): the Mic on column of the Roster tab. The game asks whether one code may use the microphone.
  * The teacher page (Dec 31, 2026) is in this file too, below the receiving part: menu "Rift Runners", "Open the teacher page".
  * Built by tools/apps-script/report/build.mjs from the src folder. Change the src files, never the built Code.gs.
  * Plan: docs/TEACHER-REPORT.md. Setup steps for the teacher: docs/TEACHER-SHEET-SETUP.md.
@@ -10,7 +11,8 @@
  * Deploy it as a web app: Execute as "Me", Who has access "Anyone".
  *
  * What it does:
- *  - Takes records the game posts and adds rows. It only adds rows: nothing can be read back through its address.
+ *  - Takes records the game posts and adds rows. No record can be read back through its address. The one thing it answers is
+ *    whether the mic is on or off for a code (?mic=RR-XXXX): on only when Mic on is ticked for that code on the Roster tab.
  *  - Shows the teacher page inside the Sheet, to people who can open the Sheet.
  *  - Keeps only codes listed on the Roster tab. Records for other codes wait on the Holding tab (at most 500 rows),
  *    so a code added to the Roster late can still be recovered by hand.
@@ -22,7 +24,7 @@
  */
 
 var FORMAT = 1;
-var VERSION = 2; // the receiving part's own version (the teacher page has PAGE_VERSION); opening the web app address shows it
+var VERSION = 3; // the receiving part's own version (the teacher page has PAGE_VERSION); opening the web app address shows it
 var TAG = 'RR'; // this teacher's code start. Mr. Scott is RR. Another teacher's copy changes only this line.
 var CODE_CHARS = '23456789BCDFGHJKMNPQRTVWXZ';
 var WEIGHTS = [1, 3, 5, 7, 9, 11];
@@ -110,6 +112,64 @@ function addRows_(sh, rows) {
 
 function setupTabs() {
   for (var k in TABS) newHeads_(tab_(k), k);
+  micBoxes_();
+}
+
+// ---------- the microphone: one tick box for each code on the Roster tab ----------
+
+var MIC_HEAD = 'Mic on (tick after a parent signs)';
+
+/** The column of the Mic on heading, or 0. The heading may stand anywhere, so a teacher's own column is never used by mistake. */
+function micColumn_(sh) {
+  var wide = sh.getLastColumn();
+  if (wide < 1) return 0;
+  var head = sh.getRange(1, 1, 1, wide).getValues()[0];
+  for (var i = 0; i < head.length; i++) if (/^mic on\b/i.test(String(head[i]).trim())) return i + 1;
+  return 0;
+}
+
+/** On only for a ticked box, or for yes, on or x typed by hand. Anything else, blank included, is off. */
+function micYes_(v) {
+  return v === true || /^(true|yes|y|on|x|s\u00ed|si)$/i.test(String(v === null || v === undefined ? '' : v).trim());
+}
+
+/** Adds the Mic on column the first time, and a tick box for every code that has none. Ticks already there stay. */
+function micBoxes_() {
+  var sh = tab_('roster');
+  var col = micColumn_(sh);
+  if (!col) {
+    col = sh.getLastColumn() + 1;
+    addColumns_(sh, col);
+    sh.getRange(1, col).setValue(MIC_HEAD);
+  }
+  var n = sh.getLastRow() - 1;
+  if (n < 1) return;
+  var codes = sh.getRange(2, 1, n, 1).getValues();
+  var ticks = sh.getRange(2, col, n, 1).getValues();
+  for (var i = 0; i < n; i++) {
+    if (!String(codes[i][0] || '').trim()) continue;
+    var cell = sh.getRange(i + 2, col);
+    var yes = micYes_(ticks[i][0]);
+    cell.insertCheckboxes();
+    cell.setValue(yes);
+  }
+}
+
+/** May this code use the mic? A code that is not on the Roster, or stands there twice with one box empty, is off. */
+function micOn_(code) {
+  if (!validCode_(code)) return false;
+  var sh = tab_('roster');
+  var col = micColumn_(sh);
+  var n = sh.getLastRow() - 1;
+  if (!col || n < 1) return false;
+  var vals = sh.getRange(2, 1, n, col).getValues();
+  var found = false;
+  for (var i = 0; i < n; i++) {
+    if (String(vals[i][0] || '').trim().toUpperCase() !== code) continue;
+    if (!micYes_(vals[i][col - 1])) return false;
+    found = true;
+  }
+  return found;
 }
 
 // ---------- codes (the same rule as the game, src/lib/teacherReport.ts) ----------
@@ -161,6 +221,7 @@ function makeFiveCodes() {
       sh.appendRow([c, '', new Date()]);
     }
   }
+  micBoxes_(); // a new code starts with the mic off
   return made;
 }
 
@@ -182,6 +243,9 @@ function doGet(e) {
   var reply = { ok: true, script: 'rift-runners-report', format: FORMAT, version: VERSION };
   if (cb && typeof p.d === 'string' && p.d) {
     reply = receive_(p.d);
+  } else if (typeof p.mic === 'string') {
+    var code = p.mic.trim().toUpperCase().slice(0, 10);
+    reply = { ok: true, code: code, mic: micOn_(code) ? 'on' : 'off', version: VERSION };
   }
   if (!cb) return json_(reply);
   return ContentService.createTextOutput(cb + '(' + JSON.stringify(reply) + ');')

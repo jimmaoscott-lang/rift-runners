@@ -1,0 +1,77 @@
+EDITS FOR src/components/RiftScanScreen.tsx  (2 edits)
+Written and tested by Claude on Studio commit S-599. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 443; inside: export const RiftScanScreen: React.FC<RiftScanScreenProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    }
+    updateStoryMoreBelow();
+  }, [started, scan.phase, scan.passageIndex, useAloudStory, storyStage, activeSentenceIdx, updateStoryMoreBelow]);
+
+  // S-510: the mic opens when the passage shows, so it is ready before the tap on Start.
+  useEffect(() => {
+    if (started && useAloudStory && storyStage === 'ready') speech.prepareMic();
+  }, [started, scan.passageIndex, useAloudStory, storyStage]);
+
+  const handleStartStoryAloud = () => {
+    if (!passage || storyStage !== 'ready') return;
+----- REPLACE it with this exact text -----
+    }
+    updateStoryMoreBelow();
+  }, [started, scan.phase, scan.passageIndex, useAloudStory, storyStage, activeSentenceIdx, updateStoryMoreBelow]);
+
+  const handleStartStoryAloud = () => {
+    if (!passage || storyStage !== 'ready') return;
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 936; inside: export const RiftScanScreen: React.FC<RiftScanScreenProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            {/* Action bar: always pinned at the bottom of the card */}
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 pt-1">
+              {useAloudStory && storyStage === 'recording' ? (
+                <div
+                  aria-hidden="true"
+                  className="h-2.5 w-44 overflow-hidden rounded-full bg-slate-800"
+                >
+                  <div
+                    className="h-full w-full origin-left bg-cyan-400 transition-transform duration-75"
+                    style={{ transform: `scaleX(${Math.max(0.05, storyMicLevel)})` }}
+                  />
+                </div>
+              ) : (
+                <div />
+              )}
+----- REPLACE it with this exact text -----
+            {/* Action bar: always pinned at the bottom of the card */}
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 pt-1">
+              {useAloudStory && storyStage === 'recording' ? (
+                <div className="flex items-center gap-3">
+                  <div
+                    aria-hidden="true"
+                    className="h-2.5 w-44 overflow-hidden rounded-full bg-slate-800"
+                  >
+                    <div
+                      className="h-full w-full origin-left bg-cyan-400 transition-transform duration-75"
+                      style={{ transform: `scaleX(${Math.max(0.05, storyMicLevel)})` }}
+                    />
+                  </div>
+                  {activeSentenceIdx === 0 && (
+                    <p className="text-base font-bold text-white">
+                      Read now.
+                      {spanishCaptions && <span className="ml-2 text-sm font-medium text-cyan-200">Lee ahora.</span>}
+                    </p>
+                  )}
+                </div>
+              ) : useAloudStory && storyStage === 'starting' ? (
+                <p data-testid="scan-story-get-ready" role="status" className="text-base font-bold text-amber-200">
+                  Get ready. The mic is opening.
+                  {spanishCaptions && (
+                    <span className="block text-sm font-medium text-cyan-200">Prepárate. El micrófono se está abriendo.</span>
+                  )}
+                </p>
+              ) : (
+                <div />
+              )}
+----- END EDIT -----

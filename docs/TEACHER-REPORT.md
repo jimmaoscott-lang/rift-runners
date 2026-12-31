@@ -30,7 +30,7 @@ Rule change that follows from these: "progress stays on the student's device" no
 
 1. **Student code.** Random, such as `RR-7K4M`. No initials, ID numbers or class period. The first part of the code picks the teacher, so each teacher has their own Sheet and adding a teacher is one small prompt. The game asks for the code once on first launch and keeps it on the device.
 2. **Records.** At the end of each level (and after a Rift Scan or Seal) the game sends one small record: code, date, level, counts, missed words from our own word lists, supports used, and which checker scored reading aloud. Never names, nicknames, audio or free text. Offline records wait on the device and send later.
-3. **Receiver.** An Apps Script attached to the Sheet, set to run as the teacher with access "Anyone". It only adds rows. Nothing can be read back through it.
+3. **Receiver.** An Apps Script attached to the Sheet, set to run as the teacher with access "Anyone". It only adds rows. No record can be read back through it. Since version 3 (Dec 31) it answers one question: is the mic on for this code.
 4. **The receiving address is in the game's public code.** Students at home cannot have a teacher type it into settings. The risk is junk rows; the Sheet ignores any code missing from its roster tab.
 5. **The hub is the Sheet.** Report tabs sit behind the teacher's district login. No public page ever shows a student's numbers.
 6. **Fallback if "Anyone" is blocked:** a "Copy my report" button; the student pastes the text into Google Classroom.

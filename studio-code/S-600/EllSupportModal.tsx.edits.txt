@@ -1,0 +1,60 @@
+EDITS FOR src/components/EllSupportModal.tsx  (2 edits)
+Written and tested by Claude on Studio commit S-600. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 14) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+
+interface EllSupportModalProps {
+  settings: GameSettings;
+  onChange: (next: GameSettings) => void;
+  onClose: () => void;
+}
+
+export const EllSupportModal: React.FC<EllSupportModalProps> = ({
+  settings,
+  onChange,
+  onClose,
+----- REPLACE it with this exact text -----
+import { countActiveEllSupports, GameSettings } from '../lib/metrics';
+
+interface EllSupportModalProps {
+  /** S-600: the student has no mic (Tap only mode, or the teacher's Sheet has not said yes). */
+  noMic: boolean;
+  settings: GameSettings;
+  onChange: (next: GameSettings) => void;
+  onClose: () => void;
+}
+
+export const EllSupportModal: React.FC<EllSupportModalProps> = ({
+  noMic,
+  settings,
+  onChange,
+  onClose,
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 131; inside: export const EllSupportModal: React.FC<EllSupportModalProps> = ({) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Adapts Speak Mode for common Spanish-to-English transfers (ch/sh, short i/ee, v/b, th/t/d, and opening s-blends like estop) while grading the rest of every word.
+                </p>
+                {settings.tapOnlyMode === true && (
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Needs the microphone, so it has no effect while Tap only mode is on.
+                  </p>
+                )}
+              </div>
+----- REPLACE it with this exact text -----
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Adapts Speak Mode for common Spanish-to-English transfers (ch/sh, short i/ee, v/b, th/t/d, and opening s-blends like estop) while grading the rest of every word.
+                </p>
+                {noMic && (
+                  <p className="text-xs text-slate-400 leading-relaxed">
+                    Needs the microphone, so it has no effect while the mic is off.
+                  </p>
+                )}
+              </div>
+----- END EDIT -----

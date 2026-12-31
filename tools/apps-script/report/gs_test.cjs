@@ -24,7 +24,7 @@ function world() {
         getValues() { return Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => (sh.rows[r - 1 + i] || [])[c - 1 + j] ?? '')); },
         setValues(v) { if (v.length !== nr || v.some((x) => x.length !== nc)) throw new Error('size'); each((i, j, a, b) => put(i, j, v[a][b])); },
         setNumberFormats(v) { if (v.length !== nr || v.some((x) => x.length !== nc)) throw new Error('size'); each((i, j, a, b) => { sh.fmt[i + ',' + j] = v[a][b]; }); },
-        setValue(v) { put(r - 1, c - 1, v); }, clearContent() { each((i, j) => { if (sh.rows[i]) sh.rows[i][j] = ''; }); },
+        setValue(v) { put(r - 1, c - 1, v); }, insertCheckboxes() { sh.boxes = (sh.boxes || new Set()).add(r + ',' + c); if (typeof this.getValues()[0][0] !== 'boolean') put(r - 1, c - 1, false); }, clearContent() { each((i, j) => { if (sh.rows[i]) sh.rows[i][j] = ''; }); },
       };
     }
   }
@@ -42,7 +42,7 @@ const { ctx, sheets, Sheet, post } = world();
 const lvl = game.records.find((r) => r.kind === 'level'), [base, late] = game.records.filter((r) => r.kind === 'scan');
 const id = (n) => `ABCDEF-${n}-XYZ`;
 ctx.setupTabs(); ok(Object.keys(sheets).length === 8, 'eight tabs'); ok(ctx.makeFiveCodes().every((c) => ctx.validCode_(c)) && game.codes.every((c) => ctx.validCode_(c)), 'codes match the game');
-ok(JSON.parse(ctx.doGet().text).version === 2, 'the address shows version 2');
+ok(JSON.parse(ctx.doGet().text).version === 3, 'the address shows version 3');
 sheets.Roster.appendRow([game.code, '', new Date()]);
 // ---- records from the game ----
 let res = post({ format: 1, records: game.records }); ok(res.ok && res.got.length === game.records.length, 'all records taken ' + JSON.stringify(res));
@@ -79,4 +79,22 @@ ok(/^cb\(\{"ok":true,"got":\["ABCDEF-12-XYZ"\]\}\);$/.test(ctx.doGet({ parameter
 const old = world(); const oh = ctx.TABS.scans.head.slice(0, 20); old.sheets.Scans = new old.Sheet('Scans'); old.sheets.Scans.rows = [oh.slice(), oh.map((_, i) => (i === 1 ? game.code : i === 2 ? new Date('2026-12-20') : i === 3 ? 'Baseline' : 'x'))];
 old.ctx.setupTabs(); old.sheets.Roster.appendRow([game.code]); old.post({ records: [base] });
 const O = old.sheets.Scans.rows; ok(O[0].length === ctx.TABS.scans.head.length && O[0][20] === 'Passage 4 (longer)' && O[1][19] === 'x' && O[1].length === 20 && O[2][3] === 'Re-scan' && /^scan-trench/.test(O[2][20]), 'an older Sheet gets the two new columns at the right end');
+// ---- version 3: the Mic on column ----
+const mw = world(), ask = (c) => JSON.parse(mw.ctx.doGet({ parameter: { mic: c } }).text), RO = () => mw.sheets.Roster.rows;
+mw.sheets.Roster = new mw.Sheet('Roster'); mw.sheets.Roster.rows = [['Code', 'Note (no names)', 'Made on'], [game.code, 'playtest', new Date()]]; // his Sheet today
+ok(ask(game.code).mic === 'off', 'before the column is there, every mic is off');
+mw.ctx.setupTabs(); ok(RO()[0].length === 4 && /^Mic on/.test(RO()[0][3]) && RO()[1][3] === false && RO()[1][1] === 'playtest', 'Set up the tabs adds the column, every box empty, notes kept: ' + JSON.stringify(RO()[0]));
+let mr = ask(game.code); ok(mr.ok && mr.mic === 'off' && mr.code === game.code && mr.version === 3 && Object.keys(mr).sort().join() === 'code,mic,ok,version', 'an empty box is off, and the answer holds nothing else: ' + JSON.stringify(mr));
+RO()[1][3] = true; ok(ask(game.code).mic === 'on' && ask(' ' + game.code.toLowerCase() + ' ').mic === 'on', 'a ticked box is on');
+mw.ctx.setupTabs(); ok(RO()[1][3] === true && RO()[0].length === 4, 'setting up again keeps the tick and adds no second column');
+const five = mw.ctx.makeFiveCodes(); ok(five.length === 5 && RO().length === 7 && RO().slice(2).every((r) => r[3] === false) && five.every((c) => ask(c).mic === 'off') && RO()[1][3] === true, 'five new codes start with the mic off');
+ok(mw.sheets.Roster.boxes.size === 6, 'a tick box for each of the 6 codes');
+RO()[1][3] = false; ok(ask(game.code).mic === 'off', 'unticking turns it off');
+for (const [v, w] of [['yes', 'on'], ['Yes ', 'on'], ['x', 'on'], ['no', 'off'], ['', 'off'], ['not yet', 'off'], [undefined, 'off'], [0, 'off'], [1, 'off']]) { RO()[1][3] = v; ok(ask(game.code).mic === w, 'typed ' + v + ' is ' + w); }
+RO()[1][3] = true; RO().push([game.code, '', '', false]); ok(ask(game.code).mic === 'off', 'a code listed twice with one empty box is off'); RO().pop();
+ok(ask(mw.ctx.makeCode_()).mic === 'off' && ask('RR-0000').mic === 'off' && ask('').mic === 'off' && ask('<script>').mic === 'off', 'a code not on the Roster and junk are off');
+ok(mw.post({ records: [{ ...lvl, id: id(50) }] }).ok && mw.sheets.Levels.rows.length === 2, 'records still arrive for a code with a tick');
+ok(/^cb\(\{"ok":true,"code":".*","mic":"on","version":3\}\);$/.test(mw.ctx.doGet({ parameter: { callback: 'cb', mic: game.code } }).text), 'signed-in ask');
+const own = world(); own.sheets.Roster = new own.Sheet('Roster'); own.sheets.Roster.rows = [['Code', 'Note (no names)', 'Made on', 'Group'], [game.code, '', '', 'yes']];
+own.ctx.setupTabs(); ok(own.sheets.Roster.rows[0][3] === 'Group' && /^Mic on/.test(own.sheets.Roster.rows[0][4]) && own.sheets.Roster.rows[1][4] === false && JSON.parse(own.ctx.doGet({ parameter: { mic: game.code } }).text).mic === 'off', "a teacher's own fourth column is left alone and never read as the mic");
 console.log(`${pass} of ${pass + fail} passed`); process.exit(fail ? 1 : 0);

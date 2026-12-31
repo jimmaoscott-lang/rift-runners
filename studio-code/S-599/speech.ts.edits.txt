@@ -1,0 +1,32 @@
+EDITS FOR src/lib/speech.ts  (1 edit)
+Written and tested by Claude on Studio commit S-599. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 3243; inside: class SpeechVerifier {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    };
+  }
+
+  /** S-463: opens the mic when a phrase card shows, so it is ready before SAY IT is pressed. Does nothing in Tap only mode. */
+  prepareMic(): void {
+    if (this.tapOnly || this.busy || !this.canRecord) return;
+    this.ensureWarmPipeline()
+      .then(() => {
+        if (!this.busy) this.scheduleMicRelease();
+      })
+      .catch(() => {});
+  }
+
+  private async openWarmPipeline(): Promise<{ sampleRate: number }> {
+    if (this.tapOnly) throw new Error('Tap only mode');
+----- REPLACE it with this exact text -----
+    };
+  }
+
+  // S-599: prepareMic is gone. The mic opens only on the student's own tap (listen, lendMic), never when a card shows.
+
+  private async openWarmPipeline(): Promise<{ sampleRate: number }> {
+    if (this.tapOnly) throw new Error('Tap only mode');
+----- END EDIT -----

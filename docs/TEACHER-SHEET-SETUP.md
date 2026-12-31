@@ -82,3 +82,22 @@ About 5 minutes, on your work account. **No new deployment is needed.** The game
 **Using it:** the page is made fresh each time you open it. Close it with the X and open it again for new numbers. Only people who can open the Sheet can see it. The game's address never shows it.
 
 **If something is wrong:** send Claude a picture of the message. To go back, paste the old script from **Project history** in Apps Script (the clock icon on the left).
+
+## H. Add the Mic on boxes (script version 3, December 31, 2026)
+
+About 5 minutes, on your work account. **This one needs a new version of the deployment,** because the game asks the Sheet a new question. The address stays the same.
+
+1. Open your Sheet, "Rift Runners Teacher Data". Then **Extensions**, **Apps Script**.
+2. Open the [new script](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/apps-script/report/Code.gs) and press **Copy raw file** (two squares, top right of the code).
+3. In Apps Script, click in the code, select all of it (Ctrl and A), delete it, and paste the new one. Press **Save** (the disk icon).
+4. Press **Deploy**, then **Manage deployments**, then the pencil. Under Version pick **New version**. Leave everything else as it is. Press **Deploy**.
+5. Go back to the Sheet and reload the page. Then **Rift Runners**, **Set up the tabs**. The **Roster** tab gets a new column, "Mic on (tick after a parent signs)", with an empty box beside every code.
+6. Tick the box beside **your own playtest code**, or your own mic goes off after the game update.
+7. Check: open your web app address (it ends in `/exec`) in a browser tab. The line must say `"version":3`.
+
+**Using it:**
+- An empty box means no mic. Tick it only when the signed slip says yes to the mic. Untick it to take the mic away.
+- The change reaches a student the next time the game opens or reloads on a computer with internet.
+- New codes start with an empty box.
+- If a computer cannot reach the Sheet, you can allow the mic there: Settings, Teacher Mode, "Microphone for".
+- The game sends only the code. The Sheet answers "on" or "off" and nothing else.

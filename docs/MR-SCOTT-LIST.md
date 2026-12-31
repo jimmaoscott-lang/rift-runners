@@ -21,9 +21,11 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 - [x] (Done Dec 31, pass, [Test 281](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2f. S-597 (72 Spanish corrections) and S-598 (the Spanish voice).
 
+- [ ] 2g. The mic batch, in this order: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part H; tick your own code), then "Run S-599", then "Run S-600", then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
+
 ## Now, away from AI Studio
 
-- [x] 2g. (Done Dec 31, "very good") The [Spanish audio test](https://jimmaoscott-lang.github.io/rift-runners/spanish-audio-test.html) with your phone. The rest of the page is optional.
+- [x] 2h. (Done Dec 31, "very good") The [Spanish audio test](https://jimmaoscott-lang.github.io/rift-runners/spanish-audio-test.html) with your phone. The rest of the page is optional.
 - [x] 3. (Done Dec 29, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The three Sheet tabs.
   - [x] (Done Dec 31) 3a. You looked at the [teacher page mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) and said it is good, with the one-week student and the two new flags.
   - [x] (Done Dec 31) 3b. Claude built the teacher page ([picture with made-up students](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-PAGE-looks.jpg)).
