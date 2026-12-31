@@ -4,6 +4,30 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 277: S-590, S-591 and S-592 pass; Batch 1 is in the shop and Batch 2 is banked (Studio b03f8cb, December 31)
+
+All three prompts did what they said. The [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg) shows the sixteen skins of Batches 1 and 2 beside their towers. No problem ranked 1, 2 or 3. S-593 puts Batch 2 in the shop (prewritten and tested); S-594 and S-595 paint Batch 3.
+
+**Ranked**
+1. **(Rank 4, fixed in S-593) White patches would show through four Batch 2 skins in battle,** and already show in the coil of the two older Tesla Spire skins: behind the Hazard sprayer's pipes, beside the Dragon Eye, under the Kraken mortar's barrel, between the Sand Storm's barrels. Sure: cut out on the scratch build.
+2. **(Rank 5, Mr. Scott's eye) Street Art** is paint splashes, arrows and stars with no letters. Loud on purpose. **Shark Bite** has a painted shark mouth with teeth, no blood.
+
+| Check | Result |
+|---|---|
+| S-590: `skins.ts` and `sprites.ts` | equal to Claude's tested files byte for byte; BUILD.md and the Studio log lines are in |
+| S-590: `s590_shop.py` on the real build, 1366 x 768 and 1093 x 614 | 29 of 29 each: the eight cards, a purchase, every skin in battle, the white patches gone |
+| Lint, build | pass |
+| S-591, S-592: what changed | eight new pictures and two Studio log lines; no code file |
+| Sizes | all 512 x 512, 23 to 39 KB |
+| Outline against the tower | Storm Cell 0.99; the other seven 1.00; white to the border in all eight |
+| Each skin reads as its request | Storm Cell (yellow coil, navy base), Hazard (warning stripes), Jade (green stone, gold), Dragon Eye (amber slit eye), Sand Storm (desert camouflage), Shark Bite, Street Art, Kraken (teal with red tentacles) |
+| Letters, symbols | none |
+| S-593 on a scratch copy | `apply_edits_check.py` OK; lint and build; `s593_shop.py` 36 of 36 at both sizes |
+
+**Not tested:** a Chromebook. **Mr. Scott checks by hand:** the eight Batch 2 skins on the sheet; say if any should be painted again.
+
+---
+
 ## Test 276: S-589 passes, all eight Batch 1 skins are banked (Studio 750a431, December 31)
 
 The last four Batch 1 skins are good, and the [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg) shows all eight beside their towers. No problem ranked 1, 2 or 3. S-590 puts the eight in the shop (prewritten and tested); S-591 and S-592 paint Batch 2.

@@ -15,8 +15,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] (Done Dec 31, pass, [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [World 8 pictures](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg)) 1d. When your picture quota is back: "Run S-584", sync (the two World 8 pictures still missing). "Run S-585", sync (two pictures with a clean cheek). Four pictures in all ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
 - [x] (Done Dec 31, pass, [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 1. "Run S-574" ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. The game saves the last four things your teacher page needs. Run it before any student plays.
 - [x] (Done Dec 31, pass, [Test 276](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg)) 2. Skins, Batch 1: all eight pictures are made.
-- [ ] 2a. **Next.** "Run S-590" (puts the eight in the shop; no picture quota). Check the shop, sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
-- [ ] 2b. Skins, Batch 2: "Run S-591", look, sync. "Run S-592", look, sync. Then tell Claude "skin Batch 2 is synced". Batch 3 comes the same way.
+- [x] (Done Dec 31, pass, [Test 277](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2a and 2b. Batch 1 is in the shop (S-590) and the eight Batch 2 pictures are made (S-591, S-592).
+- [ ] 2c. **Next.** "Run S-593" (puts Batch 2 in the shop; no picture quota). Check the shop, sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
+- [ ] 2d. Skins, Batch 3, the last one: "Run S-594", look, sync. "Run S-595", look, sync. Then tell Claude "skin Batch 3 is synced".
 
 ## Now, away from AI Studio
 

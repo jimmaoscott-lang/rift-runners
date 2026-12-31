@@ -1,0 +1,37 @@
+EDITS FOR src/data/skins.ts
+S-593
+2 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+  | 'golem_steelgiant'
+  | 'gravity_blackhole';
+----- REPLACE it with this exact text -----
+  | 'golem_steelgiant'
+  | 'gravity_blackhole'
+  // S-593: skin Batch 2.
+  | 'tesla_stormcell'
+  | 'acid_hazard'
+  | 'foam_jade'
+  | 'lens_dragoneye'
+  | 'flak_sandstorm'
+  | 'harpoon_sharkbite'
+  | 'laser_streetart'
+  | 'mortar_kraken';
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+  { id: 'gravity_blackhole', tower: 'gravity', name: 'Black Hole', price: 60, feat: null, picture: '/src/assets/images/skin_gravity_snare_blackhole.jpg' },
+----- REPLACE it with this exact text -----
+  { id: 'gravity_blackhole', tower: 'gravity', name: 'Black Hole', price: 60, feat: null, picture: '/src/assets/images/skin_gravity_snare_blackhole.jpg' },
+  // S-593: skin Batch 2 (docs/SHOP-DESIGN.md section 10). Eight for sale, 60 cogs each.
+  { id: 'tesla_stormcell', tower: 'tesla', name: 'Storm Cell', price: 60, feat: null, picture: '/src/assets/images/skin_tesla_spire_stormcell.jpg' },
+  { id: 'acid_hazard', tower: 'acid', name: 'Hazard', price: 60, feat: null, picture: '/src/assets/images/skin_acid_sprayer_hazard.jpg' },
+  { id: 'foam_jade', tower: 'foam', name: 'Jade', price: 60, feat: null, picture: '/src/assets/images/skin_rift_crystal_launcher_jade.jpg' },
+  { id: 'lens_dragoneye', tower: 'lens', name: 'Dragon Eye', price: 60, feat: null, picture: '/src/assets/images/skin_sentinel_lens_dragoneye.jpg' },
+  { id: 'flak_sandstorm', tower: 'flak', name: 'Sand Storm', price: 60, feat: null, picture: '/src/assets/images/skin_flak_cannon_sandstorm.jpg' },
+  { id: 'harpoon_sharkbite', tower: 'harpoon', name: 'Shark Bite', price: 60, feat: null, picture: '/src/assets/images/skin_harpoon_gun_sharkbite.jpg' },
+  { id: 'laser_streetart', tower: 'laser', name: 'Street Art', price: 60, feat: null, picture: '/src/assets/images/skin_laser_turret_streetart.jpg' },
+  { id: 'mortar_kraken', tower: 'mortar', name: 'Kraken', price: 60, feat: null, picture: '/src/assets/images/skin_tide_mortar_kraken.jpg' },
+----- END EDIT -----

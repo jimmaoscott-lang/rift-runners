@@ -11,7 +11,7 @@ Prices, rare feats and what comes later: [shop design](https://github.com/jimmao
 
 ## How to use this list (Mr. Scott)
 
-**Faster way (Dec 31):** each batch is also written as two prompts, four skins each. Batch 1 is done (S-588, S-589). Batch 2: say "Run S-591", sync, then "Run S-592", sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). The steps below still work for one picture at a time.
+**Faster way (Dec 31):** each batch is also written as two prompts, four skins each. Batches 1 and 2 are done. Batch 3: say "Run S-594", sync, then "Run S-595", sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). The steps below still work for one picture at a time.
 
 
 1. Open AI Studio. Paste the **Banking rules** below once at the start of each sitting.
@@ -154,7 +154,7 @@ Check it: the outline matches the old Ember Cannon; it looks armored and battle-
 
 Eight shop skins, 60 cogs each.
 
-### [ ] SKIN-15. Tesla Spire: Storm Cell
+### [x] SKIN-15. Tesla Spire: Storm Cell
 
 Price: 60 cogs
 
@@ -164,7 +164,7 @@ Make a skin for the Tesla Spire. Open src/assets/images/sprite_tesla_spire_17954
 ```
 Check it: the outline matches the old Tesla Spire; the yellow coils show at small size, and it does not look like the Glacier or Rift Shadow skin.
 
-### [ ] SKIN-16. Acid Sprayer: Hazard
+### [x] SKIN-16. Acid Sprayer: Hazard
 
 Price: 60 cogs
 
@@ -174,7 +174,7 @@ Make a skin for the Acid Sprayer. Open src/assets/images/sprite_acid_sprayer_179
 ```
 Check it: the outline matches the old Acid Sprayer; the yellow and black stripes and the green acid both show at small size.
 
-### [ ] SKIN-17. Rift Crystal Launcher: Jade
+### [x] SKIN-17. Rift Crystal Launcher: Jade
 
 Price: 60 cogs
 
@@ -184,7 +184,7 @@ Make a skin for the Rift Crystal Launcher. Open src/assets/images/sprite_rift_cr
 ```
 Check it: the outline matches the old Rift Crystal Launcher; the big crystal is clearly green and the gold bands show.
 
-### [ ] SKIN-18. Sentinel Lens: Dragon Eye
+### [x] SKIN-18. Sentinel Lens: Dragon Eye
 
 Price: 60 cogs
 
@@ -194,7 +194,7 @@ Make a skin for the Sentinel Lens. Open src/assets/images/sprite_sentinel_lens_1
 ```
 Check it: the outline matches the old Sentinel Lens; it reads as an eye at small size and looks cool, not gross.
 
-### [ ] SKIN-19. Flak Cannon: Sand Storm
+### [x] SKIN-19. Flak Cannon: Sand Storm
 
 Price: 60 cogs
 
@@ -204,7 +204,7 @@ Make a skin for the Flak Cannon. Open src/assets/images/sprite_flak_cannon_17966
 ```
 Check it: the outline matches the old Flak Cannon; the tan patches show at small size, and the barrels are still easy to see.
 
-### [ ] SKIN-20. Harpoon Gun: Shark Bite
+### [x] SKIN-20. Harpoon Gun: Shark Bite
 
 Price: 60 cogs
 
@@ -214,7 +214,7 @@ Make a skin for the Harpoon Gun. Open src/assets/images/sprite_harpoon_gun_17969
 ```
 Check it: the outline matches the old Harpoon Gun; the painted teeth show at small size, and the outline has no new fins.
 
-### [ ] SKIN-21. Laser Turret: Street Art
+### [x] SKIN-21. Laser Turret: Street Art
 
 Price: 60 cogs
 
@@ -224,7 +224,7 @@ Make a skin for the Laser Turret. Open src/assets/images/sprite_laser_turret_179
 ```
 Check it: the outline matches the old Laser Turret; bright paint on black at small size, and nothing in the paint looks like a letter or a word.
 
-### [ ] SKIN-22. Tide Mortar: Kraken
+### [x] SKIN-22. Tide Mortar: Kraken
 
 Price: 60 cogs
 
