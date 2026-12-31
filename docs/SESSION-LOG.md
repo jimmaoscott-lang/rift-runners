@@ -13,6 +13,8 @@ Studio 70e13b2, read only. Mr. Scott asked for the [audit](https://github.com/ji
 
 - **Showcase page taken down (Mr. Scott, Dec 31).** It described an early build. The files stay in `showcase/` as an archive; nothing links to them and `deploy.yml` no longer publishes them.
 - **Mic and Cloudflare wording corrected (Mr. Scott, Dec 31)** on the [privacy page](https://jimmaoscott-lang.github.io/rift-runners/privacy.html), the [parent letter](https://jimmaoscott-lang.github.io/rift-runners/parent-letter.html) (English and Spanish) and the [meeting notes](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TECH-MEETING.md). The letter's new Spanish lines are Claude's and are on the [short list](https://jimmaoscott-lang.github.io/rift-runners/spanish-short-list.html) for the Spanish teacher. The "Get ready" change is on the checklist.
+- **[Parent letter](https://jimmaoscott-lang.github.io/rift-runners/parent-letter.html) covers the whole game (Dec 31):** three boxes (game and mic, tapping only, no game), a signed slip before any play, and a line for the date records are deleted. The Spanish short list is rebuilt with it, still 231 lines.
+- **Request for approval drafted** as a [private document](https://claude.ai/artifact/1JfiUxU2h7Jeoqef5bTLx3) with a form for the district to sign. Mr. Scott fills in the brackets.
 
 **Start here next (Opus):** the "Get ready" change, with the other fixes Mr. Scott picks from the report.
 

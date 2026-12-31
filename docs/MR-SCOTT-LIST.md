@@ -31,6 +31,9 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] 4. (Done Dec 29: all 41 levels won under your code, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Your full play as a student.
 - [ ] 5. Talk to technology when you are back at work: [your notes for the meeting](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TECH-MEETING.md). Ask for the four addresses, a student login and a student Chromebook.
 
+- [ ] 5a. Send the [request for approval](https://claude.ai/artifact/1JfiUxU2h7Jeoqef5bTLx3) (private to you until you share it). Fill in the brackets first: the person's name, the dates and how long records are kept.
+- [ ] 5b. Ask if the district has its own parent form. If not, use the [parent permission letter](https://jimmaoscott-lang.github.io/rift-runners/parent-letter.html). It covers the whole game now, with three boxes: game and mic, tapping only, or no game. The Spanish teacher reads the Spanish page first (it is on the short list).
+
 ## Before any student plays
 
 - [ ] 6. Test on a real student Chromebook: sound, mic, speed, Spanish voice (open the [Spanish audio test](https://jimmaoscott-lang.github.io/rift-runners/spanish-audio-test.html) there and read the box at the top), and whether progress is still there after signing out and back in.
