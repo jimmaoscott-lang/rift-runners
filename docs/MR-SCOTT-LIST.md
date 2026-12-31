@@ -29,7 +29,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
   - [x] (Done Dec 31) 3b. Claude built the teacher page ([picture with made-up students](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-PAGE-looks.jpg)).
   - [x] (Done Dec 31) 3c. You put it in your Sheet: [steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part G. You said it looks good.
 - [x] 4. (Done Dec 29: all 41 levels won under your code, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Your full play as a student.
-- [ ] 5. Email IT: the blocked addresses, a student login, and a student Chromebook to test on ([IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md)).
+- [ ] 5. Talk to technology when you are back at work: [your notes for the meeting](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TECH-MEETING.md). Ask for the four addresses, a student login and a student Chromebook.
 
 ## Before any student plays
 

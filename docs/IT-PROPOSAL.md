@@ -1,5 +1,7 @@
 # IT Proposal, Dashboard Plan and School Sign-in Option
 
+**Going to the meeting? Use the [notes for the technology meeting](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TECH-MEETING.md) (December 31). The addresses below are from December 6 and are out of date.**
+
 Started December 6, 2026. This file holds three things for the school IT conversation: the proposal, the dashboard plan and the school sign-in option.
 
 ## Status of the three items
