@@ -19,8 +19,7 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [x] (Done Dec 31, [Test 276](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: skin Batch 1 pictures (S-588, S-589)
 - [x] (Done Dec 31, pass, [Test 277](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-590 (Batch 1 in the shop), S-591 and S-592 (Batch 2 pictures)
 - [x] (Done Dec 31, pass, [Test 278](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-593 (Batch 2 in the shop), S-594 and S-595 (Batch 3 pictures). All 24 skin pictures are made
-- [ ] Mr. Scott: S-596 (Batch 3 into the shop), sync
-- [ ] Claude (Sonnet): test S-596
+- [x] (Done Dec 31, pass, [Test 279](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-596 (Batch 3 in the shop). The skins are finished: 30 in the shop
 - [x] (Done Dec 29, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: play Worlds 7 and 8 as a student, mic on. One fix came from it, S-573
 
 ## Teacher progress pages (mock up first, then Mr. Scott decides if they are needed)

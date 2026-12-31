@@ -113,7 +113,7 @@ A Normal player can buy a third to a half of it. Winning every level on all four
 
 **Batch 2 (Dec 31):** pictures banked (Test 277); S-593 is its shop prompt.
 
-**Batch 3 (Dec 31):** pictures banked (Test 278); S-596 is its shop prompt, the last. Mr. Scott: all the skins stay.
+**Batch 3 (Dec 31):** in the shop (S-596, Test 279). All three batches are done: 30 skins, 27 for sale for 1,640 cogs. Mr. Scott: all the skins stay.
 
 **When a batch is synced, Claude writes its shop prompt.** It must:
 1. Add the skins to `src/data/skins.ts` (prewritten). Runeforged and Warden's Iron only need their picture path. Students who already earned them will own them at once, so decide whether they see the banner.

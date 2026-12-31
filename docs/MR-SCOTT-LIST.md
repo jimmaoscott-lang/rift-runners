@@ -17,12 +17,12 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] (Done Dec 31, pass, [Test 276](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg)) 2. Skins, Batch 1: all eight pictures are made.
 - [x] (Done Dec 31, pass, [Test 277](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2a and 2b. Batch 1 is in the shop (S-590) and the eight Batch 2 pictures are made (S-591, S-592).
 - [x] (Done Dec 31, pass, [Test 278](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2c and 2d. Batch 2 is in the shop (S-593) and the eight Batch 3 pictures are made (S-594, S-595). All 24 skins are on the [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg), and you kept them all.
-- [ ] 2e. **Next.** "Run S-596" (puts Batch 3 in the shop; no picture quota). Check the shop, sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Then tell Claude "S-596 is synced". That finishes the skins.
+- [x] (Done Dec 31, pass, [Test 279](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2e. S-596. **The skins are finished:** 30 in the shop, all on the [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg).
 
 ## Now, away from AI Studio
 
 - [x] 3. (Done Dec 29, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The three Sheet tabs.
-  - [ ] 3a. Click through the [teacher page mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7): the class page, then a student. Tell Claude what to change. Then Claude builds it in your Sheet.
+  - [ ] 3a. **Next.** Click through the [teacher page mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7): the class page, then a student. Tell Claude what to change. Then Claude builds it in your Sheet.
 - [x] 4. (Done Dec 29: all 41 levels won under your code, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Your full play as a student.
 - [ ] 5. Email IT: the blocked addresses, a student login, and a student Chromebook to test on ([IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md)).
 

@@ -24815,3 +24815,37 @@ Done when (Mr. Scott checks):
 
 CLAUDE TESTS AFTER:
 No code file changed; `tools/skins-sheet/build.py` (sizes, outline 0.97 or more, white border); `gaps.py` for the shop prompt; no letters.
+
+<!-- Moved December 31, 2026 (Test 279): S-596, tested. -->
+
+## S-596: Skin Batch 3 goes in the shop
+
+Status: tested (December 31, Test 279)
+Prewritten code: yes ([studio-code/S-596](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-596); tested on Studio 0488033)
+Goes with: [shop design](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SHOP-DESIGN.md), section 10; [Test 278](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-596: put the eight Batch 3 skin pictures in the Skins shop. Looks only: no battle number changes. Do only this task. Files: src/data/skins.ts, src/game/sprites.ts, BUILD.md, docs/SESSION-LOG.md.
+
+This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-596/. Read its README.md first.
+
+1. Apply skins.ts.edits.txt to src/data/skins.ts (2 edits) and sprites.ts.edits.txt to src/game/sprites.ts (1 edit). Copy them exactly, in order. Each FIND text appears once. If a FIND text is not there, stop and tell Mr. Scott.
+   What they do: eight new skins for sale (Cryo Cannon: Polar Night 60 cogs; Rocket Launcher: Race Day 60; Prism Tower: Stained Glass 100; Shock Trap: Arcade 60; Plasma Cannon: Solar Flare 60; Sonic Cannon: Boom Box 60; Missile Silo: Retro Rocket 60; Nova Bomb: Eight Ball 60), and more closed white gaps on the SKIN_HOLES list so the map shows through four skin pictures in battle.
+2. In BUILD.md, after the Skin Batch 2 sentence, add: "Skin Batch 3 is in the shop (S-596, Dec 31): eight more for sale. The shop has 30 skins: 27 for sale (1,640 cogs in all) and 3 rare. Mr. Scott, Dec 31: all the skins stay."
+
+Leave alone: src/lib/shop.ts, src/components/SkinShopModal.tsx and the look of the shop, every price and feat already in skins.ts, the SKIN_HOLES entries already there, SPRITE_HOLES, the battle, the Balance Lab, every picture file. Do not add any other skin.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-596: skin Batch 3 in the shop (studio-code/S-596)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Skins on the title screen. Eight more towers have a new skin: Polar Night, Race Day, Arcade, Solar Flare, Boom Box, Retro Rocket and Eight Ball at 60 cogs, and Stained Glass at 100.
+3. Buy one, press Use, and start a level that has that tower. The tower on the map wears the skin.
+4. With Boom Box on a Sonic Cannon, the map shows through its sound rings, with no white disc.
+5. Sync.
+
+CLAUDE TESTS AFTER:
+`apply_edits_check.py`; `s596_shop.py` 35 of 35 at both sizes; `s593_shop.py` 36 of 36; the shop on a short screen with all 30 skins (scrolling, no sideways scroll).

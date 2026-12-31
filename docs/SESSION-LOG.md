@@ -6,7 +6,7 @@ Newest entry at the top. Each session adds one entry.
 
 ## Dec 31, 2026: S-584, S-585 and S-574 pass; the cutscene pictures are finished
 
-Studio 2f897c5, read only. [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). The three prompts are in the archive. S-596 is ready.
+Studio 2f897c5, read only. [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). The three prompts are in the archive. No prompt is waiting.
 
 - The four pictures follow the seven rules and the Warden's cheek is clean in all four. The [World 8 picture sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg) now shows all ten.
 - S-574 is byte for byte the prewritten code; 19 of 19 and 9 of 9 at both sizes.
@@ -16,9 +16,10 @@ Studio 2f897c5, read only. [Test 274](https://github.com/jimmaoscott-lang/rift-r
 - **S-589 synced and passes** (Studio 750a431, [Test 276](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). **S-590** is prewritten (`studio-code/S-590`): Batch 1 in the shop and a white gap list for skin pictures (`tools/skins-sheet/gaps.py` finds the spots; `s590_shop.py` 29 of 29). **S-591, S-592** paint Batch 2.
 - **S-590 to S-592 synced and pass** (Studio b03f8cb, [Test 277](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). **S-593** is prewritten (`studio-code/S-593`, `s593_shop.py` 36 of 36): Batch 2 in the shop, more white gaps. **S-594, S-595** paint Batch 3. The Rift Crystal Launcher's short name in the code is `foam`.
 - **S-593 to S-595 synced and pass** (Studio 0488033, [Test 278](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Mr. Scott: the skins all stay. **S-596** is prewritten (`studio-code/S-596`, `s596_shop.py` 35 of 35): Batch 3 in the shop; 30 skins, 27 for sale, 1,640 cogs.
+- **S-596 synced and passes** (Studio a97bf68, [Test 279](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). The skins are finished. `shop_all.py W H` checks the whole shop at any size.
 - The Spanish review page is not rebuilt yet. Its tool (`tools/spanish-review/`) reads words, tips and captions only; cutscenes, the scan and the video captions must be added.
 
-**Start here next:** when he says "S-596 is synced" (Sonnet): `apply_edits_check.py`, `s596_shop.py`, and the shop on a short screen with all 30 skins. When he has looked at the [mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) (Opus): build the teacher page in the Sheet script. Any time (Sonnet): the Spanish review page.
+**Start here next:** When he has looked at the [mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) (Opus): build the teacher page in the Sheet script. Any time (Sonnet): the Spanish review page.
 
 ---
 

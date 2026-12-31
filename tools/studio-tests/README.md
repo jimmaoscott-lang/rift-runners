@@ -177,3 +177,4 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `s590_shop.py W H [PORT]` (Dec 31, S-590): the eight Batch 1 cards, a purchase, every skin loads in battle, closed gaps cut out. 29 checks. Copy and extend it for later batches.
 - `s593_shop.py W H [PORT]` (Dec 31, S-593): the same for Batch 2, plus the Tesla coil gaps in all three Tesla skins. 36 checks.
 - `s596_shop.py W H [PORT]` (Dec 31, S-596): the same for Batch 3. 35 checks.
+- `shop_all.py W H` (Dec 31, Test 279): opens the Skins shop with every level open and counts cards, broken pictures, sideways scroll and cards off the side; saves `/tmp/shop_WxH.png`. Port 8765.

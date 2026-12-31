@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 279: S-596 passes; the skins are finished (Studio a97bf68, December 31)
+
+S-596 did what it said. The shop has 30 skins: 27 for sale for 1,640 cogs in all, and 3 rare ([skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg)). No problem ranked 1, 2 or 3. No new prompt is needed.
+
+**Ranked**
+1. **(Rank 5, no change) The shop is a long scroll now:** 24 towers, 54 cards. On the shortest screen (1093 x 500) one row of cards shows at a time. Everything is reachable and nothing is cut off. A student sees only the towers met so far, so the list grows with the game.
+
+| Check | Result |
+|---|---|
+| `skins.ts` and `sprites.ts` | equal to Claude's tested files byte for byte; BUILD.md and the Studio log line are in |
+| Lint, build | pass |
+| `s596_shop.py` on the real build, 1366 x 768 and 1093 x 614 | 35 of 35 each: the eight cards, a purchase, every skin in battle, the white patches gone (Boom Box, Race Day, Polar Night, Stained Glass) |
+| `s593_shop.py` (1366 x 768), `s590_shop.py` (1093 x 614) | 36 of 36, 29 of 29 |
+| The whole shop with every level open (`shop_all.py`), at 1366 x 768, 1093 x 614, 1366 x 650 and 1093 x 500 | 30 skin cards and 24 Standard cards, every picture loads, the list scrolls to the last card, no sideways scroll, no card off the side, no console errors |
+
+**Not tested:** a Chromebook (the shop cuts out 30 pictures only when asked, one battle loads only the skins in use). **Mr. Scott checks by hand:** nothing new.
+
+---
+
 ## Test 278: S-593, S-594 and S-595 pass; all 24 skin pictures are made (Studio 0488033, December 31)
 
 All three prompts did what they said. Batches 1 and 2 are in the shop, and the [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg) shows all 24 new skins beside their towers. Mr. Scott: the skins all stay. No problem ranked 1, 2 or 3. S-596, the last skin prompt, puts Batch 3 in the shop (prewritten and tested).
