@@ -11,6 +11,9 @@ Prices, rare feats and what comes later: [shop design](https://github.com/jimmao
 
 ## How to use this list (Mr. Scott)
 
+**Faster way (Dec 31):** Batch 1 is also written as two prompts, four skins each. Say "Run S-588", sync, then "Run S-589", sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). The steps below still work for one picture at a time.
+
+
 1. Open AI Studio. Paste the **Banking rules** below once at the start of each sitting.
 2. Copy one **Art request** (the gray box) and paste it. One picture at a time.
 3. Compare it with the old tower on the [picture sheet of all 24](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg), then use **Check it**. Shrink it to about 64 pixels high: you must still tell which tower it is.
