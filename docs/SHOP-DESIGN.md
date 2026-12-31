@@ -113,6 +113,8 @@ A Normal player can buy a third to a half of it. Winning every level on all four
 
 **Batch 2 (Dec 31):** pictures banked (Test 277); S-593 is its shop prompt.
 
+**Batch 3 (Dec 31):** pictures banked (Test 278); S-596 is its shop prompt, the last. Mr. Scott: all the skins stay.
+
 **When a batch is synced, Claude writes its shop prompt.** It must:
 1. Add the skins to `src/data/skins.ts` (prewritten). Runeforged and Warden's Iron only need their picture path. Students who already earned them will own them at once, so decide whether they see the banner.
 2. Give skin pictures their own list of white gaps. `loadSkinSpriteAsset` cuts out the background with no gap list today, so white shows through any closed gap. Towers in these batches that need it: Stone Golem, Acid Sprayer, Sentinel Lens, Tide Mortar, Rocket Launcher and Sonic Cannon. Measure the spots on the new pictures.

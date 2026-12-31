@@ -11,7 +11,7 @@ Prices, rare feats and what comes later: [shop design](https://github.com/jimmao
 
 ## How to use this list (Mr. Scott)
 
-**Faster way (Dec 31):** each batch is also written as two prompts, four skins each. Batches 1 and 2 are done. Batch 3: say "Run S-594", sync, then "Run S-595", sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). The steps below still work for one picture at a time.
+**All 24 are made (Dec 31, [Test 278](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).** They were painted in batches as S-588, S-589, S-591, S-592, S-594 and S-595. Mr. Scott: they all stay.
 
 
 1. Open AI Studio. Paste the **Banking rules** below once at the start of each sitting.
@@ -240,7 +240,7 @@ Check it: the outline matches the old Tide Mortar; you can see tentacles wrapped
 
 Eight shop skins, 60 cogs each, and Stained Glass at 100.
 
-### [ ] SKIN-23. Cryo Cannon: Polar Night
+### [x] SKIN-23. Cryo Cannon: Polar Night
 
 Price: 60 cogs
 
@@ -250,7 +250,7 @@ Make a skin for the Cryo Cannon. Open src/assets/images/sprite_cryo_cannon_17973
 ```
 Check it: the outline matches the old Cryo Cannon; it still reads as cold, and the green and violet bands show at small size.
 
-### [ ] SKIN-24. Rocket Launcher: Race Day
+### [x] SKIN-24. Rocket Launcher: Race Day
 
 Price: 60 cogs
 
@@ -260,7 +260,7 @@ Make a skin for the Rocket Launcher. Open src/assets/images/sprite_rocket_launch
 ```
 Check it: the outline matches the old Rocket Launcher; the orange stripes and the checkered band show at small size.
 
-### [ ] SKIN-25. Prism Tower: Stained Glass
+### [x] SKIN-25. Prism Tower: Stained Glass
 
 Price: 100 cogs
 
@@ -270,7 +270,7 @@ Make a skin for the Prism Tower. Open src/assets/images/sprite_prism_tower_17974
 ```
 Check it: the outline matches the old Prism Tower; the crystal shows at least four colors at small size.
 
-### [ ] SKIN-26. Shock Trap: Arcade
+### [x] SKIN-26. Shock Trap: Arcade
 
 Price: 60 cogs
 
@@ -280,7 +280,7 @@ Make a skin for the Shock Trap. Open src/assets/images/sprite_shock_trap_1797476
 ```
 Check it: the outline matches the old Shock Trap; the pink and blue lines glow at small size, and the four posts are still easy to see.
 
-### [ ] SKIN-27. Plasma Cannon: Solar Flare
+### [x] SKIN-27. Plasma Cannon: Solar Flare
 
 Price: 60 cogs
 
@@ -290,7 +290,7 @@ Make a skin for the Plasma Cannon. Open src/assets/images/sprite_plasma_cannon_1
 ```
 Check it: the outline matches the old Plasma Cannon; the gold sun light and navy metal make it clearly different from the standard orange one.
 
-### [ ] SKIN-28. Sonic Cannon: Boom Box
+### [x] SKIN-28. Sonic Cannon: Boom Box
 
 Price: 60 cogs
 
@@ -300,7 +300,7 @@ Make a skin for the Sonic Cannon. Open src/assets/images/sprite_sonic_cannon_179
 ```
 Check it: the outline matches the old Sonic Cannon; it reads as a loudspeaker at small size, and the three rings are still there.
 
-### [ ] SKIN-29. Missile Silo: Retro Rocket
+### [x] SKIN-29. Missile Silo: Retro Rocket
 
 Price: 60 cogs
 
@@ -310,7 +310,7 @@ Make a skin for the Missile Silo. Open src/assets/images/sprite_missile_silo_179
 ```
 Check it: the outline matches the old Missile Silo; it looks like an old space comic, and the red tip is still easy to see.
 
-### [ ] SKIN-30. Nova Bomb: Eight Ball
+### [x] SKIN-30. Nova Bomb: Eight Ball
 
 Price: 60 cogs
 

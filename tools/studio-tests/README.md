@@ -176,3 +176,4 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `../skins-sheet/gaps.py <Studio folder> <out folder> [name part ...]` (Dec 31, Test 276): closed white gaps in skin pictures as the game's cut-out sees them; prints points for `SKIN_HOLES` and saves marked pictures. Judge by eye: some spots are highlights.
 - `s590_shop.py W H [PORT]` (Dec 31, S-590): the eight Batch 1 cards, a purchase, every skin loads in battle, closed gaps cut out. 29 checks. Copy and extend it for later batches.
 - `s593_shop.py W H [PORT]` (Dec 31, S-593): the same for Batch 2, plus the Tesla coil gaps in all three Tesla skins. 36 checks.
+- `s596_shop.py W H [PORT]` (Dec 31, S-596): the same for Batch 3. 35 checks.

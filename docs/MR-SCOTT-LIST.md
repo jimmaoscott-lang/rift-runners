@@ -16,8 +16,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] (Done Dec 31, pass, [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 1. "Run S-574" ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)), then sync. The game saves the last four things your teacher page needs. Run it before any student plays.
 - [x] (Done Dec 31, pass, [Test 276](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md), [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg)) 2. Skins, Batch 1: all eight pictures are made.
 - [x] (Done Dec 31, pass, [Test 277](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2a and 2b. Batch 1 is in the shop (S-590) and the eight Batch 2 pictures are made (S-591, S-592).
-- [ ] 2c. **Next.** "Run S-593" (puts Batch 2 in the shop; no picture quota). Check the shop, sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
-- [ ] 2d. Skins, Batch 3, the last one: "Run S-594", look, sync. "Run S-595", look, sync. Then tell Claude "skin Batch 3 is synced".
+- [x] (Done Dec 31, pass, [Test 278](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2c and 2d. Batch 2 is in the shop (S-593) and the eight Batch 3 pictures are made (S-594, S-595). All 24 skins are on the [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg), and you kept them all.
+- [ ] 2e. **Next.** "Run S-596" (puts Batch 3 in the shop; no picture quota). Check the shop, sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Then tell Claude "S-596 is synced". That finishes the skins.
 
 ## Now, away from AI Studio
 

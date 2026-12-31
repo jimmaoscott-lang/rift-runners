@@ -6,7 +6,7 @@ Newest entry at the top. Each session adds one entry.
 
 ## Dec 31, 2026: S-584, S-585 and S-574 pass; the cutscene pictures are finished
 
-Studio 2f897c5, read only. [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). The three prompts are in the archive. S-593 to S-595 are ready.
+Studio 2f897c5, read only. [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). The three prompts are in the archive. S-596 is ready.
 
 - The four pictures follow the seven rules and the Warden's cheek is clean in all four. The [World 8 picture sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/W8-cutscenes-looks.jpg) now shows all ten.
 - S-574 is byte for byte the prewritten code; 19 of 19 and 9 of 9 at both sizes.
@@ -15,9 +15,10 @@ Studio 2f897c5, read only. [Test 274](https://github.com/jimmaoscott-lang/rift-r
 - **S-588 synced and passes** (Studio d05a867, [Test 275](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)): four skins, outlines 0.99 to 1.00. New tool `tools/skins-sheet/build.py <Studio folder>` rebuilds the [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg) side by side and prints the outline check. S-589 is still to run. **Mr. Scott: all four skins stay, Black Ice included.**
 - **S-589 synced and passes** (Studio 750a431, [Test 276](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). **S-590** is prewritten (`studio-code/S-590`): Batch 1 in the shop and a white gap list for skin pictures (`tools/skins-sheet/gaps.py` finds the spots; `s590_shop.py` 29 of 29). **S-591, S-592** paint Batch 2.
 - **S-590 to S-592 synced and pass** (Studio b03f8cb, [Test 277](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). **S-593** is prewritten (`studio-code/S-593`, `s593_shop.py` 36 of 36): Batch 2 in the shop, more white gaps. **S-594, S-595** paint Batch 3. The Rift Crystal Launcher's short name in the code is `foam`.
+- **S-593 to S-595 synced and pass** (Studio 0488033, [Test 278](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Mr. Scott: the skins all stay. **S-596** is prewritten (`studio-code/S-596`, `s596_shop.py` 35 of 35): Batch 3 in the shop; 30 skins, 27 for sale, 1,640 cogs.
 - The Spanish review page is not rebuilt yet. Its tool (`tools/spanish-review/`) reads words, tips and captions only; cutscenes, the scan and the video captions must be added.
 
-**Start here next:** when he says "skin Batch 3 is synced" (Sonnet): test S-593 (`s593_shop.py`), check the eight pictures (`tools/skins-sheet/build.py`, `gaps.py`), write the Batch 3 shop prompt (the Shock Trap's short name is `shocktrap`; check it is a tower the shop can list) ([shop design](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SHOP-DESIGN.md), section 10). When he has looked at the [mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) (Opus): build the teacher page in the Sheet script. Any time (Sonnet): the Spanish review page.
+**Start here next:** when he says "S-596 is synced" (Sonnet): `apply_edits_check.py`, `s596_shop.py`, and the shop on a short screen with all 30 skins. When he has looked at the [mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) (Opus): build the teacher page in the Sheet script. Any time (Sonnet): the Spanish review page.
 
 ---
 

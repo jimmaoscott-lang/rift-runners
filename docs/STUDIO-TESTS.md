@@ -4,6 +4,30 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 278: S-593, S-594 and S-595 pass; all 24 skin pictures are made (Studio 0488033, December 31)
+
+All three prompts did what they said. Batches 1 and 2 are in the shop, and the [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg) shows all 24 new skins beside their towers. Mr. Scott: the skins all stay. No problem ranked 1, 2 or 3. S-596, the last skin prompt, puts Batch 3 in the shop (prewritten and tested).
+
+**Ranked**
+1. **(Rank 4, fixed in S-596) White patches would show through four Batch 3 skins in battle:** a white disc inside the Boom Box's sound rings (the largest so far), under the Race Day launcher's pod, between the Polar Night's tank and body, and two small spots beside the Stained Glass crystal. Sure: cut out on the scratch build.
+2. **(Rank 5, no change) Eight Ball has the number 8,** as its request asked. It is the only number in any skin.
+
+| Check | Result |
+|---|---|
+| S-593: `skins.ts` and `sprites.ts` | equal to Claude's tested files byte for byte; BUILD.md and the Studio log lines are in |
+| S-593: `s593_shop.py` on the real build, 1366 x 768 and 1093 x 614 | 36 of 36 each; `s590_shop.py` still 29 of 29 |
+| Lint, build | pass |
+| S-594, S-595: what changed | eight new pictures and two Studio log lines; no code file |
+| Sizes | all 512 x 512, 25 to 49 KB |
+| Outline against the tower | Solar Flare 0.99, Retro Rocket 0.99, the other six 1.00; white to the border in all eight |
+| Each skin reads as its request | Polar Night (navy with green northern lights), Race Day (blue and orange, checkered base), Stained Glass (colored glass crystal), Arcade (neon pink and cyan), Solar Flare (gold and navy), Boom Box (black speaker, green rings), Retro Rocket (teal, cream and chrome), Eight Ball |
+| Letters, symbols | none but the 8 |
+| S-596 on a scratch copy | `apply_edits_check.py` OK; lint and build; `s596_shop.py` 35 of 35 at both sizes; 30 skins, 27 for sale, 1,640 cogs in all, as the shop design planned |
+
+**Not tested:** a Chromebook. **Mr. Scott checks by hand:** after S-596, the shop and one skin in battle.
+
+---
+
 ## Test 277: S-590, S-591 and S-592 pass; Batch 1 is in the shop and Batch 2 is banked (Studio b03f8cb, December 31)
 
 All three prompts did what they said. The [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg) shows the sixteen skins of Batches 1 and 2 beside their towers. No problem ranked 1, 2 or 3. S-593 puts Batch 2 in the shop (prewritten and tested); S-594 and S-595 paint Batch 3.
@@ -24,7 +48,7 @@ All three prompts did what they said. The [skins sheet](https://github.com/jimma
 | Letters, symbols | none |
 | S-593 on a scratch copy | `apply_edits_check.py` OK; lint and build; `s593_shop.py` 36 of 36 at both sizes |
 
-**Not tested:** a Chromebook. **Mr. Scott checks by hand:** the eight Batch 2 skins on the sheet; say if any should be painted again.
+**Not tested:** a Chromebook. **Mr. Scott, Dec 31: the skins are all cool looking; all stay.**
 
 ---
 
