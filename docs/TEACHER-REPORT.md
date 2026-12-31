@@ -104,6 +104,8 @@ The first batch therefore saves the missing items on the device, then sends them
 
 ## The teacher page (Mr. Scott, December 29, 2026; replaces the hub list below where they differ)
 
+**Approved December 31 (Mr. Scott: "that is good").** Build the page to match the mockup as it stands, version 1798741536-f196.
+
 Class page first; picking a student opens that student's page. [Mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) (private to him; five made-up students and his own playtest).
 
 - **A student who plays straight through in one week (Mr. Scott asked, Dec 31):** the mockup has one, RR-5MZR, made up, reached from the link at the bottom of the class page. What changes: habits are shown day by day, growth world by world, the tries table lists all 41 levels, and the scan carries a caution because first and end scan are days apart. RR-5MZR is also a row on the class page now.
