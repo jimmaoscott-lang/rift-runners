@@ -173,3 +173,5 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `s573_first_word.py W H PORT` (Dec 29, Test 268; needs `PYTHONPATH=pyshim`): the first spoken word of a scan part gets one free redo, later words do not. About 25 seconds.
 - `s574_record.py W H PORT` (Dec 30, Test 269; env `STUDIO`): quits a battle, plays it again with a fixed word, a Battle Order and two towers, and reads the record sent to the faked Sheet. About 45 seconds.
 - `../skins-sheet/build.py <Studio folder>` (Dec 31, Test 275): rebuilds `docs/SKINS-towers.jpg` (each tower beside its skin, full size and 64 pixels) and prints size, outline overlap, white border and pale edge share for every skin that exists.
+- `../skins-sheet/gaps.py <Studio folder> <out folder> [name part ...]` (Dec 31, Test 276): closed white gaps in skin pictures as the game's cut-out sees them; prints points for `SKIN_HOLES` and saves marked pictures. Judge by eye: some spots are highlights.
+- `s590_shop.py W H [PORT]` (Dec 31, S-590): the eight Batch 1 cards, a purchase, every skin loads in battle, closed gaps cut out. 29 checks. Copy and extend it for later batches.

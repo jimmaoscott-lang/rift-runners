@@ -11,7 +11,7 @@ Prices, rare feats and what comes later: [shop design](https://github.com/jimmao
 
 ## How to use this list (Mr. Scott)
 
-**Faster way (Dec 31):** Batch 1 is also written as two prompts, four skins each. Say "Run S-588", sync, then "Run S-589", sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). The steps below still work for one picture at a time.
+**Faster way (Dec 31):** each batch is also written as two prompts, four skins each. Batch 1 is done (S-588, S-589). Batch 2: say "Run S-591", sync, then "Run S-592", sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). The steps below still work for one picture at a time.
 
 
 1. Open AI Studio. Paste the **Banking rules** below once at the start of each sitting.
@@ -108,7 +108,7 @@ Make a skin for the Ember Cannon. Open src/assets/images/sprite_ember_cannon_179
 ```
 Check it: the outline matches the old Ember Cannon; the scales show on the barrel, and it is clearly redder and brighter than the standard Ember Cannon.
 
-### [ ] SKIN-11. Stone Golem: Steel Giant
+### [x] SKIN-11. Stone Golem: Steel Giant
 
 Price: 60 cogs
 
@@ -118,7 +118,7 @@ Make a skin for the Stone Golem. Open src/assets/images/sprite_stone_golem_17954
 ```
 Check it: the outline matches the old Stone Golem; same pose and fists as the Stone Golem, clearly metal, no moss left.
 
-### [ ] SKIN-12. Gravity Snare: Black Hole
+### [x] SKIN-12. Gravity Snare: Black Hole
 
 Price: 60 cogs
 
@@ -128,7 +128,7 @@ Make a skin for the Gravity Snare. Open src/assets/images/sprite_gravity_snare_1
 ```
 Check it: the outline matches the old Gravity Snare; the black center and the orange ring show at small size, with no purple left.
 
-### [ ] SKIN-13. Archer Tower: Runeforged
+### [x] SKIN-13. Archer Tower: Runeforged
 
 Price: Rare: read 1,000 words in battles
 
@@ -138,7 +138,7 @@ Make a rare skin for the Archer Tower. Open src/assets/images/sprite_archer_towe
 ```
 Check it: the outline matches the old Archer Tower; the gold runes glow at small size, no rune looks like a real letter or symbol, and it looks fancier than Night Watch.
 
-### [ ] SKIN-14. Ember Cannon: Warden's Iron
+### [x] SKIN-14. Ember Cannon: Warden's Iron
 
 Price: Rare: win The Furnace Core on Expert
 

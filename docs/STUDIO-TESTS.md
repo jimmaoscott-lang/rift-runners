@@ -4,6 +4,31 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 276: S-589 passes, all eight Batch 1 skins are banked (Studio 750a431, December 31)
+
+The last four Batch 1 skins are good, and the [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg) shows all eight beside their towers. No problem ranked 1, 2 or 3. S-590 puts the eight in the shop (prewritten and tested); S-591 and S-592 paint Batch 2.
+
+**Ranked**
+1. **(Rank 4, fixed in S-590) White patches show through four skins in battle.** The game cuts out the white around a picture, and a gap closed in by the tower's own parts stays white. Under the golem's arm (Steel Giant, and Abyssal since Dec 13), two small spots beside Black Ice, and eight large gaps between the Molten Core's tanks and hoses. Sure: measured the way the game does it, and cut out on the scratch build.
+2. **(Rank 5, no change) The Tesla Spire and Rail Turret skins have small white spots too.** Some are highlights that must stay, so they are left alone.
+
+| Check | Result |
+|---|---|
+| What changed | four new pictures and one Studio log line; no code file |
+| Lint, build | pass |
+| Sizes | all 512 x 512, 28 to 44 KB |
+| Outline against the tower | Steel Giant 0.98, Black Hole 1.00, Runeforged 1.00, Warden's Iron 1.00; white to the border in all four |
+| Steel Giant | riveted steel plates with rust, amber eyes; still the golem's pose |
+| Black Hole | dark metal ring with a black center and a thin orange rim; reads at battle size |
+| Runeforged | black wood with gold trim and gold diamonds; looks rare |
+| Warden's Iron | gray-black iron plates, crimson light, one small castle shape as the request asked |
+| Letters, symbols | none |
+| S-590 on a scratch copy | `apply_edits_check.py` OK; lint and build; `s590_shop.py` 29 of 29 at 1366 x 768 and 1093 x 614; older `s214_215_shop.py` 36 of 37 (its old line "no Warden's Iron") |
+
+**Not tested:** a Chromebook. **Mr. Scott checks by hand:** the eight skins on the sheet; after S-590, the shop and one skin in battle.
+
+---
+
 ## Test 275: S-588 passes, the first four skins of Batch 1 (Studio d05a867, December 31)
 
 S-588 is synced and its four skin pictures are good. **S-589 has not come in yet**, so Batch 1 is half done (SKIN-11 to SKIN-14 are still to make). No problem ranked 1, 2 or 3. The [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg) now shows each tower beside its new skin, at full size and at battle size.

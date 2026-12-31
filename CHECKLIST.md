@@ -16,7 +16,9 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [x] (Done Dec 31, all 50 pictures) Claude, after each synced world: check the ten pictures against the seven rules and the scene words
 - [x] (Done Dec 31) Mr. Scott: S-574, then sync
 - [x] (Done Dec 31, pass, [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: test S-574
-- [ ] Mr. Scott: skins, three batches, each as two prompts (Batch 1 is S-588 and S-589; Claude writes the next batch after each sync) ([art list](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/ART-LIST-SKINS.md))
+- [x] (Done Dec 31, [Test 276](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: skin Batch 1 pictures (S-588, S-589)
+- [ ] Mr. Scott: S-590 (Batch 1 into the shop), sync; S-591 and S-592 (Batch 2 pictures), sync
+- [ ] Claude (Sonnet): test S-590 to S-592; write the Batch 2 shop prompt and the Batch 3 picture prompts
 - [ ] Claude, after each skin batch: check the pictures, then one prewritten shop prompt with a white gap list ([shop design](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SHOP-DESIGN.md), section 10)
 - [x] (Done Dec 29, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: play Worlds 7 and 8 as a student, mic on. One fix came from it, S-573
 

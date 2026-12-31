@@ -1,0 +1,35 @@
+EDITS FOR src/data/skins.ts
+S-590
+2 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+  | 'ember_wardensiron'
+  | 'archer_runeforged';
+----- REPLACE it with this exact text -----
+  | 'ember_wardensiron'
+  | 'archer_runeforged'
+  // S-590: skin Batch 1.
+  | 'archer_nightwatch'
+  | 'frost_blackice'
+  | 'spike_dragonteeth'
+  | 'ember_dragonscale'
+  | 'golem_steelgiant'
+  | 'gravity_blackhole';
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+  { id: 'ember_wardensiron', tower: 'ember', name: "Warden's Iron", price: null, feat: 'furnace_expert', picture: null },
+  { id: 'archer_runeforged', tower: 'archer', name: 'Runeforged', price: null, feat: 'words_1000', picture: null },
+----- REPLACE it with this exact text -----
+  // S-590: skin Batch 1 (docs/SHOP-DESIGN.md section 10). Six for sale, and the pictures of the two rare skins.
+  { id: 'archer_nightwatch', tower: 'archer', name: 'Night Watch', price: 40, feat: null, picture: '/src/assets/images/skin_archer_tower_nightwatch.jpg' },
+  { id: 'frost_blackice', tower: 'frost', name: 'Black Ice', price: 40, feat: null, picture: '/src/assets/images/skin_frost_totem_blackice.jpg' },
+  { id: 'spike_dragonteeth', tower: 'spike', name: 'Dragon Teeth', price: 40, feat: null, picture: '/src/assets/images/skin_spike_pit_dragonteeth.jpg' },
+  { id: 'ember_dragonscale', tower: 'ember', name: 'Dragon Scale', price: 60, feat: null, picture: '/src/assets/images/skin_ember_cannon_dragonscale.jpg' },
+  { id: 'golem_steelgiant', tower: 'golem', name: 'Steel Giant', price: 60, feat: null, picture: '/src/assets/images/skin_stone_golem_steelgiant.jpg' },
+  { id: 'gravity_blackhole', tower: 'gravity', name: 'Black Hole', price: 60, feat: null, picture: '/src/assets/images/skin_gravity_snare_blackhole.jpg' },
+  { id: 'ember_wardensiron', tower: 'ember', name: "Warden's Iron", price: null, feat: 'furnace_expert', picture: '/src/assets/images/skin_ember_cannon_wardensiron.jpg' },
+  { id: 'archer_runeforged', tower: 'archer', name: 'Runeforged', price: null, feat: 'words_1000', picture: '/src/assets/images/skin_archer_tower_runeforged.jpg' },
+----- END EDIT -----

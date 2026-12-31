@@ -109,6 +109,8 @@ The Anchor is painted into each map, so it cannot be swapped like a tower pictur
 
 A Normal player can buy a third to a half of it. Winning every level on all four difficulties pays 2,870 or more, enough for everything.
 
+**Batch 1 (Dec 31):** pictures banked (Test 276); S-590 is its shop prompt. Rare skins earned earlier are owned at once with no late banner (Claude).
+
 **When a batch is synced, Claude writes its shop prompt.** It must:
 1. Add the skins to `src/data/skins.ts` (prewritten). Runeforged and Warden's Iron only need their picture path. Students who already earned them will own them at once, so decide whether they see the banner.
 2. Give skin pictures their own list of white gaps. `loadSkinSpriteAsset` cuts out the background with no gap list today, so white shows through any closed gap. Towers in these batches that need it: Stone Golem, Acid Sprayer, Sentinel Lens, Tide Mortar, Rocket Launcher and Sonic Cannon. Measure the spots on the new pictures.
