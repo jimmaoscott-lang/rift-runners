@@ -9,7 +9,7 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 S-588 is synced and its four skin pictures are good. **S-589 has not come in yet**, so Batch 1 is half done (SKIN-11 to SKIN-14 are still to make). No problem ranked 1, 2 or 3. The [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg) now shows each tower beside its new skin, at full size and at battle size.
 
 **Ranked**
-1. **(Rank 5, Mr. Scott's eye) Black Ice is very dark at battle size.** It still reads as ice (blue light inside, blue veins), and its outline is the Frost Totem's. His call whether he likes it.
+1. **(Rank 5, Mr. Scott's eye) Black Ice is very dark at battle size.** It still reads as ice (blue light inside, blue veins), and its outline is the Frost Totem's. **Mr. Scott, Dec 31: all four skins stay.** Do not ask again.
 
 | Check | Result |
 |---|---|
