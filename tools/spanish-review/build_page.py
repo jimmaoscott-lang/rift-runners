@@ -33,7 +33,8 @@ def page(tpl, out, **kw):
     for k, v in kw.items(): s = s.replace('__' + k + '__', v if isinstance(v, str) else json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     assert '__' not in re.sub(r'"[^"]*"', '', s).replace('__proto__', ''), 'a placeholder is left'
     open(os.path.join(root, out), 'w', encoding='utf-8').write(s)
-page('template-review.html', 'spanish-review.html', N=format(len(rows), ','), ROWS=[[r['sec'], r['where2'], r['en'], r['now'], r['new'] if r['new'] != r['now'] else ''] for r in rows])
+waiting = sum(r['new'] != r['now'] for r in rows)
+page('template-review.html', 'spanish-review.html', N=format(len(rows), ','), HIDE='' if waiting else ' hidden', ROWS=[[r['sec'], r['where2'], r['en'], r['now'], r['new'] if r['new'] != r['now'] else ''] for r in rows])
 
 # ---- the short list ----
 fixed = {id(r) for r in rows if r['new'] != r['now']}; doubted = set(); p1 = []
@@ -79,7 +80,7 @@ a3 = [dict(id='c:' + c['id'], where=('Word meaning' if c['kind'] == 'word' else 
 assert all(x['en'] for x in a3), [x for x in a3 if not x['en']]
 used_n = sum(x['used'] for x in a3)
 page('template-audio.html', 'spanish-audio-test.html', PARTS=[
-  dict(title='Word meanings', kind='word', note='Forty meanings out of 1,495. The game says a meaning when the student taps it. A line with a slash has two buttons: today the voice gets the slash too, and the fix (S-598) turns it into a short stop.', rows=a1),
-  dict(title='Sound tips', kind='tip', note='Every tip. Today the Spanish voice also reads the English example words, so they come out with a Spanish accent. The fix (S-598) plays the real English recording for each one. Listen with "Play with the fix".', rows=a2),
+  dict(title='Word meanings', kind='word', note='Forty meanings out of 1,495. The game says a meaning when the student taps it. A line with a slash has two meanings, said with a short stop between them. The phone may put "and" there. That is fine.', rows=a1),
+  dict(title='Sound tips', kind='tip', note='Every tip. The Spanish voice says the Spanish, and each English example word plays its own English recording. The phone is listening for Spanish, so it may mishear an English word, such as luck for lock. That is fine.', rows=a2),
   dict(title='Recorded clips', kind='clip', note='The 52 Spanish recordings in the game, all by one voice (Jorge). The game plays only %d of them today: %d word meanings. The other %d are left from the old game or from meanings that changed later. Check the %d first.' % (used_n, used_n, len(a3) - used_n, used_n), rows=sorted(a3, key=lambda x: not x['used']))])
 print(dict(Counter(r['sec'] for r in rows))); print(len(rows), 'lines,', len(fixed), 'corrected; short list', [len(p['rows']) for p in parts], '; audio', len(a1), len(a2), len(a3), 'used', used_n, '; English words with no recording', sorted({s['en'] for r in a2 for s in r['steps'] if 'en' in s}))

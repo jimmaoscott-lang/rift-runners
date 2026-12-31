@@ -65,15 +65,14 @@ async function go(btn, steps) {
 }
 const all = PARTS.flatMap(p => p.rows), by = {}; for (const r of all) by[r.id] = r;
 $('list').innerHTML = PARTS.map(p => '<h2>' + esc(p.title) + ' (' + p.rows.length + ')</h2><p>' + esc(p.note) + '</p>' + p.rows.map(r => {
-  const two = r.file ? [['Play', 'clip']] : r.steps || r.spoken !== r.es ? [['Play as the game says it now', 'now'], ['Play with the fix', 'fix']] : [['Play', 'now']];
   return '<div class="row ' + p.kind + '" data-id="' + esc(r.id) + '"><div class="where">' + esc(r.where) + (r.file ? '<span class="tag">Recorded</span>' + (r.used ? '' : '<span class="tag off">Not used in the game</span>') : '') + '</div><div class="es" lang="es">' + esc(r.es) + '</div><div class="en">' + esc(r.en) + '</div><div class="act">' +
-    two.map(b => '<button class="play" data-m="' + b[1] + '" data-label="' + b[0] + '">' + b[0] + '</button>').join('') + '<button class="plain ok" aria-pressed="false">Sounds right</button><button class="plain no" aria-pressed="false">Problem</button><textarea aria-label="What was wrong" placeholder="What was wrong"></textarea></div></div>'; }).join('')).join('');
+    '<button class="play" data-label="Play">Play</button><button class="plain ok" aria-pressed="false">Sounds right</button><button class="plain no" aria-pressed="false">Problem</button><textarea aria-label="What was wrong" placeholder="What was wrong"></textarea></div></div>'; }).join('')).join('');
 const el = {}; document.querySelectorAll('.row').forEach(d => el[d.dataset.id] = d);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} };
 function paint(id) { const a = A[id] || {}, d = el[id]; d.querySelector('.ok').setAttribute('aria-pressed', a.v === 'ok'); d.querySelector('.no').setAttribute('aria-pressed', a.v === 'no'); d.classList.toggle('good', a.v === 'ok'); d.classList.toggle('noted', a.v === 'no'); const t = d.querySelector('textarea'); if (document.activeElement !== t) t.value = a.t || ''; }
 const sum = () => $('count').textContent = all.filter(r => (A[r.id] || {}).v).length + ' of ' + all.length + ' heard, ' + all.filter(r => (A[r.id] || {}).v === 'no').length + ' problems';
 $('list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('.row').dataset.id, r = by[id];
-  if (b.classList.contains('play')) return void go(b, b.dataset.m === 'clip' ? [{ file: r.file }] : b.dataset.m === 'now' ? [{ es: r.es }] : r.steps || [{ es: r.spoken }]);
+  if (b.classList.contains('play')) return void go(b, r.file ? [{ file: r.file }] : r.steps || [{ es: r.spoken }]);
   const v = b.classList.contains('ok') ? 'ok' : 'no', a = A[id] || (A[id] = {}); a.v = a.v === v ? '' : v; paint(id); save(); sum(); });
 $('list').addEventListener('input', e => { const id = e.target.closest('.row').dataset.id, a = A[id] || (A[id] = {}); a.t = e.target.value; if (a.t.trim()) a.v = 'no'; paint(id); save(); sum(); });
 $('stop').addEventListener('click', stop); addEventListener('pagehide', stop);

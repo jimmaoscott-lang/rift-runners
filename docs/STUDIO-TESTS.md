@@ -4,6 +4,27 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 281: S-597 and S-598 pass; the Spanish is in the game (Studio 70e13b2, December 31)
+
+Both prompts did what they said. Every changed source file is byte for byte the code Claude tested, and no other source, sound or picture file changed. No problem ranked 1 to 4.
+
+**Ranked**
+1. **(Rank 5, no change) Spanish audio still depends on the device.** 12 word meanings are recorded; everything else is the device's own voice. Decide on recordings only after a student Chromebook is heard.
+
+| Check | Result |
+|---|---|
+| Source against the tested copy; lint; build | the same; pass; pass |
+| `s597.test.mts`, `s598.test.mts` | 511 of 511, 687 of 687 |
+| `s597_game.py` in the real game at 1366 x 768, 1093 x 614 and 1093 x 500 | 42 of 42 |
+| `s598_cards.py` on the real card | 14 of 14 |
+| Spanish pages rebuilt from 70e13b2; `check_complete.mjs`; `spanish_pages.py` | 0 lines waiting for a correction, 0 missing, 68 of 68 |
+
+**Mr. Scott by ear, Dec 31, with Google Translate:** about the first third of the words on the [Spanish audio test](https://jimmaoscott-lang.github.io/rift-runners/spanish-audio-test.html). The ideas all match, with small differences in wording ("and" for "or", "luck" for "lock"). He says it is very good. The rest of the page is optional.
+
+**Not tested:** a student Chromebook's voice.
+
+---
+
 ## Test 280: every Spanish line checked, and the Spanish voice (Studio a97bf68, December 31)
 
 All 2,597 Spanish lines were read back against their English, and each of the 1,495 word meanings against the meaning students see. **72 lines are corrected in S-597**, about 1 in 36. S-598 fixes the voice. Claude is not a Spanish speaker's ear: the doubtful lines go to the Spanish teacher.

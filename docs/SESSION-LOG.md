@@ -4,6 +4,18 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 31, 2026: S-597 and S-598 pass (Opus)
+
+Studio 70e13b2, read only. [Test 281](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). No prompt is waiting; both are in the archive.
+
+- The synced code is the tested code. The three Spanish pages are rebuilt from it. The audio test has one Play button a line now, since the game has the fix. The teacher's [short list](https://jimmaoscott-lang.github.io/rift-runners/spanish-short-list.html) has the same 231 lines, and marks already made are kept.
+- **Mr. Scott's phone check:** about a third of the words, "very good". Google writes "and" for the pause between two meanings, and heard "lock" as "luck"; both are fine. Do not ask him to finish it.
+- **Why 40 of 52 recorded clips never play** (he asked): 36 are lines of the old game that the Studio says in English only, and 4 are meanings reworded later (fan, gas, zip, fit). Nothing to fix now. If a student Chromebook has no good Spanish voice, record the meanings and tips after the teacher's answers, price first.
+
+**Start here next (Sonnet):** the Spanish teacher's answers, in one corrections prompt. If they are not back: the release prompt, which waits for the student Chromebook test.
+
+---
+
 ## Dec 31, 2026: every Spanish line checked, three Spanish pages, S-597 and S-598 (Opus)
 
 Studio a97bf68, read only. [Test 280](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Two prompts are waiting: S-597, then S-598, one sync.

@@ -39,11 +39,11 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 
 - [x] (Done Dec 31, [Test 280](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: rebuild the [page with every line](https://jimmaoscott-lang.github.io/rift-runners/spanish-review.html), now 2,597 lines with cutscenes, scan and video captions, and check every line. 72 corrections
 - [x] (Decided Dec 31) Mr. Scott: the Spanish teacher reads a [short list](https://jimmaoscott-lang.github.io/rift-runners/spanish-short-list.html) only (doubtful lines, every sound tip, the parent letter, 50 random lines). If several of the 50 are wrong, the teacher reads more from that group
-- [ ] Mr. Scott: run S-597 (the corrections) and S-598 (the Spanish voice), then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
-- [ ] Mr. Scott: the [Spanish audio test](https://jimmaoscott-lang.github.io/rift-runners/spanish-audio-test.html) with the Google Translate phone app. No Azure
+- [x] (Done Dec 31, pass, [Test 281](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) S-597 (the corrections) and S-598 (the Spanish voice)
+- [x] (Done Dec 31: about a third of the words, "very good") Mr. Scott: the [Spanish audio test](https://jimmaoscott-lang.github.io/rift-runners/spanish-audio-test.html) with the Google Translate phone app
 - [ ] Mr. Scott: send the [short list](https://jimmaoscott-lang.github.io/rift-runners/spanish-short-list.html) to the Spanish teacher
-- [ ] Claude (Sonnet): test S-597 and S-598, rebuild the three Spanish pages
-- [ ] Claude: one corrections prompt when the teacher's answers and the audio list come back
+- [x] (Done Dec 31) Claude: rebuild the three Spanish pages from the synced game
+- [ ] Claude: one corrections prompt when the teacher's answers come back
 
 ## Before any student plays
 

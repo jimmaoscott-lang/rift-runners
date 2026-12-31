@@ -19,16 +19,11 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] (Done Dec 31, pass, [Test 278](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2c and 2d. Batch 2 is in the shop (S-593) and the eight Batch 3 pictures are made (S-594, S-595). All 24 skins are on the [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg), and you kept them all.
 - [x] (Done Dec 31, pass, [Test 279](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2e. S-596. **The skins are finished:** 30 in the shop, all on the [skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg).
 
-- [ ] **2f. New.** "Run S-597", then "Run S-598", then sync once ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). S-597 corrects 72 Spanish lines. S-598 fixes the Spanish voice.
+- [x] (Done Dec 31, pass, [Test 281](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2f. S-597 (72 Spanish corrections) and S-598 (the Spanish voice).
 
 ## Now, away from AI Studio
 
-- [ ] **2g. New.** The [Spanish audio test](https://jimmaoscott-lang.github.io/rift-runners/spanish-audio-test.html), about 20 minutes. You can stop and come back.
-  1. Open the page on your computer. Look at the box at the top. If it is red, the device has no Spanish voice: tell Claude.
-  2. On your phone, open Google Translate, set Spanish to English, and tap the microphone.
-  3. Press Play and compare the phone with the line. On the sound tips, use "Play with the fix".
-  4. Press Copy my list and paste it to Claude.
-
+- [x] 2g. (Done Dec 31, "very good") The [Spanish audio test](https://jimmaoscott-lang.github.io/rift-runners/spanish-audio-test.html) with your phone. The rest of the page is optional.
 - [x] 3. (Done Dec 29, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The three Sheet tabs.
   - [x] (Done Dec 31) 3a. You looked at the [teacher page mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) and said it is good, with the one-week student and the two new flags.
   - [x] (Done Dec 31) 3b. Claude built the teacher page ([picture with made-up students](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-PAGE-looks.jpg)).

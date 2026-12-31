@@ -4,7 +4,7 @@ Builds three pages from the Studio game: `spanish-short-list.html` (what the Spa
 
 1. `STUDIO/node_modules/.bin/tsx tools/spanish-review/dump.mts STUDIO /tmp/rows.json` lists every Spanish line. It warns when a line in `screen-lines.json` (text typed inside a component, listed by hand) is no longer in the code.
 2. `check_complete.mjs`: copy it to a scratch folder with `npm i @babel/parser`, then `node check_complete.mjs STUDIO/src /tmp/rows.json`. It reads the source itself and must say "0 missing". Add a missing line to `dump.mts` or `screen-lines.json`.
-3. After S-598 is in, or when a tip changes: `tip-steps.mts STUDIO`, then `python3 -I tools/spanish-review/cut_clips.py STUDIO`.
+3. When a tip changes: `tip-steps.mts STUDIO`, then `python3 -I tools/spanish-review/cut_clips.py STUDIO`.
 4. `python3 -I tools/spanish-review/build_page.py /tmp/rows.json BUILD_ID` writes the three pages. It stops if a fix matches no line.
 
 | File | What it holds |
