@@ -17,7 +17,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3
 <ul>
 <li>The game has no accounts, no sign-in and no ads.</li>
 <li>It never asks for a student's name, school ID, email or birthday.</li>
-<li>The microphone may open when a reading card appears. Nothing is sent or saved until the student taps a speak button. Tapping to answer always works in place of speaking.</li>
+<li>The microphone is off until the teacher turns it on for a student. After that, it opens only when the student taps a speak button. Tapping to answer always works in place of speaking.</li>
 <li>The game does not save recordings. The program that scores a reading keeps no recordings either.</li>
 <li>No analytics or tracking tools are in the game.</li>
 </ul>
@@ -37,16 +37,16 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3
 <li>scores on short passages and questions, and words read per minute when the student reads a passage aloud</li>
 <li>which supports were on and used, and how each word was checked</li>
 </ul>
-<p>The game also has a short reading check near the start and again near the end. Its scores go to the same Sheet. No record holds a name, audio or typed text. Only the teacher can open the Sheet.</p>
+<p>The game also has a short reading check near the start and again near the end. Its scores go to the same Sheet. The game also asks the Sheet one question, whether the microphone is on for the student's code. No record holds a name, audio or typed text. Only the teacher can open the Sheet.</p>
 
 <h2>What happens when a student speaks</h2>
 <ol>
-<li>The browser asks for permission before the game can use the microphone.</li>
-<li>For a single word, the microphone opens when the student taps a speak button. For a phrase, sentence, story or passage, it may open when the card appears, so the microphone light may come on before the student taps. Until the tap, the game only checks how loud the room is. Nothing is sent or saved.</li>
-<li>The student taps a speak button. The game records only while the student is reading, and the recording stops a moment after the voice stops. The microphone light may stay on for up to a minute afterward, so the start of the next word is not cut off. Nothing heard in that time is sent or saved, except that a recording can begin about a tenth of a second before the tap. One recording lasts a few seconds. Longer passages, such as a Rift Seal, are a bit longer.</li>
+<li>The microphone starts off for every student. The teacher turns it on for a student's code after a parent gives permission.</li>
+<li>The student taps a speak button. That tap opens the microphone, and the browser asks for permission first.</li>
+<li>The game records only while the student is reading, and the recording stops a moment after the voice stops. The microphone light may stay on for up to a minute afterward, so the start of the next word is not cut off. Nothing heard in that time is sent or saved, except that a recording can begin about a tenth of a second before the tap. One recording lasts a few seconds. Longer passages, such as a Rift Seal, are a bit longer.</li>
 <li>The short recording goes over a secure connection to a small scoring program run by Mr. Scott on Cloudflare. That program passes it to Microsoft Azure Speech, which scores how the word was said, and sends the score back.</li>
 <li>The scoring program stores no audio and no words, and it never receives the student code. The game stores no audio. Microsoft's own terms for Azure Speech cover what Microsoft does with audio it receives.</li>
-<li>Cloudflare, the company that runs the scoring program, keeps routine records of each request for a month or more. A record can include the time, the device's internet address, and the word or sentence being read. It holds no recording, name or student code. The game also contacts the scoring program once when it loads, to check that it is working.</li>
+<li>Cloudflare, the company that runs the scoring program, keeps routine records of each request for a month or more. A record can include the time, the device's internet address, and the word or sentence being read. It holds no recording, name or student code. When the microphone is on for a student, the game also contacts the scoring program when it loads, to check that it is working.</li>
 </ol>
 <p>The browser's own built-in speech recognizer sends audio to Google. It is off in the game. Only a teacher can turn it on, in a locked setting, and it is meant for a class that needs a backup when the scoring program is busy.</p>
 
@@ -64,7 +64,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #3
 
 <h2>Choices families have</h2>
 <ul>
-<li>A student can use the whole game by tapping, with no microphone at all. A teacher can turn the microphone off for a student.</li>
+<li>A student can use the whole game by tapping, with no microphone at all. The microphone stays off unless a family says yes, and a family can change that at any time.</li>
 <li>A family can ask the teacher to remove their child's records from the Sheet.</li>
 <li>A family can ask any question about the game through the child's teacher.</li>
 </ul>

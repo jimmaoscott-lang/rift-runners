@@ -4,6 +4,25 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 282: S-599 and S-600 pass; the mic follows the Sheet (Studio e997567, December 31)
+
+Both prompts did what they said. All ten source files are byte for byte the code Claude tested, and the live site serves this build. Mr. Scott put script version 3 in his Sheet and says it works as described. One older fault came up on the way.
+
+**Ranked**
+1. **(Rank 3, older than this batch, fix not written) A slow first answer from the speech checker takes the mic away until the game is reloaded.** When the game loads it asks the checker "are you awake?" and waits 4 seconds, once. With an answer at 4.5 seconds, SAY IT never showed in 4 of 4 tries, on this build and on the build before. Tapping still works. A class loading the game together on school Wi-Fi could meet this. The fix is to ask again. Sure: seen in the browser; how often it happens at school is not known.
+
+| Check | Result |
+|---|---|
+| Source against the tested copy; lint; build; the live file name | the same; pass; pass; the same |
+| `s599_ready.py`: phrase, story, passage, Seal, Scan story | 7 of 7 each |
+| `s600.test.mts` | 29 of 29 |
+| `s600_play.py` at 1366 x 768, 1093 x 614, 1093 x 500 | 19 of 19 each. One check at 1093 x 500 failed on the first run, with nine tests running at once, and passed when run again; problem 1 is the likely reason |
+| The live site on a new computer with no code | contacts only the game's own site |
+
+**Not tested:** a student Chromebook, and how long its mic takes to open.
+
+---
+
 ## Test 281: S-597 and S-598 pass; the Spanish is in the game (Studio 70e13b2, December 31)
 
 Both prompts did what they said. Every changed source file is byte for byte the code Claude tested, and no other source, sound or picture file changed. No problem ranked 1 to 4.

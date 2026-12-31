@@ -21,7 +21,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 - [x] (Done Dec 31, pass, [Test 281](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2f. S-597 (72 Spanish corrections) and S-598 (the Spanish voice).
 
-- [ ] 2g. The mic batch, in this order: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part H; tick your own code), then "Run S-599", then "Run S-600", then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
+- [x] (Done Dec 31, pass, [Test 282](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2g. The mic batch, in this order: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part H; tick your own code), then "Run S-599", then "Run S-600", then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
 
 ## Now, away from AI Studio
 

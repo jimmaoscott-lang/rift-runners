@@ -50,8 +50,9 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [ ] Mr. Scott: IT email, then the student Chromebook test
 - [ ] Claude: if play is choppy on the Chromebook, a Low graphics setting for teachers. If progress is lost at sign-out, plan a cloud save with Mr. Scott
 - [x] (Written and tested Dec 31) Claude: "Get ready" (S-599), so the mic opens only on a tap, and the Mic on boxes in the Sheet (S-600 and script version 3)
-- [ ] Mr. Scott: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part H), then S-599, S-600, one sync
-- [ ] Claude: test the sync, then write the final mic wording on the privacy page, the parent letter (and its Spanish), the meeting notes and the approval request: the mic opens only on a tap, and it is off until the teacher turns it on for a signed slip
+- [x] (Done Dec 31, pass, [Test 282](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part H), then S-599, S-600, one sync
+- [x] (Done Dec 31) Claude: the final mic wording on the privacy page, the parent letter, the meeting notes and the approval request
+- [ ] Claude: the game asks the speech checker again when its first answer is slow (Test 282, problem 1), in the next AI Studio batch
 - [ ] Claude: the release prompt that takes out Builder Mode, the dials, playtest tools and the Load MP4 button
 - [x] (Done Dec 31) Claude (Opus): a first pass of the audit, before the technology meeting. Report in chat only
 - [ ] Claude (Opus): the full audit ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RELEASE-AUDIT.md)), after the release prompt is in
