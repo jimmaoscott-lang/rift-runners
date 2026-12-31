@@ -11,6 +11,8 @@ Studio 70e13b2, read only. Mr. Scott asked for the [audit](https://github.com/ji
 - Lint and build pass. No game code changed and no prompt was written.
 - The session environment can now open the official law and vendor sites (Texas statutes, TEA, eCFR, Cornell, FTC, Federal Register, Education Department privacy, ADA, Google AI, Microsoft Learn, Cloudflare docs). Mr. Scott allowed them. Look the rules up again on the day of the final audit.
 
+- **Showcase page taken down (Mr. Scott, Dec 31).** It described an early build. The files stay in `showcase/` as an archive; nothing links to them and `deploy.yml` no longer publishes them.
+
 **Start here next (Opus):** the fixes Mr. Scott picks from the report.
 
 ---

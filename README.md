@@ -16,5 +16,3 @@ This repo holds the project directions, checklist, AI Studio prompts and test re
 Status: World 1, World 2 and the first two World 3 levels are built in the main build.
 
 Old build progress page: https://jimmaoscott-lang.github.io/rift-runners/progress.html
-
-Showcase for educators: https://jimmaoscott-lang.github.io/rift-runners/showcase/
