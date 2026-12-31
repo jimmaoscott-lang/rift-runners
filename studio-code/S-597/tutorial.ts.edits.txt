@@ -1,0 +1,24 @@
+EDITS FOR src/data/tutorial.ts
+S-597
+3 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+    es: 'Bienvenido, Runner. Las criaturas salen de la grieta justo aquí.',
+----- REPLACE it with this exact text -----
+    es: 'Bienvenido, Corredor. Las criaturas salen de la grieta justo aquí.',
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+    es: 'Lee bien las palabras para llenar los Candados de la Grieta. Los candados llenos abren la ola final.',
+----- REPLACE it with this exact text -----
+    es: 'Lee bien las palabras para llenar los Candados de la Grieta. Los candados llenos abren la Oleada Final.',
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+    es: 'Sigue leyendo para ganar más cristales. La primera ola llega después de unas palabras más. También puedes tocar el botón de ola cuando estés listo.',
+----- REPLACE it with this exact text -----
+    es: 'Sigue leyendo para ganar más cristales. La primera oleada llega después de unas palabras más. También puedes tocar el botón de oleada cuando estés listo.',
+----- END EDIT -----

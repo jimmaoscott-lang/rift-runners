@@ -1,0 +1,63 @@
+EDITS FOR src/data/intel.ts
+S-597
+8 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+      'The Thornking gobierna el bosque. Una armadura de corteza lo protege. El hielo lo frena solo un poco.',
+----- REPLACE it with this exact text -----
+      'El Thornking gobierna el bosque. Una armadura de corteza lo protege. El hielo lo frena solo un poco.',
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+      'The Iron Warden gobierna la Fundición. Protege a las criaturas cercanas y llama a Cinder Imps. El fuego y el hielo casi no le hacen daño.',
+----- REPLACE it with this exact text -----
+      'El Iron Warden gobierna la Fundición. Protege a las criaturas cercanas y llama a Cinder Imps. El fuego y el hielo casi no le hacen daño.',
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+      'The Gale Wraith viaja con el viento. Cada pocos segundos se lanza hacia adelante con mucha velocidad, pero el frío detiene el impulso. Los rayos y la gravedad casi no le hacen daño.',
+----- REPLACE it with this exact text -----
+      'El Gale Wraith viaja con el viento. Cada pocos segundos se lanza hacia adelante con mucha velocidad, pero el frío detiene el impulso. Los rayos y la gravedad casi no le hacen daño.',
+----- END EDIT -----
+
+===== EDIT 4 =====
+----- FIND this exact text -----
+      'El Mist Stalker se esconde en la niebla. Ninguna torre puede apuntarle a menos que entre al círculo de un Sentinel Lens.',
+    esBeats:
+      'Construye un Sentinel Lens junto al camino. Mientras el Stalker esté dentro del círculo, todas las torres le pueden disparar.',
+----- REPLACE it with this exact text -----
+      'El Mist Stalker se esconde en la niebla. Ninguna torre puede apuntarle a menos que entre al círculo de una Sentinel Lens.',
+    esBeats:
+      'Construye una Sentinel Lens junto al camino. Mientras el Stalker esté dentro del círculo, todas las torres le pueden disparar.',
+----- END EDIT -----
+
+===== EDIT 5 =====
+----- FIND this exact text -----
+    esDoes: 'Una bandada rápida de gaviotas del rift. Cada gaviota es pequeña, pero llegan muchas.',
+----- REPLACE it with this exact text -----
+    esDoes: 'Una bandada rápida de gaviotas de la grieta. Cada gaviota es pequeña, pero llegan muchas.',
+----- END EDIT -----
+
+===== EDIT 6 =====
+----- FIND this exact text -----
+    esDoes: 'La bestia que abre cada rift. Sale del pozo en la última oleada. Es enorme y lenta, y un escudo grueso para casi todo cada disparo. Cuando la hieres, pide ayuda: salen campeones del rift del oeste y del rift del este.',
+----- REPLACE it with this exact text -----
+    esDoes: 'La bestia que abre cada grieta. Sale del pozo en la última oleada. Es enorme y lenta, y un escudo grueso detiene casi todo el daño de cada disparo. Cuando la hieres, pide ayuda: salen campeones de la grieta del oeste y de la grieta del este.',
+----- END EDIT -----
+
+===== EDIT 7 =====
+----- FIND this exact text -----
+    esDoes: 'Un escarabajo grande y lento con una gruesa capa de oro. La capa detiene casi todo cada golpe.',
+----- REPLACE it with this exact text -----
+    esDoes: 'Un escarabajo grande y lento con una gruesa capa de oro. La capa detiene casi todo el daño de cada golpe.',
+----- END EDIT -----
+
+===== EDIT 8 =====
+----- FIND this exact text -----
+    esDoes: 'Una figura de humo vivo. Las torres no pueden apuntarle si un Sentinel Lens no la ve.',
+----- REPLACE it with this exact text -----
+    esDoes: 'Una figura de humo vivo. Las torres no pueden apuntarle si una Sentinel Lens no la ve.',
+----- END EDIT -----

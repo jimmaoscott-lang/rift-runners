@@ -132,4 +132,5 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | `sound-alike-check.html` | The sound-alike page: every made-up word of Worlds 5 to 8 with its two wrong tap choices, to mark choices that cannot be told apart by ear (rebuild with `python3 -I tools/sound-alike-check/build.py <Studio folder>` after a sync that changes those words or choices) |
 | `mic-test.html` | The mic test page with a Find a word box (rebuild with `node tools/mic-test/build.mjs <Studio folder>` after a sync that adds a level or changes speech checking) |
 | `learning-card-check.html` | The learning card page: every rule card, its recording and marks (rebuild with `tools/rule-card-check/build.py` after a sync that adds rule cards) |
+| `spanish-short-list.html`, `spanish-review.html`, `spanish-audio-test.html` | The Spanish pages: what the Spanish teacher reads, every Spanish line, and the voice test (rebuild after a sync that adds or changes Spanish; steps in `tools/spanish-review/README.md`) |
 | `game/` | The frozen old build (archive) |

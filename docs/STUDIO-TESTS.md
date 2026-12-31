@@ -4,6 +4,33 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 280: every Spanish line checked, and the Spanish voice (Studio a97bf68, December 31)
+
+All 2,597 Spanish lines were read back against their English, and each of the 1,495 word meanings against the meaning students see. **72 lines are corrected in S-597**, about 1 in 36. S-598 fixes the voice. Claude is not a Spanish speaker's ear: the doubtful lines go to the Spanish teacher.
+
+**Ranked**
+1. **(Rank 2, fixed in S-598) The Spanish voice reads the English example words.** Confirmed in `SoundRuleModal.tsx`: Escuchar sends the whole tip to the es-MX voice, so all 318 English example words ("ship", "rush") are read by Spanish rules. This is the model a student copies. Sure of the code; the sound itself needs an ear.
+2. **(Rank 2, fixed in S-597) Fifteen word meanings are wrong or off.** scale is "escala" (a ruler's scale) for a tool that weighs; chip is a game token; shell is "concha", a crude word in some countries; sheer, claim, own, dorm, interject, coy and six more.
+3. **(Rank 3, fixed in S-597) The "(cognate)" note is missing on 370 of 423 words.** The glossary line hides the word list's mark. Every cognate from World 5 on is unmarked.
+4. **(Rank 3, fixed in S-597) Half the Spanish is missing in 11 scenes of Worlds 1 to 3.** These scenes have no English captions, so the second Spanish line never shows.
+5. **(Rank 3, fixed in S-598) 71 meanings go to the voice with a slash.** Confirmed: "espalda / atrás" is sent as typed. Whether the voice says "barra" depends on the device.
+6. **(Rank 3, fixed in S-597) The "air" tip teaches the wrong sound** (the er of "mercer"), four tower cards give wrong facts (4 enemies for 3, 4 seconds for 3), and one word, Sello, stood for both the Rift Lock and the Rift Seal.
+7. **(Rank 4, fixed in S-597) Seven lines name a button that is not on the screen** ("toca Listo" when the button says Ready or Done), and five words had no meaning line.
+8. **(Rank 5, no change) 40 of the 52 recorded Spanish clips never play.** The game uses 12, all word meanings, in the voice Jorge. Every other Spanish line is the device's voice, so a device with no Spanish voice is silent or reads Spanish with an English voice.
+
+| Check | Result |
+|---|---|
+| Is the list complete? (`check_complete.mjs` reads the source itself) | 4,830 Spanish texts in the code, 0 missing. 218 are never shown to a student |
+| S-597: `apply_edits_check.py`, lint, build | OK, pass, pass |
+| S-597: `s597.test.mts` | 511 of 511; 143 of the same checks fail on today's Studio |
+| S-598: `s598.test.mts`, `s598_cards.py` on the real card | 687 of 687, 14 of 14: right voice, speed 0.94, clips in place, Stop works, a second tap starts over |
+| Both in the real game (`s597_game.py`), 1366 x 768, 1093 x 614, 1093 x 500 | 42 of 42. On the shortest screen with the meaning open, the note pushes the Forge button 2 pixels under the edge; the panel scrolls |
+| The three pages in Chrome (`spanish_pages.py`), computer and phone width | 70 of 70: every sound file loads, the voice box turns red with no Spanish voice and yellow with no Mexican one |
+
+**Not tested:** how any of it sounds (this computer has no Spanish voice), and a Chromebook. **Mr. Scott checks by hand:** the [Spanish audio test](https://jimmaoscott-lang.github.io/rift-runners/spanish-audio-test.html).
+
+---
+
 ## Test 279: S-596 passes; the skins are finished (Studio a97bf68, December 31)
 
 S-596 did what it said. The shop has 30 skins: 27 for sale for 1,640 cogs in all, and 3 rare ([skins sheet](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/SKINS-towers.jpg)). No problem ranked 1, 2 or 3. No new prompt is needed.

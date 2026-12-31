@@ -1,0 +1,38 @@
+EDITS FOR src/lib/audio.ts
+S-598
+4 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+import { isGreekPattern, greekOf, GREEK_PATTERNS, GREEK_CARDS } from '../data/greekWords'; // S-465
+----- REPLACE it with this exact text -----
+import { isGreekPattern, greekOf, GREEK_PATTERNS, GREEK_CARDS } from '../data/greekWords'; // S-465
+import { spanishSpokenText } from './spanishSpeech'; // S-598
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+        const u = new SpeechSynthesisUtterance(text);
+----- REPLACE it with this exact text -----
+        const u = new SpeechSynthesisUtterance(lang.startsWith('es') ? spanishSpokenText(text) : text); // S-598
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+      text?: string;
+      pause?: number;
+----- REPLACE it with this exact text -----
+      text?: string;
+      es?: string; // S-598: a Spanish piece, said by the Spanish voice
+      pause?: number;
+----- END EDIT -----
+
+===== EDIT 4 =====
+----- FIND this exact text -----
+        await this.speakFallback(step.text);
+----- REPLACE it with this exact text -----
+        await this.speakFallback(step.text);
+      } else if (step.es) {
+        cue.on();
+        await this.speakFallback(step.es, 'es-MX');
+----- END EDIT -----

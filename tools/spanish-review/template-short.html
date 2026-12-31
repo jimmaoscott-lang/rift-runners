@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift Runners: Spanish short list</title>
+<link rel="icon" href="data:,">
+<style>
+__CSS__
+  .es { font-size: 21px; margin: 6px 0; } .q { color: #ffd76a; font-size: 16px; line-height: 1.45; margin: 4px 0; } .back { font-size: 15px; color: #a5b4fc; line-height: 1.45; }
+  .act { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; align-items: flex-start; } .act textarea { flex: 1 1 320px; width: auto; }
+  button.ok[aria-pressed=true] { background: #34d399; color: #052e1f; } button.no[aria-pressed=true] { background: #f87171; color: #2a0505; }
+  #more { background: #3a2400; border: 2px solid #ffd76a; border-radius: 12px; padding: 10px 14px; margin: 12px 0; } #more:empty { display: none; }
+  details { margin: 8px 0; } summary { cursor: pointer; color: #67e8f9; font-size: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Spanish short list</h1>
+  <p>Thank you for helping. Rift Runners is a reading game for students in grades 6 to 12 who are learning to read English words. Many of them speak Spanish at home, most with family from Mexico or Central America. A computer wrote the Spanish help and checked it. This list is the part that needs a person: __N__ lines out of __ALL__.</p>
+  <p><b>What to do</b></p>
+  <ol>
+    <li>Read each Spanish line. Press <b>Fine</b> if it is right and a teenager would understand it.</li>
+    <li>Press <b>Change it</b> if it is wrong, stiff or childish, and type a better version. A few words are enough.</li>
+    <li>When you stop, press <b>Copy my answers</b> and paste them into an email to Mr. Scott. Part of the list is welcome too. Your answers stay on this computer, so you can come back.</li>
+  </ol>
+  <p>Start with part 1. Part 4 is a random sample of the rest of the game. Built from game version __BUILD__, with the corrections of December 31, 2026.</p>
+  <div class="bar"><button id="copy">Copy my answers</button><span id="count"></span><label><input type="checkbox" id="left"> Hide finished lines</label><button class="plain" id="clear">Clear</button></div>
+  <div id="more" role="status"></div>
+  <div id="list"></div>
+</main>
+<script>
+const PARTS = __PARTS__; // [{title, note, rows:[{id, group, where, en, es, q, back, sugg}]}]
+const $ = i => document.getElementById(i), KEY = 'rr_spanish_short_v1';
+let A = {}; try { A = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const all = PARTS.flatMap(p => p.rows), save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} };
+$('list').innerHTML = PARTS.map((p, i) => '<h2>Part ' + (i + 1) + '. ' + esc(p.title) + ' (' + p.rows.length + ')</h2><p>' + esc(p.note) + '</p>' + p.rows.map(r =>
+  '<div class="row" data-id="' + esc(r.id) + '"><div class="where">' + esc(r.where) + '</div><div class="en">' + esc(r.en) + '</div><div class="es" lang="es">' + esc(r.es) + '</div>' +
+  (r.q ? '<div class="q">Question: ' + esc(r.q) + '</div>' : '') + (r.back ? '<div class="back">Back to English: ' + esc(r.back) + '</div>' : '') + (r.sugg ? '<div class="back">Another choice: <span lang="es">' + esc(r.sugg) + '</span></div>' : '') +
+  '<div class="act"><button class="plain ok" aria-pressed="false">Fine</button><button class="plain no" aria-pressed="false">Change it</button><textarea lang="es" aria-label="Better version" placeholder="Better version or comment"></textarea></div></div>').join('')).join('');
+const el = {}; document.querySelectorAll('.row').forEach(d => el[d.dataset.id] = d);
+function paint(id) { const a = A[id] || {}, d = el[id]; d.querySelector('.ok').setAttribute('aria-pressed', a.v === 'ok'); d.querySelector('.no').setAttribute('aria-pressed', a.v === 'no'); d.classList.toggle('good', a.v === 'ok'); d.classList.toggle('noted', a.v === 'no'); const t = d.querySelector('textarea'); if (t.value !== (a.t || '') && document.activeElement !== t) t.value = a.t || ''; }
+function sum() {
+  const done = all.filter(r => A[r.id] && A[r.id].v).length, bad = all.filter(r => A[r.id] && A[r.id].v === 'no').length;
+  $('count').textContent = done + ' of ' + all.length + ' done, ' + bad + ' to change';
+  const g = {}; for (const r of PARTS[3].rows) if (A[r.id] && A[r.id].v === 'no') g[r.group] = (g[r.group] || 0) + 1;
+  const many = Object.keys(g).filter(k => g[k] >= 2);
+  $('more').innerHTML = many.length ? 'Part 4 has 2 or more lines to change in: <b>' + many.map(esc).join(', ') + '</b>. More lines from that group need a person. Pick the group on the <a href="spanish-review.html">page with every line</a>, or tell Mr. Scott.' : '';
+  document.querySelectorAll('.row').forEach(d => d.style.display = $('left').checked && A[d.dataset.id] && A[d.dataset.id].v && !d.contains(document.activeElement) ? 'none' : '');
+}
+$('list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.closest('.row'), id = d.dataset.id, v = b.classList.contains('ok') ? 'ok' : 'no', a = A[id] || (A[id] = {}); a.v = a.v === v ? '' : v; if (a.v === 'no') d.querySelector('textarea').focus(); paint(id); save(); sum(); });
+$('list').addEventListener('input', e => { const id = e.target.closest('.row').dataset.id, a = A[id] || (A[id] = {}); a.t = e.target.value; if (a.t.trim()) a.v = 'no'; paint(id); save(); sum(); });
+$('left').addEventListener('change', sum);
+$('copy').addEventListener('click', async () => {
+  const out = PARTS.map((p, i) => { const no = p.rows.filter(r => A[r.id] && A[r.id].v === 'no'), ok = p.rows.filter(r => A[r.id] && A[r.id].v === 'ok').length; return 'PART ' + (i + 1) + '. ' + p.title + ': ' + ok + ' fine, ' + no.length + ' to change, ' + (p.rows.length - ok - no.length) + ' not read\n' + no.map(r => '\n[' + (r.group || p.title) + '] ' + r.where + '\n  English: ' + r.en + '\n  Now: ' + r.es + '\n  Better: ' + (A[r.id].t || '(no version typed)')).join('\n'); });
+  const text = 'Rift Runners Spanish short list (game version __BUILD__)\n\n' + out.join('\n\n');
+  try { await navigator.clipboard.writeText(text); $('copy').textContent = 'Copied'; } catch (e) { window.prompt('Copy this text:', text); }
+  setTimeout(() => $('copy').textContent = 'Copy my answers', 2500);
+});
+$('clear').addEventListener('click', () => { if (confirm('Clear every answer on this computer?')) { A = {}; save(); all.forEach(r => paint(r.id)); document.querySelectorAll('textarea').forEach(t => t.value = ''); sum(); } });
+all.forEach(r => paint(r.id)); sum();
+</script>
+</body>
+</html>

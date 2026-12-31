@@ -1,0 +1,20 @@
+EDITS FOR src/components/SoundRuleModal.tsx
+S-598
+2 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+import { isMultiPartPattern, isSilentETile, isSyllablePattern, sound, tileSoundKey } from '../lib/audio';
+----- REPLACE it with this exact text -----
+import { isMultiPartPattern, isSilentETile, isSyllablePattern, sound, tileSoundKey } from '../lib/audio';
+import { spanishTipSteps } from '../lib/spanishSpeech';
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+                  sound.stopSpeaking();
+                  void sound.speakFallback(`${spanishTip.tipEs} ${spanishTip.bridgeEs}`, 'es-MX');
+----- REPLACE it with this exact text -----
+                  // S-598: Spanish in the Spanish voice, each English example word in its own English clip.
+                  void sound.speakSequence(spanishTipSteps(String(pattern), `${spanishTip.tipEs} ${spanishTip.bridgeEs}`));
+----- END EDIT -----

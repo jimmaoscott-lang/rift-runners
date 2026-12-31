@@ -1,0 +1,268 @@
+EDITS FOR src/data/ellSpanish.ts
+S-597
+35 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+    tipEs: '"air" suena como "er" de "mercer" en inglés, con la boca un poco abierta, como en "chair". No digas "ai" como en español.',
+----- REPLACE it with this exact text -----
+    tipEs: '"air" suena como una "e" seguida de la "r" suave del inglés, como en "chair". Abre un poco la boca. No digas "ai" como en español.',
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+export const WORD_GLOSSES: Record<string, WordGloss> = {
+----- REPLACE it with this exact text -----
+export const WORD_GLOSSES: Record<string, WordGloss> = {
+  // S-597: five words that had no meaning line.
+  bed: { es: 'cama', enDef: 'A piece of furniture you sleep on.' },
+  leg: { es: 'pierna', enDef: 'The part of your body you stand and walk on.' },
+  set: { es: 'poner', enDef: 'To put something in a place.' },
+  beg: { es: 'rogar', enDef: 'To ask for something again and again because you want it so much.' },
+  let: { es: 'dejar', enDef: 'To say that someone may do something.' },
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+  chat: { es: 'charlar', enDef: 'To talk in a friendly, casual way.' },
+  chin: { es: 'barbilla', enDef: 'The bottom front part of your face below your mouth.' },
+  chip: { es: 'ficha / astilla', enDef: 'A small broken piece, or a crunchy snack.' },
+----- REPLACE it with this exact text -----
+  chat: { es: 'charlar', enDef: 'To talk in a friendly, casual way.', cognate: false },
+  chin: { es: 'barbilla', enDef: 'The bottom front part of your face below your mouth.' },
+  chip: { es: 'trocito / papita frita', enDef: 'A small broken piece, or a crunchy snack.' },
+----- END EDIT -----
+
+===== EDIT 4 =====
+----- FIND this exact text -----
+  mix: { es: 'mezclar', enDef: 'To combine two or more things together.' },
+----- REPLACE it with this exact text -----
+  mix: { es: 'mezclar', enDef: 'To combine two or more things together.', cognate: false },
+----- END EDIT -----
+
+===== EDIT 5 =====
+----- FIND this exact text -----
+  pin: { es: 'alfiler', enDef: 'A thin pointed metal fastener.' },
+----- REPLACE it with this exact text -----
+  pin: { es: 'alfiler', enDef: 'A thin pointed metal fastener.', cognate: false },
+----- END EDIT -----
+
+===== EDIT 6 =====
+----- FIND this exact text -----
+  rush: { es: 'prisa / correr', enDef: 'To move very fast with urgency.' },
+----- REPLACE it with this exact text -----
+  rush: { es: 'darse prisa / correr', enDef: 'To move very fast with urgency.' },
+----- END EDIT -----
+
+===== EDIT 7 =====
+----- FIND this exact text -----
+  zip: { es: 'cierre / pasar rápido', enDef: 'To close a zipper, or move very quickly.' },
+----- REPLACE it with this exact text -----
+  zip: { es: 'subir el cierre / pasar rápido', enDef: 'To close a zipper, or move very quickly.' },
+----- END EDIT -----
+
+===== EDIT 8 =====
+----- FIND this exact text -----
+  shell: { es: 'concha', enDef: 'The hard outer covering that protects a turtle, snail, or egg.' },
+----- REPLACE it with this exact text -----
+  shell: { es: 'caparazón o cascarón', enDef: 'The hard outer covering that protects a turtle, snail, or egg.' },
+----- END EDIT -----
+
+===== EDIT 9 =====
+----- FIND this exact text -----
+  chance: { es: 'oportunidad', enDef: 'A possibility that something will happen, or an opportunity to try.', cognate: true },
+----- REPLACE it with this exact text -----
+  chance: { es: 'oportunidad', enDef: 'A possibility that something will happen, or an opportunity to try.', cognate: false },
+----- END EDIT -----
+
+===== EDIT 10 =====
+----- FIND this exact text -----
+  dance: { es: 'bailar', enDef: 'To move your body in rhythm with music.', cognate: true },
+----- REPLACE it with this exact text -----
+  dance: { es: 'bailar o danzar', enDef: 'To move your body in rhythm with music.', cognate: true },
+----- END EDIT -----
+
+===== EDIT 11 =====
+----- FIND this exact text -----
+  scale: { es: 'escala o escama', enDef: 'A tool for weighing, or one of the thin hard plates on a fish or snake.' },
+----- REPLACE it with this exact text -----
+  scale: { es: 'báscula o escama', enDef: 'A tool for weighing, or one of the thin hard plates on a fish or snake.' },
+----- END EDIT -----
+
+===== EDIT 12 =====
+----- FIND this exact text -----
+  claim: { es: 'reclamar', enDef: 'To say something is true, or to say something is yours.' },
+----- REPLACE it with this exact text -----
+  claim: { es: 'afirmar o reclamar', enDef: 'To say something is true, or to say something is yours.' },
+----- END EDIT -----
+
+===== EDIT 13 =====
+----- FIND this exact text -----
+  goal: { es: 'meta u objetivo', enDef: 'Something you work to reach, or a score in a game.', cognate: true },
+----- REPLACE it with this exact text -----
+  goal: { es: 'meta o gol', enDef: 'Something you work to reach, or a score in a game.', cognate: true },
+----- END EDIT -----
+
+===== EDIT 14 =====
+----- FIND this exact text -----
+  own: { es: 'propio', enDef: 'To have something that belongs to you.' },
+----- REPLACE it with this exact text -----
+  own: { es: 'ser dueño de', enDef: 'To have something that belongs to you.' },
+----- END EDIT -----
+
+===== EDIT 15 =====
+----- FIND this exact text -----
+  coy: { es: 'tímido', enDef: 'Acting shy on purpose.' },
+----- REPLACE it with this exact text -----
+  coy: { es: 'que se hace el tímido', enDef: 'Acting shy on purpose.' },
+----- END EDIT -----
+
+===== EDIT 16 =====
+----- FIND this exact text -----
+  worst: { es: 'peor', enDef: 'The most bad.' },
+----- REPLACE it with this exact text -----
+  worst: { es: 'el peor', enDef: 'The most bad.' },
+----- END EDIT -----
+
+===== EDIT 17 =====
+----- FIND this exact text -----
+  dorm: { es: 'dormitorio', enDef: 'A building where students sleep.' },
+----- REPLACE it with this exact text -----
+  dorm: { es: 'residencia estudiantil', enDef: 'A building where students sleep.' },
+----- END EDIT -----
+
+===== EDIT 18 =====
+----- FIND this exact text -----
+  target: { es: 'blanco u objetivo', enDef: 'The thing you aim at.' },
+----- REPLACE it with this exact text -----
+  target: { es: 'blanco u objetivo', enDef: 'The thing you aim at.', cognate: false },
+----- END EDIT -----
+
+===== EDIT 19 =====
+----- FIND this exact text -----
+  magnet: { es: 'imán', enDef: 'A metal that pulls iron to it.' },
+  helmet: { es: 'casco', enDef: 'A hard hat that keeps your head safe.' },
+  cannon: { es: 'cañón', enDef: 'A big gun on wheels that fires heavy balls.' },
+  contest: { es: 'concurso', enDef: 'A game or test to see who is best.' },
+----- REPLACE it with this exact text -----
+  magnet: { es: 'imán', enDef: 'A metal that pulls iron to it.', cognate: false },
+  helmet: { es: 'casco', enDef: 'A hard hat that keeps your head safe.', cognate: false },
+  cannon: { es: 'cañón', enDef: 'A big gun on wheels that fires heavy balls.' },
+  contest: { es: 'concurso', enDef: 'A game or test to see who is best.', cognate: false },
+----- END EDIT -----
+
+===== EDIT 20 =====
+----- FIND this exact text -----
+  expect: { es: 'esperar', enDef: 'To think that something will happen.' },
+----- REPLACE it with this exact text -----
+  expect: { es: 'esperar', enDef: 'To think that something will happen.', cognate: false },
+----- END EDIT -----
+
+===== EDIT 21 =====
+----- FIND this exact text -----
+  interject: { es: 'interponer', enDef: 'To put in a word while others are talking.' },
+----- REPLACE it with this exact text -----
+  interject: { es: 'interrumpir con un comentario', enDef: 'To put in a word while others are talking.' },
+----- END EDIT -----
+
+===== EDIT 22 =====
+----- FIND this exact text -----
+  quiet: { es: 'silencioso', enDef: 'With little or no sound.' },
+----- REPLACE it with this exact text -----
+  quiet: { es: 'silencioso', enDef: 'With little or no sound.', cognate: false },
+----- END EDIT -----
+
+===== EDIT 23 =====
+----- FIND this exact text -----
+  sheer: { es: 'total o muy fino', enDef: 'Very steep, or so thin you can see through it.' },
+----- REPLACE it with this exact text -----
+  sheer: { es: 'muy empinado o muy fino', enDef: 'Very steep, or so thin you can see through it.' },
+----- END EDIT -----
+
+===== EDIT 24 =====
+----- FIND this exact text -----
+  urge: { es: 'impulso o animar', enDef: 'A strong wish to do something.' },
+----- REPLACE it with this exact text -----
+  urge: { es: 'impulso o animar', enDef: 'A strong wish to do something.', cognate: false },
+----- END EDIT -----
+
+===== EDIT 25 =====
+----- FIND this exact text -----
+  charm: { es: 'encanto o amuleto', enDef: 'A small thing worn for luck.' },
+----- REPLACE it with this exact text -----
+  charm: { es: 'amuleto', enDef: 'A small thing worn for luck.' },
+----- END EDIT -----
+
+===== EDIT 26 =====
+----- FIND this exact text -----
+  if (WORD_GLOSSES[key]) return WORD_GLOSSES[key];
+----- REPLACE it with this exact text -----
+  const gloss = WORD_GLOSSES[key];
+  // S-597: the word list's cognate mark counts too. A mark typed here (true or false) wins.
+  if (gloss) return { ...gloss, cognate: gloss.cognate ?? Boolean(fallbackCognate) };
+----- END EDIT -----
+
+===== EDIT 27 =====
+----- FIND this exact text -----
+        descEs: 'Cada golpe golpea a todas las criaturas que sostiene.',
+----- REPLACE it with this exact text -----
+        descEs: 'Cada golpe les da a todas las criaturas que sostiene.',
+----- END EDIT -----
+
+===== EDIT 28 =====
+----- FIND this exact text -----
+    descEs: 'Ralentiza a cada criatura dentro de su anillo de frío.',
+----- REPLACE it with this exact text -----
+    descEs: 'Frena a las criaturas dentro de su anillo. El frío casi no afecta a las que lo resisten.',
+----- END EDIT -----
+
+===== EDIT 29 =====
+----- FIND this exact text -----
+        descEs: 'Cada pocos segundos congela por completo a los enemigos en su radio.',
+----- REPLACE it with this exact text -----
+        descEs: 'Cada pocos segundos congela a las criaturas de su anillo, menos a las que resisten el frío.',
+----- END EDIT -----
+
+===== EDIT 30 =====
+----- FIND this exact text -----
+        descEs: 'Dispara un rayo veloz que atraviesa hasta 4 enemigos en línea recta.',
+----- REPLACE it with this exact text -----
+        descEs: 'Dispara un rayo veloz que atraviesa hasta 3 enemigos en línea recta.',
+----- END EDIT -----
+
+===== EDIT 31 =====
+----- FIND this exact text -----
+    descEs: 'Vórtice en el sendero que jala hacia atrás a enemigos terrestres y voladores.',
+----- REPLACE it with this exact text -----
+    descEs: 'Vórtice en el camino que frena a las criaturas y jala hacia atrás a las más ligeras. Las criaturas pesadas resisten el jalón.',
+----- END EDIT -----
+
+===== EDIT 32 =====
+----- FIND this exact text -----
+        nameEs: 'Pozo Singular',
+        descEs: 'Jala enemigos hacia atrás con fuerza y rompe su armadura durante 4 segundos.',
+----- REPLACE it with this exact text -----
+        nameEs: 'Pozo de Singularidad',
+        descEs: 'Jala hacia atrás a las criaturas más ligeras y rompe su armadura durante 3 segundos.',
+----- END EDIT -----
+
+===== EDIT 33 =====
+----- FIND this exact text -----
+        descEs: 'Congela por completo a cada enemigo atrapado dentro del vórtice cada pocos segundos.',
+----- REPLACE it with this exact text -----
+        descEs: 'Cada 5 segundos detiene un momento a las criaturas de tierra y aire que no lo resisten.',
+----- END EDIT -----
+
+===== EDIT 34 =====
+----- FIND this exact text -----
+        nameEs: 'Lente Cazador',
+----- REPLACE it with this exact text -----
+        nameEs: 'Lente Cazadora',
+----- END EDIT -----
+
+===== EDIT 35 =====
+----- FIND this exact text -----
+    descEs: 'Carga despacio. Luego una sola explosión golpea un tramo muy ancho del camino. Las placas y los escudos no la debilitan. Tiene un alcance medio y es cara. Su trabajo es un enjambre.',
+----- REPLACE it with this exact text -----
+    descEs: 'Carga despacio. Luego una sola explosión golpea un tramo muy ancho del camino. Las placas y los escudos no la debilitan. Tiene un alcance medio y es cara. Es la mejor contra un enjambre.',
+----- END EDIT -----

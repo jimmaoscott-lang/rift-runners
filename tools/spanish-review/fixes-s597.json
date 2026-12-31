@@ -1,0 +1,449 @@
+[
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "scale",
+  "old": "escala o escama",
+  "new": "báscula o escama",
+  "why": "The meaning is a tool for weighing. That is báscula; escala is a map scale or a ladder."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "chip",
+  "old": "ficha / astilla",
+  "new": "trocito / papita frita",
+  "why": "Ficha is a game token. The meaning is a small broken piece or a crunchy snack."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "zip",
+  "old": "cierre / pasar rápido",
+  "new": "subir el cierre / pasar rápido",
+  "why": "Cierre is the zipper itself. The meaning is to close it."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "rush",
+  "old": "prisa / correr",
+  "new": "darse prisa / correr",
+  "why": "The meaning is an action; prisa alone is a thing."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "shell",
+  "old": "concha",
+  "new": "caparazón o cascarón",
+  "why": "The meaning is the cover of a turtle, a snail or an egg. Concha is a seashell, and a crude word in some countries."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "claim",
+  "old": "reclamar",
+  "new": "afirmar o reclamar",
+  "why": "The first meaning is to say something is true: afirmar."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "own",
+  "old": "propio",
+  "new": "ser dueño de",
+  "why": "The meaning is an action: to have something that belongs to you."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "coy",
+  "old": "tímido",
+  "new": "que se hace el tímido",
+  "why": "The meaning is acting shy on purpose."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "charm",
+  "old": "encanto o amuleto",
+  "new": "amuleto",
+  "why": "The meaning is a small thing worn for luck. Encanto is personal charm."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "worst",
+  "old": "peor",
+  "new": "el peor",
+  "why": "Peor alone means worse, which is its own word in the game."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "dorm",
+  "old": "dormitorio",
+  "new": "residencia estudiantil",
+  "why": "Dormitorio is a bedroom, and the game uses it for bedroom."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "sheer",
+  "old": "total o muy fino",
+  "new": "muy empinado o muy fino",
+  "why": "The meaning is very steep or see-through. Total is another meaning that the student does not see."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "interject",
+  "old": "interponer",
+  "new": "interrumpir con un comentario",
+  "why": "Interponer is to put something in the way. The meaning is to put in a word while others talk."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "goal",
+  "old": "meta u objetivo",
+  "new": "meta o gol",
+  "why": "The meaning includes a score in a game: gol, the word that looks like goal."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "word": "dance",
+  "old": "bailar",
+  "new": "bailar o danzar",
+  "why": "Marked as a cognate, and bailar does not look like dance. Danzar does."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "old": "Ralentiza a cada criatura dentro de su anillo de frío.",
+  "new": "Frena a las criaturas dentro de su anillo. El frío casi no afecta a las que lo resisten.",
+  "why": "The Spanish left out that some creatures resist cold."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "old": "Cada pocos segundos congela por completo a los enemigos en su radio.",
+  "new": "Cada pocos segundos congela a las criaturas de su anillo, menos a las que resisten el frío.",
+  "why": "The Spanish said it freezes every enemy."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "old": "Cada golpe golpea a todas las criaturas que sostiene.",
+  "new": "Cada golpe les da a todas las criaturas que sostiene.",
+  "why": "Golpe golpea repeats itself."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "old": "Dispara un rayo veloz que atraviesa hasta 4 enemigos en línea recta.",
+  "new": "Dispara un rayo veloz que atraviesa hasta 3 enemigos en línea recta.",
+  "why": "The English says 3 enemies."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "old": "Vórtice en el sendero que jala hacia atrás a enemigos terrestres y voladores.",
+  "new": "Vórtice en el camino que frena a las criaturas y jala hacia atrás a las más ligeras. Las criaturas pesadas resisten el jalón.",
+  "why": "The Spanish left out the slowing and that heavy creatures resist."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "old": "Pozo Singular",
+  "new": "Pozo de Singularidad",
+  "why": "Singular only means unusual."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "old": "Jala enemigos hacia atrás con fuerza y rompe su armadura durante 4 segundos.",
+  "new": "Jala hacia atrás a las criaturas más ligeras y rompe su armadura durante 3 segundos.",
+  "why": "The English says 3 seconds, and only lighter creatures are pulled."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "old": "Congela por completo a cada enemigo atrapado dentro del vórtice cada pocos segundos.",
+  "new": "Cada 5 segundos detiene un momento a las criaturas de tierra y aire que no lo resisten.",
+  "why": "The Spanish said it freezes every enemy. The English says a brief hold, every 5 seconds, with some that resist."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "old": "Lente Cazador",
+  "new": "Lente Cazadora",
+  "why": "The rest of the game says la Lente."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "old": "Tiene un alcance medio y es cara. Su trabajo es un enjambre.",
+  "new": "Tiene un alcance medio y es cara. Es la mejor contra un enjambre.",
+  "why": "Word for word from English; it made no sense in Spanish."
+ },
+ {
+  "file": "src/data/ellSpanish.ts",
+  "old": "\"air\" suena como \"er\" de \"mercer\" en inglés, con la boca un poco abierta, como en \"chair\". No digas \"ai\" como en español.",
+  "new": "\"air\" suena como una \"e\" seguida de la \"r\" suave del inglés, como en \"chair\". Abre un poco la boca. No digas \"ai\" como en español.",
+  "why": "The er in mercer is another sound. The tip taught the wrong one."
+ },
+ {
+  "file": "src/data/intel.ts",
+  "old": "The Thornking gobierna el bosque.",
+  "new": "El Thornking gobierna el bosque.",
+  "why": "English The in a Spanish line."
+ },
+ {
+  "file": "src/data/intel.ts",
+  "old": "The Iron Warden gobierna la Fundición.",
+  "new": "El Iron Warden gobierna la Fundición.",
+  "why": "English The in a Spanish line."
+ },
+ {
+  "file": "src/data/intel.ts",
+  "old": "The Gale Wraith viaja con el viento.",
+  "new": "El Gale Wraith viaja con el viento.",
+  "why": "English The in a Spanish line."
+ },
+ {
+  "file": "src/data/intel.ts",
+  "old": "gaviotas del rift.",
+  "new": "gaviotas de la grieta.",
+  "why": "The game says la grieta for the rift."
+ },
+ {
+  "file": "src/data/intel.ts",
+  "old": "La bestia que abre cada rift. Sale del pozo en la última oleada. Es enorme y lenta, y un escudo grueso para casi todo cada disparo. Cuando la hieres, pide ayuda: salen campeones del rift del oeste y del rift del este.",
+  "new": "La bestia que abre cada grieta. Sale del pozo en la última oleada. Es enorme y lenta, y un escudo grueso detiene casi todo el daño de cada disparo. Cuando la hieres, pide ayuda: salen campeones de la grieta del oeste y de la grieta del este.",
+  "why": "Broken sentence (para casi todo cada disparo), and rift for grieta."
+ },
+ {
+  "file": "src/data/intel.ts",
+  "old": "La capa detiene casi todo cada golpe.",
+  "new": "La capa detiene casi todo el daño de cada golpe.",
+  "why": "Broken sentence."
+ },
+ {
+  "file": "src/data/intel.ts",
+  "old": "entre al círculo de un Sentinel Lens.",
+  "new": "entre al círculo de una Sentinel Lens.",
+  "why": "The game says la Lente."
+ },
+ {
+  "file": "src/data/intel.ts",
+  "old": "Construye un Sentinel Lens junto al camino.",
+  "new": "Construye una Sentinel Lens junto al camino.",
+  "why": "The game says la Lente."
+ },
+ {
+  "file": "src/data/intel.ts",
+  "old": "si un Sentinel Lens no la ve.",
+  "new": "si una Sentinel Lens no la ve.",
+  "why": "The game says la Lente."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Reorganicemos la defensa e inténtalo de nuevo.",
+  "new": "Reorganicemos la defensa e intentémoslo de nuevo.",
+  "why": "The sentence changed from we to you."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Llena los dos Sellos de Grieta a la izquierda",
+  "new": "Llena los dos Candados de la Grieta a la izquierda",
+  "why": "The Spanish used Sello for the Rift Lock and for the Rift Seal. The rest of the game says candado for the lock."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Llena los Sellos de \"o\" y \"u\" cortas",
+  "new": "Llena los candados de \"o\" y \"u\" cortas",
+  "why": "The Spanish used Sello for the Rift Lock and for the Rift Seal. The rest of the game says candado for the lock."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Frena a los Brutos en el puente de raíces y usa especialidades de Nivel 3.",
+  "new": "Frena a los Brutos en el puente de raíces con Tótems de Escarcha y golpéalos con las mejoras Torre Francotiradora y Mortero Infernal.",
+  "why": "The voice names the tower and the two upgrades. The Spanish said Level 3 specialties."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Llena los Sellos de \"sh\" y \"ch\"",
+  "new": "Llena los candados de \"sh\" y \"ch\"",
+  "why": "The Spanish used Sello for the Rift Lock and for the Rift Seal. The rest of the game says candado for the lock."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Más allá del humo se alzan las torres del Cruce de Hierro.",
+  "new": "Adelante se alzan los puentes altos de la fundición, en el Cruce de Hierro.",
+  "why": "The English says bridges."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Sella los Sellos \"bl\", \"cl\", \"fr\" y \"gr\" en la Forja",
+  "new": "Lee bien \"bl\", \"cl\", \"fr\" y \"gr\" en la Forja",
+  "why": "Sella los Sellos repeats itself, and the English says read."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Los Chilladores blindados huyeron sobre el abismo.",
+  "new": "Los Chilladores blindados cayeron sobre el desfiladero.",
+  "why": "The English says they broke. The Spanish said they ran away."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Llena los Sellos \"sp\", \"st\", \"nd\" y \"mp\"",
+  "new": "Llena los candados \"sp\", \"st\", \"nd\" y \"mp\"",
+  "why": "The Spanish used Sello for the Rift Lock and for the Rift Seal. The rest of the game says candado for the lock."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Sella los cinco Sellos del Mundo 2",
+  "new": "Llena los cinco candados del Mundo 2",
+  "why": "The Spanish used Sello for the Rift Lock and for the Rift Seal. The rest of the game says candado for the lock."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Lee la e muda con la \"o\" larga y mantén afiladas la \"a\" y la \"i\" largas.",
+  "new": "Lee la e muda con la \"o\" larga y sigue practicando la \"a\" y la \"i\" largas.",
+  "why": "Afiladas is for knives. Word for word from keep sharp."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "y mantén afiladas tus otras vocales largas.",
+  "new": "y sigue practicando tus otras vocales largas.",
+  "why": "Afiladas is for knives. Word for word from keep sharp."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Su aliento congela una torre por un momento y llama a las Frost Witches para proteger",
+  "new": "Su aliento congela una torre por un momento, y el Wyrm llama a las Frost Witches para proteger",
+  "why": "The Spanish said the breath calls the Witches."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Llena todos los Sellos de e muda y lee el Sello",
+  "new": "Llena todos los candados de e muda y lee el Sello",
+  "why": "The Spanish used Sello for the Rift Lock and for the Rift Seal. The rest of the game says candado for the lock."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "quema más fuerte cuanto más tiempo sostiene a una criatura.",
+  "new": "quema más fuerte cuanto más tiempo apunta a una criatura.",
+  "why": "Sostener is to hold up with your hands. Word for word from hold."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Tus láseres sostuvieron a los Lurkers hasta derribarlos.",
+  "new": "Tus láseres siguieron apuntando a los Lurkers hasta derribarlos.",
+  "why": "Sostener is to hold up with your hands. Word for word from hold."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Llena todos los Sellos, lee el Sello",
+  "new": "Llena todos los candados, lee el Sello",
+  "why": "The Spanish used Sello for the Rift Lock and for the Rift Seal. The rest of the game says candado for the lock."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Lee todos los sonidos con \"r\", llena los Sellos,",
+  "new": "Lee todos los sonidos con \"r\", llena los candados,",
+  "why": "The Spanish used Sello for the Rift Lock and for the Rift Seal. The rest of the game says candado for the lock."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "de todas las formas que conoces, llena los Sellos,",
+  "new": "de todas las formas que conoces, llena los candados,",
+  "why": "The Spanish used Sello for the Rift Lock and for the Rift Seal. The rest of the game says candado for the lock."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Eso es leer con fuerza.",
+  "new": "Eso es leer muy bien.",
+  "why": "Word for word from strong reading."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "una capa gruesa de oro detiene casi todo cada golpe.",
+  "new": "una capa gruesa de oro detiene casi todo el daño de cada golpe.",
+  "why": "Broken sentence."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Lee todas las partes de palabras que conoces, llena los Sellos,",
+  "new": "Lee todas las partes de palabras que conoces, llena los candados,",
+  "why": "The Spanish used Sello for the Rift Lock and for the Rift Seal. The rest of the game says candado for the lock."
+ },
+ {
+  "file": "src/data/cutsceneScripts.ts",
+  "old": "Estás listo. Llena los Sellos,",
+  "new": "Estás listo. Llena los candados,",
+  "why": "The Spanish used Sello for the Rift Lock and for the Rift Seal. The rest of the game says candado for the lock."
+ },
+ {
+  "file": "src/data/tutorial.ts",
+  "old": "Bienvenido, Runner.",
+  "new": "Bienvenido, Corredor.",
+  "why": "The cutscenes say Corredor."
+ },
+ {
+  "file": "src/data/tutorial.ts",
+  "old": "Los candados llenos abren la ola final.",
+  "new": "Los candados llenos abren la Oleada Final.",
+  "why": "The game says oleada for a wave of creatures. Ola is a wave in the sea."
+ },
+ {
+  "file": "src/data/tutorial.ts",
+  "old": "La primera ola llega después de unas palabras más. También puedes tocar el botón de ola cuando estés listo.",
+  "new": "La primera oleada llega después de unas palabras más. También puedes tocar el botón de oleada cuando estés listo.",
+  "why": "The game says oleada for a wave of creatures. Ola is a wave in the sea."
+ },
+ {
+  "file": "src/data/phrases.ts",
+  "old": "En inglés la marca va solo al final, así que mira el final antes de leer.",
+  "new": "En inglés el signo va solo al final, así que mira el final antes de leer.",
+  "why": "A question mark is a signo."
+ },
+ {
+  "file": "src/data/scoutReports.ts",
+  "old": "en esta ola?",
+  "new": "en esta oleada?",
+  "why": "The game says oleada for a wave of creatures. Ola is a wave in the sea."
+ },
+ {
+  "file": "src/App.tsx",
+  "old": "Toca un defensor para colocarlo o mejorarlo",
+  "new": "Toca un defensor colocado para mejorarlo o venderlo",
+  "why": "The English says upgrade or sell a tower that is already placed."
+ },
+ {
+  "file": "src/components/BattleOrderCard.tsx",
+  "old": "Lee la orden. Luego toca Listo.",
+  "new": "Lee la orden. Luego toca Ready.",
+  "why": "The button on the screen says Ready in English. The Spanish named a button that is not there."
+ },
+ {
+  "file": "src/components/ScoutReportCard.tsx",
+  "old": "Lee el informe. Luego toca Listo.",
+  "new": "Lee el informe. Luego toca Ready.",
+  "why": "The button on the screen says Ready in English. The Spanish named a button that is not there."
+ },
+ {
+  "file": "src/components/ScoutReportCard.tsx",
+  "old": "Orden de la ola",
+  "new": "Orden de la oleada",
+  "why": "The game says oleada for a wave of creatures. Ola is a wave in the sea."
+ },
+ {
+  "file": "src/components/RiftSealScreen.tsx",
+  "old": "El micrófono no está encendido. Lee el Sello y luego toca Listo.",
+  "new": "El micrófono no está encendido. Lee el Sello y luego toca Done.",
+  "why": "The button on the screen says Done in English. The Spanish named a button that is not there."
+ },
+ {
+  "file": "src/components/RiftSealScreen.tsx",
+  "old": "El verificador no responde. Lee el Sello y luego toca Listo.",
+  "new": "El verificador no responde. Lee el Sello y luego toca Done.",
+  "why": "The button on the screen says Done in English. The Spanish named a button that is not there."
+ },
+ {
+  "file": "src/components/RiftSealScreen.tsx",
+  "old": "No escuché una voz. Intenta otra vez, o léelo y toca Listo.",
+  "new": "No escuché una voz. Intenta otra vez, o léelo y toca Done.",
+  "why": "The button on the screen says Done in English. The Spanish named a button that is not there."
+ },
+ {
+  "file": "src/components/RiftSealScreen.tsx",
+  "old": "Lee el Sello. Luego toca Listo.",
+  "new": "Lee el Sello. Luego toca Done.",
+  "why": "The button on the screen says Done in English. The Spanish named a button that is not there."
+ },
+ {
+  "file": "src/components/RiftSealScreen.tsx",
+  "old": "Lee la oración iluminada. Luego toca Siguiente.",
+  "new": "Lee la oración iluminada. Luego toca Next.",
+  "why": "The button on the screen says Next in English. The Spanish named a button that is not there."
+ }
+]

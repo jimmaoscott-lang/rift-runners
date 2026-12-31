@@ -1,0 +1,366 @@
+[
+ {
+  "kind": "word",
+  "id": "alfiler",
+  "file": "word-alfiler.mp3",
+  "es": "alfiler",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "cavar",
+  "file": "word-cavar.mp3",
+  "es": "cavar",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "cierre",
+  "file": "word-cierre.mp3",
+  "es": "cierre",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "descarga",
+  "file": "word-descarga.mp3",
+  "es": "descarga",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "en forma",
+  "file": "word-en-forma.mp3",
+  "es": "en forma",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "etiqueta",
+  "file": "word-etiqueta.mp3",
+  "es": "etiqueta",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "ganar",
+  "file": "word-ganar.mp3",
+  "es": "ganar",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "gas",
+  "file": "word-gas.mp3",
+  "es": "gas",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "golpe rápido",
+  "file": "word-golpe-rapido.mp3",
+  "es": "golpe rápido",
+  "dur": 1.992
+ },
+ {
+  "kind": "word",
+  "id": "golpear",
+  "file": "word-golpear.mp3",
+  "es": "golpear",
+  "dur": 1.752
+ },
+ {
+  "kind": "word",
+  "id": "laboratorio",
+  "file": "word-laboratorio.mp3",
+  "es": "laboratorio",
+  "dur": 1.92
+ },
+ {
+  "kind": "word",
+  "id": "mapa",
+  "file": "word-mapa.mp3",
+  "es": "mapa",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "mezclar",
+  "file": "word-mezclar.mp3",
+  "es": "mezclar",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "rasgar",
+  "file": "word-rasgar.mp3",
+  "es": "rasgar",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "taxi",
+  "file": "word-taxi.mp3",
+  "es": "taxi",
+  "dur": 1.872
+ },
+ {
+  "kind": "word",
+  "id": "ventilador o aficionado",
+  "file": "word-ventilador-o-aficionado.mp3",
+  "es": "ventilador o aficionado",
+  "dur": 2.544
+ },
+ {
+  "kind": "ui",
+  "id": "forge.mega",
+  "file": "ui-forge-mega.mp3",
+  "es": "¡Megaforja! La luz golpea a las criaturas de la grieta.",
+  "dur": 5.28
+ },
+ {
+  "kind": "ui",
+  "id": "forge.overheat",
+  "file": "ui-forge-overheat.mp3",
+  "es": "La forja se está calentando. Lee cada una.",
+  "dur": 4.56
+ },
+ {
+  "kind": "ui",
+  "id": "forge.title",
+  "file": "ui-forge-title.mp3",
+  "es": "Forja de runas",
+  "dur": 2.16
+ },
+ {
+  "kind": "ui",
+  "id": "hero.freeze",
+  "file": "ui-hero-freeze.mp3",
+  "es": "Tiempo congelado",
+  "dur": 2.112
+ },
+ {
+  "kind": "ui",
+  "id": "hero.meteor",
+  "file": "ui-hero-meteor.mp3",
+  "es": "Meteoro",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "hero.rally",
+  "file": "ui-hero-rally.mp3",
+  "es": "Grito de guerra",
+  "dur": 1.968
+ },
+ {
+  "kind": "ui",
+  "id": "hud.finalWave",
+  "file": "ui-hud-finalwave.mp3",
+  "es": "¡Última oleada!",
+  "dur": 1.944
+ },
+ {
+  "kind": "ui",
+  "id": "hud.wave",
+  "file": "ui-hud-wave.mp3",
+  "es": "Oleada",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "hud.waveCleared",
+  "file": "ui-hud-wavecleared.mp3",
+  "es": "¡Oleada vencida! Sigue leyendo para traer la próxima. Construye mientras puedas.",
+  "dur": 7.752
+ },
+ {
+  "kind": "ui",
+  "id": "num.1",
+  "file": "ui-num-1.mp3",
+  "es": "1",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.10",
+  "file": "ui-num-10.mp3",
+  "es": "10",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.11",
+  "file": "ui-num-11.mp3",
+  "es": "11",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.12",
+  "file": "ui-num-12.mp3",
+  "es": "12",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.13",
+  "file": "ui-num-13.mp3",
+  "es": "13",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.14",
+  "file": "ui-num-14.mp3",
+  "es": "14",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.15",
+  "file": "ui-num-15.mp3",
+  "es": "15",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.2",
+  "file": "ui-num-2.mp3",
+  "es": "2",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.3",
+  "file": "ui-num-3.mp3",
+  "es": "3",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.4",
+  "file": "ui-num-4.mp3",
+  "es": "4",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.5",
+  "file": "ui-num-5.mp3",
+  "es": "5",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.6",
+  "file": "ui-num-6.mp3",
+  "es": "6",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.7",
+  "file": "ui-num-7.mp3",
+  "es": "7",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.8",
+  "file": "ui-num-8.mp3",
+  "es": "8",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "num.9",
+  "file": "ui-num-9.mp3",
+  "es": "9",
+  "dur": 1.872
+ },
+ {
+  "kind": "ui",
+  "id": "rule.asIn",
+  "file": "ui-rule-asin.mp3",
+  "es": "como en",
+  "dur": 0.6778
+ },
+ {
+  "kind": "ui",
+  "id": "rule.cvc",
+  "file": "ui-rule-cvc.mp3",
+  "es": "Una vocal, cerrada por una consonante, hace su sonido corto.",
+  "dur": 4.202
+ },
+ {
+  "kind": "ui",
+  "id": "rule.gotIt",
+  "file": "ui-rule-gotit.mp3",
+  "es": "Entendido",
+  "dur": 0.8294
+ },
+ {
+  "kind": "ui",
+  "id": "rule.keyWord",
+  "file": "ui-rule-keyword.mp3",
+  "es": "Palabra clave",
+  "dur": 1.944
+ },
+ {
+  "kind": "ui",
+  "id": "rule.like",
+  "file": "ui-rule-like.mp3",
+  "es": "como en",
+  "dur": 0.6778
+ },
+ {
+  "kind": "ui",
+  "id": "rule.says",
+  "file": "ui-rule-says.mp3",
+  "es": "dice",
+  "dur": 0.5971
+ },
+ {
+  "kind": "ui",
+  "id": "rule.tryAgain",
+  "file": "ui-rule-tryagain.mp3",
+  "es": "Tu turno. Léela otra vez y elige la que suena igual.",
+  "dur": 4.2272
+ },
+ {
+  "kind": "ui",
+  "id": "rule.v.a",
+  "file": "ui-rule-v-a.mp3",
+  "es": "La letra A dice",
+  "dur": 1.1326
+ },
+ {
+  "kind": "ui",
+  "id": "rule.v.e",
+  "file": "ui-rule-v-e.mp3",
+  "es": "La letra E dice",
+  "dur": 1.2051
+ },
+ {
+  "kind": "ui",
+  "id": "rule.v.i",
+  "file": "ui-rule-v-i.mp3",
+  "es": "La letra I dice",
+  "dur": 1.2031
+ },
+ {
+  "kind": "ui",
+  "id": "rule.v.o",
+  "file": "ui-rule-v-o.mp3",
+  "es": "La letra O dice",
+  "dur": 1.1782
+ },
+ {
+  "kind": "ui",
+  "id": "rule.v.u",
+  "file": "ui-rule-v-u.mp3",
+  "es": "La letra U dice",
+  "dur": 1.1724
+ }
+]

@@ -1,0 +1,174 @@
+EDITS FOR src/data/cutsceneScripts.ts
+S-597
+24 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+        es: ["Llena los dos Sellos de Grieta a la izquierda con lecturas claras de \"a\" e \"i\" cortas.", "Activa Impulso, Meteoro y Congelar en la barra superior cuando estén cargados. ¿Listo?"],
+----- REPLACE it with this exact text -----
+        es: ["Llena los dos Candados de la Grieta a la izquierda con lecturas claras de \"a\" e \"i\" cortas.", "Activa Impulso, Meteoro y Congelar en la barra superior cuando estén cargados. ¿Listo?"],
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+        es: ["El Ancla recibió demasiados golpes y la grieta logró pasar. Ánimo, Corredor.", "Cada palabra que leíste te hizo más fuerte. Reorganicemos la defensa e inténtalo de nuevo."],
+----- REPLACE it with this exact text -----
+        es: ["El Ancla recibió demasiados golpes y la grieta logró pasar. Ánimo, Corredor.", "Cada palabra que leíste te hizo más fuerte. Reorganicemos la defensa e intentémoslo de nuevo."],
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+        es: ["Cañón de Brasas desbloqueado: colócalo junto al puente para frenar grupos con fuego.", "Llena los Sellos de \"o\" y \"u\" cortas para desbloquear la Oleada Final."],
+----- REPLACE it with this exact text -----
+        es: ["Cañón de Brasas desbloqueado: colócalo junto al puente para frenar grupos con fuego.", "Llena los candados de \"o\" y \"u\" cortas para desbloquear la Oleada Final."],
+----- END EDIT -----
+
+===== EDIT 4 =====
+----- FIND this exact text -----
+        es: ["El Rey Espina atravesó la puerta de la ciudadela.", "Frena a los Brutos en el puente de raíces y usa especialidades de Nivel 3."],
+----- REPLACE it with this exact text -----
+        es: ["El Rey Espina atravesó la puerta de la ciudadela.", "Frena a los Brutos en el puente de raíces con Tótems de Escarcha y golpéalos con las mejoras Torre Francotiradora y Mortero Infernal."],
+----- END EDIT -----
+
+===== EDIT 5 =====
+----- FIND this exact text -----
+        es: ["Los Diablillos resisten la mitad del frío. Usa Agujas Tesla y Cañones de Brasas contra grupos.", "Llena los Sellos de \"sh\" y \"ch\" en la Forja para abrir la Oleada Final."],
+----- REPLACE it with this exact text -----
+        es: ["Los Diablillos resisten la mitad del frío. Usa Agujas Tesla y Cañones de Brasas contra grupos.", "Llena los candados de \"sh\" y \"ch\" en la Forja para abrir la Oleada Final."],
+----- END EDIT -----
+
+===== EDIT 6 =====
+----- FIND this exact text -----
+        es: ["Más allá del humo se alzan las torres del Cruce de Hierro.", "Próxima etapa: Cruce de Hierro con Chilladores voladores blindados."],
+----- REPLACE it with this exact text -----
+        es: ["Adelante se alzan los puentes altos de la fundición, en el Cruce de Hierro.", "Próxima etapa: Cruce de Hierro con Chilladores voladores blindados."],
+----- END EDIT -----
+
+===== EDIT 7 =====
+----- FIND this exact text -----
+        es: ["Las Torretas Riel y las Agujas Tesla alcanzan a los voladores. Constrúyelas cerca del camino.", "Sella los Sellos \"bl\", \"cl\", \"fr\" y \"gr\" en la Forja para abrir la Oleada Final."],
+----- REPLACE it with this exact text -----
+        es: ["Las Torretas Riel y las Agujas Tesla alcanzan a los voladores. Constrúyelas cerca del camino.", "Lee bien \"bl\", \"cl\", \"fr\" y \"gr\" en la Forja para abrir la Oleada Final."],
+----- END EDIT -----
+
+===== EDIT 8 =====
+----- FIND this exact text -----
+        es: ["¡Cruce de Hierro asegurado! Los Chilladores blindados huyeron sobre el abismo.", "Tus lecturas limpias de \"bl\", \"cl\", \"fr\" y \"gr\" mantuvieron firme la defensa aérea."],
+----- REPLACE it with this exact text -----
+        es: ["¡Cruce de Hierro asegurado! Los Chilladores blindados cayeron sobre el desfiladero.", "Tus lecturas limpias de \"bl\", \"cl\", \"fr\" y \"gr\" mantuvieron firme la defensa aérea."],
+----- END EDIT -----
+
+===== EDIT 9 =====
+----- FIND this exact text -----
+        es: ["Nueva trampa desbloqueada: la Trampa de Gravedad jala hacia atrás a enemigos terrestres y voladores.", "Llena los Sellos \"sp\", \"st\", \"nd\" y \"mp\" en la Forja para abrir la Oleada Final."],
+----- REPLACE it with this exact text -----
+        es: ["Nueva trampa desbloqueada: la Trampa de Gravedad jala hacia atrás a enemigos terrestres y voladores.", "Llena los candados \"sp\", \"st\", \"nd\" y \"mp\" en la Forja para abrir la Oleada Final."],
+----- END EDIT -----
+
+===== EDIT 10 =====
+----- FIND this exact text -----
+        es: ["Combina Trampas de Gravedad, Torretas Riel y Agujas Tesla alrededor del anillo de lava.", "Sella los cinco Sellos del Mundo 2 y derrota al Guardián de Hierro."],
+----- REPLACE it with this exact text -----
+        es: ["Combina Trampas de Gravedad, Torretas Riel y Agujas Tesla alrededor del anillo de lava.", "Llena los cinco candados del Mundo 2 y derrota al Guardián de Hierro."],
+----- END EDIT -----
+
+===== EDIT 11 =====
+----- FIND this exact text -----
+        es: ["Tu nuevo Rociador de Ácido derrite la armadura, así que todas las torres golpean a los Granite Shellbacks con toda su fuerza. Construye dentro de las curvas cerradas para alcanzar el camino dos veces.", "Lee la e muda con la \"o\" larga y mantén afiladas la \"a\" y la \"i\" largas."],
+----- REPLACE it with this exact text -----
+        es: ["Tu nuevo Rociador de Ácido derrite la armadura, así que todas las torres golpean a los Granite Shellbacks con toda su fuerza. Construye dentro de las curvas cerradas para alcanzar el camino dos veces.", "Lee la e muda con la \"o\" larga y sigue practicando la \"a\" y la \"i\" largas."],
+----- END EDIT -----
+
+===== EDIT 12 =====
+----- FIND this exact text -----
+        es: ["Tu nuevo Lanzador de Cristales de la Grieta hace crecer cristales sobre los perros y los frena. Usa Agujas Tesla contra las manadas y Arqueros contra los Wyverns.", "Lee la e muda con la \"u\" larga y la \"e\" larga, y mantén afiladas tus otras vocales largas."],
+----- REPLACE it with this exact text -----
+        es: ["Tu nuevo Lanzador de Cristales de la Grieta hace crecer cristales sobre los perros y los frena. Usa Agujas Tesla contra las manadas y Arqueros contra los Wyverns.", "Lee la e muda con la \"u\" larga y la \"e\" larga, y sigue practicando tus otras vocales largas."],
+----- END EDIT -----
+
+===== EDIT 13 =====
+----- FIND this exact text -----
+        es: ["Fortaleza Aguja de Tormenta, Corredor. Una tormenta abrió una brecha en el muro y el Frostfang Wyrm viene por ella. Es una serpiente de hielo del tamaño de un puente.", "Su aliento congela una torre por un momento y llama a las Frost Witches para proteger a sus aliados con hielo."],
+----- REPLACE it with this exact text -----
+        es: ["Fortaleza Aguja de Tormenta, Corredor. Una tormenta abrió una brecha en el muro y el Frostfang Wyrm viene por ella. Es una serpiente de hielo del tamaño de un puente.", "Su aliento congela una torre por un momento, y el Wyrm llama a las Frost Witches para proteger a sus aliados con hielo."],
+----- END EDIT -----
+
+===== EDIT 14 =====
+----- FIND this exact text -----
+        es: ["Tu nuevo Lanzallamas derrite al instante el escudo de hielo de una Witch. Pon uno cerca del camino y detén primero a las Witches.", "Llena todos los Sellos de e muda y lee el Sello de la Grieta para traer la Oleada Final. Hiere al Wyrm lo suficiente y caerá al suelo, donde todas las torres pueden golpearlo."],
+----- REPLACE it with this exact text -----
+        es: ["Tu nuevo Lanzallamas derrite al instante el escudo de hielo de una Witch. Pon uno cerca del camino y detén primero a las Witches.", "Llena todos los candados de e muda y lee el Sello de la Grieta para traer la Oleada Final. Hiere al Wyrm lo suficiente y caerá al suelo, donde todas las torres pueden golpearlo."],
+----- END EDIT -----
+
+===== EDIT 15 =====
+----- FIND this exact text -----
+        es: ["Tu nueva Torreta Láser quema más fuerte cuanto más tiempo sostiene a una criatura. No apunta a un Mirror Crab, así que usa fuego o ácido contra los cangrejos.", "Lee los equipos de vocales \"igh\", \"oa\", \"ow\" y \"ou\" para sellar los bajíos."],
+----- REPLACE it with this exact text -----
+        es: ["Tu nueva Torreta Láser quema más fuerte cuanto más tiempo apunta a una criatura. No apunta a un Mirror Crab, así que usa fuego o ácido contra los cangrejos.", "Lee los equipos de vocales \"igh\", \"oa\", \"ow\" y \"ou\" para sellar los bajíos."],
+----- END EDIT -----
+
+===== EDIT 16 =====
+----- FIND this exact text -----
+        es: ["¡Bajíos Espejo asegurados! Tus láseres sostuvieron a los Lurkers hasta derribarlos.", "Tus equipos de vocales \"igh\", \"oa\", \"ow\" y \"ou\" están sellados."],
+----- REPLACE it with this exact text -----
+        es: ["¡Bajíos Espejo asegurados! Tus láseres siguieron apuntando a los Lurkers hasta derribarlos.", "Tus equipos de vocales \"igh\", \"oa\", \"ow\" y \"ou\" están sellados."],
+----- END EDIT -----
+
+===== EDIT 17 =====
+----- FIND this exact text -----
+        es: ["Las anguilas saltan sobre los Gólems y los Fosos de Púas, así que usa rayos y proyectiles. Los Pirate Wraiths son fantasmas que no ves sin una Lente Centinela. Tu nuevo Bote de Redes flota en aguas profundas y frena lo que pasa.", "Llena todos los Sellos, lee el Sello de la Grieta y trae la Oleada Final. El fuego y la Niebla Venenosa son lo que más daña al Leviathan."],
+----- REPLACE it with this exact text -----
+        es: ["Las anguilas saltan sobre los Gólems y los Fosos de Púas, así que usa rayos y proyectiles. Los Pirate Wraiths son fantasmas que no ves sin una Lente Centinela. Tu nuevo Bote de Redes flota en aguas profundas y frena lo que pasa.", "Llena todos los candados, lee el Sello de la Grieta y trae la Oleada Final. El fuego y la Niebla Venenosa son lo que más daña al Leviathan."],
+----- END EDIT -----
+
+===== EDIT 18 =====
+----- FIND this exact text -----
+        es: ["Tu nuevo Cañón de Plasma quema una gran parte del camino. La escarcha es lo que más daña a los Elementals. Cuando hieres al Titan, golpea el suelo y congela las torres cercanas, así que sepáralas.", "Lee todos los sonidos con \"r\", llena los Sellos, lee el Sello de la Grieta y trae la Oleada Final."],
+----- REPLACE it with this exact text -----
+        es: ["Tu nuevo Cañón de Plasma quema una gran parte del camino. La escarcha es lo que más daña a los Elementals. Cuando hieres al Titan, golpea el suelo y congela las torres cercanas, así que sepáralas.", "Lee todos los sonidos con \"r\", llena los candados, lee el Sello de la Grieta y trae la Oleada Final."],
+----- END EDIT -----
+
+===== EDIT 19 =====
+----- FIND this exact text -----
+        es: ["Tu nuevo Láser Orbital dispara desde el cielo un rayo que atraviesa un caparazón. Cuando hieres al Overlord, llama Gunships, así que vigila el cielo.", "Separa las palabras de todas las formas que conoces, llena los Sellos, lee el Sello de la Grieta y trae la Oleada Final."],
+----- REPLACE it with this exact text -----
+        es: ["Tu nuevo Láser Orbital dispara desde el cielo un rayo que atraviesa un caparazón. Cuando hieres al Overlord, llama Gunships, así que vigila el cielo.", "Separa las palabras de todas las formas que conoces, llena los candados, lee el Sello de la Grieta y trae la Oleada Final."],
+----- END EDIT -----
+
+===== EDIT 20 =====
+----- FIND this exact text -----
+        es: ["¡El Salón de las Runas está en calma! Las dos puertas están cerradas y nuestro campamento está a salvo.", "Separaste palabras largas y las volviste a juntar. Eso es leer con fuerza."],
+----- REPLACE it with this exact text -----
+        es: ["¡El Salón de las Runas está en calma! Las dos puertas están cerradas y nuestro campamento está a salvo.", "Separaste palabras largas y las volviste a juntar. Eso es leer muy bien."],
+----- END EDIT -----
+
+===== EDIT 21 =====
+----- FIND this exact text -----
+        es: ["La Cripta Dorada, Corredor. Hay tres puertas abiertas en esta sala de estatuas de oro y tres caminos llevan a nuestro campamento.", "Los Gilded Beetles son lentos y una capa gruesa de oro detiene casi todo cada golpe. Los Crystal Spiders son rápidos y los rayos de luz rebotan en ellos."],
+----- REPLACE it with this exact text -----
+        es: ["La Cripta Dorada, Corredor. Hay tres puertas abiertas en esta sala de estatuas de oro y tres caminos llevan a nuestro campamento.", "Los Gilded Beetles son lentos y una capa gruesa de oro detiene casi todo el daño de cada golpe. Los Crystal Spiders son rápidos y los rayos de luz rebotan en ellos."],
+----- END EDIT -----
+
+===== EDIT 22 =====
+----- FIND this exact text -----
+        es: ["Tu nuevo Francotirador de Fase dispara desde muy lejos. Ninguna capa detiene su disparo y le da a la arena. Cuando hieres al Keeper, se vuelve arena por un momento.", "Lee todas las partes de palabras que conoces, llena los Sellos, lee el Sello de la Grieta y trae la Oleada Final."],
+----- REPLACE it with this exact text -----
+        es: ["Tu nuevo Francotirador de Fase dispara desde muy lejos. Ninguna capa detiene su disparo y le da a la arena. Cuando hieres al Keeper, se vuelve arena por un momento.", "Lee todas las partes de palabras que conoces, llena los candados, lee el Sello de la Grieta y trae la Oleada Final."],
+----- END EDIT -----
+
+===== EDIT 23 =====
+----- FIND this exact text -----
+        es: ["Tu nueva Fortaleza de Fotones alcanza todo el camino desde un solo lugar. Carga despacio, pero ninguna capa ni escudo detiene su explosión. Cuando hieres al Corazón, llama campeones de las dos grietas.", "Estás listo. Llena los Sellos, lee el último Sello de la Grieta y trae la Oleada Final."],
+----- REPLACE it with this exact text -----
+        es: ["Tu nueva Fortaleza de Fotones alcanza todo el camino desde un solo lugar. Carga despacio, pero ninguna capa ni escudo detiene su explosión. Cuando hieres al Corazón, llama campeones de las dos grietas.", "Estás listo. Llena los candados, lee el último Sello de la Grieta y trae la Oleada Final."],
+----- END EDIT -----
+
+===== EDIT 24 =====
+----- FIND this exact text -----
+      for (const bs of [sc.opening, sc.victory, sc.defeat]) for (const b of bs) esMap.set(b.id, b.es);
+----- REPLACE it with this exact text -----
+      for (const bs of [sc.opening, sc.victory, sc.defeat]) for (const b of bs) {
+        // S-597: a beat with no English captions shows its whole voice line at once, so its Spanish shows whole too.
+        esMap.set(b.id, b.captions.length ? b.es : [b.es.join(' ')]);
+      }
+----- END EDIT -----

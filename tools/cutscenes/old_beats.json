@@ -49,7 +49,7 @@
   "style": null,
   "image": "'/src/assets/images/cutscene_opening_warden_1795457392314.jpg'",
   "es": [
-   "Llena los dos Sellos de Grieta a la izquierda con lecturas claras de \"a\" e \"i\" cortas.",
+   "Llena los dos Candados de la Grieta a la izquierda con lecturas claras de \"a\" e \"i\" cortas.",
    "Activa Impulso, Meteoro y Congelar en la barra superior cuando estén cargados. ¿Listo?"
   ]
  },
@@ -140,7 +140,7 @@
   "image": "'/src/assets/images/cutscene_l2_bramble_opening_1795467449678.jpg'",
   "es": [
    "Cañón de Brasas desbloqueado: colócalo junto al puente para frenar grupos con fuego.",
-   "Llena los Sellos de \"o\" y \"u\" cortas para desbloquear la Oleada Final."
+   "Llena los candados de \"o\" y \"u\" cortas para desbloquear la Oleada Final."
   ]
  },
  "l02-vic-v1-1": {
@@ -419,7 +419,7 @@
   "image": "'/src/assets/images/cutscene_defeat_breach_1795457392970.jpg'",
   "es": [
    "El Rey Espina atravesó la puerta de la ciudadela.",
-   "Frena a los Brutos en el puente de raíces y usa especialidades de Nivel 3."
+   "Frena a los Brutos en el puente de raíces con Tótems de Escarcha y golpéalos con las mejoras Torre Francotiradora y Mortero Infernal."
   ]
  },
  "w2-l01-open-v1-1": {
@@ -455,7 +455,7 @@
   "image": "'/src/assets/images/cutscene_w2_l1_opening_1795525103158.jpg'",
   "es": [
    "Los Diablillos resisten la mitad del frío. Usa Agujas Tesla y Cañones de Brasas contra grupos.",
-   "Llena los Sellos de \"sh\" y \"ch\" en la Forja para abrir la Oleada Final."
+   "Llena los candados de \"sh\" y \"ch\" en la Forja para abrir la Oleada Final."
   ]
  },
  "w2-l01-vic-v1-1": {
@@ -580,7 +580,7 @@
   "style": null,
   "image": "'/src/assets/images/cutscene_w2_l2_victory_1795606914624.jpg'",
   "es": [
-   "Más allá del humo se alzan las torres del Cruce de Hierro.",
+   "Adelante se alzan los puentes altos de la fundición, en el Cruce de Hierro.",
    "Próxima etapa: Cruce de Hierro con Chilladores voladores blindados."
   ]
  },
@@ -652,7 +652,7 @@
   "style": "Warm, proud, grounded mentor celebrating a clean anti-air victory.",
   "image": "'/src/assets/images/cutscene_w2_l3_victory_1795608966935.jpg'",
   "es": [
-   "¡Cruce de Hierro asegurado! Los Chilladores blindados huyeron sobre el abismo.",
+   "¡Cruce de Hierro asegurado! Los Chilladores blindados cayeron sobre el desfiladero.",
    "Tus lecturas limpias de \"bl\", \"cl\", \"fr\" y \"gr\" mantuvieron firme la defensa aérea."
   ]
  },
@@ -725,7 +725,7 @@
   "image": "'/src/assets/images/cutscene_w2_l4_opening_1795713155111.jpg'",
   "es": [
    "Nueva trampa desbloqueada: la Trampa de Gravedad jala hacia atrás a enemigos terrestres y voladores.",
-   "Llena los Sellos \"sp\", \"st\", \"nd\" y \"mp\" en la Forja para abrir la Oleada Final."
+   "Llena los candados \"sp\", \"st\", \"nd\" y \"mp\" en la Forja para abrir la Oleada Final."
   ]
  },
  "w2-l04-vic-v1-1": {
@@ -815,7 +815,7 @@
   "image": "'/src/assets/images/cutscene_w2_l5_opening_1795713159897.jpg'",
   "es": [
    "Combina Trampas de Gravedad, Torretas Riel y Agujas Tesla alrededor del anillo de lava.",
-   "Sella los cinco Sellos del Mundo 2 y derrota al Guardián de Hierro."
+   "Llena los cinco candados del Mundo 2 y derrota al Guardián de Hierro."
   ]
  },
  "w2-l05-vic-v1-1": {

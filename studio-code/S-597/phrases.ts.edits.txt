@@ -1,0 +1,10 @@
+EDITS FOR src/data/phrases.ts
+S-597
+1 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+      es: 'En español la pregunta empieza con ¿. En inglés la marca va solo al final, así que mira el final antes de leer.',
+----- REPLACE it with this exact text -----
+      es: 'En español la pregunta empieza con ¿. En inglés el signo va solo al final, así que mira el final antes de leer.',
+----- END EDIT -----

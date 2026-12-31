@@ -1,0 +1,25 @@
+  @font-face { font-family: 'Lexend'; font-weight: 400; src: url('assets/fonts/lexend-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Lexend'; font-weight: 700; src: url('assets/fonts/lexend-latin-700-normal.woff2') format('woff2'); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0e24; color: #eef2ff; font-family: Lexend, system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: 30px; margin: 0 0 8px; color: #ffd76a; }
+  p, li { color: #c7d2fe; line-height: 1.5; font-size: 16px; margin: 6px 0; }
+  a { color: #67e8f9; }
+  h2 { font-size: 21px; color: #67e8f9; margin: 34px 0 6px; }
+  .bar { position: sticky; top: 0; background: #0b0e24; padding: 12px 0; border-bottom: 2px solid #2b3170; z-index: 2; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; font-weight: 700; background: #ffd76a; color: #2a1d00; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; }
+  button.plain { background: #2b3170; color: #eef2ff; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #67e8f9; outline-offset: 2px; }
+  input[type=search], select { font: inherit; padding: 9px 12px; border-radius: 10px; border: 2px solid #2b3170; background: #161a3a; color: #fff; }
+  .row { background: #161a3a; border: 2px solid #2b3170; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .row.noted { border-color: #ffd76a; }
+  .row.good { border-color: #34d399; }
+  .where { font-size: 14px; color: #a5b4fc; margin-bottom: 4px; }
+  .en { font-size: 16px; color: #cbd5e1; line-height: 1.45; }
+  .es { color: #fff; line-height: 1.45; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 6px; background: #34d399; color: #052e1f; }
+  .tag.fix { background: #ffd76a; color: #2a1d00; }
+  .tag.off { background: #475569; color: #fff; }
+  textarea { width: 100%; min-height: 46px; font: inherit; font-size: 16px; background: #0b0e24; color: #fff; border: 2px solid #2b3170; border-radius: 8px; padding: 8px; }
+  #count { color: #a5b4fc; font-size: 15px; }

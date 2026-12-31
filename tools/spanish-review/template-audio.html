@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift Runners: Spanish audio test</title>
+<link rel="icon" href="data:,">
+<style>
+__CSS__
+  .es { font-size: 28px; margin: 6px 0; } .tip .es { font-size: 23px; }
+  .act { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; align-items: center; } .act textarea { flex: 1 1 240px; width: auto; min-height: 42px; }
+  button.on { background: #f87171; color: #2a0505; }
+  button.ok[aria-pressed=true] { background: #34d399; color: #052e1f; } button.no[aria-pressed=true] { background: #f87171; color: #2a0505; }
+  #voice { border-radius: 14px; padding: 14px 18px; margin: 16px 0; font-size: 18px; line-height: 1.45; border: 3px solid #34d399; background: #062e22; }
+  #voice.bad { border-color: #f87171; background: #450a0a; } #voice.warn { border-color: #ffd76a; background: #3a2400; } #voice b { font-size: 21px; display: block; }
+  #voices { font-size: 14px; color: #cbd5e1; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Spanish audio test</h1>
+  <p>Hear the Spanish the way the game says it, and check it with your phone. You do not need to know Spanish.</p>
+  <ol>
+    <li>On your phone, open <b>Google Translate</b>. Set it from Spanish to English and tap the microphone.</li>
+    <li>Hold the phone near the speaker and press <b>Play</b> on a line here.</li>
+    <li>Compare the phone's Spanish with the big Spanish text, and its English with the English on the line. The words can differ. The idea should match.</li>
+    <li>Press <b>Sounds right</b> or <b>Problem</b>. At the end press <b>Copy my list</b> and paste it to Claude.</li>
+  </ol>
+  <p>The phone can mishear one short word on its own. Play it twice before you mark a problem. Try this page on a student Chromebook too: the voice comes from the device, so another device can sound different.</p>
+  <div id="voice" role="status">Looking for a Spanish voice on this device.</div>
+  <div class="bar"><button id="copy">Copy my list</button><button class="plain" id="stop">Stop the sound</button><span id="count"></span><button class="plain" id="clear">Clear</button></div>
+  <div id="list"></div>
+</main>
+<script>
+const PARTS = __PARTS__; // [{title, note, kind, rows:[{id, where, en, es, file?, used?, steps?, spoken?}]}]
+const DIR = 'assets/audio/spanish/', BUILD = '__BUILD__', KEY = 'rr_spanish_audio_v1';
+const $ = i => document.getElementById(i), esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let A = {}; try { A = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const synth = window.speechSynthesis;
+
+// The game sets the language (es-MX) and the speed (0.94) and lets the browser pick the voice. This says which one that should be.
+const code = v => v.lang.toLowerCase().replace('_', '-');
+let voiceLine = 'not found';
+function pick() {
+  const es = synth ? synth.getVoices().filter(v => /^es\b/.test(code(v))) : [], first = l => l.find(v => v.default) || l[0];
+  const mx = es.filter(v => code(v) === 'es-mx'), v = first(mx) || first(es), box = $('voice');
+  if (!v) { voiceLine = synth ? 'NO SPANISH VOICE' : 'this browser cannot speak'; box.className = 'bad'; box.innerHTML = '<b>No Spanish voice on this device</b>' + (synth ? 'The browser will be silent or will read Spanish with an English voice. A student on this device would hear the same. Lines marked Recorded still play. On a Chromebook: Settings, Accessibility, Text-to-speech, and add a Spanish voice. Then open this page again.' : 'This browser cannot read text aloud. Use Chrome.'); return; }
+  voiceLine = v.name + ' (' + v.lang + (v.localService ? ', on the device' : ', from the internet') + ')';
+  box.className = mx.length ? '' : 'warn';
+  box.innerHTML = '<b>Voice: ' + esc(voiceLine) + '</b>' + (mx.length ? 'This is a Mexican Spanish voice, the one the game asks for.' : 'The game asks for a Mexican Spanish voice (es-MX) and this device has none. The browser should use this other Spanish voice.') + (v.localService ? '' : ' It needs the internet.') + '<div id="voices">Every Spanish voice here: ' + es.map(x => esc(x.name + ' ' + x.lang)).join(', ') + '</div>';
+}
+if (synth) { synth.addEventListener ? synth.addEventListener('voiceschanged', pick) : synth.onvoiceschanged = pick; }
+setTimeout(pick, 300); setTimeout(pick, 2500);
+
+let run = 0, clip = null, btnOn = null, keep = null;
+function stop() { run++; if (clip) { clip.pause(); clip = null; } if (synth) synth.cancel(); if (btnOn) { btnOn.classList.remove('on'); btnOn.textContent = btnOn.dataset.label; btnOn = null; } }
+// The same three settings as the game: es-MX, 0.94, no voice chosen by the page.
+const say = (text, lang) => new Promise(done => { if (!synth) return done(); const u = keep = new SpeechSynthesisUtterance(text); u.lang = lang || 'es-MX'; u.rate = 0.94; u.onend = done; u.onerror = done; synth.speak(u); });
+const play = file => new Promise(done => { const a = clip = new Audio(DIR + file); a.onended = done; a.onerror = () => { $('count').textContent = 'A recording did not load: ' + file; done(); }; a.onpause = () => done(); a.play().catch(done); });
+async function go(btn, steps) {
+  const again = btnOn === btn; stop(); if (again) return;
+  const me = run; btnOn = btn; btn.classList.add('on'); btn.textContent = 'Stop';
+  for (const s of steps) { if (me !== run) return; if (s.file) await play(s.file); else await say(s.es || s.en, s.en ? 'en-US' : 'es-MX'); }
+  if (me === run) stop();
+}
+const all = PARTS.flatMap(p => p.rows), by = {}; for (const r of all) by[r.id] = r;
+$('list').innerHTML = PARTS.map(p => '<h2>' + esc(p.title) + ' (' + p.rows.length + ')</h2><p>' + esc(p.note) + '</p>' + p.rows.map(r => {
+  const two = r.file ? [['Play', 'clip']] : r.steps || r.spoken !== r.es ? [['Play as the game says it now', 'now'], ['Play with the fix', 'fix']] : [['Play', 'now']];
+  return '<div class="row ' + p.kind + '" data-id="' + esc(r.id) + '"><div class="where">' + esc(r.where) + (r.file ? '<span class="tag">Recorded</span>' + (r.used ? '' : '<span class="tag off">Not used in the game</span>') : '') + '</div><div class="es" lang="es">' + esc(r.es) + '</div><div class="en">' + esc(r.en) + '</div><div class="act">' +
+    two.map(b => '<button class="play" data-m="' + b[1] + '" data-label="' + b[0] + '">' + b[0] + '</button>').join('') + '<button class="plain ok" aria-pressed="false">Sounds right</button><button class="plain no" aria-pressed="false">Problem</button><textarea aria-label="What was wrong" placeholder="What was wrong"></textarea></div></div>'; }).join('')).join('');
+const el = {}; document.querySelectorAll('.row').forEach(d => el[d.dataset.id] = d);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} };
+function paint(id) { const a = A[id] || {}, d = el[id]; d.querySelector('.ok').setAttribute('aria-pressed', a.v === 'ok'); d.querySelector('.no').setAttribute('aria-pressed', a.v === 'no'); d.classList.toggle('good', a.v === 'ok'); d.classList.toggle('noted', a.v === 'no'); const t = d.querySelector('textarea'); if (document.activeElement !== t) t.value = a.t || ''; }
+const sum = () => $('count').textContent = all.filter(r => (A[r.id] || {}).v).length + ' of ' + all.length + ' heard, ' + all.filter(r => (A[r.id] || {}).v === 'no').length + ' problems';
+$('list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('.row').dataset.id, r = by[id];
+  if (b.classList.contains('play')) return void go(b, b.dataset.m === 'clip' ? [{ file: r.file }] : b.dataset.m === 'now' ? [{ es: r.es }] : r.steps || [{ es: r.spoken }]);
+  const v = b.classList.contains('ok') ? 'ok' : 'no', a = A[id] || (A[id] = {}); a.v = a.v === v ? '' : v; paint(id); save(); sum(); });
+$('list').addEventListener('input', e => { const id = e.target.closest('.row').dataset.id, a = A[id] || (A[id] = {}); a.t = e.target.value; if (a.t.trim()) a.v = 'no'; paint(id); save(); sum(); });
+$('stop').addEventListener('click', stop); addEventListener('pagehide', stop);
+$('copy').addEventListener('click', async () => {
+  const no = all.filter(r => (A[r.id] || {}).v === 'no'), ok = all.filter(r => (A[r.id] || {}).v === 'ok').length;
+  const text = 'Rift Runners Spanish audio test (game version ' + BUILD + ')\nVoice on this device: ' + voiceLine + '\nDevice: ' + navigator.userAgent + '\n' + ok + ' right, ' + no.length + ' problems, ' + (all.length - ok - no.length) + ' not heard\n' + no.map(r => '\n' + r.where + '\n  Spanish: ' + r.es + '\n  Problem: ' + (A[r.id].t || '(no note)')).join('\n');
+  try { await navigator.clipboard.writeText(text); $('copy').textContent = 'Copied'; } catch (e) { window.prompt('Copy this text:', text); }
+  setTimeout(() => $('copy').textContent = 'Copy my list', 2500);
+});
+$('clear').addEventListener('click', () => { if (confirm('Clear every mark on this computer?')) { A = {}; save(); document.querySelectorAll('textarea').forEach(t => t.value = ''); all.forEach(r => paint(r.id)); sum(); } });
+all.forEach(r => paint(r.id)); sum(); pick();
+</script>
+</body>
+</html>

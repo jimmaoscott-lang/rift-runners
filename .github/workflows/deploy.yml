@@ -34,7 +34,7 @@ jobs:
       - name: Put the website together
         run: |
           mkdir -p _site
-          cp index.html progress.html progress.json sound-check.html sound-samples.html word-sound-check.html sound-alike-check.html mic-test.html test-links.html spanish-review.html learning-card-check.html vowel-sound-pick.html blend-sound-pick.html placement-check.html sheet-check.html privacy.html parent-letter.html _site/
+          cp index.html progress.html progress.json sound-check.html sound-samples.html word-sound-check.html sound-alike-check.html mic-test.html test-links.html spanish-review.html spanish-short-list.html spanish-audio-test.html learning-card-check.html vowel-sound-pick.html blend-sound-pick.html placement-check.html sheet-check.html privacy.html parent-letter.html _site/
           cp -r placement-check _site/placement-check
           cp -r showcase _site/showcase
           mkdir -p _site/assets
@@ -43,6 +43,7 @@ jobs:
           mkdir -p _site/assets/audio
           if [ -d assets/audio/ui ]; then cp -r assets/audio/ui _site/assets/audio/ui; fi
           if [ -d assets/audio/words ]; then cp -r assets/audio/words _site/assets/audio/words; fi
+          if [ -d assets/audio/spanish ]; then cp -r assets/audio/spanish _site/assets/audio/spanish; fi
           if [ -d assets/audio/samples ]; then cp -r assets/audio/samples _site/assets/audio/samples; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

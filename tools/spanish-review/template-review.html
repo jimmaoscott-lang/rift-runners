@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift Runners: every Spanish line</title>
+<link rel="icon" href="data:,">
+<style>
+__CSS__
+  .row { display: grid; grid-template-columns: 1fr 1.2fr 1.1fr; gap: 12px; content-visibility: auto; contain-intrinsic-size: auto 90px; }
+  .es { font-size: 17px; } .old { color: #94a3b8; font-size: 15px; margin-top: 6px; }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Every Spanish line in the game</h1>
+  <p>Rift Runners is a reading game for students in grades 6 to 12. Many of them speak Spanish at home. This page has all __N__ Spanish lines. A computer wrote the Spanish. A computer check on December 31, 2026 read each line back against its English and each word against the meaning students see. No Spanish speaker has checked it yet.</p>
+  <p><b>Reading for the Spanish teacher starts on the <a href="spanish-short-list.html">short list</a>, not here.</b> Come to this page only to read more of one group: pick the group below. Type a better version beside a line that needs one, then press <b>Copy my notes</b> and email them to Mr. Scott. Notes stay on this computer until you press Clear.</p>
+  <p>Tower, creature and button names (such as Rail Turret and SAY IT) sometimes stay in English on purpose. A yellow tag marks a line that is already being corrected: the corrected line is shown first. Built from game version __BUILD__.</p>
+  <div class="bar">
+    <button id="copy">Copy my notes</button>
+    <select id="sec" aria-label="Group"></select>
+    <label><input type="checkbox" id="onlyFix"> Only corrected lines</label>
+    <input type="search" id="q" placeholder="Search" aria-label="Search">
+    <span id="count"></span>
+    <button class="plain" id="clear">Clear</button>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+const ROWS = __ROWS__; // [group, where, english, spanish now in the game, corrected spanish or '']
+const $ = i => document.getElementById(i), KEY = 'rr_spanish_review_notes_v1';
+let notes = {}; try { notes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const id = r => r[0] + '|' + r[1] + '|' + r[3].slice(0, 60);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const n = {}; for (const r of ROWS) n[r[0]] = (n[r[0]] || 0) + 1;
+$('sec').innerHTML = '<option value="">All groups (' + ROWS.length + ')</option>' + Object.keys(n).map(k => '<option value="' + k + '">' + k + ' (' + n[k] + ')</option>').join('');
+let shown = 0; const count = () => $('count').textContent = shown + ' lines shown, ' + Object.keys(notes).length + ' with notes';
+function draw() {
+  const s = $('sec').value, f = $('onlyFix').checked, q = $('q').value.trim().toLowerCase(); let out = '', sec = ''; shown = 0;
+  for (const r of ROWS) {
+    if (s && r[0] !== s || f && !r[4]) continue;
+    if (q && !(r[1] + ' ' + r[2] + ' ' + r[3] + ' ' + r[4]).toLowerCase().includes(q)) continue;
+    if (r[0] !== sec) { sec = r[0]; out += '<h2>' + esc(sec) + '</h2>'; }
+    const k = id(r); shown++;
+    out += '<div class="row' + (notes[k] ? ' noted' : '') + '"><div><div class="where">' + esc(r[1]) + (r[4] ? '<span class="tag fix">Being corrected</span>' : '') + '</div><div class="en">' + esc(r[2]) + '</div></div>' +
+      '<div class="es" lang="es">' + esc(r[4] || r[3]) + (r[4] ? '<div class="old">Before: ' + esc(r[3]) + '</div>' : '') + '</div><div><textarea lang="es" aria-label="Better version" placeholder="Better version (leave empty if fine)" data-k="' + esc(k) + '">' + esc(notes[k] || '') + '</textarea></div></div>';
+  }
+  $('list').innerHTML = out; count();
+}
+$('list').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; if (e.target.value.trim()) notes[k] = e.target.value; else delete notes[k]; try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (err) {} e.target.closest('.row').classList.toggle('noted', !!notes[k]); count(); });
+let wait; for (const i of ['sec', 'onlyFix']) $(i).addEventListener('change', draw); $('q').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(draw, 200); });
+$('copy').addEventListener('click', async () => {
+  const lines = ROWS.filter(r => notes[id(r)]).map(r => '[' + r[0] + '] ' + r[1] + '\n  English: ' + r[2] + '\n  Now: ' + (r[4] || r[3]) + '\n  Better: ' + notes[id(r)]);
+  const text = 'Rift Runners Spanish, full list (game version __BUILD__)\n\n' + (lines.join('\n\n') || 'No changes needed.');
+  try { await navigator.clipboard.writeText(text); $('copy').textContent = 'Copied ' + lines.length + ' notes'; } catch (e) { window.prompt('Copy this text:', text); }
+  setTimeout(() => $('copy').textContent = 'Copy my notes', 2500);
+});
+$('clear').addEventListener('click', () => { if (confirm('Clear every note on this computer?')) { notes = {}; localStorage.removeItem(KEY); draw(); } });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+{
+ "words": [
+  {
+   "word": "chug",
+   "q": "Is \"avanzar fuerte / tragar\" natural?",
+   "back": "To move forward strongly / to swallow",
+   "sugg": "avanzar con ruido / beber de un trago"
+  },
+  {
+   "word": "loom",
+   "q": "Asomarse is closer to \"peek out\". Does it work for something big and dark that rises up?",
+   "back": "To lean out, to peek out",
+   "sugg": "aparecer de forma amenazante"
+  },
+  {
+   "word": "sneer",
+   "q": "Is burlarse close enough? The meaning is the face a person makes.",
+   "back": "To make fun of",
+   "sugg": "hacer una mueca de desprecio"
+  },
+  {
+   "word": "least",
+   "q": "Does \"lo menos\" sound right here?",
+   "back": "The least",
+   "sugg": "lo mínimo"
+  },
+  {
+   "word": "due",
+   "q": "Does \"para entregar o pendiente\" cover \"expected at a set time\"?",
+   "back": "To hand in, or pending",
+   "sugg": "que vence"
+  },
+  {
+   "word": "stark",
+   "q": "Is \"marcado\" clear to a teenager?",
+   "back": "Desolate, or marked",
+   "sugg": "desolado"
+  },
+  {
+   "word": "thaw",
+   "q": "Would descongelar be the more common word?",
+   "back": "To melt, or a thaw",
+   "sugg": "descongelar"
+  },
+  {
+   "word": "hoping",
+   "q": "Esperando also means waiting. Is it clear?",
+   "back": "Hoping, or waiting",
+   "sugg": "teniendo esperanza"
+  },
+  {
+   "word": "jet",
+   "q": "Would a teenager just say jet?",
+   "back": "Jet plane",
+   "sugg": "jet / avión"
+  },
+  {
+   "word": "drive",
+   "q": "Mexico and Central America often say manejar. Which is better?",
+   "back": "To drive (conducir)",
+   "sugg": "manejar"
+  },
+  {
+   "word": "driving",
+   "q": "Same question as drive.",
+   "back": "Driving (conduciendo)",
+   "sugg": "manejando"
+  },
+  {
+   "word": "pool",
+   "q": "Would these students say alberca?",
+   "back": "Swimming pool, or puddle",
+   "sugg": "alberca o piscina"
+  },
+  {
+   "word": "curb",
+   "q": "Is bordillo known in Mexico and Central America?",
+   "back": "Curb, or to hold back",
+   "sugg": "borde de la banqueta o frenar"
+  },
+  {
+   "word": "straw",
+   "q": "Popote is Mexican. Would Central American students know it?",
+   "back": "Straw (hay), or drinking straw",
+   "sugg": "paja, popote o pajilla"
+  },
+  {
+   "word": "hawk",
+   "q": "Is halcón right, or gavilán?",
+   "back": "Falcon, hawk",
+   "sugg": "gavilán o halcón"
+  },
+  {
+   "word": "swab",
+   "q": "Is hisopo known, or do students say cotonete?",
+   "back": "Cotton swab",
+   "sugg": "hisopo o cotonete"
+  },
+  {
+   "word": "frock",
+   "q": "Is this word natural?",
+   "back": "Tunic / dress",
+   "sugg": ""
+  },
+  {
+   "word": "subside",
+   "q": "Is disminuir the best word for a storm or a pain that calms down?",
+   "back": "To decrease",
+   "sugg": "calmarse o disminuir"
+  },
+  {
+   "word": "regardless",
+   "q": "Does \"a pesar de todo\" match \"no matter what\"?",
+   "back": "In spite of everything",
+   "sugg": "pase lo que pase"
+  },
+  {
+   "word": "much",
+   "q": "The game calls much and mucho cognates. They look alike and mean the same, but they do not share a root. Keep the mark?",
+   "back": "A lot",
+   "sugg": ""
+  },
+  {
+   "word": "explain",
+   "q": "The same question for explain and explicar: keep the cognate mark?",
+   "back": "To explain",
+   "sugg": ""
+  }
+ ],
+ "lines": [
+  {
+   "es": "Bienvenido a casa, Corredor.",
+   "q": "The narrator calls the student Runner in English and Corredor in Spanish, about 100 times. Is Corredor a good name for a game hero? It also speaks to every student as a boy.",
+   "back": "Welcome home, Runner.",
+   "sugg": "Runner (keep the English name)"
+  },
+  {
+   "es": "Estás listo. Llena los candados, lee el último Sello de la Grieta y trae la Oleada Final.",
+   "q": "Listo is the masculine form, used for every student. Is that fine, or is there a form that fits everyone?",
+   "back": "You are ready. Fill the locks, read the last Rift Seal, and bring the Final Wave.",
+   "sugg": "Ya es hora."
+  },
+  {
+   "es": "Cuando el medidor de cristales está lleno, las bajas dejan de pagar hasta la próxima oleada. Lee palabras en la Forja para ganar más.",
+   "q": "Is \"las bajas dejan de pagar\" clear to a teenager?",
+   "back": "When the crystal gauge is full, casualties stop paying until the next wave. Read words in the Forge to earn more.",
+   "sugg": "Cuando el medidor de cristales está lleno, vencer criaturas ya no da cristales hasta la próxima oleada."
+  },
+  {
+   "es": "Torreta Riel",
+   "q": "Is this a natural name for a tower that fires metal rails?",
+   "back": "Rail Turret",
+   "sugg": "Torreta de Riel"
+  },
+  {
+   "es": "Un fuego fatuo pequeño y pálido, y la bestia más rápida de la bóveda. Está escondido en la oscuridad.",
+   "q": "Would students know \"fuego fatuo\" for wisp? The cutscenes call a wisp \"espectro\".",
+   "back": "A small, pale will-o'-the-wisp, and the fastest beast in the vault. It is hidden in the dark.",
+   "sugg": "Un espectro pequeño y pálido…"
+  },
+  {
+   "es": "Sigue la Cresta de los Embestidores. Dos caminos bajan por dos crestas con un barranco profundo en medio.",
+   "q": "Is Embestidores natural for a beast that charges?",
+   "back": "Next is the Ridge of the Chargers. Two roads go down two ridges with a deep ravine between them.",
+   "sugg": ""
+  },
+  {
+   "es": "Sigue el Puente del Alcance del Cielo. Tres torres de piedra unidas por puentes de cuerda sobre las nubes.",
+   "q": "Does this place name sound right?",
+   "back": "Next is the Bridge of the Reach of the Sky. Three stone towers joined by rope bridges above the clouds.",
+   "sugg": "Puente que Toca el Cielo"
+  },
+  {
+   "es": "Lee los equipos de vocales \"ee\", \"ea\", \"ai\" y \"ay\" para sellar la orilla.",
+   "q": "Is \"equipos de vocales\" clear for vowel teams, or is there a better school word?",
+   "back": "Read the vowel teams \"ee\", \"ea\", \"ai\" and \"ay\" to seal the shore.",
+   "sugg": "combinaciones de vocales"
+  },
+  {
+   "es": "Una serpiente de hielo del tamaño de un puente. Su aliento congela una torre por un momento, y llama a Frost Witches para que la ayuden.",
+   "q": "Tower and creature names stay in English inside the Spanish on these cards. Is that comfortable to read?",
+   "back": "An ice serpent the size of a bridge. Its breath freezes a tower for a moment, and it calls Frost Witches to help it.",
+   "sugg": ""
+  },
+  {
+   "es": "¿Qué va a venir justo antes de «the shade»?",
+   "q": "Words from the reading stay in English on purpose, inside « ». Is the question clear?",
+   "back": "What will come right before \"the shade\"?",
+   "sugg": ""
+  },
+  {
+   "es": "Prueba del equipo, parte 1 de 3. Unas palabras y un cuento corto. No hay reloj. Cada parte que terminas te da 10 engranajes. Con los engranajes compras diseños para tus torres.",
+   "q": "Equipo can mean gear or a team. Is it clear that this is gear?",
+   "back": "Gear test, part 1 of 3. Some words and a short story. There is no clock. Each part you finish gives you 10 cogs. With the cogs you buy designs for your towers.",
+   "sugg": "Revisión de tu equipo…"
+  },
+  {
+   "es": "Presiona Say It y lee la palabra en voz alta. O toca cada sonido y luego presiona Forge.",
+   "q": "Button names stay in English because the buttons are in English. Is that clear?",
+   "back": "Press Say It and read the word out loud. Or tap each sound and then press Forge.",
+   "sugg": ""
+  }
+ ]
+}

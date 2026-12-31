@@ -1,0 +1,17 @@
+EDITS FOR src/components/ScoutReportCard.tsx
+S-597
+2 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+                Lee el informe. Luego toca Listo.
+----- REPLACE it with this exact text -----
+                Lee el informe. Luego toca Ready.
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+                    Orden de la ola
+----- REPLACE it with this exact text -----
+                    Orden de la oleada
+----- END EDIT -----

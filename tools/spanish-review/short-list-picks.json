@@ -1,0 +1,62 @@
+{
+ "Word meanings": [
+  "Word meanings|hue|tono o matiz",
+  "Word meanings|spread|esparcir o untar",
+  "Word meanings|photo|foto",
+  "Word meanings|top|cima / parte superior",
+  "Word meanings|little|pequeño",
+  "Word meanings|crew|tripulación o equipo",
+  "Word meanings|stem|tallo",
+  "Word meanings|rewrite|volver a escribir",
+  "Word meanings|horn|cuerno o bocina",
+  "Word meanings|ray|rayo",
+  "Word meanings|ledge|saliente o repisa",
+  "Word meanings|prince|príncipe",
+  "Word meanings|net|red",
+  "Word meanings|news|noticias",
+  "Word meanings|squat|ponerse en cuclillas",
+  "Word meanings|planets|planetas",
+  "Word meanings|ruin|ruina o arruinar",
+  "Word meanings|reinvent|reinventar",
+  "Word meanings|write|escribir",
+  "Word meanings|herd|manada o rebaño"
+ ],
+ "Cutscenes": [
+  "Cutscenes|W7-L1 opening, w7-l01-open-v2-1 line 2|Los Vault Guardians son gigantes de piedra y las flechas rebotan en ellos. Los Tomb Swarms son bichos pequeños que llegan en multitud.",
+  "Cutscenes|W2-L2 defeat, w2-l02-def-v2-1 line 2|Coloca una Torreta Riel junto a una curva para perforar sus escudos y mejórala a Riel Perforador o Bobina Rompeescudos.",
+  "Cutscenes|W7-L1 victory, w7-l01-vic-v2-1 line 1|¡Puerta de la Bóveda sellada! Los gigantes de piedra se detuvieron y nuestro campamento está a salvo.",
+  "Cutscenes|W2-L4 victory, w2-l04-vic-v1-1 line 1|¡Bastión del Crisol asegurado! Todos los Tejedores de Forja cayeron.",
+  "Cutscenes|W1-L4 opening, l04-open-v1-1 line 1|Los Divisores de Grieta marchan desde el portal del templo.",
+  "Cutscenes|W6-L4 opening, w6-l04-open-v2-1 line 2|Los Airships son gigantes lentos. Si derribas uno, salen volando tres Jet Troopers. Los Hornet Drones pican una torre cerca del camino y la bloquean un momento.",
+  "Cutscenes|W2-L3 victory, w2-l03-vic-v1-2 line 2|Nivel 3 completado. Próxima etapa: Bastión del Crisol.",
+  "Cutscenes|W2-L4 defeat, w2-l04-def-v2-1 line 1|Los Tejedores de Forja mantuvieron en pie la columna blindada demasiado tiempo. Ánimo, Corredor.",
+  "Cutscenes|W7-L1 defeat, w7-l01-def-v2-1 line 1|Los gigantes de piedra caminaron entre nuestros disparos y tomaron el campamento. Ánimo, Corredor.",
+  "Cutscenes|W1-L1 opening, l01-open-v2-3 line 2|Activa Impulso, Meteoro y Congelar en la barra superior cuando estén cargados. ¿Listo?"
+ ],
+ "Towers and powers": [
+  "Towers and powers|Tower card (shocktrap)|Ponla en el camino. Da una descarga a la bestia que pase y la detiene un rato. Máximo 2.",
+  "Towers and powers|Upgrade name (foam)|Cristales Ardientes",
+  "Towers and powers|Upgrade name (arclance)|Lanza Perforante",
+  "Towers and powers|Upgrade card (lens)|Un círculo mucho más grande muestra a las criaturas escondidas desde lejos.",
+  "Towers and powers|Upgrade card (net)|Las redes bajan a los voladores al suelo.",
+  "Towers and powers|Tower name (net)|Bote de Redes"
+ ],
+ "Creature cards": [
+  "Creature cards|gundrone, what beats it|No puede bloquear una trampa en el camino.",
+  "Creature cards|bramble, what beats it|Usa Ember Cannons y Archer Towers.",
+  "Creature cards|cloudray, what beats it|Una gran explosión todavía puede dañarlo.",
+  "Creature cards|jellydrifter, what beats it|Usa Flak, un Harpoon o flechas.",
+  "Creature cards|tiderunner, what beats it|Atrápalo con Tesla, fuego o una explosión amplia.",
+  "Creature cards|thornking, what beats it|Construye una larga fila de torres. Guarda un Meteor para el rey."
+ ],
+ "Screen text, tutorial, reading cards, scan and report questions": [
+  "Scout report questions|W5-L2 wave 5|¿Qué va a entrar corriendo?",
+  "Other screen text|Student code card|Escribe el código que te dio tu maestro.",
+  "Scout report questions|W8-L5 wave 7|¿Qué va a salir del pozo?",
+  "Scout report questions|W8-L2 wave 3|¿Qué puedes saber de «zap» y «a null swarm»?",
+  "Scout report questions|W8-L2 wave 4|¿Por qué un grupo apretado es bueno para «the photon mast»?",
+  "Scout report questions|W7-L3 wave 4|¿Qué le pasa a una bestia que brilla después de alejarse de «the ray»?",
+  "Other screen text|Rift Seal|Sello cerrado",
+  "Other screen text|Creature cards|Toca una criatura para leer su tarjeta."
+ ]
+}

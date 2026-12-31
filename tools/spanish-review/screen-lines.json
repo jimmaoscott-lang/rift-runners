@@ -1,0 +1,362 @@
+[
+ {
+  "where": "Battle bar",
+  "file": "App.tsx",
+  "en": "Your locks are full. Read the Rift Seal to bring the Final Wave.",
+  "es": "Tus candados están llenos. Lee el Sello de la Grieta para traer la Oleada Final."
+ },
+ {
+  "where": "Battle bar, placing a tower",
+  "file": "App.tsx",
+  "en": "Click any open ground beside the trail",
+  "es": "Colocando {Torre de Arqueros} en terreno abierto"
+ },
+ {
+  "where": "Battle bar, placing on the trail",
+  "file": "App.tsx",
+  "en": "Click anywhere along the trail",
+  "es": "Colocando {Foso de Púas} sobre el sendero"
+ },
+ {
+  "where": "Battle bar",
+  "file": "App.tsx",
+  "en": "The wave launches right after your next word guess",
+  "es": "La oleada inicia con la siguiente palabra"
+ },
+ {
+  "where": "Battle bar",
+  "file": "App.tsx",
+  "en": "Tap any placed defender to upgrade or sell",
+  "es": "Toca un defensor para colocarlo o mejorarlo"
+ },
+ {
+  "where": "Loadout menu",
+  "file": "App.tsx",
+  "en": "Tap any defender below to select it right away. It moves onto your bottom quick-pick bar automatically.",
+  "es": "Toca cualquier defensor para seleccionarlo al instante. Pasará automáticamente a tu barra rápida inferior."
+ },
+ {
+  "where": "Crystal gauge tip",
+  "file": "App.tsx",
+  "en": "When the crystal gauge is full, kills stop paying until the next wave. Read words in the Forge to earn more.",
+  "es": "Cuando el medidor de cristales está lleno, las bajas dejan de pagar hasta la próxima oleada. Lee palabras en la Forja para ganar más."
+ },
+ {
+  "where": "Tower menu, target buttons",
+  "file": "components/BattleHUD.tsx",
+  "en": "First (aim at the first creature)",
+  "es": "Primero"
+ },
+ {
+  "where": "Tower menu, target buttons",
+  "file": "components/BattleHUD.tsx",
+  "en": "Last (aim at the last creature)",
+  "es": "Último"
+ },
+ {
+  "where": "Tower menu, target buttons",
+  "file": "components/BattleHUD.tsx",
+  "en": "Strong (aim at the strongest creature)",
+  "es": "Fuerte"
+ },
+ {
+  "where": "Tower menu",
+  "file": "components/BattleHUD.tsx",
+  "en": "Target",
+  "es": "Objetivo"
+ },
+ {
+  "where": "Win screen",
+  "file": "components/BattleHUD.tsx",
+  "en": "Your win and stars are locked in. Seal the Rift to finish now, or test your towers against 3 tougher bonus waves for extra reading practice.",
+  "es": "Tu victoria y tus estrellas ya están guardadas. Sella la grieta para terminar o prueba {3} oleadas extra para seguir practicando."
+ },
+ {
+  "where": "Win screen",
+  "file": "components/BattleHUD.tsx",
+  "en": "Rift Sealed!",
+  "es": "¡Grieta sellada!"
+ },
+ {
+  "where": "Win screen button",
+  "file": "components/BattleHUD.tsx",
+  "en": "Continue",
+  "es": "Continue · Continuar"
+ },
+ {
+  "where": "Battle Order and Scout Report",
+  "file": "components/BattleOrderCard.tsx",
+  "en": "Tap any word to hear it.",
+  "es": "Toca cualquier palabra para oírla."
+ },
+ {
+  "where": "Battle Order",
+  "file": "components/BattleOrderCard.tsx",
+  "en": "Read the order. Then tap Ready.",
+  "es": "Lee la orden. Luego toca Listo."
+ },
+ {
+  "where": "Battle Order and Rift Seal",
+  "file": "components/BattleOrderCard.tsx",
+  "en": "Tap the missing word.",
+  "es": "Toca la palabra que falta."
+ },
+ {
+  "where": "Battle Order and Scout Report",
+  "file": "components/BattleOrderCard.tsx",
+  "en": "Try again.",
+  "es": "Intenta otra vez."
+ },
+ {
+  "where": "Scout Report",
+  "file": "components/ScoutReportCard.tsx",
+  "en": "Read the report. Then tap Ready.",
+  "es": "Lee el informe. Luego toca Listo."
+ },
+ {
+  "where": "Scout Report",
+  "file": "components/ScoutReportCard.tsx",
+  "en": "Wave order",
+  "es": "Orden de la ola"
+ },
+ {
+  "where": "Spanish help panel",
+  "file": "components/EllSupportModal.tsx",
+  "en": "Spanish help",
+  "es": "Ayuda en español"
+ },
+ {
+  "where": "Spanish help panel",
+  "file": "components/EllSupportModal.tsx",
+  "en": "Spanish sound tips",
+  "es": "(Reglas en español)"
+ },
+ {
+  "where": "Spanish help panel",
+  "file": "components/EllSupportModal.tsx",
+  "en": "Spanish captions",
+  "es": "(Subtítulos)"
+ },
+ {
+  "where": "First launch question, speaker button",
+  "file": "components/LanguageQuestionCard.tsx",
+  "en": "Hear the question in Spanish",
+  "es": "Escuchar pregunta en español"
+ },
+ {
+  "where": "Passage card",
+  "file": "components/PassageCard.tsx",
+  "en": "Same passage",
+  "es": "· El mismo texto"
+ },
+ {
+  "where": "Passage card",
+  "file": "components/PassageCard.tsx",
+  "en": "You will read it one more time soon.",
+  "es": "Pronto lo leerás una vez más."
+ },
+ {
+  "where": "Passage card",
+  "file": "components/PassageCard.tsx",
+  "en": "You did all 3 reads.",
+  "es": "Hiciste las 3 lecturas."
+ },
+ {
+  "where": "Passage card",
+  "file": "components/PassageCard.tsx",
+  "en": "words right in a minute",
+  "es": "· palabras correctas por minuto"
+ },
+ {
+  "where": "Creature cards",
+  "file": "components/RiftIntelModal.tsx",
+  "en": "Tap a creature to read its card.",
+  "es": "Toca una criatura para leer su tarjeta."
+ },
+ {
+  "where": "Rift Seal",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "The microphone is not on. Read the Seal, then tap Done.",
+  "es": "El micrófono no está encendido. Lee el Sello y luego toca Listo."
+ },
+ {
+  "where": "Rift Seal",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "The checker is not answering. Read the Seal, then tap Done.",
+  "es": "El verificador no responde. Lee el Sello y luego toca Listo."
+ },
+ {
+  "where": "Rift Seal",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "I did not hear a voice. Try again, or read it and tap Done.",
+  "es": "No escuché una voz. Intenta otra vez, o léelo y toca Listo."
+ },
+ {
+  "where": "Rift Seal",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "Question 1 of 3",
+  "es": "Pregunta {1} de {3}"
+ },
+ {
+  "where": "Rift Seal",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "Tap any word to hear it, or read the passage aloud.",
+  "es": "Toca cualquier palabra para oírla, o lee el pasaje en voz alta."
+ },
+ {
+  "where": "Rift Seal",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "Read the Seal. Then tap Done.",
+  "es": "Lee el Sello. Luego toca Listo."
+ },
+ {
+  "where": "Rift Seal",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "Read the lit sentence. Then tap Next.",
+  "es": "Lee la oración iluminada. Luego toca Siguiente."
+ },
+ {
+  "where": "Rift Seal",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "Seal closed",
+  "es": "Sello cerrado"
+ },
+ {
+  "where": "Rift Seal score",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "Words right: 20 of 22",
+  "es": "Palabras correctas: {20} / {22}"
+ },
+ {
+  "where": "Rift Seal score",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "First read: 60. This read: 72 (+12)",
+  "es": "Primera lectura: {60}. Esta lectura: {72} ({+12})"
+ },
+ {
+  "where": "Rift Seal score",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "New personal best!",
+  "es": "¡Nuevo récord personal!"
+ },
+ {
+  "where": "Rift Seal score",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "Tap the amber words to hear them. Then read it again.",
+  "es": "Toca las palabras en ámbar para oírlas. Luego léelo otra vez."
+ },
+ {
+  "where": "Rift Seal button",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "Show my score",
+  "es": "Ver mi resultado"
+ },
+ {
+  "where": "Rift Seal button",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "Next",
+  "es": "Siguiente"
+ },
+ {
+  "where": "Rift Seal button",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "See result",
+  "es": "Ver resultado"
+ },
+ {
+  "where": "Rift Seal score",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "2 of 3 right",
+  "es": "{2} de {3} correctas"
+ },
+ {
+  "where": "Rune Forge warning",
+  "file": "components/RuneForgePanel.tsx",
+  "en": "Build or upgrade before the next word.",
+  "es": "Construye o mejora torres antes de la siguiente palabra."
+ },
+ {
+  "where": "Rune Forge, made-up word",
+  "file": "components/RuneForgePanel.tsx",
+  "en": "(a label for a made-up word, no English line)",
+  "es": "Runa mágica · palabra inventada"
+ },
+ {
+  "where": "Student code card",
+  "file": "components/RunnerCodeCard.tsx",
+  "en": "Type the code your teacher gave you.",
+  "es": "Escribe el código que te dio tu maestro."
+ },
+ {
+  "where": "Student code card",
+  "file": "components/RunnerCodeCard.tsx",
+  "en": "That code does not match. Check each letter and number, then try again.",
+  "es": "Ese código no coincide. Revisa cada letra y número, y vuelve a intentarlo."
+ },
+ {
+  "where": "Student code card",
+  "file": "components/RunnerCodeCard.tsx",
+  "en": "Save code",
+  "es": "Guardar código"
+ },
+ {
+  "where": "Student code card",
+  "file": "components/RunnerCodeCard.tsx",
+  "en": "I don't have a code",
+  "es": "No tengo código"
+ },
+ {
+  "where": "Settings (teacher)",
+  "file": "components/SettingsModal.tsx",
+  "en": "For students with read-aloud on their IEP or EB plan. Intel cards keep Read all and tap-a-word in every world.",
+  "es": "Para estudiantes con lectura en voz alta en su IEP o plan EB. Las tarjetas de Intel mantienen Leer todo y tocar una palabra en todos los mundos."
+ },
+ {
+  "where": "Sound Rule card",
+  "file": "components/SoundRuleModal.tsx",
+  "en": "(the title over every sound tip: Spanish bridge)",
+  "es": "Puente en español:"
+ },
+ {
+  "where": "Sound Rule card button",
+  "file": "components/SoundRuleModal.tsx",
+  "en": "Listen",
+  "es": "Escuchar"
+ },
+ {
+  "where": "Tutorial speaker button",
+  "file": "components/SpotlightTutorial.tsx",
+  "en": "Hear this step in Spanish",
+  "es": "Escuchar este paso en español"
+ },
+ {
+  "where": "Tutorial button",
+  "file": "components/SpotlightTutorial.tsx",
+  "en": "Got it",
+  "es": "Entendido"
+ },
+ {
+  "where": "Tutorial",
+  "file": "components/SpotlightTutorial.tsx",
+  "en": "Skip the tutorial? You can replay the Level 1 tutorial anytime from Settings.",
+  "es": "¿Saltar el tutorial? Puedes volver a verlo cuando quieras en Configuración."
+ },
+ {
+  "where": "Story card",
+  "file": "components/StoryCard.tsx",
+  "en": "You read the whole story. Now it starts over.",
+  "es": "Leíste toda la historia. Ahora empieza otra vez."
+ },
+ {
+  "where": "Story card",
+  "file": "components/StoryCard.tsx",
+  "en": "The clue in the story",
+  "es": "· La pista de la historia"
+ },
+ {
+  "where": "Passage card, after a read",
+  "file": "lib/passageCard.ts",
+  "en": "First read: 19 of 22 words. This read: 22 of 22.",
+  "es": "Primera lectura: {19} de {22} palabras. Esta lectura: {22} de {22}."
+ }
+]

@@ -4,6 +4,22 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 31, 2026: every Spanish line checked, three Spanish pages, S-597 and S-598 (Opus)
+
+Studio a97bf68, read only. [Test 280](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). Two prompts are waiting: S-597, then S-598, one sync.
+
+- **Mr. Scott decided:** the Spanish teacher reads a short list only (doubtful lines, all sound tips, the parent letter, about 50 random lines). If several of the 50 are wrong, the teacher reads more from that group. In DESIGN.md section 8, AI-STUDIO.md, CHECKLIST.md and his list. He checks the voice with the Google Translate phone app, no Azure.
+- **Pages:** [page with every line](https://jimmaoscott-lang.github.io/rift-runners/spanish-review.html), [short list](https://jimmaoscott-lang.github.io/rift-runners/spanish-short-list.html), [Spanish audio test](https://jimmaoscott-lang.github.io/rift-runners/spanish-audio-test.html). All on his [test links](https://jimmaoscott-lang.github.io/rift-runners/test-links.html). How to rebuild: [tools/spanish-review/README.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/spanish-review/README.md).
+- **Checked:** 2,597 lines. 72 corrections with reasons in [fixes-s597.json](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/spanish-review/fixes-s597.json); 33 doubtful lines are part 1 of the short list.
+- **Found on the way:** the "(cognate)" note was hidden on 370 words, 11 scenes showed half their Spanish, and 40 of 52 recorded Spanish clips never play.
+- The cutscene source (`tools/cutscenes`) has the same corrections, and [the scripts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/CUTSCENE-SCRIPTS.md) is rebuilt. `tools/cutscenes/build.py` also rewrites `studio-code/S-558/cutsceneScripts.ts`; it was put back, since S-558 is finished.
+- S-132 (Spanish under the Forge's miss lines) was cancelled Dec 29, so those lines are in no list. AI-STUDIO.md now says so.
+- The pages show corrected Spanish before the game has it. They match the game once S-597 is synced.
+
+**Start here next (Sonnet):** when S-597 and S-598 are synced: `apply_edits_check.py`, `s597.test.mts`, `s598.test.mts`, `s597_game.py`, `s598_cards.py`, then rebuild the three pages. Then the teacher's answers and his audio list, in one corrections prompt.
+
+---
+
 ## Dec 31, 2026: the teacher page is built in the Sheet script (Opus)
 
 Studio a97bf68, read only, no change since Test 279. No prompt is waiting.

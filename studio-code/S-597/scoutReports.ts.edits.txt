@@ -1,0 +1,101 @@
+EDITS FOR src/data/scoutReports.ts
+S-597
+14 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+    { id: 'w5s03', wave: 3, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w5s03', wave: 3, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+    { id: 'w5t05', wave: 5, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w5t05', wave: 5, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+    { id: 'w5u04', wave: 4, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w5u04', wave: 4, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 4 =====
+----- FIND this exact text -----
+    { id: 'w5u07', wave: 7, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w5u07', wave: 7, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 5 =====
+----- FIND this exact text -----
+    { id: 'w5v03', wave: 3, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w5v03', wave: 3, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 6 =====
+----- FIND this exact text -----
+    { id: 'w5v06', wave: 6, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w5v06', wave: 6, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 7 =====
+----- FIND this exact text -----
+    { id: 'w6s04', wave: 4, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w6s04', wave: 4, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 8 =====
+----- FIND this exact text -----
+    { id: 'w6t03', wave: 3, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w6t03', wave: 3, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 9 =====
+----- FIND this exact text -----
+    { id: 'w6t06', wave: 6, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w6t06', wave: 6, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 10 =====
+----- FIND this exact text -----
+    { id: 'w6u02', wave: 2, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w6u02', wave: 2, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 11 =====
+----- FIND this exact text -----
+    { id: 'w6u05', wave: 5, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w6u05', wave: 5, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 12 =====
+----- FIND this exact text -----
+    { id: 'w6v04', wave: 4, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w6v04', wave: 4, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 13 =====
+----- FIND this exact text -----
+    { id: 'w6x03', wave: 3, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w6x03', wave: 3, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----
+
+===== EDIT 14 =====
+----- FIND this exact text -----
+    { id: 'w6x06', wave: 6, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta ola?',
+----- REPLACE it with this exact text -----
+    { id: 'w6x06', wave: 6, question: 'What will not come in this wave?', questionEs: '¿Qué no va a venir en esta oleada?',
+----- END EDIT -----

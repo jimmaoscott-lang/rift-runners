@@ -178,3 +178,8 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `s593_shop.py W H [PORT]` (Dec 31, S-593): the same for Batch 2, plus the Tesla coil gaps in all three Tesla skins. 36 checks.
 - `s596_shop.py W H [PORT]` (Dec 31, S-596): the same for Batch 3. 35 checks.
 - `shop_all.py W H` (Dec 31, Test 279): opens the Skins shop with every level open and counts cards, broken pictures, sideways scroll and cards off the side; saves `/tmp/shop_WxH.png`. Port 8765.
+- `s597.test.mts STUDIO FIXES_JSON` (Dec 31, Test 280): every Spanish correction is in, cognate marks, whole Spanish in scenes with no English captions. Run with the Studio's tsx. 511 checks.
+- `s598.test.mts STUDIO [show]` (Dec 31, Test 280): each sound tip as the voice says it; no word is lost. `show` prints all 129. 687 checks.
+- `s598_cards.py URL_OF_card.html` (Dec 31, Test 280): the Escuchar button on the real card with a stand-in Spanish voice. Set up as for `s539_cards.py`: copy `s539_harness.tsx` to `src/harness.tsx`, make `card.html` from `index.html` with that script, run vite. 14 checks, 15 seconds.
+- `s597_game.py [SHOTS]` (Dec 31, Test 280; S-597 and S-598 both in): meanings, cognate marks and the voice in the Forge, and a scene's Spanish, at four sizes at once. Port 8765. 42 checks, 15 seconds.
+- `spanish_pages.py BASE_URL [SHOTS]` (Dec 31, Test 280): the three Spanish pages with and without a Spanish voice. Put the site together the way `deploy.yml` does first. 70 checks, 15 seconds.

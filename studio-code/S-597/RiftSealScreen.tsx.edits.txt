@@ -1,0 +1,38 @@
+EDITS FOR src/components/RiftSealScreen.tsx
+S-597
+5 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+      es: 'El micrófono no está encendido. Lee el Sello y luego toca Listo.',
+----- REPLACE it with this exact text -----
+      es: 'El micrófono no está encendido. Lee el Sello y luego toca Done.',
+----- END EDIT -----
+
+===== EDIT 2 =====
+----- FIND this exact text -----
+      es: 'El verificador no responde. Lee el Sello y luego toca Listo.',
+----- REPLACE it with this exact text -----
+      es: 'El verificador no responde. Lee el Sello y luego toca Done.',
+----- END EDIT -----
+
+===== EDIT 3 =====
+----- FIND this exact text -----
+      es: 'No escuché una voz. Intenta otra vez, o léelo y toca Listo.',
+----- REPLACE it with this exact text -----
+      es: 'No escuché una voz. Intenta otra vez, o léelo y toca Done.',
+----- END EDIT -----
+
+===== EDIT 4 =====
+----- FIND this exact text -----
+                        Lee el Sello. Luego toca Listo.
+----- REPLACE it with this exact text -----
+                        Lee el Sello. Luego toca Done.
+----- END EDIT -----
+
+===== EDIT 5 =====
+----- FIND this exact text -----
+                    Lee la oración iluminada. Luego toca Siguiente.
+----- REPLACE it with this exact text -----
+                    Lee la oración iluminada. Luego toca Next.
+----- END EDIT -----

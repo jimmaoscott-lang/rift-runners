@@ -1,0 +1,10 @@
+EDITS FOR src/App.tsx
+S-597
+1 blocks. Apply them in order. Each FIND appears once in the file.
+
+===== EDIT 1 =====
+----- FIND this exact text -----
+                      : 'Toca un defensor para colocarlo o mejorarlo'}
+----- REPLACE it with this exact text -----
+                      : 'Toca un defensor colocado para mejorarlo o venderlo'}
+----- END EDIT -----

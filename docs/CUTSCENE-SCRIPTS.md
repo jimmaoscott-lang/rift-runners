@@ -44,7 +44,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `l01-open-v2-3` (kept, recorded)
   - Voice: Fill both Rift Locks on the left with clean short a and short i reads to unlock the final wave. When your top bar powers charge, fire Rally, Meteor, or Freeze. Ready, Runner? Let us hold the edge.
   - Captions: Fill both Rift Locks on the left with clean short a and short i reads. | Fire Rally, Meteor, and Freeze on the top bar when charged. Ready, Runner?
-  - Spanish: Llena los dos Sellos de Grieta a la izquierda con lecturas claras de "a" e "i" cortas. | Activa Impulso, Meteoro y Congelar en la barra superior cuando estén cargados. ¿Listo?
+  - Spanish: Llena los dos Candados de la Grieta a la izquierda con lecturas claras de "a" e "i" cortas. | Activa Impulso, Meteoro y Congelar en la barra superior cuando estén cargados. ¿Listo?
 
 **Victory**
 
@@ -62,7 +62,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `l01-def-v3-1` (new, recorded)
   - Voice: The Anchor took too many hits, and the rift pushed through. Shake it off, Runner. Each word you read made you stronger. Let us reset the line and try again.
   - Captions: The Anchor took too many hits, and the rift pushed through. Shake it off, Runner. | Each word you read made you stronger. Let us reset the line and try again.
-  - Spanish: El Ancla recibió demasiados golpes y la grieta logró pasar. Ánimo, Corredor. | Cada palabra que leíste te hizo más fuerte. Reorganicemos la defensa e inténtalo de nuevo.
+  - Spanish: El Ancla recibió demasiados golpes y la grieta logró pasar. Ánimo, Corredor. | Cada palabra que leíste te hizo más fuerte. Reorganicemos la defensa e intentémoslo de nuevo.
 
 ## W1-L2 Bramble Crossing
 
@@ -79,7 +79,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `l02-open-v1-2` (kept, recorded)
   - Voice: Your new Ember Cannon is live on the build bar. Place it near the bridge choke to blast packed waves with splash fire. Fill the short o and short u Rift Locks to unlock the final push.
   - Captions: Ember Cannon unlocked: place it by the bridge to blast packed waves with splash fire. | Fill the short o and short u Rift Locks to unlock the Final Wave.
-  - Spanish: Cañón de Brasas desbloqueado: colócalo junto al puente para frenar grupos con fuego. | Llena los Sellos de "o" y "u" cortas para desbloquear la Oleada Final.
+  - Spanish: Cañón de Brasas desbloqueado: colócalo junto al puente para frenar grupos con fuego. | Llena los candados de "o" y "u" cortas para desbloquear la Oleada Final.
 
 **Victory**
 
@@ -193,7 +193,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `l05-def-v1-1` (kept, recorded)
   - Voice: The Thornking pushed through the citadel gate. Do not back down, Runner. Slow the Brutes on the root causeway with Frost Totems and hammer them with Sharpshooter and Inferno upgrades.
   - Captions: (the voice line is shown in full)
-  - Spanish: El Rey Espina atravesó la puerta de la ciudadela. | Frena a los Brutos en el puente de raíces y usa especialidades de Nivel 3.
+  - Spanish: El Rey Espina atravesó la puerta de la ciudadela. | Frena a los Brutos en el puente de raíces con Tótems de Escarcha y golpéalos con las mejoras Torre Francotiradora y Mortero Infernal.
 
 ## W2-L1 Ashgate Outpost
 
@@ -210,7 +210,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w2-l01-open-v1-2` (kept, recorded)
   - Voice: Cinder Imps shrug off half of frost slows, so bring your full World One roster: chain lightning with Tesla Spires and blast clusters with Ember Cannons. Lock sh and ch digraphs in the Forge to seal the gate.
   - Captions: Cinder Imps resist half of slows. Use Tesla Spires and Ember Cannons against packs. | Fill the sh and ch Rift Locks in the Forge to unlock the Final Wave.
-  - Spanish: Los Diablillos resisten la mitad del frío. Usa Agujas Tesla y Cañones de Brasas contra grupos. | Llena los Sellos de "sh" y "ch" en la Forja para abrir la Oleada Final.
+  - Spanish: Los Diablillos resisten la mitad del frío. Usa Agujas Tesla y Cañones de Brasas contra grupos. | Llena los candados de "sh" y "ch" en la Forja para abrir la Oleada Final.
 
 **Victory**
 
@@ -256,7 +256,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w2-l02-vic-v1-2` (kept, recorded)
   - Voice: Look past the smokestacks ahead. The high iron bridges of Ironrift Crossing are swarming with armored flying Shriekers. Keep those Rail Turrets and Tesla Spires tuned up for the skies.
   - Captions: Ahead rise the high foundry bridges of Ironrift Crossing. | Next stage ahead: Ironrift Crossing (armored Rift Shriekers + L and R blends).
-  - Spanish: Más allá del humo se alzan las torres del Cruce de Hierro. | Próxima etapa: Cruce de Hierro con Chilladores voladores blindados.
+  - Spanish: Adelante se alzan los puentes altos de la fundición, en el Cruce de Hierro. | Próxima etapa: Cruce de Hierro con Chilladores voladores blindados.
 
 **Defeat**
 
@@ -280,14 +280,14 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w2-l03-open-v2-2` (new, recorded)
   - Voice: Rail Turrets and Tesla Spires can hit fliers, so build them close to the road. Archer Towers help too. Read clean b l, c l, f r, and g r blends in the Rune Forge to unlock the Final Wave.
   - Captions: Rail Turrets and Tesla Spires can hit fliers, so build them close to the road. Archer Towers help too. | Read clean bl, cl, fr, and gr blends in the Rune Forge to unlock the Final Wave.
-  - Spanish: Las Torretas Riel y las Agujas Tesla alcanzan a los voladores. Constrúyelas cerca del camino. | Sella los Sellos "bl", "cl", "fr" y "gr" en la Forja para abrir la Oleada Final.
+  - Spanish: Las Torretas Riel y las Agujas Tesla alcanzan a los voladores. Constrúyelas cerca del camino. | Lee bien "bl", "cl", "fr" y "gr" en la Forja para abrir la Oleada Final.
 
 **Victory**
 
 - `w2-l03-vic-v1-1` (kept, recorded)
   - Voice: Ironrift Crossing is clear! The armored Shrieker flock broke apart over the gorge, and your steady blend reads kept our air grid locked tight.
   - Captions: Ironrift Crossing is clear! The armored Shriekers broke above the gorge. | Your clean bl, cl, fr, and gr reads kept the anti-air grid locked.
-  - Spanish: ¡Cruce de Hierro asegurado! Los Chilladores blindados huyeron sobre el abismo. | Tus lecturas limpias de "bl", "cl", "fr" y "gr" mantuvieron firme la defensa aérea.
+  - Spanish: ¡Cruce de Hierro asegurado! Los Chilladores blindados cayeron sobre el desfiladero. | Tus lecturas limpias de "bl", "cl", "fr" y "gr" mantuvieron firme la defensa aérea.
 - `w2-l03-vic-v1-2` (kept, recorded)
   - Voice: Ahead stands Crucible Bastion, the last fortified gate before the Furnace Core. Catch your breath, Runner. The foundry is throwing everything it has left at us.
   - Captions: Ahead burns Crucible Bastion, the final barrier before the Furnace Core. | Level 3 cleared. Crucible Bastion lies ahead.
@@ -315,7 +315,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w2-l04-open-v1-2` (kept, recorded)
   - Voice: Our engineers unlocked the Gravity Snare. Drop it on the trail to drag both flyers and armored foes into range, and read every sp, st, nd, and mp blend cleanly to crack their line.
   - Captions: New trap unlocked: Gravity Snare pulls ground and flying foes backward on the trail. | Fill the sp, st, nd, and mp Rift Locks to open the Final Wave.
-  - Spanish: Nueva trampa desbloqueada: la Trampa de Gravedad jala hacia atrás a enemigos terrestres y voladores. | Llena los Sellos "sp", "st", "nd" y "mp" en la Forja para abrir la Oleada Final.
+  - Spanish: Nueva trampa desbloqueada: la Trampa de Gravedad jala hacia atrás a enemigos terrestres y voladores. | Llena los candados "sp", "st", "nd" y "mp" en la Forja para abrir la Oleada Final.
 
 **Victory**
 
@@ -350,7 +350,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w2-l05-open-v1-2` (kept, recorded)
   - Voice: Combine Gravity Snares, Rail Turrets, and Tesla Spires around the furnace ring. Seal all five digraph and blend locks, shatter the Iron Warden, and close this foundry rift forever.
   - Captions: Combine Gravity Snares, Rail Turrets, and Tesla Spires around the molten ring. | Seal all five World 2 locks and defeat the Iron Warden.
-  - Spanish: Combina Trampas de Gravedad, Torretas Riel y Agujas Tesla alrededor del anillo de lava. | Sella los cinco Sellos del Mundo 2 y derrota al Guardián de Hierro.
+  - Spanish: Combina Trampas de Gravedad, Torretas Riel y Agujas Tesla alrededor del anillo de lava. | Llena los cinco candados del Mundo 2 y derrota al Guardián de Hierro.
 
 **Victory.** None. A boss win plays its video.
 
@@ -411,7 +411,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w3-l02-open-v2-2` (new, recorded)
   - Voice: Your new Acid Sprayer melts armor, so every tower hits the Granite Shellbacks at full power. Build inside the hairpin turns to reach the road twice. Read silent e with long o, and keep long a and long i sharp.
   - Captions: Your new Acid Sprayer melts armor, so every tower hits the Granite Shellbacks at full power. Build inside the hairpin turns to reach the road twice. | Read silent e with long o, and keep long a and long i sharp.
-  - Spanish: Tu nuevo Rociador de Ácido derrite la armadura, así que todas las torres golpean a los Granite Shellbacks con toda su fuerza. Construye dentro de las curvas cerradas para alcanzar el camino dos veces. | Lee la e muda con la "o" larga y mantén afiladas la "a" y la "i" largas.
+  - Spanish: Tu nuevo Rociador de Ácido derrite la armadura, así que todas las torres golpean a los Granite Shellbacks con toda su fuerza. Construye dentro de las curvas cerradas para alcanzar el camino dos veces. | Lee la e muda con la "o" larga y sigue practicando la "a" y la "i" largas.
 
 **Victory**
 
@@ -446,7 +446,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w3-l03-open-v2-2` (new, recorded)
   - Voice: Your new Rift Crystal Launcher grows crystals on the hounds and weighs them down. Use Tesla Spires on the packs and Archers on the Wyverns. Read silent e with long u and long e, and keep your other long vowels sharp.
   - Captions: Your new Rift Crystal Launcher grows crystals on the hounds and weighs them down. Use Tesla Spires on the packs and Archers on the Wyverns. | Read silent e with long u and long e, and keep your other long vowels sharp.
-  - Spanish: Tu nuevo Lanzador de Cristales de la Grieta hace crecer cristales sobre los perros y los frena. Usa Agujas Tesla contra las manadas y Arqueros contra los Wyverns. | Lee la e muda con la "u" larga y la "e" larga, y mantén afiladas tus otras vocales largas.
+  - Spanish: Tu nuevo Lanzador de Cristales de la Grieta hace crecer cristales sobre los perros y los frena. Usa Agujas Tesla contra las manadas y Arqueros contra los Wyverns. | Lee la e muda con la "u" larga y la "e" larga, y sigue practicando tus otras vocales largas.
 
 **Victory**
 
@@ -547,11 +547,11 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w3-l06-open-v2-1` (new, recorded)
   - Voice: Stormspire Keep, Runner. A storm tore a breach in the wall, and the Frostfang Wyrm is coming through. It is a frost serpent the size of a bridge. Its breath freezes one tower for a moment, and it calls Frost Witches to shield its allies with ice.
   - Captions: Stormspire Keep, Runner. A storm tore a breach in the wall, and the Frostfang Wyrm is coming through. It is a frost serpent the size of a bridge. | Its breath freezes one tower for a moment, and it calls Frost Witches to shield its allies with ice.
-  - Spanish: Fortaleza Aguja de Tormenta, Corredor. Una tormenta abrió una brecha en el muro y el Frostfang Wyrm viene por ella. Es una serpiente de hielo del tamaño de un puente. | Su aliento congela una torre por un momento y llama a las Frost Witches para proteger a sus aliados con hielo.
+  - Spanish: Fortaleza Aguja de Tormenta, Corredor. Una tormenta abrió una brecha en el muro y el Frostfang Wyrm viene por ella. Es una serpiente de hielo del tamaño de un puente. | Su aliento congela una torre por un momento, y el Wyrm llama a las Frost Witches para proteger a sus aliados con hielo.
 - `w3-l06-open-v2-2` (new, recorded)
   - Voice: Your new Flamethrower melts a Witch's ice shield at once. Put one near the road and stop the Witches first. Fill every silent e lock, then read the Rift Seal to bring the Final Wave. Hurt the Wyrm enough, and it falls to the ground, where every tower can hit it.
   - Captions: Your new Flamethrower melts a Witch's ice shield at once. Put one near the road and stop the Witches first. | Fill every silent e lock, then read the Rift Seal to bring the Final Wave. Hurt the Wyrm enough, and it falls to the ground, where every tower can hit it.
-  - Spanish: Tu nuevo Lanzallamas derrite al instante el escudo de hielo de una Witch. Pon uno cerca del camino y detén primero a las Witches. | Llena todos los Sellos de e muda y lee el Sello de la Grieta para traer la Oleada Final. Hiere al Wyrm lo suficiente y caerá al suelo, donde todas las torres pueden golpearlo.
+  - Spanish: Tu nuevo Lanzallamas derrite al instante el escudo de hielo de una Witch. Pon uno cerca del camino y detén primero a las Witches. | Llena todos los candados de e muda y lee el Sello de la Grieta para traer la Oleada Final. Hiere al Wyrm lo suficiente y caerá al suelo, donde todas las torres pueden golpearlo.
 
 **Victory.** None. A boss win plays its video.
 
@@ -612,14 +612,14 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w4-l02-open-v2-2` (new, recorded)
   - Voice: Your new Laser Turret burns harder the longer it holds a creature. It will not aim at a Mirror Crab, so use flame or acid on the crabs. Read the vowel teams i g h, o a, o w, and o u to seal the shoals.
   - Captions: Your new Laser Turret burns harder the longer it holds a creature. It will not aim at a Mirror Crab, so use flame or acid on the crabs. | Read the vowel teams igh, oa, ow, and ou to seal the shoals.
-  - Spanish: Tu nueva Torreta Láser quema más fuerte cuanto más tiempo sostiene a una criatura. No apunta a un Mirror Crab, así que usa fuego o ácido contra los cangrejos. | Lee los equipos de vocales "igh", "oa", "ow" y "ou" para sellar los bajíos.
+  - Spanish: Tu nueva Torreta Láser quema más fuerte cuanto más tiempo apunta a una criatura. No apunta a un Mirror Crab, así que usa fuego o ácido contra los cangrejos. | Lee los equipos de vocales "igh", "oa", "ow" y "ou" para sellar los bajíos.
 
 **Victory**
 
 - `w4-l02-vic-v2-1` (new, recorded)
   - Voice: The Mirror Shoals are clear! Your lasers held on the Lurkers until they went down. Your vowel teams i g h, o a, o w, and o u are sealed.
   - Captions: The Mirror Shoals are clear! Your lasers held on the Lurkers until they went down. | Your vowel teams igh, oa, ow, and ou are sealed.
-  - Spanish: ¡Bajíos Espejo asegurados! Tus láseres sostuvieron a los Lurkers hasta derribarlos. | Tus equipos de vocales "igh", "oa", "ow" y "ou" están sellados.
+  - Spanish: ¡Bajíos Espejo asegurados! Tus láseres siguieron apuntando a los Lurkers hasta derribarlos. | Tus equipos de vocales "igh", "oa", "ow" y "ou" están sellados.
 - `w4-l02-vic-v2-2` (new, recorded)
   - Voice: A bell is ringing across the water. Siren Reef is next, a coral reef where sand channels braid through the coral. Sirens sing there, and their song heals the creatures around them. Rest up, Runner.
   - Captions: A bell is ringing across the water. Siren Reef is next, a coral reef where sand channels braid through the coral. | Sirens sing there, and their song heals the creatures around them. Rest up, Runner.
@@ -717,7 +717,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w4-l05-open-v2-2` (new, recorded)
   - Voice: Eels leap over Golems and Spike Pits, so use beams and shells. Pirate Wraiths are ghosts you cannot see without a Sentinel Lens. Your new Net Boat floats on deep water and slows what passes. Fill every lock, read the Rift Seal, and bring the Final Wave. Fire and Poison Fog hurt the Leviathan most.
   - Captions: Eels leap over Golems and Spike Pits, so use beams and shells. Pirate Wraiths are ghosts you cannot see without a Sentinel Lens. Your new Net Boat floats on deep water and slows what passes. | Fill every lock, read the Rift Seal, and bring the Final Wave. Fire and Poison Fog hurt the Leviathan most.
-  - Spanish: Las anguilas saltan sobre los Gólems y los Fosos de Púas, así que usa rayos y proyectiles. Los Pirate Wraiths son fantasmas que no ves sin una Lente Centinela. Tu nuevo Bote de Redes flota en aguas profundas y frena lo que pasa. | Llena todos los Sellos, lee el Sello de la Grieta y trae la Oleada Final. El fuego y la Niebla Venenosa son lo que más daña al Leviathan.
+  - Spanish: Las anguilas saltan sobre los Gólems y los Fosos de Púas, así que usa rayos y proyectiles. Los Pirate Wraiths son fantasmas que no ves sin una Lente Centinela. Tu nuevo Bote de Redes flota en aguas profundas y frena lo que pasa. | Llena todos los candados, lee el Sello de la Grieta y trae la Oleada Final. El fuego y la Niebla Venenosa son lo que más daña al Leviathan.
 
 **Victory.** None. A boss win plays its video.
 
@@ -883,7 +883,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w5-l05-open-v2-2` (new, recorded)
   - Voice: Your new Plasma Cannon scorches a big part of the road. Frost hurts the Elementals most. When the Titan is hurt, it slams the ground and freezes the towers near it, so spread them out. Read every r sound, fill the locks, read the Rift Seal, and bring the Final Wave.
   - Captions: Your new Plasma Cannon scorches a big part of the road. Frost hurts the Elementals most. When the Titan is hurt, it slams the ground and freezes the towers near it, so spread them out. | Read every r sound, fill the locks, read the Rift Seal, and bring the Final Wave.
-  - Spanish: Tu nuevo Cañón de Plasma quema una gran parte del camino. La escarcha es lo que más daña a los Elementals. Cuando hieres al Titan, golpea el suelo y congela las torres cercanas, así que sepáralas. | Lee todos los sonidos con "r", llena los Sellos, lee el Sello de la Grieta y trae la Oleada Final.
+  - Spanish: Tu nuevo Cañón de Plasma quema una gran parte del camino. La escarcha es lo que más daña a los Elementals. Cuando hieres al Titan, golpea el suelo y congela las torres cercanas, así que sepáralas. | Lee todos los sonidos con "r", llena los candados, lee el Sello de la Grieta y trae la Oleada Final.
 
 **Victory.** None. A boss win plays its video.
 
@@ -1049,7 +1049,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w6-l05-open-v2-2` (new)
   - Voice: Your new Orbital Laser fires a beam from the sky that goes right past a shell. When you hurt the Overlord, it calls gunships, so guard the sky. Split words every way you know, fill the locks, read the Rift Seal, and bring the Final Wave.
   - Captions: Your new Orbital Laser fires a beam from the sky that goes right past a shell. When you hurt the Overlord, it calls gunships, so guard the sky. | Split words every way you know, fill the locks, read the Rift Seal, and bring the Final Wave.
-  - Spanish: Tu nuevo Láser Orbital dispara desde el cielo un rayo que atraviesa un caparazón. Cuando hieres al Overlord, llama Gunships, así que vigila el cielo. | Separa las palabras de todas las formas que conoces, llena los Sellos, lee el Sello de la Grieta y trae la Oleada Final.
+  - Spanish: Tu nuevo Láser Orbital dispara desde el cielo un rayo que atraviesa un caparazón. Cuando hieres al Overlord, llama Gunships, así que vigila el cielo. | Separa las palabras de todas las formas que conoces, llena los candados, lee el Sello de la Grieta y trae la Oleada Final.
 
 **Victory.** None. A boss win plays its video.
 
@@ -1117,7 +1117,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w7-l02-vic-v2-1` (new)
   - Voice: The Rune Hall is quiet! Both doors are shut, and our camp is safe. You took long words apart and put them back together. That is strong reading.
   - Captions: The Rune Hall is quiet! Both doors are shut, and our camp is safe. | You took long words apart and put them back together. That is strong reading.
-  - Spanish: ¡El Salón de las Runas está en calma! Las dos puertas están cerradas y nuestro campamento está a salvo. | Separaste palabras largas y las volviste a juntar. Eso es leer con fuerza.
+  - Spanish: ¡El Salón de las Runas está en calma! Las dos puertas están cerradas y nuestro campamento está a salvo. | Separaste palabras largas y las volviste a juntar. Eso es leer muy bien.
 - `w7-l02-vic-v2-2` (new)
   - Voice: I see gold light up ahead. The Gilded Crypt is next, a hall of gold statues with three open doors. Its beetles wear thick coats of gold, and its spiders are made of crystal. Rest up, Runner.
   - Captions: I see gold light up ahead. The Gilded Crypt is next, a hall of gold statues with three open doors. | Its beetles wear thick coats of gold, and its spiders are made of crystal. Rest up, Runner.
@@ -1141,7 +1141,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w7-l03-open-v2-1` (new)
   - Voice: The Gilded Crypt, Runner. Three doors stand open in this hall of gold statues, and three roads run to our camp. Gilded Beetles are slow, and a thick gold coat stops most of each hit. Crystal Spiders are fast, and a beam of light bounces right off them.
   - Captions: The Gilded Crypt, Runner. Three doors stand open in this hall of gold statues, and three roads run to our camp. | Gilded Beetles are slow, and a thick gold coat stops most of each hit. Crystal Spiders are fast, and a beam of light bounces right off them.
-  - Spanish: La Cripta Dorada, Corredor. Hay tres puertas abiertas en esta sala de estatuas de oro y tres caminos llevan a nuestro campamento. | Los Gilded Beetles son lentos y una capa gruesa de oro detiene casi todo cada golpe. Los Crystal Spiders son rápidos y los rayos de luz rebotan en ellos.
+  - Spanish: La Cripta Dorada, Corredor. Hay tres puertas abiertas en esta sala de estatuas de oro y tres caminos llevan a nuestro campamento. | Los Gilded Beetles son lentos y una capa gruesa de oro detiene casi todo el daño de cada golpe. Los Crystal Spiders son rápidos y los rayos de luz rebotan en ellos.
 - `w7-l03-open-v2-2` (new)
   - Voice: Your new Gamma Ray goes right past a gold coat. A beast it hits keeps glowing, and the glow keeps hurting it. When a spider breaks, three small bugs run out. A word part goes first here, as in unlock, restart, prepaid, and disagree. Read the prefix, then the base.
   - Captions: Your new Gamma Ray goes right past a gold coat. A beast it hits keeps glowing, and the glow keeps hurting it. When a spider breaks, three small bugs run out. | A word part goes first here, as in unlock, restart, prepaid, and disagree. Read the prefix, then the base.
@@ -1215,7 +1215,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w7-l05-open-v2-2` (new)
   - Voice: Your new Phase Sniper shoots from very far away. No coat can stop its shot, and it can hit sand. When you hurt the Keeper, it turns to sand for a moment. Read every word part you know, fill the locks, read the Rift Seal, and bring the Final Wave.
   - Captions: Your new Phase Sniper shoots from very far away. No coat can stop its shot, and it can hit sand. When you hurt the Keeper, it turns to sand for a moment. | Read every word part you know, fill the locks, read the Rift Seal, and bring the Final Wave.
-  - Spanish: Tu nuevo Francotirador de Fase dispara desde muy lejos. Ninguna capa detiene su disparo y le da a la arena. Cuando hieres al Keeper, se vuelve arena por un momento. | Lee todas las partes de palabras que conoces, llena los Sellos, lee el Sello de la Grieta y trae la Oleada Final.
+  - Spanish: Tu nuevo Francotirador de Fase dispara desde muy lejos. Ninguna capa detiene su disparo y le da a la arena. Cuando hieres al Keeper, se vuelve arena por un momento. | Lee todas las partes de palabras que conoces, llena los candados, lee el Sello de la Grieta y trae la Oleada Final.
 
 **Victory.** None. A boss win plays its video.
 
@@ -1381,7 +1381,7 @@ Beats marked **kept** are copied from the Studio unchanged. Beats marked **new**
 - `w8-l05-open-v2-2` (new)
   - Voice: Your new Photon Fortress can reach the whole road from one spot. It loads slowly, but no coat or shell can stop its blast. When you hurt the Heart, it calls champions from both rifts. You are ready. Fill the locks, read the last Rift Seal, and bring the Final Wave.
   - Captions: Your new Photon Fortress can reach the whole road from one spot. It loads slowly, but no coat or shell can stop its blast. When you hurt the Heart, it calls champions from both rifts. | You are ready. Fill the locks, read the last Rift Seal, and bring the Final Wave.
-  - Spanish: Tu nueva Fortaleza de Fotones alcanza todo el camino desde un solo lugar. Carga despacio, pero ninguna capa ni escudo detiene su explosión. Cuando hieres al Corazón, llama campeones de las dos grietas. | Estás listo. Llena los Sellos, lee el último Sello de la Grieta y trae la Oleada Final.
+  - Spanish: Tu nueva Fortaleza de Fotones alcanza todo el camino desde un solo lugar. Carga despacio, pero ninguna capa ni escudo detiene su explosión. Cuando hieres al Corazón, llama campeones de las dos grietas. | Estás listo. Llena los candados, lee el último Sello de la Grieta y trae la Oleada Final.
 
 **Victory.** None. A boss win plays its video.
 
