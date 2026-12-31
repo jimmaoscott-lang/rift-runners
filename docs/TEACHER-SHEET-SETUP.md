@@ -49,7 +49,7 @@ If the work account will not let you pick "Anyone" or the deploy fails, stop and
 - Each new student: **Rift Runners**, **Make 5 student codes**, and give one code to the student with the game's address.
 - If a student's records do not show up, look at the Holding tab: their code may be missing from the Roster (a typo when copying it). Add it to the Roster; new records will then go to the right tabs.
 - If a student used "Copy my report" (no internet or the Sheet was blocked): paste their text into the Paste tab, column A, starting at row 2, then **Rift Runners**, **Add pasted reports**.
-- To change the script later (Claude sends a new version), follow part F.
+- To change the script later (Claude sends a new version), follow part F. For the teacher page, follow part G.
 
 ## F. Paste a new version of the script (version 2 is in, December 29, 2026)
 
@@ -65,3 +65,20 @@ About 5 minutes, on your work account. The address stays the same, so nothing ch
 8. Tell Claude "the Sheet says version 2".
 
 **What is new:** the Rift Seal shows the real tap score ("tap check 1 of 3"). The word "true" stays "true". Each scan group shows as "right of 4". The longer story has its own column. The Missed words tab can grow past 1,000 rows. Rows already in your Sheet stay as they are.
+
+## G. Put the teacher page in your Sheet (December 31, 2026)
+
+About 5 minutes, on your work account. **No new deployment is needed.** The game keeps sending to the same address the whole time.
+
+1. Open your Sheet, "Rift Runners Teacher Data". Then **Extensions**, **Apps Script**.
+2. Open the [new script](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/apps-script/report/Code.gs) and press **Copy raw file** (two squares, top right of the code).
+3. In Apps Script, click in the code, select all of it (Ctrl and A), delete it, and paste the new one.
+4. Press **Save** (the disk icon). Leave the Deploy button alone.
+5. Go back to the Sheet. On the **Roster** tab, find your own code. In the Note column beside it, type `playtest`. This keeps your play out of the class page.
+6. Reload the Sheet page. Wait for the **Rift Runners** menu at the top.
+7. Press **Rift Runners**, then **Open the teacher page**. Google asks for permission the first time: pick your account, then **Allow**. If it says "Google hasn't verified this app", press **Advanced**, then **Go to Rift Runners report (unsafe)**, then **Allow**. If the page does not open after that, pick the menu item once more.
+8. With only your own play in the Sheet, the class page says "Waiting for the first student." Press the playtest link at the bottom to see your own page.
+
+**Using it:** the page is made fresh each time you open it. Close it with the X and open it again for new numbers. Only people who can open the Sheet can see it. The game's address never shows it.
+
+**If something is wrong:** send Claude a picture of the message. To go back, paste the old script from **Project history** in Apps Script (the clock icon on the left).

@@ -23,7 +23,8 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 - [x] 3. (Done Dec 29, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) The three Sheet tabs.
   - [x] (Done Dec 31) 3a. You looked at the [teacher page mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) and said it is good, with the one-week student and the two new flags.
-  - [ ] 3b. **Next.** Start an Opus chat. Claude builds the teacher page in your Sheet and gives you the steps to put it in.
+  - [x] (Done Dec 31) 3b. Claude built the teacher page ([picture with made-up students](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-PAGE-looks.jpg)).
+  - [ ] 3c. **Next, about 5 minutes.** Put it in your Sheet: [steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part G. Then open your own playtest page and tell Claude if a number looks wrong.
 - [x] 4. (Done Dec 29: all 41 levels won under your code, [Test 268](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Your full play as a student.
 - [ ] 5. Email IT: the blocked addresses, a student login, and a student Chromebook to test on ([IT proposal](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md)).
 

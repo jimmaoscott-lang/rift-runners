@@ -120,6 +120,7 @@ Each prompt in `docs/STUDIO-PROMPTS.md` uses the template at the top of that fil
 | `docs/ARSENAL.md` | Creature and defender design notes |
 | `tools/` | Decodability checker and other helpers |
 | `studio-code/` | Code Claude prewrote and tested for AI Studio to copy, one folder per prompt |
+| `tools/apps-script/report/` | The Sheet script: receives records and shows the teacher page. Edit the files in `src/`, then run `node tools/apps-script/report/build.mjs`; never edit the built `Code.gs` |
 | `docs/TEACHER-REPORT.md` | The teacher report plan: student codes, records to the teacher's Sheet, the Rift Scan baseline, the hub |
 | `docs/RELEASE-AUDIT.md` | The full audit Mr. Scott asked for (Dec 29): law, privacy, accessibility, licenses, security. Runs last, before any student plays |
 | `docs/MIC-PARKED-FIXES.md` | Mic fixes judged worth doing and parked (Dec 25). Bring them up if Mr. Scott reports student voice trouble |

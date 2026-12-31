@@ -4,6 +4,19 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Dec 31, 2026: the teacher page is built in the Sheet script (Opus)
+
+Studio a97bf68, read only, no change since Test 279. No prompt is waiting.
+
+- **Built to the approved mockup** (version 1798741536-f196): class page, five flags, levels grid, student page, note to copy, all from the Data column. [How it works and what differs from the mockup](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md), "Built". [Picture](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-PAGE-looks.jpg) with made-up students.
+- **It opens in a window inside the Sheet**, because the script's web address is open to anyone. Mr. Scott pastes and saves; no new deployment, so the game's sending is not touched.
+- **Tested:** 59 of 59 on made-up students played through the game's own record code, plus small cases with known answers and damaged rows; 25 of 25 on the receiving part, same as before; in Chrome at 1180, 1000 and 560 wide, light and dark, no errors.
+- **Not tested:** a real Google Sheet (the window size, the permission step, the copy button there), and his real rows.
+
+**Start here next (Opus):** after Mr. Scott pastes the script (part G of the [setup steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md)), fix what he reports. Any time (Sonnet): the Spanish review page.
+
+---
+
 ## Dec 31, 2026: S-584, S-585 and S-574 pass; the cutscene pictures are finished
 
 Studio 2f897c5, read only. [Test 274](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md). The three prompts are in the archive. No prompt is waiting.

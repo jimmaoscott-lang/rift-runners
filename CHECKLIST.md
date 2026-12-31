@@ -30,7 +30,9 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [x] (Decided Dec 29) Mr. Scott wants both: a class page first, and picking a student opens that student's page. His first test is five students with a wide range of reading levels. The [mockup](https://claude.ai/artifact/18poCkADnn4BKUAqM3ztV7) works that way now
 - [x] (Done Dec 31) Mr. Scott: the mockup is good. Added first: a student who played straight through in one week, and two more flags
 - [x] (Written and tested Dec 30, S-574) Claude: the Studio prompt for what the game does not save yet. The Sheet needs no new columns
-- [ ] **Next.** Claude (Opus): build it in the Sheet script ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md)). Minutes come from S-572
+- [x] (Done Dec 31, tested with made-up students) Claude: build it in the Sheet script ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-REPORT.md)). Minutes come from S-572
+- [ ] **Next.** Mr. Scott: put it in the Sheet ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part G) and look at his own playtest page
+- [ ] Claude: fix anything his real rows show
 - [ ] Later: an admin totals page, once the district approves
 
 ## Spanish

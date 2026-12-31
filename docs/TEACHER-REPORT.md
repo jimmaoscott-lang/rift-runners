@@ -124,6 +124,21 @@ Class page first; picking a student opens that student's page. [Mockup](https://
 - **Where:** inside his district Sheet. If it is a web page from the Sheet's script, only his own sign-in may open it.
 - **Before the first five students:** the audit and the district's yes. Check that the weakest reader knows letter sounds, because World 1 starts at short vowel words.
 
+### Built (Claude, December 31, 2026)
+
+The page is in the Sheet script: menu **Rift Runners**, **Open the teacher page** ([picture with made-up students](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-PAGE-looks.jpg), [steps for Mr. Scott](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part G).
+
+- **It opens inside the Sheet, never at a web address.** The script's address is open to anyone, so the page is not on it. No function that returns student numbers can be called from outside; a test checks this.
+- **It only reads.** It reads the Roster and the Data column of Levels and Scans, and writes nothing.
+- **Playtest codes:** a Note on the Roster with the word "test" or "teacher" keeps that code off the class page and the grid. Its own page opens from a link at the bottom.
+- **Codes with no battles yet** are listed under the class table.
+- **The numbers behind the flags** are in one list, `RULES`, in `src/page-data.gs`: 4 losses on a level not won yet; made-up words 20 points below real words and under 70%, with 20 of each in the last four weeks of play; 7 days without play (a student who has won all 41 levels is left out); over the goal on more than half of the levels played in a world, at least 3 played, dropped 14 days after the last battle in that world; 10 first wins in 7 days.
+- **Tries** count finished battles up to the first win. Quit battles show beside them.
+- **Patterns, the made-up gap and "teach next"** look at the last four weeks of play, so old trouble fades. The first-try percent and the four totals cover all play.
+- **Chart:** world by world when all play fits in ten days, then week by week, then month by month after 12 weeks.
+- **Four changes from the mockup:** the levels grid has a button for each difficulty in use; the scan skills name only the sounds the scan really tests; scout report questions start to count in World 6, Level 2, because that is where the game saves them; a tip says when one word makes up most of a pattern's misses.
+- **Files** (`tools/apps-script/report/`): change `src/receiver.gs`, `src/page-data.gs` or `src/page.html`, then run `node tools/apps-script/report/build.mjs`, which writes `Code.gs`. Never edit `Code.gs`. If level, pattern, tower or creature names change in the Studio, run `names.mts` first. Tests: `make_class_records.mts` plays made-up students through the game's own record code, `page_test.cjs` checks the page (59 checks), `gs_test.cjs` checks the receiving part (25 checks).
+
 ## Hub contents (to design with Mr. Scott once real rows arrive)
 
 Class board (last played, minutes this week, level, flags for 7 days idle or stuck on one pattern); baseline against now; pattern map with real and made-up words apart; trouble words and mix-ups; comprehension by question type; fluency with the scoring note; supports used; small groups by shared need; an IEP-style progress note to copy.

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rift Runners teacher page</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#14171c,#eef1f5);--mute:light-dark(#59616d,#a5aebb);--line:light-dark(#d9dee5,#2b323c);--soft:light-dark(#f2f5f9,#181d25);--a:light-dark(#257de0,#338ced);--b:light-dark(#f47230,#e76624);--track:light-dark(#dfe9f6,#1f2c3d);--head:light-dark(#0b3a78,#0d2c57);--warn:light-dark(#fff0d6,#3a2a0c);--link:light-dark(#1a66bd,#6fb0f7)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{padding-inline:max(16px,calc((100vw - 1120px)/2))}
+header{background:var(--head);color:#fff;padding-block:20px 24px}
+header p{margin:0;color:#cfe0f7}h1{font-size:clamp(28px,4.6vw,42px);line-height:1.08;margin:14px 0 8px;font-weight:800;max-width:24ch;text-wrap:balance}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;font-size:15px}
+main{padding-block:26px 40px}section{padding-block:26px;border-top:1px solid var(--line)}section:first-child{border:0;padding-top:0}
+h2{font-size:23px;line-height:1.2;margin:0 0 4px;font-weight:800}h3{font-size:18px;margin:24px 0 2px}.sub{color:var(--mute);margin:0 0 16px;max-width:68ch}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 26px}.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:800}.kpi span{color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px}
+table{border-collapse:collapse;width:100%}th{text-align:start;font-weight:600;color:var(--mute);font-size:14px}th,td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}td.n+td:not(.n),th.n+th:not(.n){padding-inline-start:26px}td b{font-weight:800}
+.mute{color:var(--mute)}
+.row{display:grid;grid-template-columns:190px minmax(0,1fr) 118px;gap:4px 14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.row small{grid-column:2/4;color:var(--mute);font-size:14px}.row em{font-style:normal;font-variant-numeric:tabular-nums;text-align:end}.row.line{grid-template-columns:110px minmax(0,1fr)}
+.bar{height:12px;border-radius:0 4px 4px 0;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;background:var(--a);border-radius:0 4px 4px 0}
+.tip{background:var(--warn);border-radius:8px;padding:12px 14px;margin:0 0 12px}
+svg{display:block;width:100%;height:270px;overflow:visible}svg text{fill:var(--mute);font:14px Figtree,system-ui,sans-serif}svg .v{fill:var(--ink);font-weight:600}
+.key{display:flex;gap:20px;margin:0 0 6px;font-size:15px}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:7px}
+.plot{position:relative}.hover{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:6px 10px;font-size:14px;line-height:1.35;white-space:nowrap}
+#note{width:100%;min-height:170px;font:16px/1.5 Figtree,system-ui,sans-serif;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);resize:vertical}
+.go{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;padding:0 22px;border:0;border-radius:8px;background:var(--head);color:#fff;cursor:pointer;margin-top:10px}
+.flag{display:inline-block;background:var(--warn);border-radius:6px;padding:2px 9px;font-size:14px;font-weight:600;margin:2px 0}.link{background:none;border:0;color:var(--link);font:600 16px Figtree,system-ui,sans-serif;padding:0;min-height:44px;text-decoration:underline;cursor:pointer}
+footer{padding-block:18px 36px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.pick button,.pick select{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;border-radius:8px;border:1px solid #6f97cf;background:transparent;color:#fff;padding:0 16px;cursor:pointer}.pick select option{color:#14171c;background:#fff}.pick button:hover{background:#ffffff1f}
+.diff{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.diff button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.diff button[aria-pressed=true]{background:var(--head);color:#fff;border-color:var(--head)}
+.hot{background:var(--warn);font-weight:800}.scroll{overflow-x:auto}#lev td,#lev th{padding-inline:10px;white-space:nowrap}#lev th:first-child,#lev .name{padding-inline-start:0;position:sticky;left:0;background:var(--bg)}
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.mx em{font-style:normal;text-align:end}
+.stu{cursor:pointer}.stu:hover{background:var(--soft)}.new{margin:14px 0 0;color:var(--mute);max-width:72ch}#cls td{padding-block:6px;vertical-align:middle}#cls .link{white-space:nowrap;text-align:start}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--link);font-weight:600}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:26px}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:120px minmax(0,1fr) 92px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style></head><body>
+<header><div class="top"><p>Rift Runners teacher page</p><p id="made"></p></div><h1 id="title"></h1><p id="lead"></p>
+<div class="pick" id="pick" hidden><button id="back">Back to my class</button><button id="prev" aria-label="Previous student">Previous</button><select id="who" aria-label="Student"></select><button id="next" aria-label="Next student">Next</button></div></header>
+<main id="class"></main><main id="student" hidden></main><footer id="foot"></footer>
+<script>{
+const M="%DATA%",S=M.students,C=S.filter(s=>!s.test),$=i=>document.getElementById(i);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n=>Number(n).toLocaleString('en-US'),mute=t=>`<span class="mute">${t}</span>`;
+const WORDS=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'],word=n=>WORDS[n]||String(n);
+let cur=null,ro,diff=M.grid.pick;
+const label=r=>{for(const c of r.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent};
+
+// ----- the class page -----
+const grid=()=>{const G=M.grid.diffs[diff];if(!G)return'';const R=M.rules;
+return `<p class="sub">Tries each student needed on ${G.label}. The goal on ${G.label} is ${G.goal}. Shaded cells are over the goal.</p>
+${M.grid.diffs.length>1?`<div class="diff" role="group" aria-label="Difficulty">${M.grid.diffs.map((d,i)=>`<button data-d="${i}" aria-pressed="${i===diff}">${d.label}</button>`).join('')}</div>`:''}
+<div class="scroll" tabindex="0" role="region" aria-label="Tries by level and student"><table id="lev"><thead><tr><th>Level</th>${M.grid.codes.map(c=>`<th class="n">${esc(c.slice(3))}</th>`).join('')}<th class="n">Average</th><th class="n">First try</th><th>Look at</th></tr></thead><tbody>${G.rows.map(v=>`<tr><td class="name" title="${esc(v.full)}">${v.name}</td>${v.cells.map(c=>!c?'<td class="n"></td>':`<td class="n${c[3]?' hot':''}" title="${c[1]?'Won':'Still trying'}${c[2]?', '+c[2]+' quit':''}">${c[0]?c[0]+(c[1]?'':'+'):'quit'}</td>`).join('')}<td class="n"><b>${v.avg}</b></td><td class="n">${v.first==null?'':v.first+'%'}</td><td>${v.tried<R.gridStudents?mute('Too few students yet'):v.over*2>v.tried?`<span class="flag">${v.over} of ${v.tried} over the goal</span>`:''}</td></tr>`).join('')}</tbody></table></div>`};
+const drawGrid=()=>{$('grid').innerHTML=grid();for(const b of $('grid').querySelectorAll('[data-d]'))b.onclick=()=>{diff=+b.dataset.d;drawGrid();$('grid').querySelector(`[data-d="${diff}"]`).focus()}};
+$('class').innerHTML=C.length?`<section><h2>Who needs me first?</h2><p class="sub">Pick a student to open that student's page.</p>
+<table class="stack"><thead><tr><th>Student</th><th>Look at</th><th>Working on</th><th class="n">Words this week</th><th class="n">First try</th><th>Teach next</th></tr></thead><tbody id="cls">${C.map(s=>`<tr class="stu" data-s="${s.id}"><td><button class="link">${s.id}</button></td><td>${s.flags.length?s.flags.map(f=>`<span class="flag">${esc(f)}</span>`).join(' '):'On track'}</td><td>${s.level}</td><td class="n">${num(s.week)}</td><td class="n">${s.first}%</td><td>${esc(s.teach)}</td></tr>`).join('')}</tbody></table>
+<p class="new"><b>What raises a flag:</b> the same level lost ${word(M.rules.lost).toLowerCase()} times or more, made-up words far below real words, no play for ${M.rules.idle} days, tries over the goal on more than half the levels of a world, and ${M.rules.fast} or more levels won in 7 days.</p><p class="new">Each student is measured against their own first scan, so a new reader is never ranked against a stronger one. The page shows no reading level or grade level, because neither is ever stored.</p>${M.waiting.length?`<p class="new"><b>Codes with no battles yet:</b> ${M.waiting.join(', ')}.</p>`:''}</section>
+<section><h2>Which levels are too hard?</h2><div id="grid"></div>
+<p class="new"><b>How to use it.</b> One student over the goal is about that student. Most students over the goal with good first-try reading points at the level. Most students over the goal with weak reading points at the words. A plus means still trying.</p></section>
+<section><h2>This week, one line each</h2><p class="sub">For planning on Monday morning.</p><div>${C.map(s=>`<div class="row line"><b>${s.id}</b><span>${esc(s.head)}</span></div>`).join('')}</div></section>`
+:`<section><h2>No student battles yet</h2><p>Give each student a code from the Roster tab. The first battle a student finishes shows up here.</p>${M.waiting.length?`<p class="new"><b>Codes with no battles yet:</b> ${M.waiting.join(', ')}.</p>`:''}</section>`;
+if(C.length)drawGrid();
+document.querySelectorAll('.stu').forEach(r=>r.onclick=()=>show(r.dataset.s));label($('class'));
+$('who').innerHTML=S.map(s=>`<option value="${s.id}">${s.id}${s.test?' (playtest)':''}</option>`).join('');$('made').textContent='Made '+M.made;
+
+// ----- the chart -----
+const draw=(box,s)=>{const svg=box.querySelector('svg'),W=svg.clientWidth,g=s.grow;if(!W)return;const all=[...g.a,...g.b].filter(v=>v!=null);if(!all.length){svg.innerHTML='<text x="0" y="40">Too few words for a chart yet.</text>';return}
+const lo=Math.max(0,Math.min(80,Math.floor(Math.min(...all)/10)*10-10)),H=270,l=46,r=16,t=22,b=34,k=g.x.length-1,x=i=>k?l+30+(W-l-r-60)*i/k:l+(W-l-r)/2,y=v=>t+(H-t-b)*(100-v)/(100-lo),st=(100-lo)>40?20:10;let o='';
+for(let v=100;v>=lo;v-=st)o+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+5}" text-anchor="end">${v}%</text>`;
+const wide=Math.max(...g.x.map(w=>w.length))*8+10,skip=Math.max(1,Math.ceil(wide*(k+1)/(W-l-r)));
+g.x.forEach((w,i)=>{if(i%skip===0)o+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${w}</text>`});
+const up=i=>g.b[i]!=null&&g.a[i]!=null&&g.b[i]>g.a[i];
+for(const[q,c,first]of[[g.a,'--a',1],[g.b,'--b',0]]){const p=q.map((v,i)=>[v,i]).filter(e=>e[0]!=null);if(!p.length)continue;o+=`<path d="${p.map(([v,i],n)=>(n?'L':'M')+x(i)+' '+y(v)).join('')}" fill="none" stroke="var(${c})" stroke-width="2"/>`;p.forEach(([v,i])=>o+=`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="var(${c})" stroke="var(--bg)" stroke-width="2"/>`);
+for(const e of p.length>1?[p[0],p[p.length-1]]:p)o+=`<text class="v" x="${x(e[1])}" y="${y(e[0])+((first?!up(e[1]):up(e[1]))?-10:22)}" text-anchor="middle">${e[0]}%</text>`}
+svg.innerHTML=o;const h=box.querySelector('.hover');
+svg.onpointermove=e=>{const px=e.clientX-svg.getBoundingClientRect().left;let i=0;g.x.forEach((_,j)=>{if(Math.abs(x(j)-px)<Math.abs(x(i)-px))i=j});h.innerHTML=`<b>${g.x[i]}</b><br>${g.played[i]?`Real ${g.a[i]==null?'too few':g.a[i]+'%'}<br>Made-up ${g.b[i]==null?'too few':g.b[i]+'%'}`:'No play'}`;h.hidden=false;h.style.left=Math.max(0,Math.min(W-h.offsetWidth,x(i)-h.offsetWidth/2))+'px'};
+svg.onpointerleave=()=>{h.hidden=true}};
+
+// ----- one student -----
+const cell=(g,q,i)=>g.played[i]?(q[i]==null?mute('too few'):q[i]+'%'):mute('no play');
+const view=s=>{const g=s.grow,sc=s.scan,old=s.tries.some(t=>t.past==null);return `<section class="kpi">${s.kpi.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</section>
+<section><h2>What should I teach next?</h2><p class="sub">Lowest first-try patterns in the last four weeks of play, with at least ${M.rules.patWords} words read. The missed words sit under each one.</p><div class="two"><div>${s.pat.length?s.pat.map(p=>`<div class="row"><b>${esc(p.name)}</b><div class="bar" title="${p.right} of ${p.n} right the first time"><i style="width:${p.pct}%"></i></div><em>${p.pct}% ${mute(p.right+'/'+p.n)}</em><small>${p.miss.map(m=>esc(m[0])+(m[1]?' (made-up)':'')+(m[2]>1?' \u00d7'+m[2]:'')).join(', ')||'No misses'}</small></div>`).join(''):`<p>No pattern has ${M.rules.patWords} words yet.</p>`}</div><div>${s.tips.map(t=>`<div class="tip"><b>${esc(t[0])}</b> ${esc(t[1])}</div>`).join('')}<h3>Sound mix-ups</h3><p class="sub">The word, then the wrong choice they tapped.</p>${s.mix.length?s.mix.map(m=>`<div class="mx"><b>${esc(m[0])}</b><span>as ${esc(m[1])}</span><em>${m[2]}\u00d7</em></div>`).join(''):'<p>None. Mix-ups come only from tapped words.</p>'}<h3>Fixed since</h3><p>${s.fix.text||`Missed ${s.fix.missed} different ${s.fix.missed===1?'word':'words'} so far. <b>Now reads ${s.fix.now} of them right</b>${s.fix.such?', such as '+esc(s.fix.such):''}.`}</p></div></div></section>
+<section><h2>Tries on each level</h2><p class="sub">Tries up to the first win. ${s.goal}</p><table class="stack"><thead><tr><th>Level</th><th class="n">Tries</th><th>Result</th><th>Lost in wave</th><th class="n">First try on words</th><th>Got past most</th><th>Towers built</th></tr></thead><tbody>${s.tries.map(t=>`<tr><td>${esc(t.name)}</td><td class="n${t.over?' hot':''}"><b>${t.n}</b>${t.quits?` (${t.quits} quit)`:''}</td><td>${t.won?'Won':'Still trying'}</td><td>${t.lostIn||'None'}</td><td class="n">${t.pct==null?mute('none'):t.pct+'%'}</td><td>${t.past==null?mute('not saved yet'):esc(t.past)}</td><td>${t.towers==null?mute('not saved yet'):esc(t.towers)}</td></tr>`).join('')}</tbody></table>${old?'<p class="new">Quit battles, what got past and towers built are saved from December 31, 2026 on. Earlier battles show "not saved yet".</p>':''}</section>
+<section class="two"><div><h2>Is the reading growing?</h2><p class="sub">First-try percent, ${g.by}. Made-up words show decoding, because nobody can know them by sight.${g.by==='world by world'?' Words get harder in each world.':''}</p><div class="key"><span><i style="background:var(--a)"></i>Real words</span><span><i style="background:var(--b)"></i>Made-up words</span></div><div class="plot" id="chart"><svg role="img" aria-label="First-try percent for real and made-up words. The numbers are in the table below."></svg><div class="hover" hidden></div></div>
+<details><summary>Show the numbers</summary><table><thead><tr><th>When</th><th class="n">Real</th><th class="n">Made-up</th></tr></thead><tbody>${g.x.map((w,i)=>`<tr><td>${w}</td><td class="n">${cell(g,g.a,i)}</td><td class="n">${cell(g,g.b,i)}</td></tr>`).join('')}</tbody></table></details></div>
+<div><h2>First scan and end scan</h2><p class="sub">The game's own measure. It is not a benchmark score.</p>${sc.rows.length?`<table class="stack"><thead><tr><th>Scan</th><th class="n">First</th><th class="n">End</th></tr></thead><tbody>${sc.rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]==null?mute('World 8'):`<b>${r[2]}</b>`}</td></tr>`).join('')}</tbody></table><p class="new">First scan ${sc.on[0]}${sc.on[1]?', end scan '+sc.on[1]:''}.</p>${sc.days!=null&&sc.days<=21?`<p class="new"><b>Read this gain with care.</b> The two scans are ${sc.days===1?'1 day':sc.days+' days'} apart and use the same test, so part of the gain is knowing the test. A fluency check at school a few weeks later tells you more.</p>`:''}`:'<p>No scan has arrived yet. The first one is sent after World 1, Level 3.</p>'}</div></section>
+<section class="two"><div><h2>Skill by skill</h2><p class="sub">Each skill in the scan has four words, two real and two made up.</p>${sc.skills.length?`<table><thead><tr><th>Skill</th><th class="n">First</th><th class="n">End</th></tr></thead><tbody>${sc.skills.map(k=>`<tr><td>${k[0]}</td><td class="n">${k[1]==null?mute('not reached'):k[1]}</td><td class="n">${k[2]==null?'':`<b>${k[2]}</b>`}</td></tr>`).join('')}</tbody></table>`:'<p>No scan yet.</p>'}</div>
+<div><h2>Practice habits</h2><p class="sub">${g.showDays?'Days, minutes and words.':'Minutes and words, day by day.'}</p><table><thead><tr><th>When</th>${g.showDays?'<th class="n">Days</th>':''}<th class="n">Minutes</th><th class="n">Words</th></tr></thead><tbody>${g.hab.map(h=>`<tr><td>${h[0]}</td>${g.showDays?`<td class="n">${h[1]}</td>`:''}<td class="n">${h[2]}</td><td class="n">${num(h[3])}</td></tr>`).join('')}</tbody></table>
+<h2 style="margin-top:28px">Supports used</h2><table><tbody>${s.sup.map(u=>`<tr><td>${esc(u[0])}</td><td class="n">${esc(u[1])}</td></tr>`).join('')}</tbody></table></div></section>
+<section class="two"><div><h2>Reading aloud</h2>${s.aloud.length?`<p class="sub">First read of each passage.</p><table><thead><tr><th>Passage</th><th class="n">Right</th><th class="n">A minute</th></tr></thead><tbody>${s.aloud.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')}</tbody></table>`:'<p>The first passage comes at the end of World 3.</p>'}</div><div><h2>Understanding</h2><p>${s.und}</p><p>${s.orders}</p></div></section>
+<section><h2>Note for a file or a meeting</h2><p class="sub">Written from the numbers above. Add the name yourself, after you paste it.</p><textarea id="note" aria-label="Progress note">${esc(s.note)}</textarea><button class="go" id="copy">Copy the note</button></section>`};
+
+const show=id=>{const s=S.find(x=>x.id===id);cur=s||null;if(ro)ro.disconnect();$('class').hidden=!!s;$('student').hidden=!s;$('pick').hidden=!s;scrollTo(0,0);
+if(!s){const n=C.filter(x=>x.flags.length).length,w=C.reduce((a,x)=>a+x.week,0),p=C.filter(x=>x.week).length;
+$('title').textContent=!C.length?'Waiting for the first student.':n?`${word(n)} of your ${word(C.length).toLowerCase()} ${C.length===1?'students needs':n===1?'students needs':'students need'} you this week.`:'Everyone is on track this week.';
+$('lead').textContent=C.length?`Last 7 days: ${p} of ${C.length} played, ${num(w)} words read.`:'';
+const T=S.filter(x=>x.test);$('foot').innerHTML='Codes only, never names. Numbers come from the Levels and Scans tabs. Close this page and open it again for new ones.'+(M.unread?` ${M.unread} ${M.unread===1?'row':'rows'} could not be read.`:'')+T.map(x=>` <button class="link" data-t="${x.id}">Open the playtest page ${x.id}</button>`).join('');
+for(const b of $('foot').querySelectorAll('[data-t]'))b.onclick=()=>show(b.dataset.t);return}
+$('title').textContent=s.head;$('lead').textContent='Student '+s.id+', '+(s.done?'all 41 levels won':'working on '+s.level)+'.'+(s.test?' This is a playtest code. It is left out of the class page.':'')+(s.flags.length?' '+s.flags.join('. ')+'.':'');$('who').value=s.id;$('student').innerHTML=view(s);label($('student'));
+$('foot').textContent='Codes only, never names. The game is designed to supplement reading instruction. Its numbers are its own.';
+const g=$('chart');ro=new ResizeObserver(()=>draw(g,s));ro.observe(g);
+$('copy').onclick=async()=>{const n=$('note');n.focus();n.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok)try{await navigator.clipboard.writeText(n.value);ok=true}catch(e){}$('copy').textContent=ok?'Copied':'Selected. Press Ctrl C';setTimeout(()=>{if($('copy'))$('copy').textContent='Copy the note'},2500)}};
+const go=n=>show(S[(S.indexOf(cur)+n+S.length)%S.length].id);$('back').onclick=()=>show(null);$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('who').onchange=e=>show(e.target.value);
+show(null);
+// As big as this screen allows, inside the Sheet's own window.
+try{google.script.host.setWidth(Math.min(1180,screen.availWidth-60));google.script.host.setHeight(Math.max(420,Math.min(860,screen.availHeight-210)))}catch(e){}
+}</script></body></html>
