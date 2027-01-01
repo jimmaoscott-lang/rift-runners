@@ -1,6 +1,6 @@
 # Rift Runners: notes for the technology meeting
 
-Checked against the game code on December 31, 2026 (version e997567). This replaces the older address list in [IT-PROPOSAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md): the Google Fonts addresses are no longer needed.
+Checked against the game code on December 31, 2026 (version 842830c). This replaces the older address list in [IT-PROPOSAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md): the Google Fonts addresses are no longer needed.
 
 ## What it is
 
@@ -37,6 +37,7 @@ Reading aloud also needs microphone permission in Chrome for `jimmaoscott-lang.g
 
 - **On the Chromebook:** levels finished, settings, supports used, practice history, and speech settings.
 - **In the teacher's Sheet:** a random student code (such as RR-7K4M), a random device tag, date, level, win or loss, minutes, words right and missed, answers on short questions, supports used, reading check scores and words a minute.
+- If a student saves a voice setting for an accent or a speech difference, its name goes to the Sheet too, such as "sh for ch".
 - **Never collected:** names, student IDs, emails, birthdays, locations. No tracking or analytics tools.
 - The list that matches codes to students stays with Mr. Scott, outside the game and the Sheet.
 

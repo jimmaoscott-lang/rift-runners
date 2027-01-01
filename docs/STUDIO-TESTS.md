@@ -4,6 +4,22 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 283: S-601 to S-603 pass; voice fits stretch one close sound only (Studio 842830c, January 1, 2027)
+
+All three prompts did what they said. Every source file is byte for byte the code Claude tested, and the live site serves this build. No problem ranked 1 to 4.
+
+| Check | Result |
+|---|---|
+| Source against the tested copy; lint; build; the live file name | the same; pass; pass; the same |
+| `s602.test.mts` (1,485 game words, made-up checker answers) | 26 of 26 |
+| `s602_play.py` fits at 1366 x 768, 1093 x 614 and 1093 x 500 | 16 of 16 each |
+| `s602_play.py` forge, slow | 3 of 3, 3 of 3 |
+| **Mr. Scott's own voice:** "chimpanzee" for chip | refused, and it named the right part: "The end of chip did not match" |
+
+**Not tested yet:** a real close sound ("ship" for chip three times), the Voice fits tab in the real Sheet, a student Chromebook.
+
+---
+
 ## Test 282: S-599 and S-600 pass; the mic follows the Sheet (Studio e997567, December 31)
 
 Both prompts did what they said. All ten source files are byte for byte the code Claude tested, and the live site serves this build. Mr. Scott put script version 3 in his Sheet and says it works as described. One older fault came up on the way.

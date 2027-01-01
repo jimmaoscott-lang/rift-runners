@@ -53,8 +53,8 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [x] (Done Dec 31, pass, [Test 282](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part H), then S-599, S-600, one sync
 - [x] (Done Dec 31) Claude: the final mic wording on the privacy page, the parent letter, the meeting notes and the approval request
 - [x] (Written and tested Jan 1) Claude: the game asks the speech checker again (S-601), new voice fit rules (S-602), voice fits in the Sheet (S-603 and script version 4)
-- [ ] Mr. Scott: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part I), then S-601, S-602, S-603, one sync
-- [ ] Claude: test the sync, then name the voice fits on the privacy page and in the approval request
+- [x] (Done Jan 1, pass, [Test 283](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part I), then S-601, S-602, S-603, one sync
+- [x] (Done Jan 1, pass, [Test 283](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Claude: test the sync, then name the voice fits on the privacy page and in the approval request
 - [ ] Claude: the release prompt that takes out Builder Mode, the dials, playtest tools and the Load MP4 button
 - [x] (Done Dec 31) Claude (Opus): a first pass of the audit, before the technology meeting. Report in chat only
 - [ ] Claude (Opus): the full audit ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RELEASE-AUDIT.md)), after the release prompt is in
@@ -65,6 +65,11 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [ ] Educator wording: "designed to supplement reading instruction". No claim that it works
 - [ ] No student data in either repo
 - [ ] No tracked student before the game is complete, the audit is done and the district has approved
+
+## When the game is done (Mr. Scott's idea, Jan 1; not decided)
+
+- [ ] Copy the notes to his Google Drive, then leave only what runs in this repo. Must stay: `worker/` and its workflow (the speech checker), the privacy page, the parent letter, the teacher pages and `deploy.yml`. Check the copy before anything is deleted
+- [ ] A paid GitHub plan and private repos. AI Studio reads this repo, so check first that it still can. Then the public-code lines on the privacy page, the approval request and the meeting notes change
 
 ## Watch, no work now
 

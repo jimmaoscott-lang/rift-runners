@@ -13,8 +13,10 @@ Studio e997567, read only. Three prompts are waiting: S-601, S-602, S-603, one s
 - **Claude's calls:** 30 close swaps, no short vowel mix-ups (those levels teach them; the Spanish voice fit still covers its own), three readings in a row, one fit to a reading. The test found that two fits together could turn a game word into a rude one, so only one counts.
 - **Tested with made-up checker answers:** `s602.test.mts` 26 of 26, `s602_play.py` fits 16 of 16 at three sizes, slow 3 of 3, forge 3 of 3. Sheet script version 4: 54 of 60, the same 6 old sample-data failures as versions 2 and 3; `page_test.cjs` 59 of 59.
 - **Not tested:** real voices, real accents, the real Sheet.
+- **Synced and pass** (Studio 842830c, [Test 283](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Mr. Scott said "chimpanzee" for chip and it was refused with the right part named. The privacy page, the meeting notes and the approval request name the voice settings.
+- **His idea for the end (not decided):** notes to his Google Drive, only the running parts left here, a paid plan and private repos. On the checklist, with what must stay.
 
-**Start here next (Opus):** when the batch is synced: the tests named under each prompt, then the privacy page and the approval request name the voice fits. Then the audit fixes Mr. Scott picks (ask him for the report).
+**Start here next (Opus):** ask whether "ship" for chip saved and showed in his Voice fits tab. Then the audit fixes he picks (ask him for the report).
 
 ---
 
