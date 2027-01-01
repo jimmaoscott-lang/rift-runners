@@ -19,7 +19,9 @@ All three prompts did what they said. Every source file is byte for byte the cod
 
 **With the fit saved (Mr. Scott's voice and real Sheet):** "ship" passed for chip and "shop" was refused ("The middle of chip did not match"). The Voice fits tab got its row 3 seconds after the save: sh for ch, chip, Saved by the student, both boxes empty. He also tried wrong beginnings, wrong endings and a cuss word on three levels; none got through.
 
-**Not tested yet:** the Turn off box in the real Sheet, a student Chromebook.
+**Turn off in the real Sheet:** ticked, "ship" was refused again and the screen said his teacher turned it off; unticked, the fit came back, and Remove took it away.
+
+**Not tested yet:** the Count in Rift Scan box in the real Sheet, a student Chromebook.
 
 ---
 

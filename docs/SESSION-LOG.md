@@ -16,7 +16,7 @@ Studio e997567, read only. Three prompts are waiting: S-601, S-602, S-603, one s
 - **Synced and pass** (Studio 842830c, [Test 283](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)). Mr. Scott said "chimpanzee" for chip and it was refused with the right part named. The privacy page, the meeting notes and the approval request name the voice settings.
 - **His idea for the end (not decided):** notes to his Google Drive, only the running parts left here, a paid plan and private repos. On the checklist, with what must stay.
 
-**Start here next (Opus):** "ship" for chip three times brought the Save button with his own voice. It showed in his Voice fits tab, "ship" then passed and "shop" did not. Ask only whether Turn off works. Then the audit fixes he picks (ask him for the report).
+**Start here next (Opus):** "ship" for chip three times brought the Save button with his own voice. It showed in his Voice fits tab, "ship" then passed and "shop" did not. Turn off, turn back on and Remove all work in his real Sheet. Voice fits are done. Then the audit fixes he picks (ask him for the report).
 
 ---
 

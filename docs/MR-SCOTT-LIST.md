@@ -23,7 +23,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 
 - [x] (Done Dec 31, pass, [Test 282](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2g. The mic batch, in this order: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part H; tick your own code), then "Run S-599", then "Run S-600", then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
 - [x] (Done Jan 1, pass, [Test 283](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2i. The voice fit batch, in this order: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part I), then "Run S-601", "Run S-602", "Run S-603", then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
-- [ ] 2j. Say "ship" for chip three times, save it, and see that the Voice fits tab gets a row. If there is no row, the Sheet needs script version 4 ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part I).
+- [x] 2j. (Done Jan 1) Voice fits with your own voice and your real Sheet: save, refuse, turn off, remove. All work.
 
 ## Now, away from AI Studio
 
