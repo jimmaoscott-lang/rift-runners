@@ -1,0 +1,84 @@
+EDITS FOR src/lib/metrics.ts  (3 edits)
+Written and tested by Claude on Studio commit S-602. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 3 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 3 (near line 13) =====
+----- FIND this exact text (it appears once; keep every space) -----
+} from '../data/level1';
+import { asSealLength, DEFAULT_SEAL_LENGTH, SealLength } from '../data/riftSeal';
+import { lockKeyFor } from './lockRule';
+
+const STORAGE_KEY = 'rift_runners_gemini_w1l1_v1';
+
+----- REPLACE it with this exact text -----
+} from '../data/level1';
+import { asSealLength, DEFAULT_SEAL_LENGTH, SealLength } from '../data/riftSeal';
+import { lockKeyFor } from './lockRule';
+import { fitLabel, fitsOn } from './voiceFits'; // S-602
+
+const STORAGE_KEY = 'rift_runners_gemini_w1l1_v1';
+
+----- END EDIT -----
+
+===== EDIT 2 of 3 (near line 368; inside: export function countActiveEllSupports(s: GameSettings): number {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+
+export function buildAccommodationSnapshot(
+  settings: GameSettings,
+  voiceProfiles: Array<{
+    pattern: string;
+    mode?: string;
+    labelNote?: string;
+    targetFloor?: number;
+    allowedHeard?: string[];
+  }> = [],
+  wordOverrides: Array<{ word: string; acceptedHeard: string[] }> = [],
+  usage?: {
+    slowBlendUsed?: number;
+    meaningTapped?: number;
+----- REPLACE it with this exact text -----
+
+export function buildAccommodationSnapshot(
+  settings: GameSettings,
+  usage?: {
+    slowBlendUsed?: number;
+    meaningTapped?: number;
+----- END EDIT -----
+
+===== EDIT 3 of 3 (near line 405; inside: export function buildAccommodationSnapshot() =====
+----- FIND this exact text (it appears once; keep every space) -----
+  if (settings.sealLength === 'short') readingSupports.push('Rift Seal length: short');
+  if (settings.sealLength === 'long') readingSupports.push('Rift Seal length: long');
+
+  const voiceAdaptations: string[] = [];
+  for (const vp of voiceProfiles) {
+    const label = getPatternRule(vp.pattern as PatternKey).label;
+    if (vp.labelNote) {
+      voiceAdaptations.push(`${label}: ${vp.labelNote}`);
+    } else if (vp.mode === 'accommodation') {
+      voiceAdaptations.push(
+        `${label}: accepts ${vp.allowedHeard?.join(', ') || 'adapted sound'}`
+      );
+    } else {
+      voiceAdaptations.push(`${label}: calibrated floor ${vp.targetFloor ?? 50}`);
+    }
+  }
+  for (const wo of wordOverrides) {
+    const variants = wo.acceptedHeard.map((h) => `"${h}"`).join(', ');
+    voiceAdaptations.push(`Word "${wo.word}": counts ${variants}`);
+  }
+
+  return {
+    ellSupports,
+    readingSupports,
+----- REPLACE it with this exact text -----
+  if (settings.sealLength === 'short') readingSupports.push('Rift Seal length: short');
+  if (settings.sealLength === 'long') readingSupports.push('Rift Seal length: long');
+
+  const voiceAdaptations: string[] = fitsOn().map((f) => `${fitLabel(f.key)}${f.state === 'ok' ? ' (approved)' : ''}`); // S-602
+  return {
+    ellSupports,
+    readingSupports,
+----- END EDIT -----

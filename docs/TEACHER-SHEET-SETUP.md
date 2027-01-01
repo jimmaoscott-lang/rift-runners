@@ -101,3 +101,17 @@ About 5 minutes, on your work account. **This one needs a new version of the dep
 - New codes start with an empty box.
 - If a computer cannot reach the Sheet, you can allow the mic there: Settings, Teacher Mode, "Microphone for".
 - The game sends only the code. The Sheet answers "on" or "off" and nothing else.
+
+## I. Add the Voice fits tab (script version 4, January 1, 2027)
+
+About 5 minutes, on your work account. Like part H, this needs a **new version** of the deployment. Do it before you run S-601 to S-603.
+
+1. Follow part H, steps 1 to 4, with the [new script](https://github.com/jimmaoscott-lang/rift-runners/blob/main/tools/apps-script/report/Code.gs).
+2. Go back to the Sheet and reload the page. Then **Rift Runners**, **Set up the tabs**. A new tab, **Voice fits**, appears. Your Mic on ticks stay.
+3. Check: open your web app address (it ends in `/exec`) in a browser tab. The line must say `"version":4`.
+
+**Using it:**
+- Each fit a student saves gets one row, in plain words: "sh for ch", with the word it was saved on.
+- **Turn off (tick):** the game stops using that fit the next time it opens, and the student cannot save it again. Untick it to give it back.
+- **Count in Rift Scan (tick):** tick it when you agree the student really talks that way. Without the tick the fit works in battles, and the Rift Scan grades the word without it.
+- The same fit saved again changes only the date. Your ticks stay.

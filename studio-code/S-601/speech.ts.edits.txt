@@ -1,0 +1,42 @@
+EDITS FOR src/lib/speech.ts  (1 edit)
+Written and tested by Claude on Studio commit S-601. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 1 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 1 (near line 3429; inside: releaseMicStream() {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    }
+  }
+
+  async initAzure(): Promise<boolean> {
+    if (this.tapOnly) {
+      this.azureOnline = false;
+----- REPLACE it with this exact text -----
+    }
+  }
+
+  private wakeRun = 0;
+
+  /**
+   * S-601: asks the speech checker if it is awake until it answers, so a slow first answer does not take the mic away for the
+   * whole visit. Waits 3, 8, 20 and then 45 seconds between questions. onChange runs after every question. A newer call, or the
+   * mic being turned off, ends it.
+   */
+  async wakeAzure(onChange: () => void): Promise<void> {
+    const run = ++this.wakeRun;
+    const waits = [3000, 8000, 20000, 45000];
+    for (let i = 0; ; i++) {
+      const ok = await this.initAzure();
+      if (run !== this.wakeRun || this.tapOnly) return;
+      onChange();
+      if (ok || !this.canRecord) return;
+      await new Promise((r) => window.setTimeout(r, waits[Math.min(i, waits.length - 1)]));
+      if (run !== this.wakeRun || this.tapOnly) return;
+    }
+  }
+
+  async initAzure(): Promise<boolean> {
+    if (this.tapOnly) {
+      this.azureOnline = false;
+----- END EDIT -----

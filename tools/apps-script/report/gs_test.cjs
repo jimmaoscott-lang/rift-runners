@@ -24,7 +24,7 @@ function world() {
         getValues() { return Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => (sh.rows[r - 1 + i] || [])[c - 1 + j] ?? '')); },
         setValues(v) { if (v.length !== nr || v.some((x) => x.length !== nc)) throw new Error('size'); each((i, j, a, b) => put(i, j, v[a][b])); },
         setNumberFormats(v) { if (v.length !== nr || v.some((x) => x.length !== nc)) throw new Error('size'); each((i, j, a, b) => { sh.fmt[i + ',' + j] = v[a][b]; }); },
-        setValue(v) { put(r - 1, c - 1, v); }, insertCheckboxes() { sh.boxes = (sh.boxes || new Set()).add(r + ',' + c); if (typeof this.getValues()[0][0] !== 'boolean') put(r - 1, c - 1, false); }, clearContent() { each((i, j) => { if (sh.rows[i]) sh.rows[i][j] = ''; }); },
+        setValue(v) { put(r - 1, c - 1, v); }, insertCheckboxes() { sh.boxes = sh.boxes || new Set(); each((i, j) => { sh.boxes.add(i + ',' + j); if (typeof (sh.rows[i] || [])[j] !== 'boolean') put(i, j, false); }); }, clearContent() { each((i, j) => { if (sh.rows[i]) sh.rows[i][j] = ''; }); },
       };
     }
   }
@@ -41,8 +41,8 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; con
 const { ctx, sheets, Sheet, post } = world();
 const lvl = game.records.find((r) => r.kind === 'level'), [base, late] = game.records.filter((r) => r.kind === 'scan');
 const id = (n) => `ABCDEF-${n}-XYZ`;
-ctx.setupTabs(); ok(Object.keys(sheets).length === 8, 'eight tabs'); ok(ctx.makeFiveCodes().every((c) => ctx.validCode_(c)) && game.codes.every((c) => ctx.validCode_(c)), 'codes match the game');
-ok(JSON.parse(ctx.doGet().text).version === 3, 'the address shows version 3');
+ctx.setupTabs(); ok(Object.keys(sheets).length === 9, 'nine tabs'); ok(ctx.makeFiveCodes().every((c) => ctx.validCode_(c)) && game.codes.every((c) => ctx.validCode_(c)), 'codes match the game');
+ok(JSON.parse(ctx.doGet().text).version === 4, 'the address shows version 4');
 sheets.Roster.appendRow([game.code, '', new Date()]);
 // ---- records from the game ----
 let res = post({ format: 1, records: game.records }); ok(res.ok && res.got.length === game.records.length, 'all records taken ' + JSON.stringify(res));
@@ -84,7 +84,7 @@ const mw = world(), ask = (c) => JSON.parse(mw.ctx.doGet({ parameter: { mic: c }
 mw.sheets.Roster = new mw.Sheet('Roster'); mw.sheets.Roster.rows = [['Code', 'Note (no names)', 'Made on'], [game.code, 'playtest', new Date()]]; // his Sheet today
 ok(ask(game.code).mic === 'off', 'before the column is there, every mic is off');
 mw.ctx.setupTabs(); ok(RO()[0].length === 4 && /^Mic on/.test(RO()[0][3]) && RO()[1][3] === false && RO()[1][1] === 'playtest', 'Set up the tabs adds the column, every box empty, notes kept: ' + JSON.stringify(RO()[0]));
-let mr = ask(game.code); ok(mr.ok && mr.mic === 'off' && mr.code === game.code && mr.version === 3 && Object.keys(mr).sort().join() === 'code,mic,ok,version', 'an empty box is off, and the answer holds nothing else: ' + JSON.stringify(mr));
+let mr = ask(game.code); ok(mr.ok && mr.mic === 'off' && mr.code === game.code && mr.version === 4 && Object.keys(mr).sort().join() === 'code,mic,ok,version', 'an empty box is off, and the answer holds nothing else: ' + JSON.stringify(mr));
 RO()[1][3] = true; ok(ask(game.code).mic === 'on' && ask(' ' + game.code.toLowerCase() + ' ').mic === 'on', 'a ticked box is on');
 mw.ctx.setupTabs(); ok(RO()[1][3] === true && RO()[0].length === 4, 'setting up again keeps the tick and adds no second column');
 const five = mw.ctx.makeFiveCodes(); ok(five.length === 5 && RO().length === 7 && RO().slice(2).every((r) => r[3] === false) && five.every((c) => ask(c).mic === 'off') && RO()[1][3] === true, 'five new codes start with the mic off');
@@ -94,7 +94,19 @@ for (const [v, w] of [['yes', 'on'], ['Yes ', 'on'], ['x', 'on'], ['no', 'off'],
 RO()[1][3] = true; RO().push([game.code, '', '', false]); ok(ask(game.code).mic === 'off', 'a code listed twice with one empty box is off'); RO().pop();
 ok(ask(mw.ctx.makeCode_()).mic === 'off' && ask('RR-0000').mic === 'off' && ask('').mic === 'off' && ask('<script>').mic === 'off', 'a code not on the Roster and junk are off');
 ok(mw.post({ records: [{ ...lvl, id: id(50) }] }).ok && mw.sheets.Levels.rows.length === 2, 'records still arrive for a code with a tick');
-ok(/^cb\(\{"ok":true,"code":".*","mic":"on","version":3\}\);$/.test(mw.ctx.doGet({ parameter: { callback: 'cb', mic: game.code } }).text), 'signed-in ask');
+ok(/^cb\(\{"ok":true,"code":".*","mic":"on","version":4\}\);$/.test(mw.ctx.doGet({ parameter: { callback: 'cb', mic: game.code } }).text), 'signed-in ask');
 const own = world(); own.sheets.Roster = new own.Sheet('Roster'); own.sheets.Roster.rows = [['Code', 'Note (no names)', 'Made on', 'Group'], [game.code, '', '', 'yes']];
 own.ctx.setupTabs(); ok(own.sheets.Roster.rows[0][3] === 'Group' && /^Mic on/.test(own.sheets.Roster.rows[0][4]) && own.sheets.Roster.rows[1][4] === false && JSON.parse(own.ctx.doGet({ parameter: { mic: game.code } }).text).mic === 'off', "a teacher's own fourth column is left alone and never read as the mic");
+// ---- version 4: the Voice fits tab ----
+const fw = world(); fw.ctx.setupTabs(); fw.sheets.Roster.appendRow([game.code, '', new Date(), true]); let fn = 300; const other = fw.ctx.makeCode_();
+const fit = (o) => fw.post({ records: [{ v: 1, kind: 'fit', id: id(fn++), code: game.code, dev: 'ABCDEF', at: '2027-01-12T15:00:00.000Z', fit: '\u03b8>t', label: 't for th (thin)', word: 'thin', act: 'save', by: 'student', ...o }] }).got.length;
+const FR = () => fw.sheets['Voice fits'].rows.slice(1), st = (k, c = game.code) => JSON.parse(fw.ctx.doGet({ parameter: { mic: c, fits: k } }).text).fits;
+ok(fit({}) === 1 && FR().length === 1 && FR()[0][2] === 't for th (thin)' && FR()[0][4] === 'thin' && FR()[0][5] === 'Saved by the student' && FR()[0][6] === false && FR()[0][7] === false, 'a saved fit gets a row by name, both boxes empty: ' + JSON.stringify(FR()[0]));
+ok(fw.sheets['Voice fits'].boxes.size === 2, 'two tick boxes'); ok(JSON.stringify(st('\u03b8>t')) === '{"\u03b8>t":"on"}', 'in use');
+FR()[0][6] = true; ok(st('\u03b8>t')['\u03b8>t'] === 'off', 'Turn off ticked'); fit({}); ok(FR().length === 1 && FR()[0][6] === true && st('\u03b8>t')['\u03b8>t'] === 'off', 'saving it again adds no row and does not clear the tick');
+FR()[0][7] = true; ok(st('\u03b8>t')['\u03b8>t'] === 'off', 'off wins over approved'); FR()[0][6] = false; ok(st('\u03b8>t')['\u03b8>t'] === 'ok', 'approved');
+fit({ act: 'remove' }); ok(FR().length === 1 && FR()[0][5] === 'Removed by the student', 'removed by the student shows'); fit({ fit: 'ease>sh', label: 'easier grading for sh', by: 'teacher' }); ok(FR().length === 2 && FR()[1][7] === true && FR()[1][5] === 'Saved by a teacher', 'a teacher save is approved');
+for (const bad of ['=X()>t', 'dog>ship', 'a b>c', '', null, 5, 'ease>', '<b>>t']) fit({ fit: bad }); ok(FR().length === 2, 'junk fits are dropped'); fit({ fit: 'v>b', label: '=HYPERLINK("x")' }); ok(FR()[2][2].startsWith("'="), 'formula guard on the name');
+ok(JSON.stringify(st('b>v,\u0283>t\u0283')) === '{}' && JSON.stringify(st('\u03b8>t', other)) === '{}' && !('fits' in JSON.parse(fw.ctx.doGet({ parameter: { mic: game.code } }).text)), 'it never lists fits: only the ones named, only for that code');
+ok(fw.post({ records: [{ v: 1, kind: 'fit', id: id(fn++), code: other, at: '2027-01-12T15:00:00.000Z', fit: 'v>b', label: 'x', word: 'van', act: 'save', by: 'student' }] }).ok && FR().length === 3 && fw.sheets.Holding.rows.length === 2, 'a code not on the Roster waits on Holding');
 console.log(`${pass} of ${pass + fail} passed`); process.exit(fail ? 1 : 0);

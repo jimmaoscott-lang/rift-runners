@@ -1,6 +1,6 @@
 # Mr. Scott's List
 
-One page: what is left for you, in order. Claude updates it at the end of every session. Updated December 31, 2026.
+One page: what is left for you, in order. Claude updates it at the end of every session. Updated January 1, 2027.
 
 **Where the game is:** all 41 levels are built and closed. All eight worlds have their cutscenes. The long version of this list is saved in the [archive](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/archive/MR-SCOTT-LIST-2026-12-29.md).
 
@@ -22,6 +22,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] (Done Dec 31, pass, [Test 281](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2f. S-597 (72 Spanish corrections) and S-598 (the Spanish voice).
 
 - [x] (Done Dec 31, pass, [Test 282](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2g. The mic batch, in this order: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part H; tick your own code), then "Run S-599", then "Run S-600", then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
+- [ ] 2i. The voice fit batch, in this order: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part I), then "Run S-601", "Run S-602", "Run S-603", then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
 
 ## Now, away from AI Studio
 

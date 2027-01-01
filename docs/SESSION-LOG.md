@@ -4,6 +4,20 @@ Newest entry at the top. Each session adds one entry.
 
 ---
 
+## Jan 1, 2027: voice fit rules, S-601 to S-603 (Opus)
+
+Studio e997567, read only. Three prompts are waiting: S-601, S-602, S-603, one sync, after the Sheet script (version 4).
+
+- **Mr. Scott decided (Dec 31):** students keep the voice fit, but it can never teach the game a wrong word or a cuss word. The rules are in [studio-code/S-602](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-602) and AI-STUDIO.md.
+- **What he saw:** he said "goonblastic" and the screen said it heard "fantastic". The checker had scored the first part 0, a right miss; it repeats the word it is told to expect. The new screen names the part that was off.
+- **Claude's calls:** 30 close swaps, no short vowel mix-ups (those levels teach them; the Spanish voice fit still covers its own), three readings in a row, one fit to a reading. The test found that two fits together could turn a game word into a rude one, so only one counts.
+- **Tested with made-up checker answers:** `s602.test.mts` 26 of 26, `s602_play.py` fits 16 of 16 at three sizes, slow 3 of 3, forge 3 of 3. Sheet script version 4: 54 of 60, the same 6 old sample-data failures as versions 2 and 3; `page_test.cjs` 59 of 59.
+- **Not tested:** real voices, real accents, the real Sheet.
+
+**Start here next (Opus):** when the batch is synced: the tests named under each prompt, then the privacy page and the approval request name the voice fits. Then the audit fixes Mr. Scott picks (ask him for the report).
+
+---
+
 ## Dec 31, 2026: first pass of the full audit (Opus)
 
 Studio 70e13b2, read only. Mr. Scott asked for the [audit](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RELEASE-AUDIT.md) early, before his technology meeting. All 8 parts had a first pass. **The report is with Mr. Scott in chat and stays out of this repo;** ask him for it. The full audit still runs last, after the release prompt.

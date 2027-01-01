@@ -1,0 +1,49 @@
+// S-602: voice fits. Made-up speech checker answers for every real word in the game, through the game's own grading. From a Studio copy:
+//   WORDS=words.json PRON=pron.json RUDE=rude.json node_modules/.bin/tsx <this file>     (the three files: see tools/voice-fits/README.md)
+import * as fs from 'node:fs';
+const mem: Record<string, string> = {}; (globalThis as any).localStorage = { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => { mem[k] = String(v); }, removeItem: (k: string) => { delete mem[k]; } };
+(globalThis as any).window = Object.assign(globalThis, { location: { hostname: 'x.github.io', pathname: '/' } });
+const at = process.cwd() + '/src/lib/'; for (const k of ['rift_runners_mic_grace_v1', 'rift_runners_voice_profiles_v1', 'rift_runners_word_voices_v1']) mem[k] = '{"ship":{"word":"ship","acceptedHeard":["dog"]}}';
+const V: any = await import(at + 'voiceFits.ts'), S: any = await import(at + 'speech.ts'), T: any = await import(at + 'teacherReport.ts');
+let n = 0, p = 0; const ok = (c: any, m: string, d: any = '') => { n++; if (c) p++; else console.log('FAIL', m, typeof d === 'string' ? d : JSON.stringify(d).slice(0, 300)); };
+const J = (f: string) => JSON.parse(fs.readFileSync(f, 'utf8')); const W = J(process.env.WORDS!), P = J(process.env.PRON!), RUDE: string[][] = J(process.env.RUDE!);
+const words: any[] = []; const seen = new Set(); for (const l of Object.values(W.levels) as any[]) for (const e of l.realWords) if (!seen.has(e.w) && P[e.w]) { seen.add(e.w); words.push(e); }
+// said[i] is what came out where want[i] should be: a right sound 96, a wrong one 8 with the checker's first guess at 100
+const az = (w: string, want: string[], said: string[], heard = w, soft = 0) => { const wrong = want.filter((x, i) => said[i] !== x).length; const acc = soft || Math.round(96 - (88 * wrong) / want.length); return { ok: true, status: 'Success', heard, score: { accuracy: acc }, word: { w, accuracy: acc, error: 'None', phonemes: want.map((x, i) => (said[i] === x ? { p: x, score: soft || 96, best: [{ p: x, score: soft || 96 }] } : { p: x, score: 8, best: [{ p: said[i], score: 100 }, { p: x, score: 8 }] })) } }; };
+const grade = (e: any, json: any, ease?: boolean) => S.scoreAzureWord(json, e.w, false, { pattern: e.pattern, vowelSound: e.vowelSound, ...(ease ? { grace: true } : {}) }).outcome === 'match';
+const fits = (e: any, json: any, approved = false) => grade(e, json) || V.passesWithFit(json, e.w, approved, (a: any) => grade(e, a));
+const miss = (e: any, json: any) => V.readMiss(json, e.w, S.normalizePatternKey(e.pattern), (a: any, ease: boolean) => grade(e, a, ease));
+const clear = () => V.allFits().forEach((f: any) => V.removeFit(f.key, 'teacher'));
+ok(V.allFits().length === 0 && !Object.keys(mem).some((k) => /mic_grace|voice_profiles|word_voices/.test(k)), 'the first voice fits are cleared');
+const src = fs.readFileSync(at + 'voiceFits.ts', 'utf8'); const close: [string, string][] = []; for (const m of src.slice(src.indexOf('const CLOSE'), src.indexOf('const NEVER')).matchAll(/^  (\S+): \[([^\]]*)\],$/gm)) for (const t of m[2].matchAll(/'([^']+)'/g)) close.push([m[1], t[1]]);
+ok(close.length === 30 && close.every(([a, b]) => V.isFitKey(`${a}>${b}`)) && !V.isFitKey('p>t') && !V.isFitKey('ɪ>ɑ') && !V.isFitKey('ʃ>d'), 'the list: 30 close swaps; p for t, short o for short i and d for sh are not on it', close.length);
+// ---- every word, every allowed swap ----
+const base = words.filter((e) => grade(e, az(e.w, P[e.w][0], P[e.w][0]))); let swaps = 0, already = 0, saved = 0, never = 0, far = 0; const FAR = ['k', 'ɑ', 'm', 'aɪ', 'p']; const badKind: string[] = [], noPass: string[] = [], second: string[] = [];
+for (const e of base) { const want: string[] = P[e.w][0];
+  for (const [a, b] of close) { if (!want.includes(a)) continue; swaps++; const said = want.map((x) => (x === a ? b : x)); const json = az(e.w, want, said); if (grade(e, json)) { already++; continue; }
+    const m = miss(e, json); clear(); if (m.kind !== 'sound') { if (!V.saveFit(`${a}>${b}`, e.w)) never++; else { far++; badKind.push(e.w + ' ' + a + '>' + b); } clear(); continue; }
+    if (m.key !== `${a}>${b}`) badKind.push('key ' + e.w + ' ' + m.key); if (!V.saveFit(m.key, e.w)) { noPass.push('not saved ' + e.w); continue; } saved++; if (!fits(e, json)) noPass.push(e.w + ' ' + m.key);
+    want.forEach((x, i) => { if (x === a) return; const wrong = FAR.find((y) => y !== x && !V.isFitKey(`${x}>${y}`))!; const two = said.map((y, j) => (j === i ? wrong : y)); if (fits(e, az(e.w, want, two)) && !grade(e, az(e.w, want, two))) second.push(`${e.w} ${two.join('')}`); }); } }
+clear(); console.log(`${base.length} of ${words.length} words pass when read right in this stand-in; ${swaps} swaps: ${already} pass today without a fit, ${saved} can be saved, ${never} never allowed, ${far} too far for the word's own rule`);
+ok(!noPass.length, 'a saved fit lets that reading pass', noPass.slice(0, 8)); ok(!badKind.filter((x) => x.startsWith('key')).length, 'the right sound is named', badKind.slice(0, 5)); ok(!second.length, 'a fit never forgives a second sound that is wrong', second.slice(0, 8));
+// ---- rude words: every fit there is, switched on together ----
+close.forEach(([a, b]) => V.saveFit(`${a}>${b}`, 'zzz')); let tried = 0; const leak: string[] = []; const all = V.allFits().length;
+for (const e of base) { const want = P[e.w][0]; for (const r of RUDE) { if (r.length !== want.length) continue; tried++; const json = az(e.w, want, r); if (!grade(e, json) && fits(e, json)) leak.push(e.w); } }
+ok(all === 30, 'all 30 fits are on at once'); ok(!leak.length, `a rude word never passes because of a fit (${tried} tries)`, Array.from(new Set(leak))); clear();
+let savable = 0; for (const e of base) { const want = P[e.w][0]; for (const r of RUDE) { if (r.length !== want.length) continue; const m = miss(e, az(e.w, want, r)); if (m.kind !== 'far' && !grade(e, az(e.w, want, r)) && V.saveFit(m.key, e.w)) { savable++; console.log('  savable on', e.w, m.key); } clear(); } } ok(!savable, 'a rude word can never be saved', savable);
+// ---- his cases ----
+const E = (w: string) => words.find((x) => x.w === w); const c = (w: string, said: string[]) => az(w, P[w][0], said);
+const fan = E('fantastic'); const goon = miss(fan, c('fantastic', ['g', 'u', 'n', 'b', 'l', 's', 't', 'ɪ', 'k'])); ok(goon.kind === 'far' && goon.where === 'start' && !V.saveFit(goon.key, 'fantastic'), 'goonblastic for fantastic: too far, and the start is named', goon);
+ok(miss(E('ship'), c('ship', ['ʃ', 'ɪ', 't'])).kind === 'far' && miss(E('ship'), c('ship', ['d', 'ɑ', 'g'])).kind === 'far', 'his ship example, and dog for ship: too far');
+ok(miss(E('dig'), c('dig', ['d', 'ɑ', 'g'])).kind === 'far' && miss(E('dig'), c('dig', ['d', 'ɛ', 'g'])).kind === 'far', 'dog and deg for dig: too far');
+const chip = miss(E('chip'), c('chip', ['ʃ', 'ɪ', 'p'])); ok(chip.kind === 'sound' && V.fitLabel(chip.key) === 'sh for ch', 'ship for chip: one close sound', chip); V.saveFit(chip.key, 'chip'); ok(fits(E('chip'), c('chip', ['ʃ', 'ɪ', 'p'])) && !fits(E('chip'), c('chip', ['ʃ', 'ɑ', 'p'])), 'then ship passes for chip, and shop does not');
+ok(!fits(E('chip'), c('chip', ['ʃ', 'ɪ', 'p']), true), 'the Rift Scan does not count it'); T.setStudentCode(T.makeStudentCode('RR')); ok(!V.fitsOn().length && !fits(E('chip'), c('chip', ['ʃ', 'ɪ', 'p'])), 'another code on the same computer does not get it');
+const A = T.getStudentCode(); V.saveFit('θ>t', 'thin'); V.setFitStates(A, { 'θ>t': 'off', 'v>b': 'ok' }); ok(!V.fitsOn().length && V.fitState('θ>t') === 'off' && !V.saveFit('θ>t', 'thin') && V.allFits().length === 1, 'turned off by the teacher: off, and the student cannot save it again'); V.removeFit('θ>t'); ok(V.fitState('θ>t') === 'off', 'or remove it to start over');
+V.setFitStates(A, { 'θ>t': 'ok' }); ok(V.fitsOn(true).length === 1, 'approved: counts in the Rift Scan'); V.setFitStates(A, { 'θ>t': 'on' }); ok(V.fitsOn(true).length === 0 && V.fitsOn().length === 1, 'approval taken back'); V.removeFit('θ>t', 'teacher'); ok(V.saveFit('v>b', 'van', 'teacher') && V.fitsOn(true).length === 1, 'a fit the teacher saves is approved');
+ok(!V.saveFit('i>ɪ', 'speak') && V.saveFit('i>ɪ', 'sheep'), 'never on speak, allowed on sheep'); ok(!V.applyFit(c('speak', ['s', 'p', 'ɪ', 'k']), 'speak', 'i>ɪ') && !fits(E('speak'), c('speak', ['s', 'p', 'ɪ', 'k'])), 'and the fit from sheep does not work on speak');
+// ---- a soft voice ----
+const weak = (e: any, x: number) => { const j = az(e.w, P[e.w][0], P[e.w][0]); j.word.phonemes.forEach((q: any) => { if (q.p === 'ʃ' || q.p === 'tʃ') { q.score = x; q.best = [{ p: q.p, score: x }]; } }); j.word.accuracy = 74; return j; };
+const soft = words.filter((e) => e.pattern === 'sh' || e.pattern === 'ch').map((e) => [e, [30, 34, 38, 42, 46, 50, 54, 58].map((x) => weak(e, x)).find((j) => !grade(e, j) && grade(e, j, true))]).filter((x) => x[1]); ok(soft.length > 0 && soft.every(([e, j]: any) => miss(e, j).kind === 'soft' && /^ease>(sh|ch)$/.test(miss(e, j).key)), `right sounds, a weak sh or ch: easier grading is offered (${soft.length} words)`);
+const [se, sj]: any = soft[0]; clear(); V.saveFit(miss(se, sj).key, se.w); ok(grade(se, sj) && !grade(se, az(se.w, P[se.w][0], P[se.w][0].map((x: string, i: number) => (i === 1 ? 'aɪ' : x)))), 'easier grading passes the soft reading and still catches a wrong vowel');
+for (const bad of ['[[[', '{"none":{"p>t":{"state":"on"},"ʃ>tʃ":{"state":"great"},"θ>t":{"state":"on","word":5}}}']) { mem['rift_runners_voice_fits_v1'] = bad; const X: any = await import(at + 'voiceFits.ts?x=' + bad.length); T.setStudentCode(null); ok(X.fitsOn().every((f: any) => f.key === 'θ>t'), 'hand-made or damaged entries are dropped', X.allFits()); }
+console.log(`${p} of ${n} pass`); process.exit(p === n ? 0 : 1);

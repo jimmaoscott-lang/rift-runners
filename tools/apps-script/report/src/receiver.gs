@@ -3,6 +3,7 @@
  * Version 2 (Dec 29, 2026): the Rift Scan as right of 4 with a fourth story, the real Rift Seal tap score, and every
  * text cell kept as text (the word true stays true, and a score never turns into a date).
  * Version 3 (Dec 31, 2026): the Mic on column of the Roster tab. The game asks whether one code may use the microphone.
+ * Version 4 (Jan 1, 2027): the Voice fits tab. Each fit a student saves shows by name, with a box to turn it off and a box to approve it.
  * The teacher page (Dec 31, 2026) is in this file too, below the receiving part: menu "Rift Runners", "Open the teacher page".
  * Built by tools/apps-script/report/build.mjs from the src folder. Change the src files, never the built Code.gs.
  * Plan: docs/TEACHER-REPORT.md. Setup steps for the teacher: docs/TEACHER-SHEET-SETUP.md.
@@ -11,8 +12,9 @@
  * Deploy it as a web app: Execute as "Me", Who has access "Anyone".
  *
  * What it does:
- *  - Takes records the game posts and adds rows. No record can be read back through its address. The one thing it answers is
- *    whether the mic is on or off for a code (?mic=RR-XXXX): on only when Mic on is ticked for that code on the Roster tab.
+ *  - Takes records the game posts and adds rows. No record can be read back through its address. It answers only
+ *    whether the mic is on or off for a code (?mic=RR-XXXX), and for voice fits the game names itself, whether the teacher turned
+ *    each one off or approved it. It never lists a code's fits.
  *  - Shows the teacher page inside the Sheet, to people who can open the Sheet.
  *  - Keeps only codes listed on the Roster tab. Records for other codes wait on the Holding tab (at most 500 rows),
  *    so a code added to the Roster late can still be recovered by hand.
@@ -24,7 +26,7 @@
  */
 
 var FORMAT = 1;
-var VERSION = 3; // the receiving part's own version (the teacher page has PAGE_VERSION); opening the web app address shows it
+var VERSION = 4; // the receiving part's own version (the teacher page has PAGE_VERSION); opening the web app address shows it
 var TAG = 'RR'; // this teacher's code start. Mr. Scott is RR. Another teacher's copy changes only this line.
 var CODE_CHARS = '23456789BCDFGHJKMNPQRTVWXZ';
 var WEIGHTS = [1, 3, 5, 7, 9, 11];
@@ -46,6 +48,10 @@ var TABS = {
     head: ['Received', 'Code', 'Scanned on', 'Baseline or re-scan', 'Why', 'Middle words a minute', 'Passage 1', 'Passage 2',
       'Passage 3', 'Questions right', 'Detail right', 'Inference right', 'Word check', 'Stopped after', 'Minutes',
       'Checker (speech / Chrome / tap)', 'Scan on this device', 'Device', 'Record id', 'Data', 'Passage 4 (longer)', 'Words right']
+  },
+  fits: {
+    name: 'Voice fits',
+    head: ['Received', 'Code', 'Voice fit', 'Saved on', 'Word', 'Status', 'Turn off (tick)', 'Count in Rift Scan (tick)', 'Device', 'Fit', 'Record id']
   },
   holding: { name: 'Holding', head: ['Received', 'Code', 'Kind', 'Record id', 'Data'] },
   checks: { name: 'Checks', head: ['Received', 'What arrived'] },
@@ -246,6 +252,7 @@ function doGet(e) {
   } else if (typeof p.mic === 'string') {
     var code = p.mic.trim().toUpperCase().slice(0, 10);
     reply = { ok: true, code: code, mic: micOn_(code) ? 'on' : 'off', version: VERSION };
+    if (typeof p.fits === 'string' && p.fits) reply.fits = fitStates_(code, p.fits.split(',').slice(0, 40));
   }
   if (!cb) return json_(reply);
   return ContentService.createTextOutput(cb + '(' + JSON.stringify(reply) + ');')
@@ -292,12 +299,14 @@ function addRecords_(records) {
     }
     if (r.kind === 'test') {
       tab_('checks').appendRow([now, 'Test record ' + r.id + ' arrived']);
-    } else if (r.v !== FORMAT || (r.kind !== 'level' && r.kind !== 'scan') || !validCode_(r.code)) {
+    } else if (r.v !== FORMAT || (r.kind !== 'level' && r.kind !== 'scan' && r.kind !== 'fit') || !validCode_(r.code)) {
       // not usable: drop it so the device does not resend it forever
     } else if (!roster[r.code]) {
       holdRecord_(r, now);
     } else if (r.kind === 'level') {
       addLevel_(r, now);
+    } else if (r.kind === 'fit') {
+      addFit_(r, now);
     } else {
       addScan_(r, now);
     }
@@ -450,6 +459,51 @@ function scanLabel_(sh, code, when) {
     return 'Baseline';
   }
   return 'Re-scan';
+}
+
+// ---------- voice fits: one row for each code and fit ----------
+
+/** 't for th' is saved as \u03b8>t, easier grading as ease>sh. Anything else is not a fit. */
+function fitOk_(f) {
+  return typeof f === 'string' && /^(ease>[a-z0-9_]{1,14}|[a-z\u00f0\u014b\u0250-\u02af\u03b8]{1,3}>[a-z\u00f0\u014b\u0250-\u02af\u03b8]{1,3})$/.test(f);
+}
+
+function fitRow_(vals, code, fit) {
+  for (var i = 0; i < vals.length; i++) if (String(vals[i][1]) === code && String(vals[i][9]) === fit) return i;
+  return -1;
+}
+
+/** A fit saved again, or removed, changes only the date and the status of its row. The teacher's ticks stay as they are. */
+function addFit_(r, now) {
+  if (!fitOk_(r.fit)) return;
+  var sh = tab_('fits');
+  var n = sh.getLastRow() - 1;
+  var vals = n < 1 ? [] : sh.getRange(2, 1, n, TABS.fits.head.length).getValues();
+  var teacher = r.by === 'teacher';
+  var status = r.act === 'remove' ? (teacher ? 'Removed by a teacher' : 'Removed by the student') : (teacher ? 'Saved by a teacher' : 'Saved by the student');
+  var at = fitRow_(vals, r.code, r.fit);
+  if (at >= 0) {
+    sh.getRange(at + 2, 4).setValue(day_(r.at));
+    sh.getRange(at + 2, 6).setValue(status);
+    return;
+  }
+  addRows_(sh, [[now, r.code, cell_(r.label, 40), day_(r.at), cell_(r.word, 20), status, false, teacher && r.act !== 'remove', cell_(r.dev, 8), cell_(r.fit, 20), r.id]]);
+  sh.getRange(sh.getLastRow(), 7, 1, 2).insertCheckboxes();
+}
+
+/** For the fits the game names: 'off' when Turn off is ticked, 'ok' when Count in Rift Scan is ticked, else 'on'. Off wins. */
+function fitStates_(code, fits) {
+  var out = {};
+  if (!validCode_(code)) return out;
+  var sh = tab_('fits');
+  var n = sh.getLastRow() - 1;
+  var vals = n < 1 ? [] : sh.getRange(2, 1, n, TABS.fits.head.length).getValues();
+  for (var i = 0; i < fits.length; i++) {
+    if (!fitOk_(fits[i])) continue;
+    var at = fitRow_(vals, code, fits[i]);
+    if (at >= 0) out[fits[i]] = micYes_(vals[at][6]) ? 'off' : micYes_(vals[at][7]) ? 'ok' : 'on';
+  }
+  return out;
 }
 
 function holdRecord_(r, now) {

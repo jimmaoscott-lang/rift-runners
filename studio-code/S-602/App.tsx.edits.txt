@@ -1,0 +1,43 @@
+EDITS FOR src/App.tsx  (2 edits)
+Written and tested by Claude on Studio commit S-602. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 1170; inside: const KILL_CAP_TIP_ES = 'Cuando el medidor de cristales está lleno, las bajas de) =====
+----- FIND this exact text (it appears once; keep every space) -----
+                anchor: res.anchor,
+                accommodations: buildAccommodationSnapshot(
+                  prev.settings,
+                  speech.getAllVoiceProfiles(),
+                  speech.getAllWordVoiceOverrides(),
+                  {
+                    slowBlendUsed: forgeStatsRef.current.slowBlendUsed,
+                    meaningTapped: forgeStatsRef.current.meaningTapped,
+----- REPLACE it with this exact text -----
+                anchor: res.anchor,
+                accommodations: buildAccommodationSnapshot(
+                  prev.settings,
+                  {
+                    slowBlendUsed: forgeStatsRef.current.slowBlendUsed,
+                    meaningTapped: forgeStatsRef.current.meaningTapped,
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 1241; inside: const KILL_CAP_TIP_ES = 'Cuando el medidor de cristales está lleno, las bajas de) =====
+----- FIND this exact text (it appears once; keep every space) -----
+            runeFirst: forgeStatsRef.current.runeFirst,
+            supports: buildAccommodationSnapshot(
+              curProg.settings,
+              speech.getAllVoiceProfiles(),
+              speech.getAllWordVoiceOverrides()
+            ),
+            use: {
+              slowBlendUsed: forgeStatsRef.current.slowBlendUsed,
+----- REPLACE it with this exact text -----
+            runeFirst: forgeStatsRef.current.runeFirst,
+            supports: buildAccommodationSnapshot(
+              curProg.settings,
+            ),
+            use: {
+              slowBlendUsed: forgeStatsRef.current.slowBlendUsed,
+----- END EDIT -----
