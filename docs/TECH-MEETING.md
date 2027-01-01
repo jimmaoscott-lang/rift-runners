@@ -67,7 +67,7 @@ Reading aloud also needs microphone permission in Chrome for `jimmaoscott-lang.g
 
 - The game site, the scoring program and the Azure account are Mr. Scott's personal accounts. The Sheet is in his district account.
 - The game code is public. It holds no student information.
-- Placing towers needs a mouse, touchpad or touchscreen. Keyboard-only play is not finished. It is planned after the pilot.
+- Placing towers needs a mouse, touchpad or touchscreen. Keyboard-only play is not finished. It can be added if the district needs it.
 - Chrome's own speech recognizer sends audio to Google. It is off, and only a teacher setting can turn it on.
 
 ## Ask them

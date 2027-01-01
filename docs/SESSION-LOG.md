@@ -16,7 +16,7 @@ Studio 842830c, read only. Four small prompts, one sync.
 - **Synced and pass** (Studio 677882d, [Test 284](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
 
 - **Spanish pages:** 11 new lines are in (7 from this batch, 4 from S-599 that were missed; 0 missing now). The short list has a part 5 with the 8 new ones, 239 lines in all.
-- **Mr. Scott asked why towers need the keyboard.** He decided it waits until after the pilot. The plan is on the checklist.
+- **Mr. Scott asked why towers need the keyboard.** He decided to leave it alone unless the district asks or a student needs it. The plan is on the checklist.
 
 **Start here next (Opus):** the audit's small fixes are done. Mr. Scott's own list is next: his full play, the Spanish teacher, technology. Claude's next prompt is the release prompt, after his play.
 

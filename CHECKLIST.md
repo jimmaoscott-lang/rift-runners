@@ -74,9 +74,9 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [ ] Copy the notes to his Google Drive, then leave only what runs in this repo. Must stay: `worker/` and its workflow (the speech checker), the privacy page, the parent letter, the teacher pages and `deploy.yml`. Check the copy before anything is deleted
 - [ ] A paid GitHub plan and private repos. AI Studio reads this repo, so check first that it still can. Then the public-code lines on the privacy page, the approval request and the meeting notes change
 
-## After the pilot (Mr. Scott, Jan 1)
+## Only if asked (Mr. Scott, Jan 1)
 
-- [ ] Claude: placing towers with the keyboard. **Waits until the pilot works** (his decision). Sooner only if a student who needs it joins. The plan: pick a tower, move a marker with the arrow keys, Enter places, Escape cancels; one line on the map when it is first used (can be heard, Spanish too); a key list in Settings, Help; the tutorial's place-a-tower step works by keyboard, with no new steps. Test the whole path with no mouse
+- [ ] Claude: placing towers with the keyboard. **Left alone** (his decision) unless the district asks for it or a student needs it. Do not bring it up again. The plan: pick a tower, move a marker with the arrow keys, Enter places, Escape cancels; one line on the map when it is first used (can be heard, Spanish too); a key list in Settings, Help; the tutorial's place-a-tower step works by keyboard, with no new steps. Test the whole path with no mouse
 
 ## Watch, no work now
 
