@@ -17,7 +17,9 @@ All three prompts did what they said. Every source file is byte for byte the cod
 | **Mr. Scott's own voice:** "chimpanzee" for chip | refused, and it named the right part: "The end of chip did not match" |
 | **Mr. Scott's own voice:** "ship" for chip, three times, like a student who struggles with ch | the real checker heard one close sound each time, and after the third the Save button showed: "sh for ch" |
 
-**Not tested yet:** the Voice fits tab in the real Sheet, a student Chromebook.
+**With the fit saved (Mr. Scott's voice and real Sheet):** "ship" passed for chip and "shop" was refused ("The middle of chip did not match"). The Voice fits tab got its row 3 seconds after the save: sh for ch, chip, Saved by the student, both boxes empty. He also tried wrong beginnings, wrong endings and a cuss word on three levels; none got through.
+
+**Not tested yet:** the Turn off box in the real Sheet, a student Chromebook.
 
 ---
 
