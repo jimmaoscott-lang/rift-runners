@@ -1,0 +1,42 @@
+EDITS FOR src/lib/metrics.ts  (2 edits)
+Written and tested by Claude on Studio commit S-605. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 14) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { asSealLength, DEFAULT_SEAL_LENGTH, SealLength } from '../data/riftSeal';
+import { lockKeyFor } from './lockRule';
+import { fitLabel, fitsOn } from './voiceFits'; // S-602
+
+const STORAGE_KEY = 'rift_runners_gemini_w1l1_v1';
+
+----- REPLACE it with this exact text -----
+import { asSealLength, DEFAULT_SEAL_LENGTH, SealLength } from '../data/riftSeal';
+import { lockKeyFor } from './lockRule';
+import { fitLabel, fitsOn } from './voiceFits'; // S-602
+import { noteSaveFailed } from './saveCheck'; // S-605
+
+const STORAGE_KEY = 'rift_runners_gemini_w1l1_v1';
+
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 842; inside: export function saveProgress(data: StoredProgress): void {) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch {
+    // ignore storage quota issues
+  }
+}
+
+----- REPLACE it with this exact text -----
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch {
+    noteSaveFailed(); // S-605: the student is told on the title screen
+  }
+}
+
+----- END EDIT -----

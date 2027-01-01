@@ -186,3 +186,4 @@ Screenshots go to `/home/claude/tests/shots/`. The scripts find the current word
 - `s599/s599_ready.py W H PORT KIND` (Dec 31): Get ready. KIND phrase, story, passage, seal or scan; needs `PYTHONPATH=tools/studio-tests/pyshim`. A stand-in mic takes 0.8 seconds to open and plays a climbing tone, so the start of the sent recording tells how much was lost. No Azure.
 - `s600/s600.test.mts` (from a Studio copy) and `s600/s600_play.py W H PORT` (Dec 31): the mic permission rules, and the game with a pretend Sheet: off, on, offline, older script, Teacher Mode row, Tap only mode.
 - `s602/s602.test.mts` and `s602/s602_play.py W H PORT PART` (Jan 1): voice fits on every game word with made-up checker answers, and in the game (PART fits, forge, slow). Files it needs: `tools/voice-fits/README.md`.
+- `s604/s604_play.py W H PORT` (Jan 1): breaks the game on purpose, blocks or fills storage, and walks the windows with Tab.

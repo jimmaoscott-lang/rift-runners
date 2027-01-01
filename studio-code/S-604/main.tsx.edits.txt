@@ -1,0 +1,40 @@
+EDITS FOR src/main.tsx  (2 edits)
+Written and tested by Claude on Studio commit S-604. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 1) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import {createRoot} from 'react-dom/client';
+import App from './App.tsx';
+import '@fontsource/cinzel/latin-600.css';
+import '@fontsource/cinzel/latin-700.css';
+import '@fontsource/cinzel/latin-800.css';
+----- REPLACE it with this exact text -----
+import {createRoot} from 'react-dom/client';
+import App from './App.tsx';
+import { CrashScreen } from './components/CrashScreen'; // S-604
+import '@fontsource/cinzel/latin-600.css';
+import '@fontsource/cinzel/latin-700.css';
+import '@fontsource/cinzel/latin-800.css';
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 7) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import '@fontsource/jetbrains-mono/latin-600.css';
+import './index.css';
+
+createRoot(document.getElementById('root')!).render(<App />);
+
+----- REPLACE it with this exact text -----
+import '@fontsource/jetbrains-mono/latin-600.css';
+import './index.css';
+
+createRoot(document.getElementById('root')!).render(
+  <CrashScreen>
+    <App />
+  </CrashScreen>
+);
+
+----- END EDIT -----

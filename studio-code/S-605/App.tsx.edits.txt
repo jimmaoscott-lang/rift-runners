@@ -1,0 +1,43 @@
+EDITS FOR src/App.tsx  (2 edits)
+Written and tested by Claude on Studio commit S-605. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 2 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 2 (near line 113; inside: const BalanceLabScreen = lazy(() =>) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { LevelReportOverlay } from './components/LevelReportOverlay';
+import { RiftScanScreen } from './components/RiftScanScreen';
+import { RunnerCodeCard } from './components/RunnerCodeCard';
+import type { SkinId } from './data/skins';
+import { scanDue } from './lib/riftScan';
+import { checkMic, micAllowed, onMicChange, startMicCheck } from './lib/micPermission'; // S-600
+----- REPLACE it with this exact text -----
+import { LevelReportOverlay } from './components/LevelReportOverlay';
+import { RiftScanScreen } from './components/RiftScanScreen';
+import { RunnerCodeCard } from './components/RunnerCodeCard';
+import { SaveWarning } from './components/SaveWarning'; // S-605
+import type { SkinId } from './data/skins';
+import { scanDue } from './lib/riftScan';
+import { checkMic, micAllowed, onMicChange, startMicCheck } from './lib/micPermission'; // S-600
+----- END EDIT -----
+
+===== EDIT 2 of 2 (near line 1915; inside: const KILL_CAP_TIP_ES = 'Cuando el medidor de cristales está lleno, las bajas de) =====
+----- FIND this exact text (it appears once; keep every space) -----
+        />
+      )}
+
+      {runnerCodeCardOpen && (
+        <RunnerCodeCard
+          spanishCaptions={settings.spanishCaptions}
+----- REPLACE it with this exact text -----
+        />
+      )}
+
+      {/* S-605: first of all the cards, so nobody types a code that cannot be kept */}
+      <SaveWarning show={state.scene === 'title'} spanishCaptions={settings.spanishCaptions} />
+
+      {runnerCodeCardOpen && (
+        <RunnerCodeCard
+          spanishCaptions={settings.spanishCaptions}
+----- END EDIT -----

@@ -1,0 +1,100 @@
+EDITS FOR src/App.tsx  (4 edits)
+Written and tested by Claude on Studio commit S-606. Apply the edits in order. Each one says: find this text
+(it appears exactly once), replace it with the new text. Keep the spaces exactly. Do not retype from memory and do not
+reorder. If any FIND text is not in the file, stop and tell Mr. Scott. Applying all 4 edits to the file at that
+commit gives exactly the file Claude tested.
+
+===== EDIT 1 of 4 (near line 114; inside: const BalanceLabScreen = lazy(() =>) =====
+----- FIND this exact text (it appears once; keep every space) -----
+import { RiftScanScreen } from './components/RiftScanScreen';
+import { RunnerCodeCard } from './components/RunnerCodeCard';
+import { SaveWarning } from './components/SaveWarning'; // S-605
+import type { SkinId } from './data/skins';
+import { scanDue } from './lib/riftScan';
+import { checkMic, micAllowed, onMicChange, startMicCheck } from './lib/micPermission'; // S-600
+----- REPLACE it with this exact text -----
+import { RiftScanScreen } from './components/RiftScanScreen';
+import { RunnerCodeCard } from './components/RunnerCodeCard';
+import { SaveWarning } from './components/SaveWarning'; // S-605
+import { startDialogFocus } from './lib/dialogFocus'; // S-606
+import type { SkinId } from './data/skins';
+import { scanDue } from './lib/riftScan';
+import { checkMic, micAllowed, onMicChange, startMicCheck } from './lib/micPermission'; // S-600
+----- END EDIT -----
+
+===== EDIT 2 of 4 (near line 502; inside: const KILL_CAP_TIP_ES = 'Cuando el medidor de cristales está lleno, las bajas de) =====
+----- FIND this exact text (it appears once; keep every space) -----
+  useEffect(() => {
+    startReportSender();
+    startMicCheck(); // S-600
+  }, []);
+  const difficultyDialsRef = useRef<DifficultyDials>(difficultyDials);
+  difficultyDialsRef.current = difficultyDials;
+----- REPLACE it with this exact text -----
+  useEffect(() => {
+    startReportSender();
+    startMicCheck(); // S-600
+    startDialogFocus(); // S-606
+  }, []);
+  const difficultyDialsRef = useRef<DifficultyDials>(difficultyDials);
+  difficultyDialsRef.current = difficultyDials;
+----- END EDIT -----
+
+===== EDIT 3 of 4 (near line 1471; inside: const KILL_CAP_TIP_ES = 'Cuando el medidor de cristales está lleno, las bajas de) =====
+----- FIND this exact text (it appears once; keep every space) -----
+    engineRef.current?.setPaused(sealWasPausedRef.current);
+  }, []);
+
+  // Global keyboard shortcuts during battle (Escape, P, S)
+  useEffect(() => {
+    if (state.scene !== 'battle') return;
+    const onKey = (ev: KeyboardEvent) => {
+      if (state.settingsOpen) {
+        if (ev.key === 'Escape') dispatch({ type: 'SET_SETTINGS_OPEN', open: false });
+        return;
+      }
+      if (sealOpen) {
+----- REPLACE it with this exact text -----
+    engineRef.current?.setPaused(sealWasPausedRef.current);
+  }, []);
+
+  // S-606: Escape closes Settings on the title screen too, but not from under a window that is open on top of it.
+  useEffect(() => {
+    if (state.scene === 'battle' || !state.settingsOpen) return;
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape' && !document.getElementById('quick-voice-check-title')) dispatch({ type: 'SET_SETTINGS_OPEN', open: false });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [state.scene, state.settingsOpen]);
+
+  // Global keyboard shortcuts during battle (Escape, P, S)
+  useEffect(() => {
+    if (state.scene !== 'battle') return;
+    const onKey = (ev: KeyboardEvent) => {
+      if (state.settingsOpen) {
+        if (ev.key === 'Escape' && !document.getElementById('quick-voice-check-title')) dispatch({ type: 'SET_SETTINGS_OPEN', open: false });
+        return;
+      }
+      if (sealOpen) {
+----- END EDIT -----
+
+===== EDIT 4 of 4 (near line 2623; inside: const KILL_CAP_TIP_ES = 'Cuando el medidor de cristales está lleno, las bajas de) =====
+----- FIND this exact text (it appears once; keep every space) -----
+          onClick={closeLoadoutModal}
+        >
+          <div
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border-2 border-amber-400/75 bg-[#151030] p-5 text-slate-100 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+----- REPLACE it with this exact text -----
+          onClick={closeLoadoutModal}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Loadout"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl border-2 border-amber-400/75 bg-[#151030] p-5 text-slate-100 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+----- END EDIT -----
