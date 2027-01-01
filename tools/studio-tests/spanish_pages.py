@@ -25,14 +25,14 @@ async def voice(b,vs,cls,text,vw):
     if SH and cls=='bad': await p.screenshot(path=SH+'/audio_novoice.png')
     await p.close()
 async def short(b,vw):
-    p=await new(b,'spanish-short-list.html',[],vw); ck('231 rows',await p.locator('.row').count()==231,await p.locator('.row').count()); ids=await p.evaluate("all.map(r=>r.id)"); ck('ids differ',len(set(ids))==len(ids))
+    p=await new(b,'spanish-short-list.html',[],vw); ck('239 rows',await p.locator('.row').count()==239,await p.locator('.row').count()); ids=await p.evaluate("all.map(r=>r.id)"); ck('ids differ',len(set(ids))==len(ids))
     rows=[i for i in ids if i.startswith('r:Word')][:2]
     for i in rows: await p.locator(f'[data-id="{i}"]').get_by_role('button',name='Change it').click()
-    ck('2 wrong in a group asks for more','Word meanings' in await p.locator('#more').inner_text(),await p.locator('#more').inner_text()); f=p.locator('[data-id="w:chug"]'); await f.locator('textarea').fill('tragar rápido'); await p.locator('[data-id="t:sh"]').get_by_role('button',name='Fine').click(); await p.locator('#copy').click(); t=await p.evaluate('navigator.clipboard.readText()'); ck('copy',('Better: tragar rápido' in t) and '1 fine, 0 to change, 128 not read' in t,t[:500]); await p.reload(); await p.wait_for_timeout(300); ck('answers are kept','4 of 231 done, 3 to change' in await p.locator('#count').inner_text(),await p.locator('#count').inner_text())
+    ck('2 wrong in a group asks for more','Word meanings' in await p.locator('#more').inner_text(),await p.locator('#more').inner_text()); f=p.locator('[data-id="w:chug"]'); await f.locator('textarea').fill('tragar rápido'); await p.locator('[data-id="t:sh"]').get_by_role('button',name='Fine').click(); await p.locator('#copy').click(); t=await p.evaluate('navigator.clipboard.readText()'); ck('copy',('Better: tragar rápido' in t) and '1 fine, 0 to change, 128 not read' in t,t[:500]); await p.reload(); await p.wait_for_timeout(300); ck('answers are kept','4 of 239 done, 3 to change' in await p.locator('#count').inner_text(),await p.locator('#count').inner_text())
     if SH: await p.screenshot(path=f'{SH}/short_{vw[0]}.png')
     await fits(p,f'short {vw}'); await p.close()
 async def review(b,vw):
-    p=await new(b,'spanish-review.html',[],vw); ck('2597 rows',await p.locator('.row').count()==2597,await p.locator('.row').count()); n=await p.evaluate('ROWS.filter(r=>r[4]).length'); ck('the corrected box shows only while a correction waits',await p.locator('#onlyFix').is_visible()==(n>0),n); await p.locator('#sec').select_option('Rift Scan'); ck('one group',await p.locator('.row').count()==9); await p.locator('#sec').select_option(''); await p.locator('#q').fill('báscula'); await p.wait_for_timeout(500); ck('search',await p.locator('.row').count()==1)
+    p=await new(b,'spanish-review.html',[],vw); ck('2608 rows',await p.locator('.row').count()==2608,await p.locator('.row').count()); n=await p.evaluate('ROWS.filter(r=>r[4]).length'); ck('the corrected box shows only while a correction waits',await p.locator('#onlyFix').is_visible()==(n>0),n); await p.locator('#sec').select_option('Rift Scan'); ck('one group',await p.locator('.row').count()==9); await p.locator('#sec').select_option(''); await p.locator('#q').fill('báscula'); await p.wait_for_timeout(500); ck('search',await p.locator('.row').count()==1)
     if SH: await p.screenshot(path=f'{SH}/review_{vw[0]}.png')
     await fits(p,f'review {vw}'); await p.close()
 async def main():

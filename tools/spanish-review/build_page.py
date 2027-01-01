@@ -56,10 +56,12 @@ if not os.path.exists(path):
     json.dump({g: [key(r) for r in rnd.sample([r for r in rows if r['sec'] in s and id(r) not in fixed and id(r) not in doubted], n)] for g, s, n in GROUPS}, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 picks = load('short-list-picks.json'); bykey = {key(r): r for r in rows}
 p4 = [dict(id='r:%s:%d' % (g[:4], i), group=g, where=g.split(',')[0] + ': ' + bykey[k]['where2'], en=bykey[k]['en'], es=bykey[k]['new']) for g in picks for i, k in enumerate(picks[g])]
+p5 = [dict(id='n:%d' % i, group='New lines', where=bykey[k]['where2'], en=bykey[k]['en'], es=bykey[k]['new']) for i, k in enumerate(load('short-list-new.json'))]
 parts = [dict(title='Lines the computer check was not sure about', note='Each one has a question. Your answer decides it.', rows=p1),
          dict(title='Sound tips', note='These tell a Spanish speaker how to make an English sound. Is the advice right, and is the Spanish clear to a teenager? English example words stand in quotes.', rows=p2),
          dict(title='The letter to parents', note='This goes home on paper. It must be correct, polite and easy to read.', rows=p3),
-         dict(title='Fifty lines picked at random', note='A sample of everything else. If 2 or more in one group need a change, more lines from that group need a person.', rows=p4)]
+         dict(title='Fifty lines picked at random', note='A sample of everything else. If 2 or more in one group need a change, more lines from that group need a person.', rows=p4),
+         dict(title='New lines', note='Written in January 2027. A student sees these when the mic opens, when the game breaks, or when the computer cannot save.', rows=p5)]
 page('template-short.html', 'spanish-short-list.html', N=str(sum(len(p['rows']) for p in parts)), ALL=format(len(rows) + len(p3), ','), PARTS=parts)
 
 # ---- the audio test ----

@@ -358,5 +358,71 @@
   "file": "lib/passageCard.ts",
   "en": "First read: 19 of 22 words. This read: 22 of 22.",
   "es": "Primera lectura: {19} de {22} palabras. Esta lectura: {22} de {22}."
+ },
+ {
+  "where": "Crash screen",
+  "file": "components/CrashScreen.tsx",
+  "en": "The game stopped.",
+  "es": "El juego se detuvo."
+ },
+ {
+  "where": "Crash screen",
+  "file": "components/CrashScreen.tsx",
+  "en": "You did nothing wrong. Press the button to open it again. The levels you have won are still here.",
+  "es": "No hiciste nada malo. Presiona el botón para abrirlo de nuevo. Los niveles que ganaste siguen aquí."
+ },
+ {
+  "where": "Crash screen",
+  "file": "components/CrashScreen.tsx",
+  "en": "It stopped again. Tell your teacher, and show this screen.",
+  "es": "Se detuvo otra vez. Avisa a tu maestro o maestra y muéstrale esta pantalla."
+ },
+ {
+  "where": "Crash screen",
+  "file": "components/CrashScreen.tsx",
+  "en": "Open the game again",
+  "es": "Abrir de nuevo"
+ },
+ {
+  "where": "Save warning",
+  "file": "components/SaveWarning.tsx",
+  "en": "This computer cannot save your game.",
+  "es": "Esta computadora no puede guardar tu juego."
+ },
+ {
+  "where": "Save warning",
+  "file": "components/SaveWarning.tsx",
+  "en": "You can still play. But your levels will not be here next time, and your teacher will not see your work. Tell your teacher before you start.",
+  "es": "Puedes jugar, pero tus niveles no estarán aquí la próxima vez y tu maestro o maestra no verá tu trabajo. Avísale antes de empezar."
+ },
+ {
+  "where": "Save warning",
+  "file": "components/SaveWarning.tsx",
+  "en": "Play anyway",
+  "es": "Jugar de todos modos"
+ },
+ {
+  "where": "Rift Seal",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "Get ready. The mic is opening.",
+  "es": "Prepárate. El micrófono se está abriendo."
+ },
+ {
+  "where": "Rift Seal",
+  "file": "components/RiftSealScreen.tsx",
+  "en": "Read the lit sentence now. Then tap Next.",
+  "es": "Lee ahora la oración iluminada. Luego toca Next."
+ },
+ {
+  "where": "Rift Scan",
+  "file": "components/RiftScanScreen.tsx",
+  "en": "Read now.",
+  "es": "Lee ahora."
+ },
+ {
+  "where": "Rift Scan",
+  "file": "components/RiftScanScreen.tsx",
+  "en": "Get ready. The mic is opening.",
+  "es": "Prepárate. El micrófono se está abriendo."
  }
 ]

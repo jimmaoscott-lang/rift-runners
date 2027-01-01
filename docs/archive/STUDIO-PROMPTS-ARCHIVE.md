@@ -3,6 +3,135 @@
 Prompts that were tested or cancelled. Kept for history. Do not run any of these. Moved December 2, 2026.
 
 
+<!-- Moved January 1, 2027 (Test 284): S-604 to S-607, tested. -->
+
+# Batch: when something goes wrong (S-604 to S-607), one sync
+
+**Order:** S-604, S-605, S-606, S-607, then sync once. They are small.
+
+---
+
+## S-604: a message when the game breaks
+
+Status: tested (January 1, 2027, Test 284)
+Prewritten code: yes ([studio-code/S-604](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-604); tested on Studio 842830c)
+Goes with: the first pass of the audit (December 31)
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-604: a message and a button in place of a blank page when the game breaks. Do only this task. Files: src/components/CrashScreen.tsx (new), src/main.tsx, docs/SESSION-LOG.md.
+
+This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-604/. Read its README.md first.
+
+1. Copy studio-code/S-604/CrashScreen.tsx to src/components/CrashScreen.tsx, whole and unchanged.
+2. Apply main.tsx.edits.txt (2 edits) to src/main.tsx. Copy them exactly, in order. Each FIND text appears once. If a FIND text is not there, stop and tell Mr. Scott.
+
+Leave alone: every game screen, save data, sound and speech.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-604: a message and a button show when the game breaks (studio-code/S-604)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The game opens and plays as before. You should never see the new screen; Claude breaks the game on purpose to test it.
+
+CLAUDE TESTS AFTER:
+`apply_edits_check.py`; `s604/s604_play.py` 27 of 27 at three sizes (it covers S-604 to S-607).
+
+---
+
+## S-605: tell the student when this computer cannot save
+
+Status: tested (January 1, 2027, Test 284)
+Prewritten code: yes ([studio-code/S-605](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-605); tested on Studio 842830c with the prompts before it)
+Goes with: the first pass of the audit (December 31)
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-605: a warning on the title screen when the browser cannot save the game. Do only this task. The Studio must have S-604. Files: src/lib/saveCheck.ts (new), src/components/SaveWarning.tsx (new), src/lib/metrics.ts, src/App.tsx, docs/SESSION-LOG.md.
+
+This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-605/. Read its README.md first.
+
+1. Copy studio-code/S-605/saveCheck.ts to src/lib/saveCheck.ts, whole and unchanged.
+2. Copy studio-code/S-605/SaveWarning.tsx to src/components/SaveWarning.tsx, whole and unchanged.
+3. Apply metrics.ts.edits.txt (2 edits) to src/lib/metrics.ts and App.tsx.edits.txt (2 edits) to src/App.tsx. Copy them exactly, in order. Each FIND text appears once. If a FIND text is not there, stop and tell Mr. Scott.
+
+Leave alone: what is saved and where, the runner code card, the language question, reports to the Sheet.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-605: the title screen warns when this computer cannot save (studio-code/S-605)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. The game opens with no warning on your computer, and your levels are still there.
+
+CLAUDE TESTS AFTER:
+`apply_edits_check.py`; `s604/s604_play.py` 27 of 27 at three sizes (it covers S-604 to S-607).
+
+---
+
+## S-606: keyboard focus in every window, and slider names
+
+Status: tested (January 1, 2027, Test 284)
+Prewritten code: yes ([studio-code/S-606](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-606); tested on Studio 842830c with the prompts before it)
+Goes with: the first pass of the audit (December 31)
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-606: the keyboard stays inside an open window, and the sliders have names for a screen reader. Do only this task. The Studio must have S-605. Files: src/lib/dialogFocus.ts (new), src/App.tsx, src/components/SettingsModal.tsx, docs/SESSION-LOG.md.
+
+This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-606/. Read its README.md first.
+
+1. Copy studio-code/S-606/dialogFocus.ts to src/lib/dialogFocus.ts, whole and unchanged.
+2. Apply App.tsx.edits.txt (4 edits) to src/App.tsx and SettingsModal.tsx.edits.txt (1 edit) to src/components/SettingsModal.tsx. Copy them exactly, in order. Each FIND text appears once. If a FIND text is not there, stop and tell Mr. Scott.
+
+Leave alone: every look, every other keyboard key, the tutorial, the battle.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-606: keyboard focus stays inside an open window; the sliders have names (studio-code/S-606)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass.
+2. Open Settings and press Tab many times. The highlight stays inside Settings.
+3. Press Escape. Settings closes.
+
+CLAUDE TESTS AFTER:
+`apply_edits_check.py`; `s604/s604_play.py` 27 of 27 at three sizes (it covers S-604 to S-607).
+
+---
+
+## S-607: the browser tab says Rift Runners
+
+Status: tested (January 1, 2027, Test 284)
+Prewritten code: yes ([studio-code/S-607](https://github.com/jimmaoscott-lang/rift-runners/tree/main/studio-code/S-607); tested on Studio 842830c with the prompts before it)
+Goes with: the first pass of the audit (December 31)
+
+PASTE INTO AI STUDIO:
+
+```
+Task S-607: the browser tab says Rift Runners. Do only this task. Files: index.html, docs/SESSION-LOG.md.
+
+This is prewritten code in the director's repo (jimmaoscott-lang/rift-runners, main): studio-code/S-607/. Read its README.md first.
+
+1. Replace index.html in the top folder with studio-code/S-607/index.html, whole and unchanged.
+
+Leave alone: metadata.json, server.ts and everything else.
+
+Then run npm run lint and npm run build, and add a docs/SESSION-LOG.md entry: "S-607: the browser tab says Rift Runners (studio-code/S-607)."
+```
+
+Done when (Mr. Scott checks):
+1. Lint and build pass. Sync, and wait two minutes.
+2. Reload the game. The browser tab says Rift Runners.
+
+CLAUDE TESTS AFTER:
+`apply_edits_check.py`; `s604/s604_play.py` 27 of 27 at three sizes (it covers S-604 to S-607).
+
+---
+
 <!-- Moved January 1, 2027 (Test 283): S-601 to S-603, tested. -->
 
 # Batch: voice fits (S-601, S-602, S-603), one sync

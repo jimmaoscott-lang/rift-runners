@@ -6,14 +6,19 @@ Newest entry at the top. Each session adds one entry.
 
 ## Jan 1, 2027: when something goes wrong, S-604 to S-607 (Opus)
 
-Studio 842830c, read only. Four small prompts are waiting, one sync.
+Studio 842830c, read only. Four small prompts, one sync.
 
 - **S-604** a message and a button in place of a blank page. **S-605** a warning when the browser cannot save. **S-606** the keyboard stays inside an open window, and the sliders have names. **S-607** the browser tab says Rift Runners.
 - **Found:** with storage blocked the game already opened and played; it only never told anyone.
 - **Tested on a copy:** `s604_play.py` 27 of 27 at 1366 x 768, 1093 x 614 and 1093 x 500; `s602_play.py` fits 16 of 16, forge 3 of 3; `s599_ready.py` 7 of 7 twice; `s600_play.py` 19 of 19 when run alone (one miss with six tests running at once, the same one as before).
 - **Cannot be tested here:** a Chromebook that erases everything at sign-out, and a real screen reader.
 
-**Start here next (Opus):** when the batch is synced: `s604_play.py`, then add the new Spanish lines to the Spanish pages. Then placing towers with the keyboard, its own prompt.
+- **Synced and pass** (Studio 677882d, [Test 284](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)).
+
+- **Spanish pages:** 11 new lines are in (7 from this batch, 4 from S-599 that were missed; 0 missing now). The short list has a part 5 with the 8 new ones, 239 lines in all.
+- **Mr. Scott asked why towers need the keyboard.** His answer decides whether that prompt is written now or with the release work.
+
+**Start here next (Opus):** the answer on placing towers with the keyboard.
 
 ---
 

@@ -24,7 +24,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 - [x] (Done Dec 31, pass, [Test 282](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2g. The mic batch, in this order: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part H; tick your own code), then "Run S-599", then "Run S-600", then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
 - [x] (Done Jan 1, pass, [Test 283](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2i. The voice fit batch, in this order: the new Sheet script ([steps](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/TEACHER-SHEET-SETUP.md), part I), then "Run S-601", "Run S-602", "Run S-603", then sync ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)).
 - [x] 2j. (Done Jan 1) Voice fits with your own voice and your real Sheet: save, refuse, turn off, remove. All work.
-- [ ] 2k. "Run S-604", "Run S-605", "Run S-606", "Run S-607", then sync once ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Then reload the game: the browser tab says Rift Runners.
+- [x] (Done Jan 1, pass, [Test 284](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) 2k. "Run S-604", "Run S-605", "Run S-606", "Run S-607", then sync once ([prompts page](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md)). Then reload the game: the browser tab says Rift Runners.
 
 ## Now, away from AI Studio
 
@@ -42,7 +42,7 @@ One page: what is left for you, in order. Claude updates it at the end of every 
 ## Before any student plays
 
 - [ ] 6. Test on a real student Chromebook: sound, mic, speed, Spanish voice (open the [Spanish audio test](https://jimmaoscott-lang.github.io/rift-runners/spanish-audio-test.html) there and read the box at the top), and whether progress is still there after signing out and back in.
-- [ ] 7. **Ready to send now.** Email the [short list](https://jimmaoscott-lang.github.io/rift-runners/spanish-short-list.html) to the Spanish teacher. It has 231 lines: 33 doubtful lines, 129 sound tips, the parent letter and 50 lines picked at random. If several of the 50 are wrong, the teacher reads more from that group. When the answers come back, paste them to Claude.
+- [ ] 7. **Ready to send now.** Email the [short list](https://jimmaoscott-lang.github.io/rift-runners/spanish-short-list.html) to the Spanish teacher. It has 239 lines: 33 doubtful lines, 129 sound tips, the parent letter and 50 lines picked at random, and 8 new ones. If several of the 50 are wrong, the teacher reads more from that group. When the answers come back, paste them to Claude.
 - [ ] 8. The last prompt, which takes out Builder Mode and the difficulty dials. Claude writes it after your play.
 - [ ] 9. The full audit ([audit plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RELEASE-AUDIT.md)). Claude runs it on the finished game. Then the district says yes in writing.
 

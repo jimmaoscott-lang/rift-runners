@@ -4,6 +4,20 @@ Claude's tests of `jimmaoscott-lang/rift-runners-studio`. Newest at the top. Eac
 
 ---
 
+## Test 284: S-604 to S-607 pass; the game says so when something goes wrong (Studio 677882d, January 1, 2027)
+
+Every file is byte for byte the code Claude tested, and the live site serves this build. No problem ranked 1 to 4.
+
+| Check | Result |
+|---|---|
+| Source against the tested copy; lint; build; the live file name and tab name | the same; pass; pass; the same |
+| `s604_play.py` at 1366 x 768, 1093 x 614 and 1093 x 500 (breaks the game on purpose, blocks and fills storage, walks the windows with Tab) | 27 of 27 each |
+| `s602_play.py` fits | 16 of 16 |
+
+**Not tested:** a real screen reader, a Chromebook that erases everything at sign-out.
+
+---
+
 ## Test 283: S-601 to S-603 pass; voice fits stretch one close sound only (Studio 842830c, January 1, 2027)
 
 All three prompts did what they said. Every source file is byte for byte the code Claude tested, and the live site serves this build. No problem ranked 1 to 4.

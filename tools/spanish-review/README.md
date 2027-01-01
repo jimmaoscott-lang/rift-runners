@@ -13,6 +13,7 @@ Builds three pages from the Studio game: `spanish-short-list.html` (what the Spa
 | `doubtful.json` | Part 1 of the short list: the question, the English, another choice |
 | `tips-in-english.json` | Every sound tip put back into English. Change it when a tip changes |
 | `short-list-picks.json` | The 50 random picks (seed 20261231). Delete it only to draw a new sample |
+| `short-list-new.json` | Part 5 of the short list: lines written after the December 31 check. Empty it when the teacher has read them |
 | `build.py` | The old December 6 spreadsheet builder |
 
 Page test: `tools/studio-tests/spanish_pages.py BASE_URL`.

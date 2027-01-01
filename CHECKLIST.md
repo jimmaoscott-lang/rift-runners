@@ -58,8 +58,8 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [ ] Claude: the release prompt that takes out Builder Mode, the dials, playtest tools and the Load MP4 button
 - [x] (Done Dec 31) Claude (Opus): a first pass of the audit, before the technology meeting. Report in chat only
 - [x] (Written and tested Jan 1) Claude: a message when the game breaks (S-604), a warning when a computer cannot save (S-605), keyboard focus and slider names (S-606), the tab name (S-607)
-- [ ] Mr. Scott: run S-604 to S-607, one sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
-- [ ] Claude: test the sync, and add the new Spanish lines of S-604 and S-605 to the Spanish pages
+- [x] (Done Jan 1, pass, [Test 284](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: run S-604 to S-607, one sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
+- [x] (Done Jan 1) Claude: test the sync, and add the new Spanish lines of S-604 and S-605 to the Spanish pages
 - [ ] Claude: placing towers with the keyboard, its own prompt
 - [ ] Claude (Opus): the full audit ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RELEASE-AUDIT.md)), after the release prompt is in
 - [ ] Mr. Scott: written approval from the district
