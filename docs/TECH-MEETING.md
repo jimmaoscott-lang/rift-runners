@@ -1,6 +1,6 @@
 # Rift Runners: notes for the technology meeting
 
-Checked against the game code on December 31, 2026 (version 842830c). This replaces the older address list in [IT-PROPOSAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md): the Google Fonts addresses are no longer needed.
+Checked against the game code on December 31, 2026 (version 677882d). This replaces the older address list in [IT-PROPOSAL.md](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/IT-PROPOSAL.md): the Google Fonts addresses are no longer needed.
 
 ## What it is
 
@@ -67,6 +67,7 @@ Reading aloud also needs microphone permission in Chrome for `jimmaoscott-lang.g
 
 - The game site, the scoring program and the Azure account are Mr. Scott's personal accounts. The Sheet is in his district account.
 - The game code is public. It holds no student information.
+- Placing towers needs a mouse, touchpad or touchscreen. Keyboard-only play is not finished. It is planned after the pilot.
 - Chrome's own speech recognizer sends audio to Google. It is off, and only a teacher setting can turn it on.
 
 ## Ask them

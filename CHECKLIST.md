@@ -60,7 +60,6 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 - [x] (Written and tested Jan 1) Claude: a message when the game breaks (S-604), a warning when a computer cannot save (S-605), keyboard focus and slider names (S-606), the tab name (S-607)
 - [x] (Done Jan 1, pass, [Test 284](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-TESTS.md)) Mr. Scott: run S-604 to S-607, one sync ([prompts](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/STUDIO-PROMPTS.md))
 - [x] (Done Jan 1) Claude: test the sync, and add the new Spanish lines of S-604 and S-605 to the Spanish pages
-- [ ] Claude: placing towers with the keyboard, its own prompt
 - [ ] Claude (Opus): the full audit ([plan](https://github.com/jimmaoscott-lang/rift-runners/blob/main/docs/RELEASE-AUDIT.md)), after the release prompt is in
 - [ ] Mr. Scott: written approval from the district
 
@@ -74,6 +73,10 @@ What is left, for Mr. Scott and Claude. Cut to one page December 29, 2026, after
 
 - [ ] Copy the notes to his Google Drive, then leave only what runs in this repo. Must stay: `worker/` and its workflow (the speech checker), the privacy page, the parent letter, the teacher pages and `deploy.yml`. Check the copy before anything is deleted
 - [ ] A paid GitHub plan and private repos. AI Studio reads this repo, so check first that it still can. Then the public-code lines on the privacy page, the approval request and the meeting notes change
+
+## After the pilot (Mr. Scott, Jan 1)
+
+- [ ] Claude: placing towers with the keyboard. **Waits until the pilot works** (his decision). Sooner only if a student who needs it joins. The plan: pick a tower, move a marker with the arrow keys, Enter places, Escape cancels; one line on the map when it is first used (can be heard, Spanish too); a key list in Settings, Help; the tutorial's place-a-tower step works by keyboard, with no new steps. Test the whole path with no mouse
 
 ## Watch, no work now
 
