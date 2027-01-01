@@ -15,8 +15,9 @@ All three prompts did what they said. Every source file is byte for byte the cod
 | `s602_play.py` fits at 1366 x 768, 1093 x 614 and 1093 x 500 | 16 of 16 each |
 | `s602_play.py` forge, slow | 3 of 3, 3 of 3 |
 | **Mr. Scott's own voice:** "chimpanzee" for chip | refused, and it named the right part: "The end of chip did not match" |
+| **Mr. Scott's own voice:** "ship" for chip, three times, like a student who struggles with ch | the real checker heard one close sound each time, and after the third the Save button showed: "sh for ch" |
 
-**Not tested yet:** a real close sound ("ship" for chip three times), the Voice fits tab in the real Sheet, a student Chromebook.
+**Not tested yet:** the Voice fits tab in the real Sheet, a student Chromebook.
 
 ---
 
